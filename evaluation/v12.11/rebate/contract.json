@@ -1,0 +1,7 @@
+{
+  "requirement": "REBATE-7",
+  "test": "rewards.RebateTest::roundHalfUp",
+  "purchaseCents": 105,
+  "percent": 10,
+  "rounding": "HALF_UP"
+}

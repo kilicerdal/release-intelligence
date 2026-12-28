@@ -1,0 +1,5 @@
+from unicodedata import normalize
+
+
+def matches(title, query):
+    return normalize("NFC", title).casefold() == normalize("NFC", query).casefold()

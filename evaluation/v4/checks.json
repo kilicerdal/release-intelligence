@@ -1,0 +1,756 @@
+{
+  "recorded_utc": "2026-12-26T18:55:03.944046+00:00",
+  "scope": "Local release candidate, synthetic data only",
+  "python_passed": 193,
+  "browser_passed": 46,
+  "java_passed": 14,
+  "java_pit": {
+    "generated": 9,
+    "killed": 9
+  },
+  "manual_drafts_executed_separately": [
+    "pytest",
+    "Playwright",
+    "REST Assured"
+  ],
+  "provider_access": {
+    "local_ollama": "live on loopback",
+    "ChatGPT": "manual interface only",
+    "Claude": "manual interface only",
+    "Codex": "manual interface only",
+    "GitHub Copilot": "manual interface only"
+  },
+  "clean_install": "local browser replay and receipt passed, separate database and ports",
+  "mcp": {
+    "permitted": 3,
+    "refused": 11
+  },
+  "browser_layout": [
+    "1360 story 0 []",
+    "1360 review 0 []",
+    "1360 replay 0 []",
+    "1360 study 0 []",
+    "1360 reliability 0 []",
+    "1360 policy 0 []",
+    "390 story 0 []",
+    "390 review 0 []",
+    "390 replay 0 []",
+    "390 study 0 []",
+    "390 reliability 0 []",
+    "390 policy 0 []",
+    "768 story 0 []",
+    "768 review 0 []",
+    "768 replay 0 []",
+    "768 study 0 []",
+    "768 reliability 0 []",
+    "768 policy 0 []",
+    "320 story 0 []",
+    "320 review 0 []",
+    "320 replay 0 []",
+    "320 study 0 []",
+    "320 reliability 0 []",
+    "320 policy 0 []"
+  ],
+  "axe": [
+    {
+      "width": 390,
+      "route": "/",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/#map/SET-104",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/workbench",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/workbench#impact",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/workbench#test-planner",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/workbench#ai-study",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/reviews",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/portal",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/evaluation",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/lab",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/lab#review",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/lab#replay",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/lab#study",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/lab#reliability",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "route": "/lab#policy",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 1360,
+      "route": "/#map/SET-104",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/workbench",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 1360,
+      "route": "/workbench#impact",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/workbench#test-planner",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/workbench#ai-study",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 1360,
+      "route": "/reviews",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/portal",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/evaluation",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/lab",
+      "issues": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 1360,
+      "route": "/lab#review",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/lab#replay",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/lab#study",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/lab#reliability",
+      "issues": [],
+      "incomplete": []
+    },
+    {
+      "width": 1360,
+      "route": "/lab#policy",
+      "issues": [],
+      "incomplete": []
+    }
+  ],
+  "rendered_gradient_checks": [
+    {
+      "width": 390,
+      "url": "/",
+      "values": [
+        {
+          "selector": "small",
+          "color": "rgb(150, 86, 11)",
+          "min": 5.466
+        },
+        {
+          "selector": ".banner > h2",
+          "color": "rgb(24, 42, 60)",
+          "min": 13.709
+        },
+        {
+          "selector": ".banner > p",
+          "color": "rgb(70, 82, 98)",
+          "min": 7.388
+        },
+        {
+          "selector": "a[href=\"/?run=74#SET-104\"]",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.445
+        },
+        {
+          "selector": "a[href=\"/?run=74#change\"]",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.318
+        },
+        {
+          "selector": ".links > button",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.403
+        },
+        {
+          "selector": "a[href=\"/?run=75\"]",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.273
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "url": "/workbench",
+      "values": [
+        {
+          "selector": ".labHero > div:nth-child(1) > small",
+          "color": "rgb(109, 225, 202)",
+          "min": 9.12
+        },
+        {
+          "selector": "div:nth-child(1) > h2",
+          "color": "rgb(255, 255, 255)",
+          "min": 13.607
+        },
+        {
+          "selector": "div:nth-child(1) > p",
+          "color": "rgb(198, 214, 226)",
+          "min": 8.604
+        },
+        {
+          "selector": "a[href=\"/?run=76#tests\"] > span",
+          "color": "rgb(222, 237, 243)",
+          "min": 12.192
+        },
+        {
+          "selector": "a[href=\"/?run=76#tests\"] > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 14.619
+        },
+        {
+          "selector": "a[href=\"/?run=76#tests\"] > b > em",
+          "color": "rgb(200, 220, 233)",
+          "min": 9.978
+        },
+        {
+          "selector": "a[href=\"/?run=77#tests\"] > span",
+          "color": "rgb(222, 237, 243)",
+          "min": 10.414
+        },
+        {
+          "selector": "a[href=\"/?run=77#tests\"] > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 12.471
+        },
+        {
+          "selector": "a[href=\"/?run=77#tests\"] > b > em",
+          "color": "rgb(200, 220, 233)",
+          "min": 8.512
+        },
+        {
+          "selector": "a[href=\"/?run=78#tests\"] > span",
+          "color": "rgb(222, 237, 243)",
+          "min": 9.632
+        },
+        {
+          "selector": "a[href=\"/?run=78#tests\"] > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 10.663
+        },
+        {
+          "selector": "a[href=\"/?run=78#tests\"] > b > em",
+          "color": "rgb(200, 220, 233)",
+          "min": 7.55
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "url": "/workbench#ai-study",
+      "values": [
+        {
+          "selector": ".labHero > div > small",
+          "color": "rgb(109, 225, 202)",
+          "min": 9.025
+        },
+        {
+          "selector": "h2",
+          "color": "rgb(255, 255, 255)",
+          "min": 13.142
+        },
+        {
+          "selector": "div > p",
+          "color": "rgb(198, 214, 226)",
+          "min": 8.288
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "url": "/lab",
+      "values": [
+        {
+          "selector": ".rl-cover > div:nth-child(1) > small",
+          "color": "rgb(154, 232, 212)",
+          "min": 8.466
+        },
+        {
+          "selector": ".rl-cover > div:nth-child(1) > h2",
+          "color": "rgb(255, 255, 255)",
+          "min": 10.305
+        },
+        {
+          "selector": ".rl-cover > div:nth-child(1) > p",
+          "color": "rgb(213, 229, 235)",
+          "min": 6.561
+        },
+        {
+          "selector": ".rl-tools > button",
+          "color": "rgb(8, 44, 48)",
+          "min": 10.913
+        },
+        {
+          "selector": "a[href$=\"#review/8/study\"]",
+          "color": "rgb(225, 255, 250)",
+          "min": 7.711
+        },
+        {
+          "selector": ".rl-between > span:nth-child(1)",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.581
+        },
+        {
+          "selector": ".rl-between > span:nth-child(2)",
+          "color": "rgb(189, 207, 217)",
+          "min": 8.924
+        },
+        {
+          "selector": "div:nth-child(1) > strong",
+          "color": "rgb(255, 205, 135)",
+          "min": 10.491
+        },
+        {
+          "selector": ".rl-trace > div:nth-child(1) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.581
+        },
+        {
+          "selector": "div:nth-child(2) > strong",
+          "color": "rgb(255, 205, 135)",
+          "min": 10.145
+        },
+        {
+          "selector": ".rl-trace > div:nth-child(2) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.264
+        },
+        {
+          "selector": ".settled > strong",
+          "color": "rgb(138, 240, 206)",
+          "min": 10.522
+        },
+        {
+          "selector": ".settled > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 8.924
+        },
+        {
+          "selector": ".rl-total > div:nth-child(1) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.591
+        },
+        {
+          "selector": ".rl-total > div:nth-child(1) > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 15.369
+        },
+        {
+          "selector": ".rl-total > div:nth-child(2) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.357
+        },
+        {
+          "selector": ".rl-total > div:nth-child(2) > b",
+          "color": "rgb(255, 189, 159)",
+          "min": 9.209
+        },
+        {
+          "selector": ".rl-total > div:nth-child(3) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 8.924
+        },
+        {
+          "selector": ".rl-total > div:nth-child(3) > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 14.503
+        }
+      ]
+    },
+    {
+      "width": 1360,
+      "url": "/",
+      "values": [
+        {
+          "selector": "small",
+          "color": "rgb(150, 86, 11)",
+          "min": 5.556
+        },
+        {
+          "selector": ".banner > h2",
+          "color": "rgb(24, 42, 60)",
+          "min": 14.047
+        },
+        {
+          "selector": ".banner > p",
+          "color": "rgb(70, 82, 98)",
+          "min": 7.566
+        },
+        {
+          "selector": "a[href=\"/?run=74#SET-104\"]",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.532
+        },
+        {
+          "selector": "a[href=\"/?run=74#change\"]",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.452
+        },
+        {
+          "selector": ".links > button",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.409
+        },
+        {
+          "selector": "a[href=\"/?run=75\"]",
+          "color": "rgb(0, 115, 109)",
+          "min": 5.363
+        }
+      ]
+    },
+    {
+      "width": 1360,
+      "url": "/workbench",
+      "values": [
+        {
+          "selector": ".labHero > div:nth-child(1) > small",
+          "color": "rgb(109, 225, 202)",
+          "min": 9.547
+        },
+        {
+          "selector": "div:nth-child(1) > h2",
+          "color": "rgb(255, 255, 255)",
+          "min": 14.599
+        },
+        {
+          "selector": "div:nth-child(1) > p",
+          "color": "rgb(198, 214, 226)",
+          "min": 9.035
+        },
+        {
+          "selector": "a[href=\"/?run=76#tests\"] > span",
+          "color": "rgb(222, 237, 243)",
+          "min": 11.488
+        },
+        {
+          "selector": "a[href=\"/?run=76#tests\"] > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 12.487
+        },
+        {
+          "selector": "a[href=\"/?run=76#tests\"] > b > em",
+          "color": "rgb(200, 220, 233)",
+          "min": 8.74
+        },
+        {
+          "selector": "a[href=\"/?run=77#tests\"] > span",
+          "color": "rgb(222, 237, 243)",
+          "min": 11.085
+        },
+        {
+          "selector": "a[href=\"/?run=77#tests\"] > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 11.863
+        },
+        {
+          "selector": "a[href=\"/?run=77#tests\"] > b > em",
+          "color": "rgb(200, 220, 233)",
+          "min": 8.412
+        },
+        {
+          "selector": "a[href=\"/?run=78#tests\"] > span",
+          "color": "rgb(222, 237, 243)",
+          "min": 11.085
+        },
+        {
+          "selector": "a[href=\"/?run=78#tests\"] > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 11.566
+        },
+        {
+          "selector": "a[href=\"/?run=78#tests\"] > b > em",
+          "color": "rgb(200, 220, 233)",
+          "min": 8.301
+        }
+      ]
+    },
+    {
+      "width": 1360,
+      "url": "/workbench#ai-study",
+      "values": [
+        {
+          "selector": ".labHero > div > small",
+          "color": "rgb(109, 225, 202)",
+          "min": 9.547
+        },
+        {
+          "selector": "h2",
+          "color": "rgb(255, 255, 255)",
+          "min": 14.26
+        },
+        {
+          "selector": "div > p",
+          "color": "rgb(198, 214, 226)",
+          "min": 8.615
+        }
+      ]
+    },
+    {
+      "width": 1360,
+      "url": "/lab",
+      "values": [
+        {
+          "selector": ".rl-cover > div:nth-child(1) > small",
+          "color": "rgb(154, 232, 212)",
+          "min": 10.865
+        },
+        {
+          "selector": ".rl-cover > div:nth-child(1) > h2",
+          "color": "rgb(255, 255, 255)",
+          "min": 12.991
+        },
+        {
+          "selector": ".rl-cover > div:nth-child(1) > p",
+          "color": "rgb(213, 229, 235)",
+          "min": 9.393
+        },
+        {
+          "selector": ".rl-tools > button",
+          "color": "rgb(8, 44, 48)",
+          "min": 10.913
+        },
+        {
+          "selector": "a[href$=\"#review/8/study\"]",
+          "color": "rgb(225, 255, 250)",
+          "min": 12.145
+        },
+        {
+          "selector": ".rl-between > span:nth-child(1)",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.683
+        },
+        {
+          "selector": ".rl-between > span:nth-child(2)",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.581
+        },
+        {
+          "selector": "div:nth-child(1) > strong",
+          "color": "rgb(255, 205, 135)",
+          "min": 10.246
+        },
+        {
+          "selector": ".rl-trace > div:nth-child(1) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.357
+        },
+        {
+          "selector": "div:nth-child(2) > strong",
+          "color": "rgb(255, 205, 135)",
+          "min": 10.016
+        },
+        {
+          "selector": ".rl-trace > div:nth-child(2) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.147
+        },
+        {
+          "selector": ".settled > strong",
+          "color": "rgb(138, 240, 206)",
+          "min": 10.648
+        },
+        {
+          "selector": ".settled > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 8.924
+        },
+        {
+          "selector": ".rl-total > div:nth-child(1) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.264
+        },
+        {
+          "selector": ".rl-total > div:nth-child(1) > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 14.84
+        },
+        {
+          "selector": ".rl-total > div:nth-child(2) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 9.041
+        },
+        {
+          "selector": ".rl-total > div:nth-child(2) > b",
+          "color": "rgb(255, 189, 159)",
+          "min": 9
+        },
+        {
+          "selector": ".rl-total > div:nth-child(3) > span",
+          "color": "rgb(189, 207, 217)",
+          "min": 8.924
+        },
+        {
+          "selector": ".rl-total > div:nth-child(3) > b",
+          "color": "rgb(255, 255, 255)",
+          "min": 14.315
+        }
+      ]
+    }
+  ],
+  "recording": {
+    "length_seconds": 181.36,
+    "decoded": true,
+    "chapters": 19
+  },
+  "sha256": {
+    "showcase/Release-Intelligence-v4.mp4": "2d1ee8a8bd3a0c679691039ad36b590c342ea79dcc7510cd449070855dc9c1ab",
+    "showcase/Release-Intelligence-v4.md": "358ce2b6b40f328535c8b55e0874cc6a9807175c7434c759f08761be15df93a9",
+    "showcase/evidence-lab-v4.png": "b06c147ed613f053835ca12b4fc01f37a193eea3ff5cd30884e822ab0341cdb2",
+    "showcase/test-replay-v4.png": "c9f3a797675f9d57532e8aa18fdf8ce05b4be775025ef044787a437816bf7ef2",
+    "evaluation/v4/manifest.json": "e1f1c187eeded9f8e8ebe92f8eb399747db0fb2712fd889dc658690a2604ac3a",
+    "requirements.txt": "43c20d61854c8ae5789ddbd76786a259c3872da77a9d86cc614a64ab0d9d9e7a",
+    "requirements-mcp.txt": "88c3919addf186da46849900cc6ee76330ae37ec22364bae9ec74a516d8c0bc0",
+    "package-lock.json": "da7140004754beb2bf36cb65e2ced526e1987894ba5e033966607f5f34ff5d87",
+    "assurance/lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assurance/lab/api.py": "c547ed734ca370901be8ed7776326f9e26674a9c65dad77c5141ff0f4e283241",
+    "assurance/lab/archive.py": "d93c8fdbac4702cc515b9e027e2462b25f293331a629add86215d98708038031",
+    "assurance/lab/baseline.py": "e3ae725d18c94db0f9a9a33aa3f66c9cd1020b26de1ffa00ae9d236ca700e217",
+    "assurance/lab/benchmark.py": "686167a3e61e2fe7e6288afbfe39a055685a646330996bfbb59cb8274e9abb40",
+    "assurance/lab/bridge.py": "92ac215775e41f1314f32e33c4ecdedf8fbaf3f1eaa6c30291817b929da130b1",
+    "assurance/lab/contracts.py": "c38926c26efaba5ca0cdffff7b3d53c25b1fbd79facbda2bf475ecda2545fcc6",
+    "assurance/lab/drafts.py": "73a487788200595ad1f843a3563357100c3d191747af5b4c54c19b3291c8840e",
+    "assurance/lab/durable.py": "e3f2e1585ebf01077dca97fa75e224cf2b7dca161b932740c861e6fafc0975d2",
+    "assurance/lab/export.py": "08999d8b83a5400575ad564f227ab83c387d814cd8b6b5c96dc35baf8cf5aade",
+    "assurance/lab/models.py": "a0dfb76a1a2f26c1319503011ca06c1ced40129227f14f7e76fa0f1eba57cbf9",
+    "assurance/lab/packets.py": "d49a4209758692927a7a38fe064bad33d3c3b419d720862e465b604a9975e1de",
+    "assurance/lab/properties.py": "749d6bd27f71e5e5097e6688a1c7b8a5d323d7dd0d02843420a74352ca54cfe1",
+    "assurance/lab/review.py": "3dfce04b37e652bfef5025886f295f806ecf9e501be35bb39ae713800ec84cf4",
+    "assurance/lab/scenarios.py": "aa4a780f295ab418f1d01ccff9bc0cfd7802ccbc87854d30ebbfe03d9140978f",
+    "assurance/lab/shadow.py": "d98a22f87b5dd9f2668691dcc0d0deeb44720ecec4f2c1eb290ae6c30ab4850e",
+    "app/lab/evidence.tsx": "e2b97712a45e9b3e90d7191c64092cd779bf7388ba2973f33ef0272205239266",
+    "app/lab/lab.css": "a58a6c982cab4b67f3b155fff5436639de54ae09607e598c6077a795f640db9a",
+    "app/lab/page.tsx": "416e1da1d0c82563065373eb646fa12ee13044e3ef085d5662b0806ba0cfd863",
+    "app/lab/review.tsx": "0332816a823ba2fe347bdb25106c4e57c05b5ccbf2d9ad56d9e696fe6959e6a3",
+    "app/lab/shared.tsx": "36ccc7b029d223caef585f8edfc91bcae6f6083b85d7178b324a1bce308869ae"
+  },
+  "not_verified": [
+    "external engineer pilot",
+    "hosted assistants",
+    "GitHub Actions",
+    "physical phones",
+    "screen readers",
+    "production workloads"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "revision": "6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a",
+  "environment": "linux-jdk21",
+  "workflow": "loans",
+  "run": 144,
+  "attempt": 3,
+  "shards": {
+    "loans": [
+      "loans.Checks::accepted",
+      "loans.Checks::rejected",
+      "loans.Checks::boundary"
+    ],
+    "deposits": [
+      "deposits.Checks::accepted",
+      "deposits.Checks::rejected",
+      "deposits.Checks::boundary"
+    ],
+    "returns": [
+      "returns.Checks::accepted",
+      "returns.Checks::rejected",
+      "returns.Checks::boundary"
+    ],
+    "catalog": [
+      "catalog.Checks::accepted",
+      "catalog.Checks::rejected",
+      "catalog.Checks::boundary"
+    ]
+  }
+}

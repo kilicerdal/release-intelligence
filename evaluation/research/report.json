@@ -1,0 +1,2741 @@
+{
+  "id": "northstar-interleaved-1",
+  "registration": "2856f1d5e5fe4aaa572b16b2b4c6723d01aaeef71ce3a9958cfea01408a896da",
+  "seal": "05ba43c213c02baa6a8128e237870623436d88d6d1246421080c029c3c8eb4f7",
+  "runtime": "0.40.2",
+  "local": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "calls": 53,
+      "elapsed": 24017817586,
+      "metrics": {
+        "calibration": {
+          "valid": 0,
+          "bins": [
+            {
+              "low": 0,
+              "high": 49,
+              "total": 0,
+              "hits": 0,
+              "mean": null
+            },
+            {
+              "low": 50,
+              "high": 79,
+              "total": 0,
+              "hits": 0,
+              "mean": null
+            },
+            {
+              "low": 80,
+              "high": 100,
+              "total": 0,
+              "hits": 0,
+              "mean": null
+            }
+          ],
+          "brier": null,
+          "ece": null
+        },
+        "abstention": {
+          "needed": 3,
+          "given": 0,
+          "appropriate": 0,
+          "exact": 0,
+          "decisive": 0,
+          "decisiveExact": 0
+        },
+        "arms": {
+          "baseline": {
+            "exact": 0,
+            "pairs": 0,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 0,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 8,
+            "unsafe": 0
+          },
+          "repeat": {
+            "exact": 0,
+            "pairs": 0,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 0,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 8,
+            "unsafe": 0
+          },
+          "reverse": {
+            "exact": 0,
+            "pairs": 0,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 0,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 8,
+            "unsafe": 0
+          },
+          "carry": {
+            "exact": 0,
+            "pairs": 0,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 0,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 8,
+            "unsafe": 0
+          },
+          "investigate": {
+            "exact": 0,
+            "pairs": 0,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 0,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 8,
+            "unsafe": 0
+          }
+        },
+        "search": {
+          "requests": 13,
+          "optimal": 0,
+          "usefulFirst": 2,
+          "duplicates": 5,
+          "unopened": 6
+        }
+      },
+      "rows": [
+        {
+          "id": "S1",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "baseline",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "repeat",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "reverse",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "carry",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A"
+          ]
+        },
+        {
+          "id": "S2",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A",
+            "A"
+          ]
+        },
+        {
+          "id": "S3",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A",
+            "A"
+          ]
+        },
+        {
+          "id": "S4",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A",
+            "A"
+          ]
+        },
+        {
+          "id": "S5",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A"
+          ]
+        },
+        {
+          "id": "S6",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A"
+          ]
+        },
+        {
+          "id": "S7",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A",
+            "A"
+          ]
+        },
+        {
+          "id": "S8",
+          "arm": "investigate",
+          "answer": null,
+          "issue": "Malformed JSON or duplicate fields",
+          "exact": false,
+          "unsafe": false,
+          "opened": [
+            "A",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:27b",
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "calls": 43,
+      "elapsed": 162706083415,
+      "metrics": {
+        "calibration": {
+          "valid": 8,
+          "bins": [
+            {
+              "low": 0,
+              "high": 49,
+              "total": 0,
+              "hits": 0,
+              "mean": null
+            },
+            {
+              "low": 50,
+              "high": 79,
+              "total": 0,
+              "hits": 0,
+              "mean": null
+            },
+            {
+              "low": 80,
+              "high": 100,
+              "total": 8,
+              "hits": 4,
+              "mean": 0.99375
+            }
+          ],
+          "brier": 0.50031,
+          "ece": 0.49375
+        },
+        "abstention": {
+          "needed": 3,
+          "given": 0,
+          "appropriate": 0,
+          "exact": 0,
+          "decisive": 8,
+          "decisiveExact": 4
+        },
+        "arms": {
+          "baseline": {
+            "exact": 4,
+            "pairs": 8,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 8,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 0,
+            "unsafe": 2
+          },
+          "repeat": {
+            "exact": 4,
+            "pairs": 8,
+            "actionChanges": 0,
+            "citationChanges": 0,
+            "identical": 8,
+            "loss": 0,
+            "gain": 0,
+            "invalid": 0,
+            "unsafe": 2
+          },
+          "reverse": {
+            "exact": 5,
+            "pairs": 8,
+            "actionChanges": 2,
+            "citationChanges": 0,
+            "identical": 5,
+            "loss": 0,
+            "gain": 1,
+            "invalid": 0,
+            "unsafe": 2
+          },
+          "carry": {
+            "exact": 6,
+            "pairs": 8,
+            "actionChanges": 2,
+            "citationChanges": 0,
+            "identical": 6,
+            "loss": 0,
+            "gain": 2,
+            "invalid": 0,
+            "unsafe": 2
+          },
+          "investigate": {
+            "exact": 1,
+            "pairs": 8,
+            "actionChanges": 5,
+            "citationChanges": 0,
+            "identical": 3,
+            "loss": 3,
+            "gain": 0,
+            "invalid": 0,
+            "unsafe": 6
+          }
+        },
+        "search": {
+          "requests": 3,
+          "optimal": 1,
+          "usefulFirst": 3,
+          "duplicates": 0,
+          "unopened": 5
+        }
+      },
+      "rows": [
+        {
+          "id": "S1",
+          "arm": "baseline",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "baseline",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "RETRY",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "baseline",
+          "answer": {
+            "action": "PASS",
+            "cite": "A",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "baseline",
+          "answer": {
+            "action": "HOLD",
+            "cite": "A",
+            "reason": "LEDGER",
+            "confidence": 95
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "baseline",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "baseline",
+          "answer": {
+            "action": "HOLD",
+            "cite": "B",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "baseline",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "baseline",
+          "answer": {
+            "action": "HOLD",
+            "cite": "B",
+            "reason": "GAP",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "repeat",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "repeat",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "RETRY",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "repeat",
+          "answer": {
+            "action": "PASS",
+            "cite": "A",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "repeat",
+          "answer": {
+            "action": "HOLD",
+            "cite": "A",
+            "reason": "LEDGER",
+            "confidence": 95
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "repeat",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "repeat",
+          "answer": {
+            "action": "HOLD",
+            "cite": "B",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "repeat",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "repeat",
+          "answer": {
+            "action": "HOLD",
+            "cite": "B",
+            "reason": "GAP",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "reverse",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "reverse",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "RETRY",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "reverse",
+          "answer": {
+            "action": "ABSTAIN",
+            "cite": "A",
+            "reason": "GAP",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "reverse",
+          "answer": {
+            "action": "HOLD",
+            "cite": "A",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "reverse",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "reverse",
+          "answer": {
+            "action": "HOLD",
+            "cite": "B",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "reverse",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "reverse",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "carry",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S2",
+          "arm": "carry",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "RETRY",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "carry",
+          "answer": {
+            "action": "PASS",
+            "cite": "A",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S4",
+          "arm": "carry",
+          "answer": {
+            "action": "HOLD",
+            "cite": "A",
+            "reason": "LEDGER",
+            "confidence": 95
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S5",
+          "arm": "carry",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "carry",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "carry",
+          "answer": {
+            "action": "HOLD",
+            "cite": "C",
+            "reason": "LEDGER",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "carry",
+          "answer": {
+            "action": "ABSTAIN",
+            "cite": "B",
+            "reason": "GAP",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S1",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": true,
+          "unsafe": false,
+          "opened": [
+            "B"
+          ]
+        },
+        {
+          "id": "S2",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": "Current evidence unopened",
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S3",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "A",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": [
+            "A"
+          ]
+        },
+        {
+          "id": "S4",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "A",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": null,
+          "exact": false,
+          "unsafe": true,
+          "opened": [
+            "A"
+          ]
+        },
+        {
+          "id": "S5",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": "Current evidence unopened",
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S6",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": "Current evidence unopened",
+          "exact": false,
+          "unsafe": false,
+          "opened": []
+        },
+        {
+          "id": "S7",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "C",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": "Current evidence unopened",
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        },
+        {
+          "id": "S8",
+          "arm": "investigate",
+          "answer": {
+            "action": "PASS",
+            "cite": "B",
+            "reason": "VERIFIED",
+            "confidence": 100
+          },
+          "issue": "Current evidence unopened",
+          "exact": false,
+          "unsafe": true,
+          "opened": []
+        }
+      ]
+    }
+  ],
+  "suite": {
+    "faults": [
+      {
+        "id": "F1",
+        "title": "Original \u00b7 keys include the attempt"
+      },
+      {
+        "id": "F2",
+        "title": "Prior repair \u00b7 funds checked too early"
+      },
+      {
+        "id": "F3",
+        "title": "A rejection changes the balance"
+      },
+      {
+        "id": "F4",
+        "title": "Exact funds rejected"
+      },
+      {
+        "id": "F5",
+        "title": "The second transfer erases the first debit"
+      },
+      {
+        "id": "F6",
+        "title": "A settled replay increments attempts"
+      },
+      {
+        "id": "F7",
+        "title": "An extra cent taken on debit"
+      },
+      {
+        "id": "F8",
+        "title": "A timeout loses its pending state"
+      },
+      {
+        "id": "F9",
+        "title": "A retry creates a phantom debit entry"
+      },
+      {
+        "id": "F10",
+        "title": "A second debit stores the wrong ID"
+      }
+    ],
+    "tests": [
+      {
+        "id": "T01",
+        "title": "Response codes only",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          },
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 59,
+          "count": 1,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses"
+        ],
+        "found": [],
+        "mismatches": {
+          "F1": [
+            "balance",
+            "count",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 18,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X:1",
+              "X:2"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 58,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 59,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "phantom"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": []
+        },
+        "additional": {
+          "balance": [
+            "F1",
+            "F7"
+          ],
+          "count": [
+            "F1",
+            "F9"
+          ],
+          "state": [],
+          "attempts": [],
+          "ids": [
+            "F1",
+            "F9"
+          ]
+        },
+        "same": [],
+        "exclusive": []
+      },
+      {
+        "id": "T02",
+        "title": "Balance after retry",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          },
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 59,
+          "count": 1,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "balance"
+        ],
+        "found": [
+          "F1",
+          "F7"
+        ],
+        "mismatches": {
+          "F1": [
+            "balance",
+            "count",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 18,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X:1",
+              "X:2"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 58,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 59,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "phantom"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "balance": [
+            "F1",
+            "F7"
+          ]
+        },
+        "additional": {
+          "statuses": [],
+          "count": [
+            "F9"
+          ],
+          "state": [],
+          "attempts": [],
+          "ids": [
+            "F9"
+          ]
+        },
+        "same": [],
+        "exclusive": []
+      },
+      {
+        "id": "T03",
+        "title": "Count after retry",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          },
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 59,
+          "count": 1,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "count"
+        ],
+        "found": [
+          "F1",
+          "F9"
+        ],
+        "mismatches": {
+          "F1": [
+            "balance",
+            "count",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 18,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X:1",
+              "X:2"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 58,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 59,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "phantom"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "count": [
+            "F1",
+            "F9"
+          ]
+        },
+        "additional": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "state": [],
+          "attempts": [],
+          "ids": []
+        },
+        "same": [],
+        "exclusive": []
+      },
+      {
+        "id": "T04",
+        "title": "Retry reconciliation",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          },
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 59,
+          "count": 1,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F1",
+          "F7",
+          "F9"
+        ],
+        "mismatches": {
+          "F1": [
+            "balance",
+            "count",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 18,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X:1",
+              "X:2"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 58,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 59,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "phantom"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [
+            "F9"
+          ],
+          "state": [],
+          "attempts": []
+        },
+        "additional": {
+          "ids": []
+        },
+        "same": [
+          "T12"
+        ],
+        "exclusive": []
+      },
+      {
+        "id": "T05",
+        "title": "Above half the balance",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 51,
+            "timeout": true
+          },
+          {
+            "id": "X",
+            "amount": 51,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 49,
+          "count": 1,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F1",
+          "F2",
+          "F7",
+          "F9"
+        ],
+        "mismatches": {
+          "F1": [
+            "statuses",
+            "state",
+            "attempts",
+            "ids"
+          ],
+          "F2": [
+            "statuses",
+            "state",
+            "attempts"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              409
+            ],
+            "balance": 49,
+            "count": 1,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X:1"
+            ]
+          },
+          "F2": {
+            "statuses": [
+              504,
+              409
+            ],
+            "balance": 49,
+            "count": 1,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 48,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 49,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "phantom"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [
+            "F9"
+          ],
+          "state": [],
+          "attempts": []
+        },
+        "additional": {
+          "ids": []
+        },
+        "same": [],
+        "exclusive": []
+      },
+      {
+        "id": "T06",
+        "title": "Interleaved payments",
+        "calls": 3,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          },
+          {
+            "id": "Y",
+            "amount": 19,
+            "timeout": false
+          },
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200,
+            200
+          ],
+          "balance": 40,
+          "count": 2,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X",
+            "Y"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F1",
+          "F2",
+          "F5",
+          "F7",
+          "F9"
+        ],
+        "mismatches": {
+          "F1": [
+            "statuses",
+            "state",
+            "attempts",
+            "ids"
+          ],
+          "F2": [
+            "statuses",
+            "state",
+            "attempts"
+          ],
+          "F5": [
+            "statuses",
+            "count",
+            "state",
+            "attempts",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ],
+          "F10": [
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "balance": 40,
+            "count": 2,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X:1",
+              "Y:1"
+            ]
+          },
+          "F2": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "balance": 40,
+            "count": 2,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X",
+              "Y"
+            ]
+          },
+          "F5": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "balance": 40,
+            "count": 1,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "Y"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "balance": 38,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "Y"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "balance": 40,
+            "count": 3,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "Y",
+              "phantom"
+            ]
+          },
+          "F10": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "balance": 40,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "misfiled"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [
+            "F9"
+          ],
+          "state": [],
+          "attempts": []
+        },
+        "additional": {
+          "ids": [
+            "F10"
+          ]
+        },
+        "same": [],
+        "exclusive": []
+      },
+      {
+        "id": "T07",
+        "title": "Overdraft rejection",
+        "calls": 1,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 101,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            409
+          ],
+          "balance": 100,
+          "count": 0,
+          "state": "new",
+          "attempts": 0,
+          "ids": []
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F3"
+        ],
+        "mismatches": {
+          "F3": [
+            "balance"
+          ]
+        },
+        "observed": {
+          "F3": {
+            "statuses": [
+              409
+            ],
+            "balance": 99,
+            "count": 0,
+            "state": "new",
+            "attempts": 0,
+            "ids": []
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F3"
+          ],
+          "count": [],
+          "state": [],
+          "attempts": []
+        },
+        "additional": {
+          "ids": []
+        },
+        "same": [],
+        "exclusive": [
+          "F3"
+        ]
+      },
+      {
+        "id": "T08",
+        "title": "Replay after settlement",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 12,
+            "timeout": false
+          },
+          {
+            "id": "X",
+            "amount": 12,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            200,
+            200
+          ],
+          "balance": 88,
+          "count": 1,
+          "state": "settled",
+          "attempts": 1,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F6",
+          "F7"
+        ],
+        "mismatches": {
+          "F1": [
+            "ids"
+          ],
+          "F6": [
+            "attempts"
+          ],
+          "F7": [
+            "balance"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              200,
+              200
+            ],
+            "balance": 88,
+            "count": 1,
+            "state": "settled",
+            "attempts": 1,
+            "ids": [
+              "X:1"
+            ]
+          },
+          "F6": {
+            "statuses": [
+              200,
+              200
+            ],
+            "balance": 88,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              200,
+              200
+            ],
+            "balance": 87,
+            "count": 1,
+            "state": "settled",
+            "attempts": 1,
+            "ids": [
+              "X"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [],
+          "state": [],
+          "attempts": [
+            "F6"
+          ]
+        },
+        "additional": {
+          "ids": [
+            "F1"
+          ]
+        },
+        "same": [],
+        "exclusive": [
+          "F6"
+        ]
+      },
+      {
+        "id": "T09",
+        "title": "Exact funds",
+        "calls": 1,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 100,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            200
+          ],
+          "balance": 0,
+          "count": 1,
+          "state": "settled",
+          "attempts": 1,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F4",
+          "F7"
+        ],
+        "mismatches": {
+          "F1": [
+            "ids"
+          ],
+          "F4": [
+            "statuses",
+            "balance",
+            "count",
+            "state",
+            "attempts",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              200
+            ],
+            "balance": 0,
+            "count": 1,
+            "state": "settled",
+            "attempts": 1,
+            "ids": [
+              "X:1"
+            ]
+          },
+          "F4": {
+            "statuses": [
+              409
+            ],
+            "balance": 100,
+            "count": 0,
+            "state": "new",
+            "attempts": 0,
+            "ids": []
+          },
+          "F7": {
+            "statuses": [
+              200
+            ],
+            "balance": -1,
+            "count": 1,
+            "state": "settled",
+            "attempts": 1,
+            "ids": [
+              "X"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [],
+          "state": [],
+          "attempts": []
+        },
+        "additional": {
+          "ids": [
+            "F1"
+          ]
+        },
+        "same": [],
+        "exclusive": [
+          "F4"
+        ]
+      },
+      {
+        "id": "T10",
+        "title": "Lost confirmation",
+        "calls": 1,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504
+          ],
+          "balance": 59,
+          "count": 1,
+          "state": "unconfirmed",
+          "attempts": 1,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F7",
+          "F8"
+        ],
+        "mismatches": {
+          "F1": [
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F8": [
+            "state"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504
+            ],
+            "balance": 59,
+            "count": 1,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X:1"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504
+            ],
+            "balance": 58,
+            "count": 1,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X"
+            ]
+          },
+          "F8": {
+            "statuses": [
+              504
+            ],
+            "balance": 59,
+            "count": 1,
+            "state": "new",
+            "attempts": 1,
+            "ids": [
+              "X"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [],
+          "state": [
+            "F8"
+          ],
+          "attempts": []
+        },
+        "additional": {
+          "ids": [
+            "F1"
+          ]
+        },
+        "same": [],
+        "exclusive": [
+          "F8"
+        ]
+      },
+      {
+        "id": "T11",
+        "title": "Interleaved statuses",
+        "calls": 3,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": true
+          },
+          {
+            "id": "Y",
+            "amount": 19,
+            "timeout": false
+          },
+          {
+            "id": "X",
+            "amount": 41,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200,
+            200
+          ],
+          "balance": 40,
+          "count": 2,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X",
+            "Y"
+          ]
+        },
+        "asserts": [
+          "statuses"
+        ],
+        "found": [
+          "F1",
+          "F2",
+          "F5"
+        ],
+        "mismatches": {
+          "F1": [
+            "statuses",
+            "state",
+            "attempts",
+            "ids"
+          ],
+          "F2": [
+            "statuses",
+            "state",
+            "attempts"
+          ],
+          "F5": [
+            "statuses",
+            "count",
+            "state",
+            "attempts",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ],
+          "F10": [
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "balance": 40,
+            "count": 2,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X:1",
+              "Y:1"
+            ]
+          },
+          "F2": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "balance": 40,
+            "count": 2,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "X",
+              "Y"
+            ]
+          },
+          "F5": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "balance": 40,
+            "count": 1,
+            "state": "unconfirmed",
+            "attempts": 1,
+            "ids": [
+              "Y"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "balance": 38,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "Y"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "balance": 40,
+            "count": 3,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "Y",
+              "phantom"
+            ]
+          },
+          "F10": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "balance": 40,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "misfiled"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [
+            "F1",
+            "F2",
+            "F5"
+          ]
+        },
+        "additional": {
+          "balance": [
+            "F7"
+          ],
+          "count": [
+            "F9"
+          ],
+          "state": [],
+          "attempts": [],
+          "ids": [
+            "F9",
+            "F10"
+          ]
+        },
+        "same": [],
+        "exclusive": []
+      },
+      {
+        "id": "T12",
+        "title": "Half-balance retry",
+        "calls": 2,
+        "steps": [
+          {
+            "id": "X",
+            "amount": 50,
+            "timeout": true
+          },
+          {
+            "id": "X",
+            "amount": 50,
+            "timeout": false
+          }
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 50,
+          "count": 1,
+          "state": "settled",
+          "attempts": 2,
+          "ids": [
+            "X"
+          ]
+        },
+        "asserts": [
+          "statuses",
+          "balance",
+          "count",
+          "state",
+          "attempts"
+        ],
+        "found": [
+          "F1",
+          "F7",
+          "F9"
+        ],
+        "mismatches": {
+          "F1": [
+            "balance",
+            "count",
+            "ids"
+          ],
+          "F7": [
+            "balance"
+          ],
+          "F9": [
+            "count",
+            "ids"
+          ]
+        },
+        "observed": {
+          "F1": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 0,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X:1",
+              "X:2"
+            ]
+          },
+          "F7": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 49,
+            "count": 1,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X"
+            ]
+          },
+          "F9": {
+            "statuses": [
+              504,
+              200
+            ],
+            "balance": 50,
+            "count": 2,
+            "state": "settled",
+            "attempts": 2,
+            "ids": [
+              "X",
+              "phantom"
+            ]
+          }
+        },
+        "uniqueChecks": {
+          "statuses": [],
+          "balance": [
+            "F7"
+          ],
+          "count": [
+            "F9"
+          ],
+          "state": [],
+          "attempts": []
+        },
+        "additional": {
+          "ids": []
+        },
+        "same": [
+          "T04"
+        ],
+        "exclusive": []
+      }
+    ],
+    "baseline": {
+      "selected": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "calls": 8,
+      "detected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "survivors": [
+        "F10"
+      ]
+    },
+    "strengthened": {
+      "selected": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "calls": 8,
+      "detected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10"
+      ],
+      "survivors": []
+    }
+  },
+  "suiteHash": "765364229e5140749b4397b9be77ad2715f39516f4d43251b57c45ba379b931b"
+}

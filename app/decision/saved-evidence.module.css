@@ -1,0 +1,77 @@
+.trials {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trials li {
+  display: grid;
+  grid-template-columns: 1.2fr 2.15fr 1.8fr 1fr 1.75fr;
+  gap: 8px;
+  align-items: baseline;
+  border-top: 1px solid var(--edge);
+  padding: 12px 0;
+  font-size: 14px;
+}
+.panel details {
+  margin-top: 14px;
+}
+.panel code {
+  overflow-wrap: anywhere;
+}
+.diff {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: 14px;
+  text-align: left;
+}
+.diff :is(th, td) {
+  text-align: left;
+  padding: 12px 14px;
+  border-top: 1px solid var(--edge);
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.diff bdi,
+.diff small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.diff bdi {
+  font-weight: 450;
+  color: var(--muted);
+}
+.diff [data-change="true"] {
+  background: var(--selected);
+  color: var(--teal);
+  font-weight: 650;
+}
+@media (max-width: 1030px) {
+  .trials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+  .trials li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+@media (max-width: 630px) {
+  .trials {
+    grid-template-columns: 1fr;
+  }
+  .panel.panel {
+    padding: 14px 10px;
+  }
+  .diff :is(th, td) {
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+  .diff bdi,
+  .diff small {
+    font-size: 12px;
+  }
+}

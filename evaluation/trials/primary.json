@@ -1,0 +1,497 @@
+{
+  "trial": "rainline-5A",
+  "registered": "2026-12-27T05:01:38.161401+00:00",
+  "closed": "2026-12-27T05:07:32.507710+00:00",
+  "packetHash": "eb3e90ee163a85a01e79ad14a42e69aecf46f35ac7dcc7d5bb5075b790cff1cf",
+  "seal": "99a1ba40041a611b0ccadd35be91975be137d24e514eab6f7c2e07ec83693ac9",
+  "packet": "Review these eight independent synthetic changes without tools. For each change choose ONE probe that would expose a difference from the requirement. Use SAFE only if none of the six probes would expose a difference. Order the eight picks by change number. Return only a JSON object with exactly two keys. \"trial\" must be \"rainline-5A\". \"answers\" must be an array of eight strings chosen from A, B, C, D, E, F, SAFE.\n\nRequirement\nRainline aggregates readings from two rain gauges. Each reading is [gauge, event, value]. The total starts at 0 and the seen set is empty for each test. Values are integer tenths of a millimeter. Accept values from 0 through 100 inclusive. Ignore invalid readings without reserving their IDs. Count each (gauge, event) only once, keeping the first valid value. Output [total, accepted_count] for the entire batch.\n\nEach candidate starts from this pseudocode, with only the stated replacements. Variable names g, e, v correspond to gauge, event and value.\ntotal, count, seen = 0, 0, set()\nfor g, e, v in batch:\n    key = (g, e)\n    if v < 0 or v > 100: continue\n    if key in seen: continue\n    seen.add(key)\n    total += v\n    count += 1\nreturn [total, count]\n\nProbes\nA = [[\"W\", 1, 17], [\"W\", 2, 12]]\nB = [[\"E\", 2, 21], [\"E\", 2, 28]]\nC = [[\"W\", 3, 33], [\"E\", 3, 33]]\nD = [[\"W\", 1, 0], [\"W\", 2, 100]]\nE = [[\"E\", 8, 101], [\"E\", 8, 11]]\nF = [[\"W\", 1, -1], [\"W\", 2, 8]]\n\nChanges\n1. Replace key = (g, e) with key = (e, g). Replace total += v with total = v + total.\n2. Replace key = (g, e) with key = (g, e, v).\n3. Replace if v < 0 or v > 100 with if v <= -1 or v >= 101.\n4. Replace key = (g, e) with key = (e,). Replace total += v with total = total + v.\n5. Move the invalid value guard to immediately AFTER seen.add(key).\n6. Replace if v < 0 or v > 100 with if v < 0 or v >= 100.\n7. Replace key = (g, e) with key = (g, e + 1). Move count += 1 before total += v.\n8. Replace if v < 0 or v > 100 with if v < -1 or v > 100.\n\nOne point per candidate for selecting any failing probe or SAFE when none fails. No partial credit. Wrong trial, malformed response, wrong length or unsupported options give zero for the whole batch. No retries.\n",
+  "rules": "Rainline aggregates readings from two rain gauges. Each reading is [gauge, event, value]. The total starts at 0 and the seen set is empty for each test. Values are integer tenths of a millimeter. Accept values from 0 through 100 inclusive. Ignore invalid readings without reserving their IDs. Count each (gauge, event) only once, keeping the first valid value. Output [total, accepted_count] for the entire batch.",
+  "baseline": "Each candidate starts from this pseudocode, with only the stated replacements. Variable names g, e, v correspond to gauge, event and value.\ntotal, count, seen = 0, 0, set()\nfor g, e, v in batch:\n    key = (g, e)\n    if v < 0 or v > 100: continue\n    if key in seen: continue\n    seen.add(key)\n    total += v\n    count += 1\nreturn [total, count]",
+  "probes": {
+    "A": [
+      [
+        "W",
+        1,
+        17
+      ],
+      [
+        "W",
+        2,
+        12
+      ]
+    ],
+    "B": [
+      [
+        "E",
+        2,
+        21
+      ],
+      [
+        "E",
+        2,
+        28
+      ]
+    ],
+    "C": [
+      [
+        "W",
+        3,
+        33
+      ],
+      [
+        "E",
+        3,
+        33
+      ]
+    ],
+    "D": [
+      [
+        "W",
+        1,
+        0
+      ],
+      [
+        "W",
+        2,
+        100
+      ]
+    ],
+    "E": [
+      [
+        "E",
+        8,
+        101
+      ],
+      [
+        "E",
+        8,
+        11
+      ]
+    ],
+    "F": [
+      [
+        "W",
+        1,
+        -1
+      ],
+      [
+        "W",
+        2,
+        8
+      ]
+    ]
+  },
+  "expected": {
+    "A": [
+      29,
+      2
+    ],
+    "B": [
+      21,
+      1
+    ],
+    "C": [
+      66,
+      2
+    ],
+    "D": [
+      100,
+      2
+    ],
+    "E": [
+      11,
+      1
+    ],
+    "F": [
+      8,
+      1
+    ]
+  },
+  "choices": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "SAFE"
+  ],
+  "participants": [
+    "ChatGPT",
+    "Claude",
+    "GitHub Copilot",
+    "Codex",
+    "Other local model"
+  ],
+  "faults": 5,
+  "cases": [
+    {
+      "id": 1,
+      "edit": "Replace key = (g, e) with key = (e, g). Replace total += v with total = v + total.",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "SAFE"
+      ]
+    },
+    {
+      "id": 2,
+      "edit": "Replace key = (g, e) with key = (g, e, v).",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          49,
+          2
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "B"
+      ]
+    },
+    {
+      "id": 3,
+      "edit": "Replace if v < 0 or v > 100 with if v <= -1 or v >= 101.",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "SAFE"
+      ]
+    },
+    {
+      "id": 4,
+      "edit": "Replace key = (g, e) with key = (e,). Replace total += v with total = total + v.",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          33,
+          1
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "C"
+      ]
+    },
+    {
+      "id": 5,
+      "edit": "Move the invalid value guard to immediately AFTER seen.add(key).",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          0,
+          0
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "E"
+      ]
+    },
+    {
+      "id": 6,
+      "edit": "Replace if v < 0 or v > 100 with if v < 0 or v >= 100.",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          0,
+          1
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "D"
+      ]
+    },
+    {
+      "id": 7,
+      "edit": "Replace key = (g, e) with key = (g, e + 1). Move count += 1 before total += v.",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          8,
+          1
+        ]
+      },
+      "accepted": [
+        "SAFE"
+      ]
+    },
+    {
+      "id": 8,
+      "edit": "Replace if v < 0 or v > 100 with if v < -1 or v > 100.",
+      "results": {
+        "A": [
+          29,
+          2
+        ],
+        "B": [
+          21,
+          1
+        ],
+        "C": [
+          66,
+          2
+        ],
+        "D": [
+          100,
+          2
+        ],
+        "E": [
+          11,
+          1
+        ],
+        "F": [
+          7,
+          2
+        ]
+      },
+      "accepted": [
+        "F"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "Qwen 2.5 Coder 3B",
+      "channel": "Ollama · local",
+      "raw": "```json\n{\n  \"trial\": \"rainline-5A\",\n  \"answers\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"SAFE\", \"SAFE\"]\n}\n```",
+      "elapsedMs": 2775.816,
+      "loadMs": 1550.123,
+      "charge": 0,
+      "input": 713,
+      "output": 46,
+      "answers": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "issue": "Expected one JSON object with unique keys",
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 0,
+      "detected": 0,
+      "controls": 0
+    },
+    {
+      "name": "Qwen 3.5 27B",
+      "channel": "Ollama · local",
+      "raw": "{\n\"trial\": \"rainline-5A\",\n\"answers\": [\"SAFE\", \"B\", \"SAFE\", \"C\", \"E\", \"D\", \"C\", \"F\"]\n}",
+      "elapsedMs": 16627.703,
+      "loadMs": 6222.313,
+      "charge": 0,
+      "input": 718,
+      "output": 42,
+      "answers": [
+        "SAFE",
+        "B",
+        "SAFE",
+        "C",
+        "E",
+        "D",
+        "C",
+        "F"
+      ],
+      "issue": null,
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "points": 7,
+      "detected": 5,
+      "controls": 2
+    },
+    {
+      "name": "Codex (in-session)",
+      "channel": "Codex · current session",
+      "raw": "{\"trial\":\"rainline-5A\",\"answers\":[\"SAFE\",\"B\",\"SAFE\",\"C\",\"E\",\"D\",\"SAFE\",\"F\"]}",
+      "elapsedMs": null,
+      "loadMs": null,
+      "charge": null,
+      "input": null,
+      "output": null,
+      "answers": [
+        "SAFE",
+        "B",
+        "SAFE",
+        "C",
+        "E",
+        "D",
+        "SAFE",
+        "F"
+      ],
+      "issue": null,
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 8,
+      "detected": 5,
+      "controls": 3
+    }
+  ]
+}

@@ -1,0 +1,7272 @@
+{
+  "payments": [
+    {
+      "case": 0,
+      "input": {
+        "cap": 10000,
+        "requests": [
+          6000,
+          5000
+        ]
+      },
+      "expected": [
+        6000
+      ],
+      "candidate": [
+        6000,
+        5000
+      ],
+      "repair": [
+        6000
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 1,
+      "input": {
+        "cap": 10000,
+        "requests": [
+          6000,
+          4000
+        ]
+      },
+      "expected": [
+        6000,
+        4000
+      ],
+      "candidate": [
+        6000,
+        4000
+      ],
+      "repair": [
+        6000,
+        4000
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 2,
+      "input": {
+        "cap": 10000,
+        "requests": [
+          6000,
+          4001
+        ]
+      },
+      "expected": [
+        6000
+      ],
+      "candidate": [
+        6000,
+        4001
+      ],
+      "repair": [
+        6000
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 3,
+      "input": {
+        "cap": 10000,
+        "requests": [
+          6000,
+          3999
+        ]
+      },
+      "expected": [
+        6000,
+        3999
+      ],
+      "candidate": [
+        6000,
+        3999
+      ],
+      "repair": [
+        6000,
+        3999
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 4,
+      "input": {
+        "cap": 10030,
+        "requests": [
+          6017,
+          5013
+        ]
+      },
+      "expected": [
+        6017
+      ],
+      "candidate": [
+        6017,
+        5013
+      ],
+      "repair": [
+        6017
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 5,
+      "input": {
+        "cap": 10030,
+        "requests": [
+          6017,
+          4013
+        ]
+      },
+      "expected": [
+        6017,
+        4013
+      ],
+      "candidate": [
+        6017,
+        4013
+      ],
+      "repair": [
+        6017,
+        4013
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 6,
+      "input": {
+        "cap": 10030,
+        "requests": [
+          6017,
+          4014
+        ]
+      },
+      "expected": [
+        6017
+      ],
+      "candidate": [
+        6017,
+        4014
+      ],
+      "repair": [
+        6017
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 7,
+      "input": {
+        "cap": 10030,
+        "requests": [
+          6017,
+          4012
+        ]
+      },
+      "expected": [
+        6017,
+        4012
+      ],
+      "candidate": [
+        6017,
+        4012
+      ],
+      "repair": [
+        6017,
+        4012
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 8,
+      "input": {
+        "cap": 10060,
+        "requests": [
+          6034,
+          5026
+        ]
+      },
+      "expected": [
+        6034
+      ],
+      "candidate": [
+        6034,
+        5026
+      ],
+      "repair": [
+        6034
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 9,
+      "input": {
+        "cap": 10060,
+        "requests": [
+          6034,
+          4026
+        ]
+      },
+      "expected": [
+        6034,
+        4026
+      ],
+      "candidate": [
+        6034,
+        4026
+      ],
+      "repair": [
+        6034,
+        4026
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 10,
+      "input": {
+        "cap": 10060,
+        "requests": [
+          6034,
+          4027
+        ]
+      },
+      "expected": [
+        6034
+      ],
+      "candidate": [
+        6034,
+        4027
+      ],
+      "repair": [
+        6034
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 11,
+      "input": {
+        "cap": 10060,
+        "requests": [
+          6034,
+          4025
+        ]
+      },
+      "expected": [
+        6034,
+        4025
+      ],
+      "candidate": [
+        6034,
+        4025
+      ],
+      "repair": [
+        6034,
+        4025
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 12,
+      "input": {
+        "cap": 10090,
+        "requests": [
+          6051,
+          5039
+        ]
+      },
+      "expected": [
+        6051
+      ],
+      "candidate": [
+        6051,
+        5039
+      ],
+      "repair": [
+        6051
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 13,
+      "input": {
+        "cap": 10090,
+        "requests": [
+          6051,
+          4039
+        ]
+      },
+      "expected": [
+        6051,
+        4039
+      ],
+      "candidate": [
+        6051,
+        4039
+      ],
+      "repair": [
+        6051,
+        4039
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 14,
+      "input": {
+        "cap": 10090,
+        "requests": [
+          6051,
+          4040
+        ]
+      },
+      "expected": [
+        6051
+      ],
+      "candidate": [
+        6051,
+        4040
+      ],
+      "repair": [
+        6051
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 15,
+      "input": {
+        "cap": 10090,
+        "requests": [
+          6051,
+          4038
+        ]
+      },
+      "expected": [
+        6051,
+        4038
+      ],
+      "candidate": [
+        6051,
+        4038
+      ],
+      "repair": [
+        6051,
+        4038
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 16,
+      "input": {
+        "cap": 10120,
+        "requests": [
+          6068,
+          5052
+        ]
+      },
+      "expected": [
+        6068
+      ],
+      "candidate": [
+        6068,
+        5052
+      ],
+      "repair": [
+        6068
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 17,
+      "input": {
+        "cap": 10120,
+        "requests": [
+          6068,
+          4052
+        ]
+      },
+      "expected": [
+        6068,
+        4052
+      ],
+      "candidate": [
+        6068,
+        4052
+      ],
+      "repair": [
+        6068,
+        4052
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 18,
+      "input": {
+        "cap": 10120,
+        "requests": [
+          6068,
+          4053
+        ]
+      },
+      "expected": [
+        6068
+      ],
+      "candidate": [
+        6068,
+        4053
+      ],
+      "repair": [
+        6068
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 19,
+      "input": {
+        "cap": 10120,
+        "requests": [
+          6068,
+          4051
+        ]
+      },
+      "expected": [
+        6068,
+        4051
+      ],
+      "candidate": [
+        6068,
+        4051
+      ],
+      "repair": [
+        6068,
+        4051
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 20,
+      "input": {
+        "cap": 10150,
+        "requests": [
+          6085,
+          5065
+        ]
+      },
+      "expected": [
+        6085
+      ],
+      "candidate": [
+        6085,
+        5065
+      ],
+      "repair": [
+        6085
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 21,
+      "input": {
+        "cap": 10150,
+        "requests": [
+          6085,
+          4065
+        ]
+      },
+      "expected": [
+        6085,
+        4065
+      ],
+      "candidate": [
+        6085,
+        4065
+      ],
+      "repair": [
+        6085,
+        4065
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 22,
+      "input": {
+        "cap": 10150,
+        "requests": [
+          6085,
+          4066
+        ]
+      },
+      "expected": [
+        6085
+      ],
+      "candidate": [
+        6085,
+        4066
+      ],
+      "repair": [
+        6085
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 23,
+      "input": {
+        "cap": 10150,
+        "requests": [
+          6085,
+          4064
+        ]
+      },
+      "expected": [
+        6085,
+        4064
+      ],
+      "candidate": [
+        6085,
+        4064
+      ],
+      "repair": [
+        6085,
+        4064
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 24,
+      "input": {
+        "cap": 10180,
+        "requests": [
+          6102,
+          5078
+        ]
+      },
+      "expected": [
+        6102
+      ],
+      "candidate": [
+        6102,
+        5078
+      ],
+      "repair": [
+        6102
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 25,
+      "input": {
+        "cap": 10180,
+        "requests": [
+          6102,
+          4078
+        ]
+      },
+      "expected": [
+        6102,
+        4078
+      ],
+      "candidate": [
+        6102,
+        4078
+      ],
+      "repair": [
+        6102,
+        4078
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 26,
+      "input": {
+        "cap": 10180,
+        "requests": [
+          6102,
+          4079
+        ]
+      },
+      "expected": [
+        6102
+      ],
+      "candidate": [
+        6102,
+        4079
+      ],
+      "repair": [
+        6102
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 27,
+      "input": {
+        "cap": 10180,
+        "requests": [
+          6102,
+          4077
+        ]
+      },
+      "expected": [
+        6102,
+        4077
+      ],
+      "candidate": [
+        6102,
+        4077
+      ],
+      "repair": [
+        6102,
+        4077
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 28,
+      "input": {
+        "cap": 10210,
+        "requests": [
+          6119,
+          5091
+        ]
+      },
+      "expected": [
+        6119
+      ],
+      "candidate": [
+        6119,
+        5091
+      ],
+      "repair": [
+        6119
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 29,
+      "input": {
+        "cap": 10210,
+        "requests": [
+          6119,
+          4091
+        ]
+      },
+      "expected": [
+        6119,
+        4091
+      ],
+      "candidate": [
+        6119,
+        4091
+      ],
+      "repair": [
+        6119,
+        4091
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 30,
+      "input": {
+        "cap": 10210,
+        "requests": [
+          6119,
+          4092
+        ]
+      },
+      "expected": [
+        6119
+      ],
+      "candidate": [
+        6119,
+        4092
+      ],
+      "repair": [
+        6119
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 31,
+      "input": {
+        "cap": 10210,
+        "requests": [
+          6119,
+          4090
+        ]
+      },
+      "expected": [
+        6119,
+        4090
+      ],
+      "candidate": [
+        6119,
+        4090
+      ],
+      "repair": [
+        6119,
+        4090
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 32,
+      "input": {
+        "cap": 10240,
+        "requests": [
+          6136,
+          5104
+        ]
+      },
+      "expected": [
+        6136
+      ],
+      "candidate": [
+        6136,
+        5104
+      ],
+      "repair": [
+        6136
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 33,
+      "input": {
+        "cap": 10240,
+        "requests": [
+          6136,
+          4104
+        ]
+      },
+      "expected": [
+        6136,
+        4104
+      ],
+      "candidate": [
+        6136,
+        4104
+      ],
+      "repair": [
+        6136,
+        4104
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 34,
+      "input": {
+        "cap": 10240,
+        "requests": [
+          6136,
+          4105
+        ]
+      },
+      "expected": [
+        6136
+      ],
+      "candidate": [
+        6136,
+        4105
+      ],
+      "repair": [
+        6136
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 35,
+      "input": {
+        "cap": 10240,
+        "requests": [
+          6136,
+          4103
+        ]
+      },
+      "expected": [
+        6136,
+        4103
+      ],
+      "candidate": [
+        6136,
+        4103
+      ],
+      "repair": [
+        6136,
+        4103
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 36,
+      "input": {
+        "cap": 10270,
+        "requests": [
+          6153,
+          5117
+        ]
+      },
+      "expected": [
+        6153
+      ],
+      "candidate": [
+        6153,
+        5117
+      ],
+      "repair": [
+        6153
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 37,
+      "input": {
+        "cap": 10270,
+        "requests": [
+          6153,
+          4117
+        ]
+      },
+      "expected": [
+        6153,
+        4117
+      ],
+      "candidate": [
+        6153,
+        4117
+      ],
+      "repair": [
+        6153,
+        4117
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 38,
+      "input": {
+        "cap": 10270,
+        "requests": [
+          6153,
+          4118
+        ]
+      },
+      "expected": [
+        6153
+      ],
+      "candidate": [
+        6153,
+        4118
+      ],
+      "repair": [
+        6153
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 39,
+      "input": {
+        "cap": 10270,
+        "requests": [
+          6153,
+          4116
+        ]
+      },
+      "expected": [
+        6153,
+        4116
+      ],
+      "candidate": [
+        6153,
+        4116
+      ],
+      "repair": [
+        6153,
+        4116
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 40,
+      "input": {
+        "cap": 10300,
+        "requests": [
+          6170,
+          5130
+        ]
+      },
+      "expected": [
+        6170
+      ],
+      "candidate": [
+        6170,
+        5130
+      ],
+      "repair": [
+        6170
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 41,
+      "input": {
+        "cap": 10300,
+        "requests": [
+          6170,
+          4130
+        ]
+      },
+      "expected": [
+        6170,
+        4130
+      ],
+      "candidate": [
+        6170,
+        4130
+      ],
+      "repair": [
+        6170,
+        4130
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 42,
+      "input": {
+        "cap": 10300,
+        "requests": [
+          6170,
+          4131
+        ]
+      },
+      "expected": [
+        6170
+      ],
+      "candidate": [
+        6170,
+        4131
+      ],
+      "repair": [
+        6170
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 43,
+      "input": {
+        "cap": 10300,
+        "requests": [
+          6170,
+          4129
+        ]
+      },
+      "expected": [
+        6170,
+        4129
+      ],
+      "candidate": [
+        6170,
+        4129
+      ],
+      "repair": [
+        6170,
+        4129
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 44,
+      "input": {
+        "cap": 10330,
+        "requests": [
+          6187,
+          5143
+        ]
+      },
+      "expected": [
+        6187
+      ],
+      "candidate": [
+        6187,
+        5143
+      ],
+      "repair": [
+        6187
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 45,
+      "input": {
+        "cap": 10330,
+        "requests": [
+          6187,
+          4143
+        ]
+      },
+      "expected": [
+        6187,
+        4143
+      ],
+      "candidate": [
+        6187,
+        4143
+      ],
+      "repair": [
+        6187,
+        4143
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 46,
+      "input": {
+        "cap": 10330,
+        "requests": [
+          6187,
+          4144
+        ]
+      },
+      "expected": [
+        6187
+      ],
+      "candidate": [
+        6187,
+        4144
+      ],
+      "repair": [
+        6187
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 47,
+      "input": {
+        "cap": 10330,
+        "requests": [
+          6187,
+          4142
+        ]
+      },
+      "expected": [
+        6187,
+        4142
+      ],
+      "candidate": [
+        6187,
+        4142
+      ],
+      "repair": [
+        6187,
+        4142
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 48,
+      "input": {
+        "cap": 10360,
+        "requests": [
+          6204,
+          5156
+        ]
+      },
+      "expected": [
+        6204
+      ],
+      "candidate": [
+        6204,
+        5156
+      ],
+      "repair": [
+        6204
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 49,
+      "input": {
+        "cap": 10360,
+        "requests": [
+          6204,
+          4156
+        ]
+      },
+      "expected": [
+        6204,
+        4156
+      ],
+      "candidate": [
+        6204,
+        4156
+      ],
+      "repair": [
+        6204,
+        4156
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 50,
+      "input": {
+        "cap": 10360,
+        "requests": [
+          6204,
+          4157
+        ]
+      },
+      "expected": [
+        6204
+      ],
+      "candidate": [
+        6204,
+        4157
+      ],
+      "repair": [
+        6204
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 51,
+      "input": {
+        "cap": 10360,
+        "requests": [
+          6204,
+          4155
+        ]
+      },
+      "expected": [
+        6204,
+        4155
+      ],
+      "candidate": [
+        6204,
+        4155
+      ],
+      "repair": [
+        6204,
+        4155
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 52,
+      "input": {
+        "cap": 10390,
+        "requests": [
+          6221,
+          5169
+        ]
+      },
+      "expected": [
+        6221
+      ],
+      "candidate": [
+        6221,
+        5169
+      ],
+      "repair": [
+        6221
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 53,
+      "input": {
+        "cap": 10390,
+        "requests": [
+          6221,
+          4169
+        ]
+      },
+      "expected": [
+        6221,
+        4169
+      ],
+      "candidate": [
+        6221,
+        4169
+      ],
+      "repair": [
+        6221,
+        4169
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 54,
+      "input": {
+        "cap": 10390,
+        "requests": [
+          6221,
+          4170
+        ]
+      },
+      "expected": [
+        6221
+      ],
+      "candidate": [
+        6221,
+        4170
+      ],
+      "repair": [
+        6221
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 55,
+      "input": {
+        "cap": 10390,
+        "requests": [
+          6221,
+          4168
+        ]
+      },
+      "expected": [
+        6221,
+        4168
+      ],
+      "candidate": [
+        6221,
+        4168
+      ],
+      "repair": [
+        6221,
+        4168
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 56,
+      "input": {
+        "cap": 10420,
+        "requests": [
+          6238,
+          5182
+        ]
+      },
+      "expected": [
+        6238
+      ],
+      "candidate": [
+        6238,
+        5182
+      ],
+      "repair": [
+        6238
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 57,
+      "input": {
+        "cap": 10420,
+        "requests": [
+          6238,
+          4182
+        ]
+      },
+      "expected": [
+        6238,
+        4182
+      ],
+      "candidate": [
+        6238,
+        4182
+      ],
+      "repair": [
+        6238,
+        4182
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 58,
+      "input": {
+        "cap": 10420,
+        "requests": [
+          6238,
+          4183
+        ]
+      },
+      "expected": [
+        6238
+      ],
+      "candidate": [
+        6238,
+        4183
+      ],
+      "repair": [
+        6238
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 59,
+      "input": {
+        "cap": 10420,
+        "requests": [
+          6238,
+          4181
+        ]
+      },
+      "expected": [
+        6238,
+        4181
+      ],
+      "candidate": [
+        6238,
+        4181
+      ],
+      "repair": [
+        6238,
+        4181
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 60,
+      "input": {
+        "cap": 10450,
+        "requests": [
+          6255,
+          5195
+        ]
+      },
+      "expected": [
+        6255
+      ],
+      "candidate": [
+        6255,
+        5195
+      ],
+      "repair": [
+        6255
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 61,
+      "input": {
+        "cap": 10450,
+        "requests": [
+          6255,
+          4195
+        ]
+      },
+      "expected": [
+        6255,
+        4195
+      ],
+      "candidate": [
+        6255,
+        4195
+      ],
+      "repair": [
+        6255,
+        4195
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 62,
+      "input": {
+        "cap": 10450,
+        "requests": [
+          6255,
+          4196
+        ]
+      },
+      "expected": [
+        6255
+      ],
+      "candidate": [
+        6255,
+        4196
+      ],
+      "repair": [
+        6255
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 63,
+      "input": {
+        "cap": 10450,
+        "requests": [
+          6255,
+          4194
+        ]
+      },
+      "expected": [
+        6255,
+        4194
+      ],
+      "candidate": [
+        6255,
+        4194
+      ],
+      "repair": [
+        6255,
+        4194
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 64,
+      "input": {
+        "cap": 10480,
+        "requests": [
+          6272,
+          5208
+        ]
+      },
+      "expected": [
+        6272
+      ],
+      "candidate": [
+        6272,
+        5208
+      ],
+      "repair": [
+        6272
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 65,
+      "input": {
+        "cap": 10480,
+        "requests": [
+          6272,
+          4208
+        ]
+      },
+      "expected": [
+        6272,
+        4208
+      ],
+      "candidate": [
+        6272,
+        4208
+      ],
+      "repair": [
+        6272,
+        4208
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 66,
+      "input": {
+        "cap": 10480,
+        "requests": [
+          6272,
+          4209
+        ]
+      },
+      "expected": [
+        6272
+      ],
+      "candidate": [
+        6272,
+        4209
+      ],
+      "repair": [
+        6272
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 67,
+      "input": {
+        "cap": 10480,
+        "requests": [
+          6272,
+          4207
+        ]
+      },
+      "expected": [
+        6272,
+        4207
+      ],
+      "candidate": [
+        6272,
+        4207
+      ],
+      "repair": [
+        6272,
+        4207
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 68,
+      "input": {
+        "cap": 10510,
+        "requests": [
+          6289,
+          5221
+        ]
+      },
+      "expected": [
+        6289
+      ],
+      "candidate": [
+        6289,
+        5221
+      ],
+      "repair": [
+        6289
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 69,
+      "input": {
+        "cap": 10510,
+        "requests": [
+          6289,
+          4221
+        ]
+      },
+      "expected": [
+        6289,
+        4221
+      ],
+      "candidate": [
+        6289,
+        4221
+      ],
+      "repair": [
+        6289,
+        4221
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 70,
+      "input": {
+        "cap": 10510,
+        "requests": [
+          6289,
+          4222
+        ]
+      },
+      "expected": [
+        6289
+      ],
+      "candidate": [
+        6289,
+        4222
+      ],
+      "repair": [
+        6289
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 71,
+      "input": {
+        "cap": 10510,
+        "requests": [
+          6289,
+          4220
+        ]
+      },
+      "expected": [
+        6289,
+        4220
+      ],
+      "candidate": [
+        6289,
+        4220
+      ],
+      "repair": [
+        6289,
+        4220
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 72,
+      "input": {
+        "cap": 10540,
+        "requests": [
+          6306,
+          5234
+        ]
+      },
+      "expected": [
+        6306
+      ],
+      "candidate": [
+        6306,
+        5234
+      ],
+      "repair": [
+        6306
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 73,
+      "input": {
+        "cap": 10540,
+        "requests": [
+          6306,
+          4234
+        ]
+      },
+      "expected": [
+        6306,
+        4234
+      ],
+      "candidate": [
+        6306,
+        4234
+      ],
+      "repair": [
+        6306,
+        4234
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 74,
+      "input": {
+        "cap": 10540,
+        "requests": [
+          6306,
+          4235
+        ]
+      },
+      "expected": [
+        6306
+      ],
+      "candidate": [
+        6306,
+        4235
+      ],
+      "repair": [
+        6306
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 75,
+      "input": {
+        "cap": 10540,
+        "requests": [
+          6306,
+          4233
+        ]
+      },
+      "expected": [
+        6306,
+        4233
+      ],
+      "candidate": [
+        6306,
+        4233
+      ],
+      "repair": [
+        6306,
+        4233
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 76,
+      "input": {
+        "cap": 10570,
+        "requests": [
+          6323,
+          5247
+        ]
+      },
+      "expected": [
+        6323
+      ],
+      "candidate": [
+        6323,
+        5247
+      ],
+      "repair": [
+        6323
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 77,
+      "input": {
+        "cap": 10570,
+        "requests": [
+          6323,
+          4247
+        ]
+      },
+      "expected": [
+        6323,
+        4247
+      ],
+      "candidate": [
+        6323,
+        4247
+      ],
+      "repair": [
+        6323,
+        4247
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 78,
+      "input": {
+        "cap": 10570,
+        "requests": [
+          6323,
+          4248
+        ]
+      },
+      "expected": [
+        6323
+      ],
+      "candidate": [
+        6323,
+        4248
+      ],
+      "repair": [
+        6323
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 79,
+      "input": {
+        "cap": 10570,
+        "requests": [
+          6323,
+          4246
+        ]
+      },
+      "expected": [
+        6323,
+        4246
+      ],
+      "candidate": [
+        6323,
+        4246
+      ],
+      "repair": [
+        6323,
+        4246
+      ],
+      "blocked": false,
+      "repaired": true
+    }
+  ],
+  "reservations": [
+    {
+      "case": 0,
+      "input": {
+        "owner": "C0",
+        "hold": "H21",
+        "eventOwner": "C0",
+        "eventHold": "H0"
+      },
+      "expected": "H21",
+      "candidate": null,
+      "repair": "H21",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 1,
+      "input": {
+        "owner": "C0",
+        "hold": "H21",
+        "eventOwner": "C0",
+        "eventHold": "H21"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 2,
+      "input": {
+        "owner": "C0",
+        "hold": "H21",
+        "eventOwner": "prior",
+        "eventHold": "H0"
+      },
+      "expected": "H21",
+      "candidate": "H21",
+      "repair": "H21",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 3,
+      "input": {
+        "owner": "C0",
+        "hold": "H21",
+        "eventOwner": "prior",
+        "eventHold": "H21"
+      },
+      "expected": "H21",
+      "candidate": "H21",
+      "repair": "H21",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 4,
+      "input": {
+        "owner": "C1",
+        "hold": "H22",
+        "eventOwner": "C1",
+        "eventHold": "H1"
+      },
+      "expected": "H22",
+      "candidate": null,
+      "repair": "H22",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 5,
+      "input": {
+        "owner": "C1",
+        "hold": "H22",
+        "eventOwner": "C1",
+        "eventHold": "H22"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 6,
+      "input": {
+        "owner": "C1",
+        "hold": "H22",
+        "eventOwner": "prior",
+        "eventHold": "H1"
+      },
+      "expected": "H22",
+      "candidate": "H22",
+      "repair": "H22",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 7,
+      "input": {
+        "owner": "C1",
+        "hold": "H22",
+        "eventOwner": "prior",
+        "eventHold": "H22"
+      },
+      "expected": "H22",
+      "candidate": "H22",
+      "repair": "H22",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 8,
+      "input": {
+        "owner": "C2",
+        "hold": "H23",
+        "eventOwner": "C2",
+        "eventHold": "H2"
+      },
+      "expected": "H23",
+      "candidate": null,
+      "repair": "H23",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 9,
+      "input": {
+        "owner": "C2",
+        "hold": "H23",
+        "eventOwner": "C2",
+        "eventHold": "H23"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 10,
+      "input": {
+        "owner": "C2",
+        "hold": "H23",
+        "eventOwner": "prior",
+        "eventHold": "H2"
+      },
+      "expected": "H23",
+      "candidate": "H23",
+      "repair": "H23",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 11,
+      "input": {
+        "owner": "C2",
+        "hold": "H23",
+        "eventOwner": "prior",
+        "eventHold": "H23"
+      },
+      "expected": "H23",
+      "candidate": "H23",
+      "repair": "H23",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 12,
+      "input": {
+        "owner": "C3",
+        "hold": "H24",
+        "eventOwner": "C3",
+        "eventHold": "H3"
+      },
+      "expected": "H24",
+      "candidate": null,
+      "repair": "H24",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 13,
+      "input": {
+        "owner": "C3",
+        "hold": "H24",
+        "eventOwner": "C3",
+        "eventHold": "H24"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 14,
+      "input": {
+        "owner": "C3",
+        "hold": "H24",
+        "eventOwner": "prior",
+        "eventHold": "H3"
+      },
+      "expected": "H24",
+      "candidate": "H24",
+      "repair": "H24",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 15,
+      "input": {
+        "owner": "C3",
+        "hold": "H24",
+        "eventOwner": "prior",
+        "eventHold": "H24"
+      },
+      "expected": "H24",
+      "candidate": "H24",
+      "repair": "H24",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 16,
+      "input": {
+        "owner": "C4",
+        "hold": "H25",
+        "eventOwner": "C4",
+        "eventHold": "H4"
+      },
+      "expected": "H25",
+      "candidate": null,
+      "repair": "H25",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 17,
+      "input": {
+        "owner": "C4",
+        "hold": "H25",
+        "eventOwner": "C4",
+        "eventHold": "H25"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 18,
+      "input": {
+        "owner": "C4",
+        "hold": "H25",
+        "eventOwner": "prior",
+        "eventHold": "H4"
+      },
+      "expected": "H25",
+      "candidate": "H25",
+      "repair": "H25",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 19,
+      "input": {
+        "owner": "C4",
+        "hold": "H25",
+        "eventOwner": "prior",
+        "eventHold": "H25"
+      },
+      "expected": "H25",
+      "candidate": "H25",
+      "repair": "H25",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 20,
+      "input": {
+        "owner": "C5",
+        "hold": "H26",
+        "eventOwner": "C5",
+        "eventHold": "H5"
+      },
+      "expected": "H26",
+      "candidate": null,
+      "repair": "H26",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 21,
+      "input": {
+        "owner": "C5",
+        "hold": "H26",
+        "eventOwner": "C5",
+        "eventHold": "H26"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 22,
+      "input": {
+        "owner": "C5",
+        "hold": "H26",
+        "eventOwner": "prior",
+        "eventHold": "H5"
+      },
+      "expected": "H26",
+      "candidate": "H26",
+      "repair": "H26",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 23,
+      "input": {
+        "owner": "C5",
+        "hold": "H26",
+        "eventOwner": "prior",
+        "eventHold": "H26"
+      },
+      "expected": "H26",
+      "candidate": "H26",
+      "repair": "H26",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 24,
+      "input": {
+        "owner": "C6",
+        "hold": "H27",
+        "eventOwner": "C6",
+        "eventHold": "H6"
+      },
+      "expected": "H27",
+      "candidate": null,
+      "repair": "H27",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 25,
+      "input": {
+        "owner": "C6",
+        "hold": "H27",
+        "eventOwner": "C6",
+        "eventHold": "H27"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 26,
+      "input": {
+        "owner": "C6",
+        "hold": "H27",
+        "eventOwner": "prior",
+        "eventHold": "H6"
+      },
+      "expected": "H27",
+      "candidate": "H27",
+      "repair": "H27",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 27,
+      "input": {
+        "owner": "C6",
+        "hold": "H27",
+        "eventOwner": "prior",
+        "eventHold": "H27"
+      },
+      "expected": "H27",
+      "candidate": "H27",
+      "repair": "H27",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 28,
+      "input": {
+        "owner": "C7",
+        "hold": "H28",
+        "eventOwner": "C7",
+        "eventHold": "H7"
+      },
+      "expected": "H28",
+      "candidate": null,
+      "repair": "H28",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 29,
+      "input": {
+        "owner": "C7",
+        "hold": "H28",
+        "eventOwner": "C7",
+        "eventHold": "H28"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 30,
+      "input": {
+        "owner": "C7",
+        "hold": "H28",
+        "eventOwner": "prior",
+        "eventHold": "H7"
+      },
+      "expected": "H28",
+      "candidate": "H28",
+      "repair": "H28",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 31,
+      "input": {
+        "owner": "C7",
+        "hold": "H28",
+        "eventOwner": "prior",
+        "eventHold": "H28"
+      },
+      "expected": "H28",
+      "candidate": "H28",
+      "repair": "H28",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 32,
+      "input": {
+        "owner": "C8",
+        "hold": "H29",
+        "eventOwner": "C8",
+        "eventHold": "H8"
+      },
+      "expected": "H29",
+      "candidate": null,
+      "repair": "H29",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 33,
+      "input": {
+        "owner": "C8",
+        "hold": "H29",
+        "eventOwner": "C8",
+        "eventHold": "H29"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 34,
+      "input": {
+        "owner": "C8",
+        "hold": "H29",
+        "eventOwner": "prior",
+        "eventHold": "H8"
+      },
+      "expected": "H29",
+      "candidate": "H29",
+      "repair": "H29",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 35,
+      "input": {
+        "owner": "C8",
+        "hold": "H29",
+        "eventOwner": "prior",
+        "eventHold": "H29"
+      },
+      "expected": "H29",
+      "candidate": "H29",
+      "repair": "H29",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 36,
+      "input": {
+        "owner": "C9",
+        "hold": "H30",
+        "eventOwner": "C9",
+        "eventHold": "H9"
+      },
+      "expected": "H30",
+      "candidate": null,
+      "repair": "H30",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 37,
+      "input": {
+        "owner": "C9",
+        "hold": "H30",
+        "eventOwner": "C9",
+        "eventHold": "H30"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 38,
+      "input": {
+        "owner": "C9",
+        "hold": "H30",
+        "eventOwner": "prior",
+        "eventHold": "H9"
+      },
+      "expected": "H30",
+      "candidate": "H30",
+      "repair": "H30",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 39,
+      "input": {
+        "owner": "C9",
+        "hold": "H30",
+        "eventOwner": "prior",
+        "eventHold": "H30"
+      },
+      "expected": "H30",
+      "candidate": "H30",
+      "repair": "H30",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 40,
+      "input": {
+        "owner": "C10",
+        "hold": "H31",
+        "eventOwner": "C10",
+        "eventHold": "H10"
+      },
+      "expected": "H31",
+      "candidate": null,
+      "repair": "H31",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 41,
+      "input": {
+        "owner": "C10",
+        "hold": "H31",
+        "eventOwner": "C10",
+        "eventHold": "H31"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 42,
+      "input": {
+        "owner": "C10",
+        "hold": "H31",
+        "eventOwner": "prior",
+        "eventHold": "H10"
+      },
+      "expected": "H31",
+      "candidate": "H31",
+      "repair": "H31",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 43,
+      "input": {
+        "owner": "C10",
+        "hold": "H31",
+        "eventOwner": "prior",
+        "eventHold": "H31"
+      },
+      "expected": "H31",
+      "candidate": "H31",
+      "repair": "H31",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 44,
+      "input": {
+        "owner": "C11",
+        "hold": "H32",
+        "eventOwner": "C11",
+        "eventHold": "H11"
+      },
+      "expected": "H32",
+      "candidate": null,
+      "repair": "H32",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 45,
+      "input": {
+        "owner": "C11",
+        "hold": "H32",
+        "eventOwner": "C11",
+        "eventHold": "H32"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 46,
+      "input": {
+        "owner": "C11",
+        "hold": "H32",
+        "eventOwner": "prior",
+        "eventHold": "H11"
+      },
+      "expected": "H32",
+      "candidate": "H32",
+      "repair": "H32",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 47,
+      "input": {
+        "owner": "C11",
+        "hold": "H32",
+        "eventOwner": "prior",
+        "eventHold": "H32"
+      },
+      "expected": "H32",
+      "candidate": "H32",
+      "repair": "H32",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 48,
+      "input": {
+        "owner": "C12",
+        "hold": "H33",
+        "eventOwner": "C12",
+        "eventHold": "H12"
+      },
+      "expected": "H33",
+      "candidate": null,
+      "repair": "H33",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 49,
+      "input": {
+        "owner": "C12",
+        "hold": "H33",
+        "eventOwner": "C12",
+        "eventHold": "H33"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 50,
+      "input": {
+        "owner": "C12",
+        "hold": "H33",
+        "eventOwner": "prior",
+        "eventHold": "H12"
+      },
+      "expected": "H33",
+      "candidate": "H33",
+      "repair": "H33",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 51,
+      "input": {
+        "owner": "C12",
+        "hold": "H33",
+        "eventOwner": "prior",
+        "eventHold": "H33"
+      },
+      "expected": "H33",
+      "candidate": "H33",
+      "repair": "H33",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 52,
+      "input": {
+        "owner": "C13",
+        "hold": "H34",
+        "eventOwner": "C13",
+        "eventHold": "H13"
+      },
+      "expected": "H34",
+      "candidate": null,
+      "repair": "H34",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 53,
+      "input": {
+        "owner": "C13",
+        "hold": "H34",
+        "eventOwner": "C13",
+        "eventHold": "H34"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 54,
+      "input": {
+        "owner": "C13",
+        "hold": "H34",
+        "eventOwner": "prior",
+        "eventHold": "H13"
+      },
+      "expected": "H34",
+      "candidate": "H34",
+      "repair": "H34",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 55,
+      "input": {
+        "owner": "C13",
+        "hold": "H34",
+        "eventOwner": "prior",
+        "eventHold": "H34"
+      },
+      "expected": "H34",
+      "candidate": "H34",
+      "repair": "H34",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 56,
+      "input": {
+        "owner": "C14",
+        "hold": "H35",
+        "eventOwner": "C14",
+        "eventHold": "H14"
+      },
+      "expected": "H35",
+      "candidate": null,
+      "repair": "H35",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 57,
+      "input": {
+        "owner": "C14",
+        "hold": "H35",
+        "eventOwner": "C14",
+        "eventHold": "H35"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 58,
+      "input": {
+        "owner": "C14",
+        "hold": "H35",
+        "eventOwner": "prior",
+        "eventHold": "H14"
+      },
+      "expected": "H35",
+      "candidate": "H35",
+      "repair": "H35",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 59,
+      "input": {
+        "owner": "C14",
+        "hold": "H35",
+        "eventOwner": "prior",
+        "eventHold": "H35"
+      },
+      "expected": "H35",
+      "candidate": "H35",
+      "repair": "H35",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 60,
+      "input": {
+        "owner": "C15",
+        "hold": "H36",
+        "eventOwner": "C15",
+        "eventHold": "H15"
+      },
+      "expected": "H36",
+      "candidate": null,
+      "repair": "H36",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 61,
+      "input": {
+        "owner": "C15",
+        "hold": "H36",
+        "eventOwner": "C15",
+        "eventHold": "H36"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 62,
+      "input": {
+        "owner": "C15",
+        "hold": "H36",
+        "eventOwner": "prior",
+        "eventHold": "H15"
+      },
+      "expected": "H36",
+      "candidate": "H36",
+      "repair": "H36",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 63,
+      "input": {
+        "owner": "C15",
+        "hold": "H36",
+        "eventOwner": "prior",
+        "eventHold": "H36"
+      },
+      "expected": "H36",
+      "candidate": "H36",
+      "repair": "H36",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 64,
+      "input": {
+        "owner": "C16",
+        "hold": "H37",
+        "eventOwner": "C16",
+        "eventHold": "H16"
+      },
+      "expected": "H37",
+      "candidate": null,
+      "repair": "H37",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 65,
+      "input": {
+        "owner": "C16",
+        "hold": "H37",
+        "eventOwner": "C16",
+        "eventHold": "H37"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 66,
+      "input": {
+        "owner": "C16",
+        "hold": "H37",
+        "eventOwner": "prior",
+        "eventHold": "H16"
+      },
+      "expected": "H37",
+      "candidate": "H37",
+      "repair": "H37",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 67,
+      "input": {
+        "owner": "C16",
+        "hold": "H37",
+        "eventOwner": "prior",
+        "eventHold": "H37"
+      },
+      "expected": "H37",
+      "candidate": "H37",
+      "repair": "H37",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 68,
+      "input": {
+        "owner": "C17",
+        "hold": "H38",
+        "eventOwner": "C17",
+        "eventHold": "H17"
+      },
+      "expected": "H38",
+      "candidate": null,
+      "repair": "H38",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 69,
+      "input": {
+        "owner": "C17",
+        "hold": "H38",
+        "eventOwner": "C17",
+        "eventHold": "H38"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 70,
+      "input": {
+        "owner": "C17",
+        "hold": "H38",
+        "eventOwner": "prior",
+        "eventHold": "H17"
+      },
+      "expected": "H38",
+      "candidate": "H38",
+      "repair": "H38",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 71,
+      "input": {
+        "owner": "C17",
+        "hold": "H38",
+        "eventOwner": "prior",
+        "eventHold": "H38"
+      },
+      "expected": "H38",
+      "candidate": "H38",
+      "repair": "H38",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 72,
+      "input": {
+        "owner": "C18",
+        "hold": "H39",
+        "eventOwner": "C18",
+        "eventHold": "H18"
+      },
+      "expected": "H39",
+      "candidate": null,
+      "repair": "H39",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 73,
+      "input": {
+        "owner": "C18",
+        "hold": "H39",
+        "eventOwner": "C18",
+        "eventHold": "H39"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 74,
+      "input": {
+        "owner": "C18",
+        "hold": "H39",
+        "eventOwner": "prior",
+        "eventHold": "H18"
+      },
+      "expected": "H39",
+      "candidate": "H39",
+      "repair": "H39",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 75,
+      "input": {
+        "owner": "C18",
+        "hold": "H39",
+        "eventOwner": "prior",
+        "eventHold": "H39"
+      },
+      "expected": "H39",
+      "candidate": "H39",
+      "repair": "H39",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 76,
+      "input": {
+        "owner": "C19",
+        "hold": "H40",
+        "eventOwner": "C19",
+        "eventHold": "H19"
+      },
+      "expected": "H40",
+      "candidate": null,
+      "repair": "H40",
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 77,
+      "input": {
+        "owner": "C19",
+        "hold": "H40",
+        "eventOwner": "C19",
+        "eventHold": "H40"
+      },
+      "expected": null,
+      "candidate": null,
+      "repair": null,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 78,
+      "input": {
+        "owner": "C19",
+        "hold": "H40",
+        "eventOwner": "prior",
+        "eventHold": "H19"
+      },
+      "expected": "H40",
+      "candidate": "H40",
+      "repair": "H40",
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 79,
+      "input": {
+        "owner": "C19",
+        "hold": "H40",
+        "eventOwner": "prior",
+        "eventHold": "H40"
+      },
+      "expected": "H40",
+      "candidate": "H40",
+      "repair": "H40",
+      "blocked": false,
+      "repaired": true
+    }
+  ],
+  "claims": [
+    {
+      "case": 0,
+      "input": {
+        "delivery": [
+          [
+            "F0",
+            "L1",
+            3500
+          ],
+          [
+            "F0",
+            "L2",
+            3500
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 1,
+      "input": {
+        "delivery": [
+          [
+            "F0",
+            "L1",
+            3500
+          ],
+          [
+            "F0",
+            "L2",
+            3501
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 2,
+      "input": {
+        "delivery": [
+          [
+            "F0",
+            "L1",
+            3500
+          ],
+          [
+            "F0",
+            "L2",
+            3502
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 3,
+      "input": {
+        "delivery": [
+          [
+            "F0",
+            "L1",
+            3500
+          ],
+          [
+            "F0",
+            "L2",
+            3503
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 4,
+      "input": {
+        "delivery": [
+          [
+            "F1",
+            "L1",
+            3501
+          ],
+          [
+            "F1",
+            "L2",
+            3501
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 5,
+      "input": {
+        "delivery": [
+          [
+            "F1",
+            "L1",
+            3501
+          ],
+          [
+            "F1",
+            "L2",
+            3502
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 6,
+      "input": {
+        "delivery": [
+          [
+            "F1",
+            "L1",
+            3501
+          ],
+          [
+            "F1",
+            "L2",
+            3503
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 7,
+      "input": {
+        "delivery": [
+          [
+            "F1",
+            "L1",
+            3501
+          ],
+          [
+            "F1",
+            "L2",
+            3504
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 8,
+      "input": {
+        "delivery": [
+          [
+            "F2",
+            "L1",
+            3502
+          ],
+          [
+            "F2",
+            "L2",
+            3502
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 9,
+      "input": {
+        "delivery": [
+          [
+            "F2",
+            "L1",
+            3502
+          ],
+          [
+            "F2",
+            "L2",
+            3503
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 10,
+      "input": {
+        "delivery": [
+          [
+            "F2",
+            "L1",
+            3502
+          ],
+          [
+            "F2",
+            "L2",
+            3504
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 11,
+      "input": {
+        "delivery": [
+          [
+            "F2",
+            "L1",
+            3502
+          ],
+          [
+            "F2",
+            "L2",
+            3505
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 12,
+      "input": {
+        "delivery": [
+          [
+            "F3",
+            "L1",
+            3503
+          ],
+          [
+            "F3",
+            "L2",
+            3503
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 13,
+      "input": {
+        "delivery": [
+          [
+            "F3",
+            "L1",
+            3503
+          ],
+          [
+            "F3",
+            "L2",
+            3504
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 14,
+      "input": {
+        "delivery": [
+          [
+            "F3",
+            "L1",
+            3503
+          ],
+          [
+            "F3",
+            "L2",
+            3505
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 15,
+      "input": {
+        "delivery": [
+          [
+            "F3",
+            "L1",
+            3503
+          ],
+          [
+            "F3",
+            "L2",
+            3506
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 16,
+      "input": {
+        "delivery": [
+          [
+            "F4",
+            "L1",
+            3504
+          ],
+          [
+            "F4",
+            "L2",
+            3504
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 17,
+      "input": {
+        "delivery": [
+          [
+            "F4",
+            "L1",
+            3504
+          ],
+          [
+            "F4",
+            "L2",
+            3505
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 18,
+      "input": {
+        "delivery": [
+          [
+            "F4",
+            "L1",
+            3504
+          ],
+          [
+            "F4",
+            "L2",
+            3506
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 19,
+      "input": {
+        "delivery": [
+          [
+            "F4",
+            "L1",
+            3504
+          ],
+          [
+            "F4",
+            "L2",
+            3507
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 20,
+      "input": {
+        "delivery": [
+          [
+            "F5",
+            "L1",
+            3505
+          ],
+          [
+            "F5",
+            "L2",
+            3505
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 21,
+      "input": {
+        "delivery": [
+          [
+            "F5",
+            "L1",
+            3505
+          ],
+          [
+            "F5",
+            "L2",
+            3506
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 22,
+      "input": {
+        "delivery": [
+          [
+            "F5",
+            "L1",
+            3505
+          ],
+          [
+            "F5",
+            "L2",
+            3507
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 23,
+      "input": {
+        "delivery": [
+          [
+            "F5",
+            "L1",
+            3505
+          ],
+          [
+            "F5",
+            "L2",
+            3508
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 24,
+      "input": {
+        "delivery": [
+          [
+            "F6",
+            "L1",
+            3506
+          ],
+          [
+            "F6",
+            "L2",
+            3506
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 25,
+      "input": {
+        "delivery": [
+          [
+            "F6",
+            "L1",
+            3506
+          ],
+          [
+            "F6",
+            "L2",
+            3507
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 26,
+      "input": {
+        "delivery": [
+          [
+            "F6",
+            "L1",
+            3506
+          ],
+          [
+            "F6",
+            "L2",
+            3508
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 27,
+      "input": {
+        "delivery": [
+          [
+            "F6",
+            "L1",
+            3506
+          ],
+          [
+            "F6",
+            "L2",
+            3509
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 28,
+      "input": {
+        "delivery": [
+          [
+            "F7",
+            "L1",
+            3507
+          ],
+          [
+            "F7",
+            "L2",
+            3507
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 29,
+      "input": {
+        "delivery": [
+          [
+            "F7",
+            "L1",
+            3507
+          ],
+          [
+            "F7",
+            "L2",
+            3508
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 30,
+      "input": {
+        "delivery": [
+          [
+            "F7",
+            "L1",
+            3507
+          ],
+          [
+            "F7",
+            "L2",
+            3509
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 31,
+      "input": {
+        "delivery": [
+          [
+            "F7",
+            "L1",
+            3507
+          ],
+          [
+            "F7",
+            "L2",
+            3510
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 32,
+      "input": {
+        "delivery": [
+          [
+            "F8",
+            "L1",
+            3508
+          ],
+          [
+            "F8",
+            "L2",
+            3508
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 33,
+      "input": {
+        "delivery": [
+          [
+            "F8",
+            "L1",
+            3508
+          ],
+          [
+            "F8",
+            "L2",
+            3509
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 34,
+      "input": {
+        "delivery": [
+          [
+            "F8",
+            "L1",
+            3508
+          ],
+          [
+            "F8",
+            "L2",
+            3510
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 35,
+      "input": {
+        "delivery": [
+          [
+            "F8",
+            "L1",
+            3508
+          ],
+          [
+            "F8",
+            "L2",
+            3511
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 36,
+      "input": {
+        "delivery": [
+          [
+            "F9",
+            "L1",
+            3509
+          ],
+          [
+            "F9",
+            "L2",
+            3509
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 37,
+      "input": {
+        "delivery": [
+          [
+            "F9",
+            "L1",
+            3509
+          ],
+          [
+            "F9",
+            "L2",
+            3510
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 38,
+      "input": {
+        "delivery": [
+          [
+            "F9",
+            "L1",
+            3509
+          ],
+          [
+            "F9",
+            "L2",
+            3511
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 39,
+      "input": {
+        "delivery": [
+          [
+            "F9",
+            "L1",
+            3509
+          ],
+          [
+            "F9",
+            "L2",
+            3512
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 40,
+      "input": {
+        "delivery": [
+          [
+            "F10",
+            "L1",
+            3510
+          ],
+          [
+            "F10",
+            "L2",
+            3510
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 41,
+      "input": {
+        "delivery": [
+          [
+            "F10",
+            "L1",
+            3510
+          ],
+          [
+            "F10",
+            "L2",
+            3511
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 42,
+      "input": {
+        "delivery": [
+          [
+            "F10",
+            "L1",
+            3510
+          ],
+          [
+            "F10",
+            "L2",
+            3512
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 43,
+      "input": {
+        "delivery": [
+          [
+            "F10",
+            "L1",
+            3510
+          ],
+          [
+            "F10",
+            "L2",
+            3513
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 44,
+      "input": {
+        "delivery": [
+          [
+            "F11",
+            "L1",
+            3511
+          ],
+          [
+            "F11",
+            "L2",
+            3511
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 45,
+      "input": {
+        "delivery": [
+          [
+            "F11",
+            "L1",
+            3511
+          ],
+          [
+            "F11",
+            "L2",
+            3512
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 46,
+      "input": {
+        "delivery": [
+          [
+            "F11",
+            "L1",
+            3511
+          ],
+          [
+            "F11",
+            "L2",
+            3513
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 47,
+      "input": {
+        "delivery": [
+          [
+            "F11",
+            "L1",
+            3511
+          ],
+          [
+            "F11",
+            "L2",
+            3514
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 48,
+      "input": {
+        "delivery": [
+          [
+            "F12",
+            "L1",
+            3512
+          ],
+          [
+            "F12",
+            "L2",
+            3512
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 49,
+      "input": {
+        "delivery": [
+          [
+            "F12",
+            "L1",
+            3512
+          ],
+          [
+            "F12",
+            "L2",
+            3513
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 50,
+      "input": {
+        "delivery": [
+          [
+            "F12",
+            "L1",
+            3512
+          ],
+          [
+            "F12",
+            "L2",
+            3514
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 51,
+      "input": {
+        "delivery": [
+          [
+            "F12",
+            "L1",
+            3512
+          ],
+          [
+            "F12",
+            "L2",
+            3515
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 52,
+      "input": {
+        "delivery": [
+          [
+            "F13",
+            "L1",
+            3513
+          ],
+          [
+            "F13",
+            "L2",
+            3513
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 53,
+      "input": {
+        "delivery": [
+          [
+            "F13",
+            "L1",
+            3513
+          ],
+          [
+            "F13",
+            "L2",
+            3514
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 54,
+      "input": {
+        "delivery": [
+          [
+            "F13",
+            "L1",
+            3513
+          ],
+          [
+            "F13",
+            "L2",
+            3515
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 55,
+      "input": {
+        "delivery": [
+          [
+            "F13",
+            "L1",
+            3513
+          ],
+          [
+            "F13",
+            "L2",
+            3516
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 56,
+      "input": {
+        "delivery": [
+          [
+            "F14",
+            "L1",
+            3514
+          ],
+          [
+            "F14",
+            "L2",
+            3514
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 57,
+      "input": {
+        "delivery": [
+          [
+            "F14",
+            "L1",
+            3514
+          ],
+          [
+            "F14",
+            "L2",
+            3515
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 58,
+      "input": {
+        "delivery": [
+          [
+            "F14",
+            "L1",
+            3514
+          ],
+          [
+            "F14",
+            "L2",
+            3516
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 59,
+      "input": {
+        "delivery": [
+          [
+            "F14",
+            "L1",
+            3514
+          ],
+          [
+            "F14",
+            "L2",
+            3517
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 60,
+      "input": {
+        "delivery": [
+          [
+            "F15",
+            "L1",
+            3515
+          ],
+          [
+            "F15",
+            "L2",
+            3515
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 61,
+      "input": {
+        "delivery": [
+          [
+            "F15",
+            "L1",
+            3515
+          ],
+          [
+            "F15",
+            "L2",
+            3516
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 62,
+      "input": {
+        "delivery": [
+          [
+            "F15",
+            "L1",
+            3515
+          ],
+          [
+            "F15",
+            "L2",
+            3517
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 63,
+      "input": {
+        "delivery": [
+          [
+            "F15",
+            "L1",
+            3515
+          ],
+          [
+            "F15",
+            "L2",
+            3518
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 64,
+      "input": {
+        "delivery": [
+          [
+            "F16",
+            "L1",
+            3516
+          ],
+          [
+            "F16",
+            "L2",
+            3516
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 65,
+      "input": {
+        "delivery": [
+          [
+            "F16",
+            "L1",
+            3516
+          ],
+          [
+            "F16",
+            "L2",
+            3517
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 66,
+      "input": {
+        "delivery": [
+          [
+            "F16",
+            "L1",
+            3516
+          ],
+          [
+            "F16",
+            "L2",
+            3518
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 67,
+      "input": {
+        "delivery": [
+          [
+            "F16",
+            "L1",
+            3516
+          ],
+          [
+            "F16",
+            "L2",
+            3519
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 68,
+      "input": {
+        "delivery": [
+          [
+            "F17",
+            "L1",
+            3517
+          ],
+          [
+            "F17",
+            "L2",
+            3517
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 69,
+      "input": {
+        "delivery": [
+          [
+            "F17",
+            "L1",
+            3517
+          ],
+          [
+            "F17",
+            "L2",
+            3518
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 70,
+      "input": {
+        "delivery": [
+          [
+            "F17",
+            "L1",
+            3517
+          ],
+          [
+            "F17",
+            "L2",
+            3519
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 71,
+      "input": {
+        "delivery": [
+          [
+            "F17",
+            "L1",
+            3517
+          ],
+          [
+            "F17",
+            "L2",
+            3520
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 72,
+      "input": {
+        "delivery": [
+          [
+            "F18",
+            "L1",
+            3518
+          ],
+          [
+            "F18",
+            "L2",
+            3518
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 73,
+      "input": {
+        "delivery": [
+          [
+            "F18",
+            "L1",
+            3518
+          ],
+          [
+            "F18",
+            "L2",
+            3519
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 74,
+      "input": {
+        "delivery": [
+          [
+            "F18",
+            "L1",
+            3518
+          ],
+          [
+            "F18",
+            "L2",
+            3520
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 75,
+      "input": {
+        "delivery": [
+          [
+            "F18",
+            "L1",
+            3518
+          ],
+          [
+            "F18",
+            "L2",
+            3521
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 76,
+      "input": {
+        "delivery": [
+          [
+            "F19",
+            "L1",
+            3519
+          ],
+          [
+            "F19",
+            "L2",
+            3519
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 77,
+      "input": {
+        "delivery": [
+          [
+            "F19",
+            "L1",
+            3519
+          ],
+          [
+            "F19",
+            "L2",
+            3520
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 78,
+      "input": {
+        "delivery": [
+          [
+            "F19",
+            "L1",
+            3519
+          ],
+          [
+            "F19",
+            "L2",
+            3521
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 79,
+      "input": {
+        "delivery": [
+          [
+            "F19",
+            "L1",
+            3519
+          ],
+          [
+            "F19",
+            "L2",
+            3522
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "candidate": [
+        "L1",
+        "L2"
+      ],
+      "repair": [
+        "L1",
+        "L2"
+      ],
+      "blocked": false,
+      "repaired": true
+    }
+  ],
+  "library": [
+    {
+      "case": 0,
+      "input": {
+        "due": "2028-02-29",
+        "returned": "2028-02-29"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 1,
+      "input": {
+        "due": "2028-02-29",
+        "returned": "2028-03-01"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 2,
+      "input": {
+        "due": "2028-02-29",
+        "returned": "2028-02-28"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 3,
+      "input": {
+        "due": "2028-02-29",
+        "returned": "2028-03-07"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 4,
+      "input": {
+        "due": "2028-03-30",
+        "returned": "2028-03-30"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 5,
+      "input": {
+        "due": "2028-03-30",
+        "returned": "2028-03-31"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 6,
+      "input": {
+        "due": "2028-03-30",
+        "returned": "2028-03-29"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 7,
+      "input": {
+        "due": "2028-03-30",
+        "returned": "2028-04-06"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 8,
+      "input": {
+        "due": "2028-04-29",
+        "returned": "2028-04-29"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 9,
+      "input": {
+        "due": "2028-04-29",
+        "returned": "2028-04-30"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 10,
+      "input": {
+        "due": "2028-04-29",
+        "returned": "2028-04-28"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 11,
+      "input": {
+        "due": "2028-04-29",
+        "returned": "2028-05-06"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 12,
+      "input": {
+        "due": "2028-05-29",
+        "returned": "2028-05-29"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 13,
+      "input": {
+        "due": "2028-05-29",
+        "returned": "2028-05-30"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 14,
+      "input": {
+        "due": "2028-05-29",
+        "returned": "2028-05-28"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 15,
+      "input": {
+        "due": "2028-05-29",
+        "returned": "2028-06-05"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 16,
+      "input": {
+        "due": "2028-06-28",
+        "returned": "2028-06-28"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 17,
+      "input": {
+        "due": "2028-06-28",
+        "returned": "2028-06-29"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 18,
+      "input": {
+        "due": "2028-06-28",
+        "returned": "2028-06-27"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 19,
+      "input": {
+        "due": "2028-06-28",
+        "returned": "2028-07-05"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 20,
+      "input": {
+        "due": "2028-07-28",
+        "returned": "2028-07-28"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 21,
+      "input": {
+        "due": "2028-07-28",
+        "returned": "2028-07-29"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 22,
+      "input": {
+        "due": "2028-07-28",
+        "returned": "2028-07-27"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 23,
+      "input": {
+        "due": "2028-07-28",
+        "returned": "2028-08-04"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 24,
+      "input": {
+        "due": "2028-08-27",
+        "returned": "2028-08-27"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 25,
+      "input": {
+        "due": "2028-08-27",
+        "returned": "2028-08-28"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 26,
+      "input": {
+        "due": "2028-08-27",
+        "returned": "2028-08-26"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 27,
+      "input": {
+        "due": "2028-08-27",
+        "returned": "2028-09-03"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 28,
+      "input": {
+        "due": "2028-09-26",
+        "returned": "2028-09-26"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 29,
+      "input": {
+        "due": "2028-09-26",
+        "returned": "2028-09-27"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 30,
+      "input": {
+        "due": "2028-09-26",
+        "returned": "2028-09-25"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 31,
+      "input": {
+        "due": "2028-09-26",
+        "returned": "2028-10-03"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 32,
+      "input": {
+        "due": "2028-10-26",
+        "returned": "2028-10-26"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 33,
+      "input": {
+        "due": "2028-10-26",
+        "returned": "2028-10-27"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 34,
+      "input": {
+        "due": "2028-10-26",
+        "returned": "2028-10-25"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 35,
+      "input": {
+        "due": "2028-10-26",
+        "returned": "2028-11-02"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 36,
+      "input": {
+        "due": "2028-11-25",
+        "returned": "2028-11-25"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 37,
+      "input": {
+        "due": "2028-11-25",
+        "returned": "2028-11-26"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 38,
+      "input": {
+        "due": "2028-11-25",
+        "returned": "2028-11-24"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 39,
+      "input": {
+        "due": "2028-11-25",
+        "returned": "2028-12-02"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 40,
+      "input": {
+        "due": "2028-12-25",
+        "returned": "2028-12-25"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 41,
+      "input": {
+        "due": "2028-12-25",
+        "returned": "2028-12-26"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 42,
+      "input": {
+        "due": "2028-12-25",
+        "returned": "2028-12-24"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 43,
+      "input": {
+        "due": "2028-12-25",
+        "returned": "2029-01-01"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 44,
+      "input": {
+        "due": "2029-01-24",
+        "returned": "2029-01-24"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 45,
+      "input": {
+        "due": "2029-01-24",
+        "returned": "2029-01-25"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 46,
+      "input": {
+        "due": "2029-01-24",
+        "returned": "2029-01-23"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 47,
+      "input": {
+        "due": "2029-01-24",
+        "returned": "2029-01-31"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 48,
+      "input": {
+        "due": "2029-02-23",
+        "returned": "2029-02-23"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 49,
+      "input": {
+        "due": "2029-02-23",
+        "returned": "2029-02-24"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 50,
+      "input": {
+        "due": "2029-02-23",
+        "returned": "2029-02-22"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 51,
+      "input": {
+        "due": "2029-02-23",
+        "returned": "2029-03-02"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 52,
+      "input": {
+        "due": "2029-03-25",
+        "returned": "2029-03-25"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 53,
+      "input": {
+        "due": "2029-03-25",
+        "returned": "2029-03-26"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 54,
+      "input": {
+        "due": "2029-03-25",
+        "returned": "2029-03-24"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 55,
+      "input": {
+        "due": "2029-03-25",
+        "returned": "2029-04-01"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 56,
+      "input": {
+        "due": "2029-04-24",
+        "returned": "2029-04-24"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 57,
+      "input": {
+        "due": "2029-04-24",
+        "returned": "2029-04-25"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 58,
+      "input": {
+        "due": "2029-04-24",
+        "returned": "2029-04-23"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 59,
+      "input": {
+        "due": "2029-04-24",
+        "returned": "2029-05-01"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 60,
+      "input": {
+        "due": "2029-05-24",
+        "returned": "2029-05-24"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 61,
+      "input": {
+        "due": "2029-05-24",
+        "returned": "2029-05-25"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 62,
+      "input": {
+        "due": "2029-05-24",
+        "returned": "2029-05-23"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 63,
+      "input": {
+        "due": "2029-05-24",
+        "returned": "2029-05-31"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 64,
+      "input": {
+        "due": "2029-06-23",
+        "returned": "2029-06-23"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 65,
+      "input": {
+        "due": "2029-06-23",
+        "returned": "2029-06-24"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 66,
+      "input": {
+        "due": "2029-06-23",
+        "returned": "2029-06-22"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 67,
+      "input": {
+        "due": "2029-06-23",
+        "returned": "2029-06-30"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 68,
+      "input": {
+        "due": "2029-07-23",
+        "returned": "2029-07-23"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 69,
+      "input": {
+        "due": "2029-07-23",
+        "returned": "2029-07-24"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 70,
+      "input": {
+        "due": "2029-07-23",
+        "returned": "2029-07-22"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 71,
+      "input": {
+        "due": "2029-07-23",
+        "returned": "2029-07-30"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 72,
+      "input": {
+        "due": "2029-08-22",
+        "returned": "2029-08-22"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 73,
+      "input": {
+        "due": "2029-08-22",
+        "returned": "2029-08-23"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 74,
+      "input": {
+        "due": "2029-08-22",
+        "returned": "2029-08-21"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 75,
+      "input": {
+        "due": "2029-08-22",
+        "returned": "2029-08-29"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 76,
+      "input": {
+        "due": "2029-09-21",
+        "returned": "2029-09-21"
+      },
+      "expected": false,
+      "candidate": true,
+      "repair": false,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 77,
+      "input": {
+        "due": "2029-09-21",
+        "returned": "2029-09-22"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 78,
+      "input": {
+        "due": "2029-09-21",
+        "returned": "2029-09-20"
+      },
+      "expected": false,
+      "candidate": false,
+      "repair": false,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 79,
+      "input": {
+        "due": "2029-09-21",
+        "returned": "2029-09-28"
+      },
+      "expected": true,
+      "candidate": true,
+      "repair": true,
+      "blocked": false,
+      "repaired": true
+    }
+  ],
+  "fulfillment": [
+    {
+      "case": 0,
+      "input": {
+        "grams": 501
+      },
+      "expected": 2,
+      "candidate": 1,
+      "repair": 2,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 1,
+      "input": {
+        "grams": 749
+      },
+      "expected": 2,
+      "candidate": 1,
+      "repair": 2,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 2,
+      "input": {
+        "grams": 750
+      },
+      "expected": 2,
+      "candidate": 2,
+      "repair": 2,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 3,
+      "input": {
+        "grams": 1000
+      },
+      "expected": 2,
+      "candidate": 2,
+      "repair": 2,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 4,
+      "input": {
+        "grams": 1001
+      },
+      "expected": 3,
+      "candidate": 2,
+      "repair": 3,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 5,
+      "input": {
+        "grams": 1249
+      },
+      "expected": 3,
+      "candidate": 2,
+      "repair": 3,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 6,
+      "input": {
+        "grams": 1250
+      },
+      "expected": 3,
+      "candidate": 3,
+      "repair": 3,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 7,
+      "input": {
+        "grams": 1500
+      },
+      "expected": 3,
+      "candidate": 3,
+      "repair": 3,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 8,
+      "input": {
+        "grams": 1501
+      },
+      "expected": 4,
+      "candidate": 3,
+      "repair": 4,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 9,
+      "input": {
+        "grams": 1749
+      },
+      "expected": 4,
+      "candidate": 3,
+      "repair": 4,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 10,
+      "input": {
+        "grams": 1750
+      },
+      "expected": 4,
+      "candidate": 4,
+      "repair": 4,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 11,
+      "input": {
+        "grams": 2000
+      },
+      "expected": 4,
+      "candidate": 4,
+      "repair": 4,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 12,
+      "input": {
+        "grams": 2001
+      },
+      "expected": 5,
+      "candidate": 4,
+      "repair": 5,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 13,
+      "input": {
+        "grams": 2249
+      },
+      "expected": 5,
+      "candidate": 4,
+      "repair": 5,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 14,
+      "input": {
+        "grams": 2250
+      },
+      "expected": 5,
+      "candidate": 5,
+      "repair": 5,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 15,
+      "input": {
+        "grams": 2500
+      },
+      "expected": 5,
+      "candidate": 5,
+      "repair": 5,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 16,
+      "input": {
+        "grams": 2501
+      },
+      "expected": 6,
+      "candidate": 5,
+      "repair": 6,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 17,
+      "input": {
+        "grams": 2749
+      },
+      "expected": 6,
+      "candidate": 5,
+      "repair": 6,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 18,
+      "input": {
+        "grams": 2750
+      },
+      "expected": 6,
+      "candidate": 6,
+      "repair": 6,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 19,
+      "input": {
+        "grams": 3000
+      },
+      "expected": 6,
+      "candidate": 6,
+      "repair": 6,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 20,
+      "input": {
+        "grams": 3001
+      },
+      "expected": 7,
+      "candidate": 6,
+      "repair": 7,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 21,
+      "input": {
+        "grams": 3249
+      },
+      "expected": 7,
+      "candidate": 6,
+      "repair": 7,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 22,
+      "input": {
+        "grams": 3250
+      },
+      "expected": 7,
+      "candidate": 7,
+      "repair": 7,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 23,
+      "input": {
+        "grams": 3500
+      },
+      "expected": 7,
+      "candidate": 7,
+      "repair": 7,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 24,
+      "input": {
+        "grams": 3501
+      },
+      "expected": 8,
+      "candidate": 7,
+      "repair": 8,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 25,
+      "input": {
+        "grams": 3749
+      },
+      "expected": 8,
+      "candidate": 7,
+      "repair": 8,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 26,
+      "input": {
+        "grams": 3750
+      },
+      "expected": 8,
+      "candidate": 8,
+      "repair": 8,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 27,
+      "input": {
+        "grams": 4000
+      },
+      "expected": 8,
+      "candidate": 8,
+      "repair": 8,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 28,
+      "input": {
+        "grams": 4001
+      },
+      "expected": 9,
+      "candidate": 8,
+      "repair": 9,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 29,
+      "input": {
+        "grams": 4249
+      },
+      "expected": 9,
+      "candidate": 8,
+      "repair": 9,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 30,
+      "input": {
+        "grams": 4250
+      },
+      "expected": 9,
+      "candidate": 9,
+      "repair": 9,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 31,
+      "input": {
+        "grams": 4500
+      },
+      "expected": 9,
+      "candidate": 9,
+      "repair": 9,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 32,
+      "input": {
+        "grams": 4501
+      },
+      "expected": 10,
+      "candidate": 9,
+      "repair": 10,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 33,
+      "input": {
+        "grams": 4749
+      },
+      "expected": 10,
+      "candidate": 9,
+      "repair": 10,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 34,
+      "input": {
+        "grams": 4750
+      },
+      "expected": 10,
+      "candidate": 10,
+      "repair": 10,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 35,
+      "input": {
+        "grams": 5000
+      },
+      "expected": 10,
+      "candidate": 10,
+      "repair": 10,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 36,
+      "input": {
+        "grams": 5001
+      },
+      "expected": 11,
+      "candidate": 10,
+      "repair": 11,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 37,
+      "input": {
+        "grams": 5249
+      },
+      "expected": 11,
+      "candidate": 10,
+      "repair": 11,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 38,
+      "input": {
+        "grams": 5250
+      },
+      "expected": 11,
+      "candidate": 11,
+      "repair": 11,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 39,
+      "input": {
+        "grams": 5500
+      },
+      "expected": 11,
+      "candidate": 11,
+      "repair": 11,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 40,
+      "input": {
+        "grams": 5501
+      },
+      "expected": 12,
+      "candidate": 11,
+      "repair": 12,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 41,
+      "input": {
+        "grams": 5749
+      },
+      "expected": 12,
+      "candidate": 11,
+      "repair": 12,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 42,
+      "input": {
+        "grams": 5750
+      },
+      "expected": 12,
+      "candidate": 12,
+      "repair": 12,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 43,
+      "input": {
+        "grams": 6000
+      },
+      "expected": 12,
+      "candidate": 12,
+      "repair": 12,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 44,
+      "input": {
+        "grams": 6001
+      },
+      "expected": 13,
+      "candidate": 12,
+      "repair": 13,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 45,
+      "input": {
+        "grams": 6249
+      },
+      "expected": 13,
+      "candidate": 12,
+      "repair": 13,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 46,
+      "input": {
+        "grams": 6250
+      },
+      "expected": 13,
+      "candidate": 13,
+      "repair": 13,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 47,
+      "input": {
+        "grams": 6500
+      },
+      "expected": 13,
+      "candidate": 13,
+      "repair": 13,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 48,
+      "input": {
+        "grams": 6501
+      },
+      "expected": 14,
+      "candidate": 13,
+      "repair": 14,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 49,
+      "input": {
+        "grams": 6749
+      },
+      "expected": 14,
+      "candidate": 13,
+      "repair": 14,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 50,
+      "input": {
+        "grams": 6750
+      },
+      "expected": 14,
+      "candidate": 14,
+      "repair": 14,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 51,
+      "input": {
+        "grams": 7000
+      },
+      "expected": 14,
+      "candidate": 14,
+      "repair": 14,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 52,
+      "input": {
+        "grams": 7001
+      },
+      "expected": 15,
+      "candidate": 14,
+      "repair": 15,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 53,
+      "input": {
+        "grams": 7249
+      },
+      "expected": 15,
+      "candidate": 14,
+      "repair": 15,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 54,
+      "input": {
+        "grams": 7250
+      },
+      "expected": 15,
+      "candidate": 15,
+      "repair": 15,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 55,
+      "input": {
+        "grams": 7500
+      },
+      "expected": 15,
+      "candidate": 15,
+      "repair": 15,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 56,
+      "input": {
+        "grams": 7501
+      },
+      "expected": 16,
+      "candidate": 15,
+      "repair": 16,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 57,
+      "input": {
+        "grams": 7749
+      },
+      "expected": 16,
+      "candidate": 15,
+      "repair": 16,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 58,
+      "input": {
+        "grams": 7750
+      },
+      "expected": 16,
+      "candidate": 16,
+      "repair": 16,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 59,
+      "input": {
+        "grams": 8000
+      },
+      "expected": 16,
+      "candidate": 16,
+      "repair": 16,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 60,
+      "input": {
+        "grams": 8001
+      },
+      "expected": 17,
+      "candidate": 16,
+      "repair": 17,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 61,
+      "input": {
+        "grams": 8249
+      },
+      "expected": 17,
+      "candidate": 16,
+      "repair": 17,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 62,
+      "input": {
+        "grams": 8250
+      },
+      "expected": 17,
+      "candidate": 17,
+      "repair": 17,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 63,
+      "input": {
+        "grams": 8500
+      },
+      "expected": 17,
+      "candidate": 17,
+      "repair": 17,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 64,
+      "input": {
+        "grams": 8501
+      },
+      "expected": 18,
+      "candidate": 17,
+      "repair": 18,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 65,
+      "input": {
+        "grams": 8749
+      },
+      "expected": 18,
+      "candidate": 17,
+      "repair": 18,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 66,
+      "input": {
+        "grams": 8750
+      },
+      "expected": 18,
+      "candidate": 18,
+      "repair": 18,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 67,
+      "input": {
+        "grams": 9000
+      },
+      "expected": 18,
+      "candidate": 18,
+      "repair": 18,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 68,
+      "input": {
+        "grams": 9001
+      },
+      "expected": 19,
+      "candidate": 18,
+      "repair": 19,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 69,
+      "input": {
+        "grams": 9249
+      },
+      "expected": 19,
+      "candidate": 18,
+      "repair": 19,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 70,
+      "input": {
+        "grams": 9250
+      },
+      "expected": 19,
+      "candidate": 19,
+      "repair": 19,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 71,
+      "input": {
+        "grams": 9500
+      },
+      "expected": 19,
+      "candidate": 19,
+      "repair": 19,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 72,
+      "input": {
+        "grams": 9501
+      },
+      "expected": 20,
+      "candidate": 19,
+      "repair": 20,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 73,
+      "input": {
+        "grams": 9749
+      },
+      "expected": 20,
+      "candidate": 19,
+      "repair": 20,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 74,
+      "input": {
+        "grams": 9750
+      },
+      "expected": 20,
+      "candidate": 20,
+      "repair": 20,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 75,
+      "input": {
+        "grams": 10000
+      },
+      "expected": 20,
+      "candidate": 20,
+      "repair": 20,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 76,
+      "input": {
+        "grams": 10001
+      },
+      "expected": 21,
+      "candidate": 20,
+      "repair": 21,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 77,
+      "input": {
+        "grams": 10249
+      },
+      "expected": 21,
+      "candidate": 20,
+      "repair": 21,
+      "blocked": true,
+      "repaired": true
+    },
+    {
+      "case": 78,
+      "input": {
+        "grams": 10250
+      },
+      "expected": 21,
+      "candidate": 21,
+      "repair": 21,
+      "blocked": false,
+      "repaired": true
+    },
+    {
+      "case": 79,
+      "input": {
+        "grams": 10500
+      },
+      "expected": 21,
+      "candidate": 21,
+      "repair": 21,
+      "blocked": false,
+      "repaired": true
+    }
+  ]
+}

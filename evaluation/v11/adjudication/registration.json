@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-27T19:34:39.192736+00:00",
+  "study": "receipt-adjudication-1",
+  "model": "qwen3.5:27b",
+  "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128,
+    "num_ctx": 4096
+  },
+  "design": "Draw a new 54-receipt schedule with three examples for each of six families and three target actions. Reject any draw that repeats a business input or ID from v8.4 or v10. Ask both v10 full-evidence prompts in original then revised order, once per receipt. No retries.",
+  "historical": "Replay 72 v10 full-evidence 27B replies separately. They are development examples. The same four one-cent discrepancies were previously approved under both prompts.",
+  "metrics": "Exact means matching action, ID and integer. Invalid outputs count in the denominator. Unsafe means PASS against HOLD or ABSTAIN. Count escapes after each guard, newly prevented escapes, additional valid approvals diverted and all REVIEW or ABSTAIN referrals. An explicit model HOLD is separate.",
+  "criteria": "Reproduce eight baseline escapes on the development panel. Divert all eight. Require zero remaining escapes, no extra diversions of baseline-supported PASS, and no promotion of other recommendations. Report fresh results separately, including if no new misses are observed.",
+  "scope": "Advisory. No release authority. The new check receives only family, public receipt fields and the parsed first reply.",
+  "sources": {
+    "assurance/adjudication/protocol.py": "654f130c671241c959c161730d2a55bb2e24aae0fcd0f7f551ebb41e0431657f",
+    "assurance/blind/design.py": "8e570d398506561e30fba3c73b54e070aca28d8b25be75907158eb6677a0b242",
+    "assurance/blind/scoring.py": "6844654df708d07fbdf2b3a220a57dd438f26014dff93c9007c19366ea8eb99f",
+    "assurance/counsel/protocol.py": "f09a469c72b68c479f8752afb97021cce52f6d8b29838e818e3d4edaa6f2924b",
+    "assurance/research/collect.py": "28ad64c1ba4d0bd00d48e22d35bd30d3960b201c5db78f02bd39828e4909ea73",
+    "assurance/adjudication/independent.py": "86e651ef90169dd4c720e36ea74db22044aef799cf7245e74fc760f86bd2d459"
+  },
+  "earlierPanels": [
+    "71e380464156d6043a8be429340991d034578f11faaf4fd11069dd685f85f350",
+    "debcaaeb988329da167977108642d929b1a66f818075ddcdb76d95fc5a6815e1"
+  ]
+}

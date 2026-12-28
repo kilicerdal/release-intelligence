@@ -1,0 +1,139 @@
+"""Offline checks of the files actually proposed for distribution."""
+
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+PRIVATE_NAMES = {
+    ".netrc",
+    ".pypirc",
+    ".npmrc",
+    ".git-credentials",
+    ".kube",
+    ".ssh",
+    "credentials.json",
+    "credentials.csv",
+    "service-account.json",
+    "auth.json",
+    "storage-state.json",
+    "storagestate.json",
+    "cookies.json",
+    "cookies.txt",
+    "id_ecdsa",
+    "id_dsa",
+    "id_ed25519",
+    "id_rsa",
+    ".envrc",
+    ".aws",
+}
+PRIVATE_SUFFIXES = {
+    ".har",
+    ".jsonl",
+    ".ndjson",
+    ".sqlite3",
+    ".bak",
+    ".mov",
+    ".tar",
+    ".gz",
+    ".tgz",
+    ".7z",
+    ".rar",
+    ".kdbx",
+    ".ovpn",
+    ".dmp",
+    ".keystore",
+    ".swp",
+    ".trace",
+    ".pcap",
+    ".pcapng",
+}
+# Only reserved example addresses appear in the synthetic privacy tests.
+EMAIL = re.compile(rb"[\w.+-]{1,64}@([\w.-]+\.[A-Za-z]{2,})\b")
+RESERVED = {b"example.invalid", b"example.test", b"example.org", b"example.com"}
+CREDENTIAL = re.compile(
+    rb"(?i)\b(?:https?|postgres(?:ql)?|redis)://[^\s/@:'\"]+:[^\s/@'\"]+@"
+    rb"|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|\bxox[baprs]-[A-Za-z0-9-]{20,}"
+    rb"|\b(?:sk-(?:ant-|proj-)?|npm_)[a-z0-9_-]{24,}"
+    rb"|\bBearer +[a-z0-9._~-]{24,}|[a-z]:\\+Users\\+[^\\]+\\+"
+)
+
+
+def check_public_input(name, content):
+    parts = {part.casefold() for part in Path(name).parts}
+    if (
+        parts & PRIVATE_NAMES
+        or Path(name).suffix.casefold() in PRIVATE_SUFFIXES
+        or any(x.startswith((".env", ".cred")) for x in parts)
+    ):
+        raise ValueError("Private configuration or diagnostic output")
+    if Path(name).suffix.casefold() in {".png", ".mp4"}:
+        return
+    if name == "compose.yaml":
+        content = content.replace(
+            b"postgresql:" + b"//reviewer:${RI_DB_PASSWORD}@", b""
+        )
+    if CREDENTIAL.search(content):
+        raise ValueError(f"Potential credential or local account path in {name}")
+    if any(domain.lower() not in RESERVED for domain in EMAIL.findall(content)):
+        raise ValueError(f"Review contact information in {name}")
+
+
+class Notices(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.active = False
+        self.text = ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "template" and dict(attrs).get("id") == "third-party-licenses":
+            self.active = True
+
+    def handle_endtag(self, tag):
+        if tag == "template":
+            self.active = False
+
+    def handle_data(self, data):
+        if self.active:
+            self.text += data
+
+
+def licenses(entries):
+    mit = entries["LICENSE"]
+    if not mit.startswith(b"MIT License") or b"Erdal Kilic" not in mit:
+        raise ValueError("Missing project license or attribution")
+    if (
+        b"Permission is hereby granted"
+        not in entries["evaluation/independent/UPSTREAM-LICENSE"]
+    ):
+        raise ValueError("Missing attribution for the public contract examples")
+    builder = entries["scripts/studio.cjs"].decode()
+    names = re.findall(r'"([^"]+/(?:LICENSE|CopyrightNotice)(?:\.md|\.txt)?)"', builder)
+    notices = Notices()
+    notices.feed(entries["demo/interactive/index.html"].decode())
+    notices.close()
+    if (
+        len(set(names)) < 11
+        or any(name + "\n" not in notices.text for name in names)
+        or notices.active
+    ):
+        raise ValueError("Incomplete third-party notices in the portable tour")
+    return len(names)
+
+
+def archived_evidence(entries):
+    counts = 0
+    for file in ("verification.json", "verification-rc2.json"):
+        report = json.loads(entries[f"evaluation/v5.0/{file}"])
+        expected = report["additional_evidence"]["sha256"]
+        if not expected:
+            raise ValueError("Empty v5.0 fingerprints")
+        for name, value in expected.items():
+            if (
+                name not in entries
+                or hashlib.sha256(entries[name]).hexdigest() != value
+            ):
+                raise ValueError(f"Changed v5.0 evidence in {file}: {name}")
+        counts += len(expected)
+    return counts

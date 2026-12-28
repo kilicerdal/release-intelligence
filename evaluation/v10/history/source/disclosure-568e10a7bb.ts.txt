@@ -1,0 +1,2 @@
+ await expect(page.locator('.main-project')).toHaveCount(4);
+ for(const article of await page.locator('.main-project').all()){await article.getByText('Problem, decision, evidence & limitation',{exact:true}).click();await expect(article.locator('dt')).toHaveText(['Problem','Decision','Evidence','Limitation']);}

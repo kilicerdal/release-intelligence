@@ -1,0 +1,52 @@
+import selections from "../../evaluation/v8.0/probes.json";
+import data from "../../evaluation/v8.0/rollout.json";
+export const { candidate, repair, challenge } = data;
+export const first = candidate.incidents[0];
+export const stages = ["Decision", "Trace", "Repair", "Recovery"];
+export const probes = selections.map((item) => item.label);
+export function detects(picks: number[]) {
+  return picks.some((i) => selections[i].failed);
+}
+export function usd(n: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(n / 100);
+}
+export function save(name: string, body: string) {
+  const url = URL.createObjectURL(
+    new Blob([body], { type: "text/plain;charset=utf-8" }),
+  );
+  const a = document.createElement("a");
+  a.download = name;
+  a.href = url;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+export function dossier(decision: string, step: number, picks: number[]) {
+  return (
+    [
+      "# Release Intelligence · Incident report",
+      "Synthetic scenario · PAYMENT-482",
+      "## Decision",
+      decision || "No decision recorded",
+      "Last stage viewed · " + stages[step],
+      "Selected checks · " + (picks.map((i) => probes[i]).join(", ") || "None"),
+      "Would detect excess credit · " + (detects(picks) ? "Yes" : "No"),
+      "## Architecture",
+      "Two workers read the same refundable amount. Each validates its request. Serialization at the write boundary enforces the aggregate limit.",
+      "## Observations",
+      "Order 240 received $60 and $50 against $100. Both requests returned 200. Expected 200 then 409.",
+      "Paired replay · 10,000 orders, 10 divergences before repair, " +
+        repair.waves[5].differences +
+        " after repair.",
+      "Full rollout · $100 excess credit after rollback. Ten simulated corrections restored the orders. Repeated reconciliation added zero entries.",
+      "## Regression",
+      "Run ./ri promote --case 1 and execute the generated test on candidate and repair. Keep the exact-limit control.",
+      "## Other evidence",
+      "The earlier Qwen 27B eight-case study recorded four exact answers. Ten registry checks can pass while three use the wrong amounts.",
+      "## Scope",
+      "Synthetic order stream and a fixed interleaving. No production traffic, human outcomes or deployment claim.",
+    ].join("\n\n") + "\n"
+  );
+}

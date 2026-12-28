@@ -1,0 +1,149 @@
+const { chromium } = require("playwright");
+const { writeFileSync, mkdirSync } = require("node:fs");
+const scenarios = [
+  ...["incident", "canary", "blind", "proofs", "systems", "dossier"].map(
+    (id) => ["/incident#" + id, 'main[data-incident="' + id + '"]'],
+  ),
+  ["/judgment", "#practice"],
+  ...Object.entries({
+    showcase: ["verdict", "trace", "incident", "models", "practice", "explore"],
+    intake: ["source", "mapping", "evidence", "review"],
+    ledger: [
+      "incident",
+      "durability",
+      "reconcile",
+      "calendar",
+      "currency",
+      "rollout",
+    ],
+    research: ["judgment", "investigation", "suite", "quarantine"],
+  }).flatMap(([area, views]) =>
+    views.map((view) => [
+      "/" + area + "#" + view,
+      "main[data-" + area + '="' + view + '"]',
+    ]),
+  ),
+  ...["decision", "retry", "evidence", "advice", "proof"].map((id) => [
+    "/briefing#" + id,
+    '[data-chapter="' + id + '"]',
+  ]),
+  ["/signals", ".sig-timeline"],
+  ["/signals#compare", ".sig-comparison"],
+  ["/signals#contract", ".sig-contract"],
+  ["/signals#stability", ".sig-stability"],
+  ["/signals#failures", ".sig-failures"],
+  ["/benchmarks", ".bm-mutations"],
+  ["/benchmarks#scale", ".bm-scale"],
+  ["/benchmarks#java", ".bm-java"],
+  ["/source", ".src-review"],
+  ["/source#jobs", ".srp-jobs"],
+  ["/source#identity", ".srp-record"],
+  ["/trials", ".trial-scores"],
+  ["/trials#cases/7", ".trial-cases"],
+  ["/trials#import", ".trial-import"],
+  ["/studio#executive", ".st-exposure"],
+  ["/studio#developer", ".st-source"],
+  ["/studio#qa", ".st-checkgrid"],
+  ["/studio", ".st-case"],
+  ["/studio#impact", ".st-map"],
+  ["/studio#simulator", ".st-comparison"],
+  ["/studio#challenge", ".st-picks"],
+  ["/studio#architecture", ".st-map"],
+  ["/studio#report", ".st-report"],
+  ["/arena", ".arena-picks"],
+  ["/arena#budget", ".arena-budget"],
+  ["/arena#history", ".arena-history"],
+  ["/engineering", ".eng-hall"],
+  ["/engineering#drills", ".eng-track"],
+  ["/engineering#performance", ".eng-delay"],
+  ["/", ".banner"],
+  ["/#map/SET-104", ".path"],
+  ["/workbench", ".proofPanel"],
+  ["/workbench#impact", ".pathLab"],
+  ["/workbench#test-planner", ".statLine"],
+  ["/workbench#ai-study", ".meterLab"],
+  ["/reviews", ".stackLab"],
+  ["/portal", ".portal"],
+  ["/evaluation", ".scores"],
+  ["/lab", ".rl-cover"],
+  ["/lab#review", ".rl-code"],
+  ["/lab#replay", ".rl-attempt"],
+  ["/lab#study", ".rl-bars"],
+  ["/lab#reliability", ".rl .rl-pad details"],
+  ["/lab#policy", ".rl-options"],
+];
+(async () => {
+  const browser = await chromium.launch();
+  const results = [];
+  try {
+    for (const theme of ["light", "dark"])
+      for (const width of [390, 1360]) {
+        const page = await browser.newPage({
+          baseURL: `http://127.0.0.1:${process.env.RI_WEB_PORT || 3000}`,
+          viewport: { width, height: 900 },
+          reducedMotion: "reduce",
+        });
+        await page.addInitScript((theme) => {
+          if (location.protocol.startsWith("http"))
+            localStorage.setItem("ri:theme", theme);
+        }, theme);
+        for (const [route, selector] of scenarios) {
+          await page.goto(route);
+          await page.locator(selector).first().waitFor({ timeout: 10000 });
+          if (route === "/incident#dossier") {
+            await page.getByText("Preview handoff", { exact: true }).click();
+            await page.locator(".ir pre").waitFor();
+          }
+          await page.evaluate(() => document.fonts.ready);
+          if ((await page.locator("html").getAttribute("data-theme")) !== theme)
+            throw Error("Theme mismatch on " + route);
+          await page.addScriptTag({
+            path: require.resolve("axe-core/axe.min.js"),
+          });
+          const { violations, incomplete } = await page.evaluate(() =>
+            window.axe.run({
+              runOnly: {
+                type: "tag",
+                values: [
+                  "wcag2a",
+                  "wcag2aa",
+                  "wcag21a",
+                  "wcag21aa",
+                  "wcag22aa",
+                ],
+              },
+            }),
+          );
+          const issues = violations.map((v) => ({
+            id: v.id,
+            nodes: v.nodes.map((n) => [n.target, n.failureSummary]),
+          }));
+          console.log(
+            theme,
+            width,
+            route,
+            issues.map((i) => i.id).join(",") || "pass",
+          );
+          results.push({
+            theme,
+            width,
+            route,
+            issues,
+            incomplete: incomplete.map((i) => i.id),
+          });
+        }
+        await page.close();
+      }
+    mkdirSync(".local", { recursive: true });
+    writeFileSync(
+      ".local/accessibility.json",
+      JSON.stringify(results, null, 2),
+    );
+    if (results.some((r) => r.issues.length)) process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

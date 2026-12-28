@@ -1,0 +1,8 @@
+{
+  "closed": "2026-12-27T05:17:54.385575+00:00",
+  "sha256": {
+    "extension-seal.json": "36eede6d1051f64ce6ac71ebc00b53a2f427d20a46b87a0ea5d1e83ebfaad4b1",
+    "browser.json": "b602075627be4169f9616516ec30b48acc749303c379f112ee2ebeaf61d5e7b1",
+    "desktop.json": "e22901d0debd8faf069528cd4f4caab6b9064a011a002fa4baa1b6ff1688f06a"
+  }
+}

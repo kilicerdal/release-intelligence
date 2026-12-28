@@ -1,0 +1,1557 @@
+[
+  {
+    "id": "RI-6155",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "quote.ts",
+      "requirements": [
+        [
+          "R-30",
+          "choose express",
+          "High",
+          "choose express",
+          "quote.ts",
+          "shipping",
+          "POST /save",
+          [
+            "shipping"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "shipping",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- quote.ts",
+        "+++ quote.ts",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+return expressRate(weight)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-1127",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "checkout.py",
+      "requirements": [
+        [
+          "R-00",
+          "display tax",
+          "High",
+          "display tax",
+          "checkout.py",
+          "catalog",
+          "POST /save",
+          [
+            "catalog"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "homepage",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- checkout.py",
+        "+++ checkout.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+total = amount + tax"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-9193",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "loans.py",
+      "requirements": [
+        [
+          "R-10",
+          "renew a loan",
+          "High",
+          "renew a loan",
+          "loans.py",
+          "library",
+          "POST /save",
+          [
+            "library"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "library",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- loans.py",
+        "+++ loans.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+limit = 2"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-6337",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-102",
+          "Insufficient funds",
+          "High",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_2"
+          ]
+        ],
+        [
+          "SET-101",
+          "Successful settlement",
+          "High",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_1"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "Critical",
+          "After a lost acknowledgment, submitting the original transfer again must leave one posting.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "High",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_3"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_1",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_2",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_3",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+key = request.sequence"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-4664",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-2162",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": false,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "error",
+          "raw": "ENOSPC",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+reserve(item)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-8255",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "quote.ts",
+      "requirements": [
+        [
+          "R-30",
+          "choose express",
+          "High",
+          "choose express",
+          "quote.ts",
+          "shipping",
+          "POST /save",
+          [
+            "shipping"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "shipping",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- quote.ts",
+        "+++ quote.ts",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+return expressRate(weight)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "other"
+  },
+  {
+    "id": "RI-7369",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "Could not resolve hostname",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-1395",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-104",
+          "Retry after timeout",
+          "High",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_0"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "High",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_2"
+          ]
+        ],
+        [
+          "SET-101",
+          "Successful settlement",
+          "High",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_1"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "Critical",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_0",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_1",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_2",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+if paid: return receipt"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-8018",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-103",
+          "Completed payment replay",
+          "Critical",
+          "Sending an already confirmed instruction again must preserve the balance.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ],
+        [
+          "SET-101",
+          "Successful settlement",
+          "High",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_1"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "High",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_0"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "High",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_2"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_0",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_1",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_2",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+return previous_receipt()"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-4185",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-101",
+          "Successful settlement",
+          "Critical",
+          "One successful transfer lowers available funds by its exact amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "High",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_0"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "High",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_2"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "High",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_3"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_0",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_2",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_3",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+post_transfer(payment)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-6440",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "profile.ts",
+      "requirements": [
+        [
+          "R-40",
+          "update address",
+          "High",
+          "update address",
+          "profile.ts",
+          "portal",
+          "POST /save",
+          [
+            "portal"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "portal",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- profile.ts",
+        "+++ profile.ts",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+await save(address)"
+      ],
+      "ended": "2026-12-16T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-4592",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-101",
+          "Successful settlement",
+          "Critical",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "High",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_2"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "High",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_3"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "High",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_0"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_0",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_2",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_3",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+balance = balance - amount"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-5855",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+reserve(item)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-3689",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-101",
+          "Successful settlement",
+          "High",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_1"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "Critical",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "High",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_3"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "High",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_2"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_1",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_2",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_3",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+provider.submit(id, retry=True)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-3852",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-101",
+          "Successful settlement",
+          "High",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_1"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "High",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_3"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "Critical",
+          "Reject payments above the available balance without a debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "High",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_0"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_0",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_1",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_3",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+if amount > available: reject()"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-1639",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "profile.ts",
+      "requirements": [
+        [
+          "R-40",
+          "update address",
+          "High",
+          "update address",
+          "profile.ts",
+          "portal",
+          "POST /save",
+          [
+            "portal"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "portal",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- profile.ts",
+        "+++ profile.ts",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+await save(address)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-1114",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "bank/settlement.py",
+      "requirements": [
+        [
+          "SET-101",
+          "Successful settlement",
+          "High",
+          "A confirmed payment reduces the balance by the requested amount.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_1"
+          ]
+        ],
+        [
+          "SET-103",
+          "Completed payment replay",
+          "High",
+          "Repeating a confirmed payment must not cause another debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_3"
+          ]
+        ],
+        [
+          "SET-104",
+          "Retry after timeout",
+          "High",
+          "After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "check_0"
+          ]
+        ],
+        [
+          "SET-102",
+          "Insufficient funds",
+          "Critical",
+          "An overdraft attempt leaves funds unchanged and returns a rejection.",
+          "bank/settlement.py",
+          "Settle payment",
+          "POST /accounts/{id}/payments/{payment}/settle",
+          [
+            "timeout_check"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "check_0",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_1",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        },
+        {
+          "name": "check_3",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- bank/settlement.py",
+        "+++ bank/settlement.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+verify_limit(wallet)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-9041",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "strict mode violation: two confirm buttons",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-5154",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "checkout.py",
+      "requirements": [
+        [
+          "R-00",
+          "display tax",
+          "High",
+          "display tax",
+          "checkout.py",
+          "catalog",
+          "POST /save",
+          [
+            "catalog"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "catalog",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- checkout.py",
+        "+++ checkout.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+total = amount + tax"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-1795",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "Contract mismatch: expected 1 received 2",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-5804",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "loans.py",
+      "requirements": [
+        [
+          "R-10",
+          "renew a loan",
+          "High",
+          "renew a loan",
+          "loans.py",
+          "library",
+          "POST /save",
+          [
+            "library"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "homepage",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- loans.py",
+        "+++ loans.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+limit = 2"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-4579",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "Timeout 5s followed by a passing retry",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-1132",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "assert count == 1, got 2",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-9334",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "orders.py",
+      "requirements": [
+        [
+          "R-20",
+          "reject invalid state",
+          "High",
+          "reject invalid state",
+          "orders.py",
+          "orders",
+          "POST /save",
+          [
+            "orders"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "orders",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- orders.py",
+        "+++ orders.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+check_state(order)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-9175",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": false,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "passed",
+          "raw": "",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+reserve(item)"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-8314",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "Connection refused and fixture 'db' not found",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  },
+  {
+    "id": "RI-9384",
+    "snapshot": {
+      "revision": "fixture",
+      "complete": true,
+      "file": "stock.py",
+      "requirements": [
+        [
+          "INV-203",
+          "Inventory",
+          "Critical",
+          "Reserve exactly one unit",
+          "stock.py",
+          "Order",
+          "POST /stock",
+          [
+            "reserve"
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "name": "reserve",
+          "status": "failure",
+          "raw": "Connection refused to test database",
+          "artifacts": [
+            "test.xml"
+          ]
+        }
+      ],
+      "diff": [
+        "--- stock.py",
+        "+++ stock.py",
+        "@@ -1 +1 @@",
+        "-previous()",
+        "+quantity -= 1"
+      ],
+      "ended": "2026-12-26T00:00:00+00:00"
+    },
+    "current": "fixture"
+  }
+]

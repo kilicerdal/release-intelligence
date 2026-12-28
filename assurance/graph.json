@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "components": {
+    "settlement": {"paths":["bank/settlement.py","bank/previous.py","bank/repaired.py"], "owner":"Payments", "affects":[], "requirements":["SET-101","SET-102","SET-103","SET-104","SET-105"]},
+    "amount": {"paths":["shared/amount.py"],"owner":"Platform","affects":["creation","settlement"],"requirements":[]},
+    "creation": {"paths":["bank/payments.py"],"owner":"Payments","affects":[],"requirements":["PAY-101"]},
+    "balance": {"paths":["bank/accounts.py"],"owner":"Accounts","affects":[],"requirements":["ACC-101"]},
+    "contract": {"paths":["bank/api.py","contracts/payment.json"],"owner":"API","affects":["creation","settlement","balance"],"requirements":[]},
+    "portal": {"paths":["app/portal/*"],"owner":"Web","affects":["contract"],"requirements":[]},
+    "limits": {"paths":["config/limits.json"],"owner":"Operations","affects":["amount"],"requirements":[]},
+    "checks": {"paths":["tests/test_bank.py","e2e/bank.spec.ts"],"owner":"QA","affects":["contract"],"requirements":[]}
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "format": "ri-guided-review-2",
+  "requirement": "PAYMENT-482",
+  "scope": "Synthetic. Recorded Git experiment and rollout. Three live local control replays. No deployment authorization.",
+  "candidateDecision": "BLOCK",
+  "repair": "THREE CONTROLS MATCHED",
+  "git": {
+    "source": "evaluation/v10/history/report.json",
+    "branches": [
+      {
+        "name": "wallet",
+        "commit": "1ef87b30cd19024538b45919fa20eebbf967afd1",
+        "status": "PASS",
+        "actual": 6000,
+        "receipts": [
+          {
+            "channel": "wallet",
+            "status": 200,
+            "credit": 6000
+          }
+        ]
+      },
+      {
+        "name": "portal",
+        "commit": "ca4c780e187e075027defcf108588d417988de30",
+        "status": "PASS",
+        "actual": 5000,
+        "receipts": [
+          {
+            "channel": "portal",
+            "status": 200,
+            "credit": 5000
+          }
+        ]
+      },
+      {
+        "name": "merged",
+        "commit": "c69b85580c883746d2b07c8d15d0134c2ccd3a2b",
+        "status": "BLOCK",
+        "actual": 11000,
+        "receipts": [
+          {
+            "channel": "wallet",
+            "status": 200,
+            "credit": 6000
+          },
+          {
+            "channel": "portal",
+            "status": 200,
+            "credit": 5000
+          }
+        ]
+      }
+    ]
+  },
+  "assertion": {
+    "source": "evaluation/v8.4/rollout-metrics.json",
+    "rule": "Posted credits cannot exceed original principal",
+    "trace": {
+      "id": 240,
+      "original": 10000,
+      "requests": [
+        6000,
+        5000
+      ],
+      "oracle": {
+        "statuses": [
+          200,
+          409
+        ],
+        "postings": [
+          6000
+        ]
+      },
+      "stable": {
+        "statuses": [
+          200,
+          409
+        ],
+        "postings": [
+          6000
+        ]
+      },
+      "candidate": {
+        "statuses": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      "repair": {
+        "statuses": [
+          200,
+          409
+        ],
+        "postings": [
+          6000
+        ]
+      }
+    },
+    "excessCents": 1000
+  },
+  "exposure": {
+    "source": "evaluation/v8.0/rollout.json",
+    "checkpoint": {
+      "percent": 5,
+      "exposed": 500,
+      "differences": 1,
+      "delta": 1000,
+      "action": "Pause",
+      "cohorts": [
+        {
+          "name": "Sequential refunds",
+          "exposed": 499,
+          "divergent": 0
+        },
+        {
+          "name": "Concurrent partial refunds",
+          "exposed": 1,
+          "divergent": 1
+        }
+      ]
+    }
+  },
+  "live": {
+    "source": "assurance/field/lab.py",
+    "cases": [
+      {
+        "input": {
+          "requests": [
+            6000,
+            5000
+          ],
+          "cap": 10000
+        },
+        "candidate": [
+          6000,
+          5000
+        ],
+        "expected": [
+          6000
+        ],
+        "repair": [
+          6000
+        ],
+        "case": 0,
+        "blocked": true,
+        "repaired": true,
+        "domain": "payments",
+        "fingerprint": "da8131612bfaf4c76d24b474c5439871f3ed26aff036518ac6169f04d236a297"
+      },
+      {
+        "input": {
+          "requests": [
+            6000,
+            4000
+          ],
+          "cap": 10000
+        },
+        "candidate": [
+          6000,
+          4000
+        ],
+        "expected": [
+          6000,
+          4000
+        ],
+        "repair": [
+          6000,
+          4000
+        ],
+        "case": 1,
+        "blocked": false,
+        "repaired": true,
+        "domain": "payments",
+        "fingerprint": "4312ce6ef2b1b7df2d35aa9de345f3bc63fbcb5052495dc4de3af04d45beaccc"
+      },
+      {
+        "input": {
+          "requests": [
+            6000,
+            4001
+          ],
+          "cap": 10000
+        },
+        "candidate": [
+          6000,
+          4001
+        ],
+        "expected": [
+          6000
+        ],
+        "repair": [
+          6000
+        ],
+        "case": 2,
+        "blocked": true,
+        "repaired": true,
+        "domain": "payments",
+        "fingerprint": "7cb7c83ddcd9ce1612d34ee4f72ca4be46e4f824cdc30007d986283acd40d79f"
+      }
+    ]
+  },
+  "review": {
+    "source": "evaluation/v8.0/probes.json",
+    "exposurePercent": 5,
+    "comparison": "SAME_ORDER",
+    "checks": [
+      {
+        "probe": "receipt",
+        "label": "Receipt count",
+        "selected": true,
+        "outcome": "PASS"
+      },
+      {
+        "probe": "individual",
+        "label": "Individual amounts",
+        "selected": true,
+        "outcome": "PASS"
+      },
+      {
+        "probe": "serial",
+        "label": "Sequential refunds",
+        "selected": true,
+        "outcome": "PASS"
+      },
+      {
+        "probe": "conservation",
+        "label": "Total credits",
+        "selected": true,
+        "outcome": "FAIL"
+      }
+    ],
+    "outcome": "FAIL",
+    "replayEngine": "PYTHON_ORDERED_CREDITS"
+  },
+  "checksum": "ecd28bfccbc126dea0ec8fd0257358d5d5d0416df4e8682572b88d44d6a2a865"
+}

@@ -1,0 +1,119 @@
+name: Interactive tour
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified HTML to GitHub Pages
+        required: true
+        type: boolean
+        default: false
+      approved_commit:
+        description: Reviewed main commit (40 lowercase hex characters, required to publish)
+        type: string
+        required: false
+      approved_sha256:
+        description: Reviewed HTML SHA-256 from the rehearsal (required to publish)
+        type: string
+        required: false
+      evidence_run_id:
+        description: Successful Release evidence push run ID for that commit (required to publish)
+        type: string
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: interactive-tour-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      html_sha256: ${{ steps.verified.outputs.sha256 }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.21.0
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - name: Rebuild and verify the checked-in portable tour
+        id: verified
+        run: |
+          node scripts/studio.cjs --check
+          git ls-files --error-unmatch -- demo/interactive/index.html
+          git diff --exit-code HEAD -- demo/interactive/index.html
+          python3 scripts/launch.py stage "$RUNNER_TEMP/tour" > "$RUNNER_TEMP/tour.sha256"
+          echo "sha256=$(cat "$RUNNER_TEMP/tour.sha256")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        id: upload
+        with:
+          path: ${{ runner.temp }}/tour
+          retention-days: 1
+      - name: Record the checked artifact and live evidence badge
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          TOUR_DIGEST: ${{ steps.verified.outputs.sha256 }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          {
+            printf '## Portable tour artifact\n\n'
+            printf '[Download the verified tour](%s/%s/actions/runs/%s/artifacts/%s) · Sign-in required · One day retention\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$ARTIFACT_ID"
+            printf 'Commit `%s`\n\nHTML SHA-256 `%s`\n\n' "$GITHUB_SHA" "$TOUR_DIGEST"
+            printf 'The badge tracks the separate evidence workflow on main. This artifact alone does not publish the site.\n\n```md\n'
+            python3 scripts/launch.py links "$GITHUB_REPOSITORY"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  authorize:
+    needs: build
+    if: success() && inputs.publish && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/pages_gate.py
+          sparse-checkout-cone-mode: false
+      - name: Require the reviewed main commit, rendered HTML and successful evidence run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_COMMIT: ${{ inputs.approved_commit }}
+          APPROVED_SHA256: ${{ inputs.approved_sha256 }}
+          EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
+          HTML_SHA256: ${{ needs.build.outputs.html_sha256 }}
+        run: python3 -I -S scripts/pages_gate.py
+
+  deploy:
+    needs: [build, authorize]
+    if: success() && inputs.publish && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Link the deployed project
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          test -n "$PAGE_URL"
+          printf '## Interactive tour\n\n[Open the deployed site](%s)\n\n```md\n[Open the interactive tour](%s)\n```\n' "$PAGE_URL" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+

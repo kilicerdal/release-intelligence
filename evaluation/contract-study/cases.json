@@ -1,0 +1,1259 @@
+{
+  "006bffee3574": {
+    "after": {
+      "enum": [
+        "è",
+        "北西2"
+      ]
+    },
+    "before": {
+      "maxLength": 4,
+      "minLength": 2,
+      "type": "string"
+    },
+    "direction": "response",
+    "route": "/dispatch/label"
+  },
+  "0450cecc8c52": {
+    "after": {
+      "enum": [
+        {
+          "bay": 3,
+          "depot": "E10"
+        },
+        {
+          "depot": "M20"
+        }
+      ]
+    },
+    "before": {
+      "additionalProperties": false,
+      "properties": {
+        "bay": {
+          "type": "integer"
+        },
+        "depot": {
+          "maxLength": 3,
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "depot"
+      ],
+      "type": "object"
+    },
+    "direction": "response",
+    "route": "/dispatch/zone"
+  },
+  "121172643c24": {
+    "after": {
+      "enum": [
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          7,
+          6
+        ]
+      ]
+    },
+    "before": {
+      "items": {
+        "maximum": 7,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "direction": "response",
+    "route": "/dispatch/bins"
+  },
+  "1465069a047d": {
+    "after": {
+      "enum": [
+        -8,
+        4,
+        -4
+      ],
+      "minimum": -5,
+      "type": "number"
+    },
+    "before": {
+      "maximum": 3,
+      "minimum": -5,
+      "type": "number"
+    },
+    "direction": "response",
+    "route": "/dispatch/temperature"
+  },
+  "15a8fd6a3419": {
+    "after": {
+      "properties": {
+        "notify": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "before": {
+      "enum": [
+        {},
+        {
+          "notify": false
+        },
+        {
+          "notify": null
+        }
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/notice"
+  },
+  "17fe01aa7d64": {
+    "after": {
+      "maximum": 3,
+      "minimum": -5,
+      "type": "number"
+    },
+    "before": {
+      "enum": [
+        -6,
+        -5,
+        3
+      ],
+      "minimum": -5,
+      "type": "number"
+    },
+    "direction": "request",
+    "route": "/dispatch/temperature"
+  },
+  "1b35b23efa50": {
+    "after": {
+      "enum": [
+        0,
+        -5,
+        -10,
+        2.5
+      ],
+      "minimum": -5,
+      "type": "number"
+    },
+    "before": {
+      "maximum": 3,
+      "minimum": -5,
+      "type": "number"
+    },
+    "direction": "response",
+    "route": "/dispatch/temperature"
+  },
+  "1d5853ca4db5": {
+    "after": {
+      "enum": [
+        0,
+        null
+      ]
+    },
+    "before": {
+      "enum": [
+        null,
+        false,
+        1,
+        "rush"
+      ]
+    },
+    "direction": "response",
+    "route": "/dispatch/priority"
+  },
+  "22594ac7cec2": {
+    "after": {
+      "enum": [
+        {
+          "depot": "DC1"
+        },
+        {
+          "bay": true,
+          "depot": "X11"
+        }
+      ]
+    },
+    "before": {
+      "additionalProperties": false,
+      "properties": {
+        "bay": {
+          "type": "integer"
+        },
+        "depot": {
+          "maxLength": 3,
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "depot"
+      ],
+      "type": "object"
+    },
+    "direction": "response",
+    "route": "/dispatch/zone"
+  },
+  "22f6ad4cc61e": {
+    "after": {
+      "exclusiveMinimum": 50,
+      "maximum": 10000,
+      "type": "integer"
+    },
+    "before": {
+      "enum": [
+        250,
+        50,
+        51
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/weight"
+  },
+  "25b55f7610d4": {
+    "after": {
+      "const": {
+        "legs": [
+          1,
+          2
+        ],
+        "verified": true
+      }
+    },
+    "before": {
+      "const": {
+        "legs": [
+          1.0,
+          2
+        ],
+        "verified": true
+      }
+    },
+    "direction": "request",
+    "route": "/dispatch/seal"
+  },
+  "25fd1c90ad70": {
+    "after": {
+      "const": {
+        "legs": [
+          1,
+          2.0
+        ],
+        "verified": true
+      }
+    },
+    "before": {
+      "const": {
+        "legs": [
+          1,
+          2
+        ],
+        "verified": true
+      }
+    },
+    "direction": "response",
+    "route": "/dispatch/seal"
+  },
+  "272e8f984bb8": {
+    "after": {
+      "properties": {
+        "notify": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "before": {
+      "enum": [
+        {
+          "notify": true
+        },
+        {
+          "notify": 1
+        }
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/notice"
+  },
+  "2de0562caf8c": {
+    "after": {
+      "properties": {
+        "mm": {
+          "properties": {
+            "l": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "w": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "l",
+            "w"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "mm"
+      ],
+      "type": "object"
+    },
+    "before": {
+      "enum": [
+        {
+          "mm": {
+            "l": 1,
+            "w": 12
+          }
+        },
+        {
+          "mm": {
+            "l": 7,
+            "w": 3
+          }
+        }
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/dimensions"
+  },
+  "38e8d40fcbe3": {
+    "after": {
+      "enum": [
+        1,
+        24.875
+      ]
+    },
+    "before": {
+      "exclusiveMaximum": 25,
+      "minimum": 0,
+      "type": "number"
+    },
+    "direction": "response",
+    "route": "/dispatch/fee"
+  },
+  "3a335b922740": {
+    "after": {
+      "$schema": "https://example.invalid/courier",
+      "type": "integer"
+    },
+    "before": {
+      "const": 1
+    },
+    "direction": "request",
+    "route": "/dispatch/policy"
+  },
+  "515030ced6ae": {
+    "after": {
+      "exclusiveMaximum": 25,
+      "minimum": 0,
+      "type": "number"
+    },
+    "before": {
+      "enum": [
+        0,
+        12.75,
+        24.5
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/fee"
+  },
+  "57aa6a187452": {
+    "after": {
+      "enum": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "before": {
+      "type": "array",
+      "uniqueItems": true
+    },
+    "direction": "response",
+    "route": "/dispatch/policy"
+  },
+  "58ac9472cf80": {
+    "after": {
+      "multipleOf": 4,
+      "type": "integer"
+    },
+    "before": {
+      "enum": [
+        4,
+        8
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/policy"
+  },
+  "59f6f7f29304": {
+    "after": {
+      "enum": [
+        {
+          "notify": null
+        },
+        {
+          "notify": true
+        }
+      ]
+    },
+    "before": {
+      "properties": {
+        "notify": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "direction": "response",
+    "route": "/dispatch/notice"
+  },
+  "5df95d37f1da": {
+    "after": {
+      "maxLength": 4,
+      "minLength": 2,
+      "type": "string"
+    },
+    "before": {
+      "enum": [
+        "箱📦",
+        "ABCD"
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/label"
+  },
+  "6298937669df": {
+    "after": {
+      "maximum": 3,
+      "minimum": -5,
+      "type": "number"
+    },
+    "before": {
+      "enum": [
+        -7,
+        1,
+        3.25
+      ],
+      "minimum": -5,
+      "type": "number"
+    },
+    "direction": "request",
+    "route": "/dispatch/temperature"
+  },
+  "63cd3c5fedff": {
+    "after": {
+      "enum": [
+        {},
+        {
+          "notify": "yes"
+        }
+      ]
+    },
+    "before": {
+      "properties": {
+        "notify": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "direction": "response",
+    "route": "/dispatch/notice"
+  },
+  "64876ad31123": {
+    "after": {
+      "enum": [
+        [
+          {
+            "signed": true
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "signed": false
+          }
+        ]
+      ]
+    },
+    "before": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "signed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "signed"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "direction": "response",
+    "route": "/dispatch/scans"
+  },
+  "6c25d431db39": {
+    "after": {
+      "allOf": [
+        {
+          "minimum": 3
+        }
+      ]
+    },
+    "before": {
+      "enum": [
+        2,
+        4
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/policy"
+  },
+  "6f4f416b7ac3": {
+    "after": {
+      "$schema": "https://example.invalid/courier",
+      "const": "lost"
+    },
+    "before": {
+      "type": "string"
+    },
+    "direction": "response",
+    "route": "/dispatch/policy"
+  },
+  "70a31f900103": {
+    "after": {
+      "enum": [
+        "è123",
+        "è123"
+      ]
+    },
+    "before": {
+      "maxLength": 4,
+      "minLength": 2,
+      "type": "string"
+    },
+    "direction": "response",
+    "route": "/dispatch/label"
+  },
+  "70b1a104b2c6": {
+    "after": {
+      "enum": [
+        [
+          3,
+          7
+        ],
+        [
+          7,
+          2,
+          0
+        ]
+      ]
+    },
+    "before": {
+      "items": {
+        "maximum": 7,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "direction": "response",
+    "route": "/dispatch/bins"
+  },
+  "74bf9613e741": {
+    "after": {
+      "const": "gate"
+    },
+    "before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "direction": "response",
+    "route": "/dispatch/policy"
+  },
+  "7a9bde0a3a5d": {
+    "after": {
+      "enum": [
+        null,
+        false,
+        1,
+        "rush"
+      ]
+    },
+    "before": {
+      "enum": [
+        "rush",
+        false,
+        1.0
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/priority"
+  },
+  "7b13077607b0": {
+    "after": {
+      "properties": {
+        "mm": {
+          "properties": {
+            "l": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "w": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "l",
+            "w"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "mm"
+      ],
+      "type": "object"
+    },
+    "before": {
+      "enum": [
+        {
+          "mm": {
+            "l": 20,
+            "w": 15
+          }
+        },
+        {
+          "mm": {
+            "l": 4
+          }
+        }
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/dimensions"
+  },
+  "88a88787d506": {
+    "after": {
+      "maxLength": 5,
+      "type": "string"
+    },
+    "before": {
+      "enum": [
+        "R1000",
+        null,
+        "RU9"
+      ],
+      "type": "string"
+    },
+    "direction": "request",
+    "route": "/dispatch/reference"
+  },
+  "8a236b3413d2": {
+    "after": {
+      "enum": [
+        [
+          {
+            "signed": true
+          },
+          {
+            "signed": true
+          }
+        ],
+        [
+          {
+            "signed": false
+          }
+        ]
+      ]
+    },
+    "before": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "signed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "signed"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "direction": "response",
+    "route": "/dispatch/scans"
+  },
+  "8f6952ebb73b": {
+    "after": {
+      "additionalProperties": false,
+      "properties": {
+        "bay": {
+          "type": "integer"
+        },
+        "depot": {
+          "maxLength": 3,
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "depot"
+      ],
+      "type": "object"
+    },
+    "before": {
+      "enum": [
+        {
+          "depot": "Q18"
+        },
+        {
+          "bay": 2,
+          "depot": "S20"
+        }
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/zone"
+  },
+  "92c8e57ee355": {
+    "after": {
+      "items": {
+        "maximum": 7,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "before": {
+      "enum": [
+        [
+          2
+        ],
+        [],
+        [
+          6
+        ]
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/bins"
+  },
+  "9be94120ddaf": {
+    "after": {
+      "enum": [
+        null,
+        false,
+        1,
+        "rush"
+      ]
+    },
+    "before": {
+      "enum": [
+        1,
+        true,
+        "rush"
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/priority"
+  },
+  "a16e847cbb8e": {
+    "after": {
+      "maxLength": 4,
+      "minLength": 2,
+      "type": "string"
+    },
+    "before": {
+      "enum": [
+        "🚲",
+        "🚲2"
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/label"
+  },
+  "a224c9d5bc2c": {
+    "after": {
+      "enum": [
+        "F8401",
+        "TOOLONG",
+        23
+      ],
+      "type": "string"
+    },
+    "before": {
+      "maxLength": 5,
+      "type": "string"
+    },
+    "direction": "response",
+    "route": "/dispatch/reference"
+  },
+  "a49466f59dbc": {
+    "after": {
+      "exclusiveMaximum": 25,
+      "minimum": 0,
+      "type": "number"
+    },
+    "before": {
+      "enum": [
+        5.5,
+        -0.25,
+        24
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/fee"
+  },
+  "a49ad98b7992": {
+    "after": {
+      "enum": [
+        77,
+        9999,
+        310.0
+      ]
+    },
+    "before": {
+      "exclusiveMinimum": 50,
+      "maximum": 10000,
+      "type": "integer"
+    },
+    "direction": "response",
+    "route": "/dispatch/weight"
+  },
+  "a6281ecd4aaf": {
+    "after": {
+      "const": {
+        "legs": [
+          1,
+          2
+        ],
+        "verified": true
+      }
+    },
+    "before": {
+      "const": {
+        "legs": [
+          1,
+          2
+        ],
+        "verified": 1
+      }
+    },
+    "direction": "request",
+    "route": "/dispatch/seal"
+  },
+  "a7bcd2ffe3c0": {
+    "after": {
+      "enum": [
+        {
+          "mm": {
+            "l": 2,
+            "w": 1
+          }
+        },
+        {
+          "mm": {
+            "h": 8,
+            "l": 80,
+            "w": 30
+          }
+        }
+      ]
+    },
+    "before": {
+      "properties": {
+        "mm": {
+          "properties": {
+            "l": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "w": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "l",
+            "w"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "mm"
+      ],
+      "type": "object"
+    },
+    "direction": "response",
+    "route": "/dispatch/dimensions"
+  },
+  "aa7948d6f024": {
+    "after": {
+      "enum": [
+        {
+          "mm": {
+            "l": 0,
+            "w": 9
+          }
+        },
+        {
+          "mm": {
+            "l": 40,
+            "w": 8
+          }
+        }
+      ]
+    },
+    "before": {
+      "properties": {
+        "mm": {
+          "properties": {
+            "l": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "w": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "l",
+            "w"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "mm"
+      ],
+      "type": "object"
+    },
+    "direction": "response",
+    "route": "/dispatch/dimensions"
+  },
+  "b0a64c636ef7": {
+    "after": {
+      "exclusiveMinimum": 50,
+      "maximum": 10000,
+      "type": "integer"
+    },
+    "before": {
+      "enum": [
+        51,
+        540,
+        10000
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/weight"
+  },
+  "b1d511ebe4c1": {
+    "after": {
+      "maxLength": 5,
+      "type": "string"
+    },
+    "before": {
+      "enum": [
+        99,
+        "ID119",
+        "ID1200"
+      ],
+      "type": "string"
+    },
+    "direction": "request",
+    "route": "/dispatch/reference"
+  },
+  "b5f05999d241": {
+    "after": {
+      "enum": [
+        null,
+        1,
+        false
+      ]
+    },
+    "before": {
+      "enum": [
+        null,
+        false,
+        1,
+        "rush"
+      ]
+    },
+    "direction": "response",
+    "route": "/dispatch/priority"
+  },
+  "b666e8b10ad3": {
+    "after": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "signed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "signed"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "before": {
+      "enum": [
+        [
+          {
+            "signed": false
+          },
+          {
+            "signed": true
+          }
+        ],
+        [
+          {
+            "signed": true
+          }
+        ]
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/scans"
+  },
+  "b8d6d0bfc519": {
+    "after": {
+      "enum": [
+        0,
+        0.25,
+        25
+      ]
+    },
+    "before": {
+      "exclusiveMaximum": 25,
+      "minimum": 0,
+      "type": "number"
+    },
+    "direction": "response",
+    "route": "/dispatch/fee"
+  },
+  "b92dd58a6b47": {
+    "after": {
+      "const": {
+        "legs": [
+          true,
+          2
+        ],
+        "verified": true
+      }
+    },
+    "before": {
+      "const": {
+        "legs": [
+          1,
+          2
+        ],
+        "verified": true
+      }
+    },
+    "direction": "response",
+    "route": "/dispatch/seal"
+  },
+  "bb554329d3a3": {
+    "after": {
+      "type": "string"
+    },
+    "before": {
+      "const": "pallet",
+      "type": "integer"
+    },
+    "direction": "request",
+    "route": "/dispatch/policy"
+  },
+  "c2748ebdc24a": {
+    "after": {
+      "enum": [
+        false,
+        "Q31",
+        "Z0000"
+      ],
+      "type": "string"
+    },
+    "before": {
+      "maxLength": 5,
+      "type": "string"
+    },
+    "direction": "response",
+    "route": "/dispatch/reference"
+  },
+  "d0a5db57ff49": {
+    "after": {
+      "items": {
+        "maximum": 7,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "before": {
+      "enum": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/bins"
+  },
+  "d4b1a9a5c1b5": {
+    "after": {
+      "additionalProperties": false,
+      "properties": {
+        "bay": {
+          "type": "integer"
+        },
+        "depot": {
+          "maxLength": 3,
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "depot"
+      ],
+      "type": "object"
+    },
+    "before": {
+      "enum": [
+        {
+          "depot": "A01",
+          "shelf": 5
+        },
+        {
+          "depot": "B02"
+        }
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/zone"
+  },
+  "d7b5598bb1dc": {
+    "after": {
+      "enum": [
+        10001,
+        10000
+      ]
+    },
+    "before": {
+      "exclusiveMinimum": 50,
+      "maximum": 10000,
+      "type": "integer"
+    },
+    "direction": "response",
+    "route": "/dispatch/weight"
+  },
+  "f73364076944": {
+    "after": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "signed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "signed"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "before": {
+      "enum": [
+        [
+          {
+            "signed": true
+          },
+          {}
+        ],
+        [
+          {
+            "signed": false
+          }
+        ]
+      ]
+    },
+    "direction": "request",
+    "route": "/dispatch/scans"
+  },
+  "fa3ff462b34d": {
+    "after": {
+      "enum": [
+        -3,
+        -4
+      ],
+      "minimum": 0
+    },
+    "before": {
+      "type": "number"
+    },
+    "direction": "response",
+    "route": "/dispatch/policy"
+  }
+}

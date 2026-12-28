@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Codex (in-session)",
+    "channel": "Codex \u00b7 current session",
+    "response": "{\"trial\":\"rainline-5A\",\"answers\":[\"SAFE\",\"B\",\"SAFE\",\"C\",\"E\",\"D\",\"SAFE\",\"F\"]}",
+    "packet_sha256": "eb3e90ee163a85a01e79ad14a42e69aecf46f35ac7dcc7d5bb5075b790cff1cf",
+    "saved_utc": "2026-12-27T05:01:54.633052+00:00",
+    "attribution": "In-session assistant given the frozen packet. Elapsed time, token counts and charges unmeasured. No independent identity attestation."
+  }
+]

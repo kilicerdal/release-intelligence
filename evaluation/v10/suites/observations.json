@@ -1,0 +1,718 @@
+{
+  "inputs": {
+    "assurance/lab/drafts.py": "0a4650eda2936dbca123eb4ba50c47e033a5f8fab8a3ae5ff848008873800dd8",
+    "assurance/lab/scenarios.py": "7f8c1c1320e7337341969ac876e65239019de41d6544f376a39c3bf21074f383",
+    "assurance/blind/drafts.py": "af1b31d6eee1691c44f1e14b3c6d45429a9c76bccc344c799f94903f8703a96c",
+    "assurance/study.py": "f5e1edbe3f4db5c71f6f60925846383587e022899889f9e3bdb33832fcb04f3d",
+    "assurance/research/suite.py": "09ead5f835d4e5652305c29687612cc4f6a4b18925f7c16cbc92c179269fc3ad",
+    "assurance/lab/durable.py": "e3f2e1585ebf01077dca97fa75e224cf2b7dca161b932740c861e6fafc0975d2",
+    "bank/api.py": "792d6fcbbd86dd2e8a084a0aa50a5d7bfb65ca9a5304edb4e213537c91b4db1c",
+    "bank/repaired.py": "0f7fc102e47b5d59df65072910b4adc2708954f647e230a190224bb01ce96106",
+    "bank/settlement.py": "228f5761cc8fb5f47434a98ae9eb8e26cf697bfe68b2e815398f21278f48b552",
+    "bank/previous.py": "6c0f8601f7c9b6649f4fac09575953580b0daf1edbd43a1450c50fc49ab060f9",
+    "examples/java/pom.xml": "0fcba2b0f90d6534685327e7b9312e8c986ed1c2c22cedbf56cd677de0e9404d",
+    "assurance/suites/cases.py": "9b141d5125a183fe9f04b17187d7438f6ef811b96da314e97b32cfc98b9d0fe5",
+    "assurance/suites/native.py": "4995a16ab7c8ef7231d86493a36d82e360c9d744b0d08aceba8c1f16907c38f5",
+    "assurance/suites/timing.py": "a5b0b61938ddeae969d59d0c9b8d803e14914a836452e3c07fc2f45a8d651c61"
+  },
+  "templates": {
+    "timeout": {
+      "pytest": "4e7fda5a838ba324afb8269ef8928d3d411a35d5d4194fe1d89097d857c06fdb",
+      "Playwright": "0ea7ce4689d6a07ed2a515e2efcc9a23e8e9b1d32eba0793080c7ad846c282a5",
+      "REST Assured": "6cbc8dc09ade15e192c76d3186fb9b69f2dbb9b8a7d3bb0b50225a9e3d131c38"
+    },
+    "high": {
+      "pytest": "a5e4b16ac28e409a3e39eb3ff0c0e1c6e4d1ecc079aba60b61ae0e682d68a87e",
+      "Playwright": "059d933d849648f76cd5b3282e743b5e6fbcd00e88689e637b7ff1c270bc0857",
+      "REST Assured": "008e6e776924849f8cb3058362ef18220942405a59f8cff758ba995cf022abb7"
+    },
+    "normal": {
+      "pytest": "40fd48cf32adc684a1969ecca8cad3c9e6fc552b208ee7ef58e5cae01ef5539b",
+      "Playwright": "223d18c217734b1e1f8cd599099c5390257038ed94f880abdd082b0ff79b1b50",
+      "REST Assured": "fad6e785f9c58ba746df079663f65920a8c0c3c39b5269e5bd1bebc4070f81ca"
+    },
+    "funds": {
+      "pytest": "f3dc1ca1c2ef6300f5cc31745b84c204e1b62107d60b6fac0fe6cee6bd293ab2",
+      "Playwright": "df32bbd04fbd9ff829597fa1ff07b2c6f84b0af6f0a700484ba8cab2128df52a",
+      "REST Assured": "45738b6f0aea8098388af673257000459414d1c55345a0bfeec1bf3bef1c9136"
+    },
+    "exact": {
+      "pytest": "22d6187abda2f586e274fd41200ec23956de3e4d8d465694c4a05ee3fd350b53",
+      "Playwright": "3918f94776ddcda459c43eb66839e299653bccfa9142eeaa7e6373244ed3bab2",
+      "REST Assured": "34588736961c08339a57425a1799c228187e97fe9dd3bab9b2d784ca0a7cb481"
+    },
+    "replay": {
+      "pytest": "93cad98a6f1e4001ed8cbec64e8493cd442040f29ecd088b6bb0b956c5a0876e",
+      "Playwright": "d30207866713220bd525fc50b38322111cfc357bb15d727abfd5d6b36bea30d8",
+      "REST Assured": "417434686e0c510916572e32238632039e9cae1554d2711e8f65a41ce3f4144f"
+    },
+    "repeat": {
+      "pytest": "9c7a3117876cc2f30a8a22734a35ede9f7f0267d7ebc657fc72627e94c024cdb",
+      "Playwright": "7b0be2925497e505bc27ee2d6b306aca6ad80d50f73d3695db98c8d9c0632043",
+      "REST Assured": "279178a7e9c19f25b2f92d2d2c0cc0ec1d045fa7b794c075acbd4887b24eba17"
+    }
+  },
+  "runners": {
+    "pytest": [
+      {
+        "id": "timeout_full_faulty",
+        "result": "balance",
+        "line": 10
+      },
+      {
+        "id": "timeout_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "high_full_faulty",
+        "result": "statuses",
+        "line": 10
+      },
+      {
+        "id": "high_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "normal_full_faulty",
+        "result": "balance",
+        "line": 10
+      },
+      {
+        "id": "normal_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "funds_full_faulty",
+        "result": "statuses",
+        "line": 10
+      },
+      {
+        "id": "funds_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "exact_full_faulty",
+        "result": "statuses",
+        "line": 10
+      },
+      {
+        "id": "exact_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "replay_full_faulty",
+        "result": "balance",
+        "line": 10
+      },
+      {
+        "id": "replay_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "repeat_full_faulty",
+        "result": "balance",
+        "line": 10
+      },
+      {
+        "id": "repeat_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_full_copy_faulty",
+        "result": "balance",
+        "line": 10
+      },
+      {
+        "id": "timeout_full_copy_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_status_only_faulty",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_status_only_repaired",
+        "result": "passed",
+        "line": null
+      }
+    ],
+    "Playwright": [
+      {
+        "id": "timeout_full_faulty",
+        "result": "balance",
+        "line": 16
+      },
+      {
+        "id": "timeout_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "high_full_faulty",
+        "result": "statuses",
+        "line": 14
+      },
+      {
+        "id": "high_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "normal_full_faulty",
+        "result": "balance",
+        "line": 16
+      },
+      {
+        "id": "normal_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "funds_full_faulty",
+        "result": "statuses",
+        "line": 14
+      },
+      {
+        "id": "funds_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "exact_full_faulty",
+        "result": "statuses",
+        "line": 14
+      },
+      {
+        "id": "exact_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "replay_full_faulty",
+        "result": "balance",
+        "line": 16
+      },
+      {
+        "id": "replay_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "repeat_full_faulty",
+        "result": "balance",
+        "line": 16
+      },
+      {
+        "id": "repeat_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_full_copy_faulty",
+        "result": "balance",
+        "line": 16
+      },
+      {
+        "id": "timeout_full_copy_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_status_only_faulty",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_status_only_repaired",
+        "result": "passed",
+        "line": null
+      }
+    ],
+    "REST Assured": [
+      {
+        "id": "timeout_full_faulty",
+        "result": "balance",
+        "line": 25
+      },
+      {
+        "id": "timeout_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "high_full_faulty",
+        "result": "statuses",
+        "line": 23
+      },
+      {
+        "id": "high_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "normal_full_faulty",
+        "result": "balance",
+        "line": 25
+      },
+      {
+        "id": "normal_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "funds_full_faulty",
+        "result": "statuses",
+        "line": 23
+      },
+      {
+        "id": "funds_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "exact_full_faulty",
+        "result": "statuses",
+        "line": 23
+      },
+      {
+        "id": "exact_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "replay_full_faulty",
+        "result": "balance",
+        "line": 25
+      },
+      {
+        "id": "replay_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "repeat_full_faulty",
+        "result": "balance",
+        "line": 25
+      },
+      {
+        "id": "repeat_full_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_full_copy_faulty",
+        "result": "balance",
+        "line": 25
+      },
+      {
+        "id": "timeout_full_copy_repaired",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_status_only_faulty",
+        "result": "passed",
+        "line": null
+      },
+      {
+        "id": "timeout_status_only_repaired",
+        "result": "passed",
+        "line": null
+      }
+    ]
+  },
+  "timing": {
+    "hardware": "Darwin arm64 \u00b7 10 logical CPUs \u00b7 Python 3.13.18",
+    "trials": 3,
+    "path": "bank/settlement.py",
+    "samples": {
+      "Full": {
+        "cold": [
+          {
+            "discoveryMs": 0.00775,
+            "setupMs": 13.966,
+            "executionMs": 3.23767,
+            "teardownMs": 1.27713,
+            "startupMs": 796.48312,
+            "shutdownMs": 184.98029,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 132,
+            "elapsedMs": 999.95196
+          },
+          {
+            "discoveryMs": 0.00542,
+            "setupMs": 8.58075,
+            "executionMs": 2.85775,
+            "teardownMs": 1.134,
+            "startupMs": 783.10183,
+            "shutdownMs": 177.44112,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 132,
+            "elapsedMs": 973.12087
+          },
+          {
+            "discoveryMs": 0.00708,
+            "setupMs": 8.64254,
+            "executionMs": 2.54667,
+            "teardownMs": 1.1695,
+            "startupMs": 797.48833,
+            "shutdownMs": 181.26604,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 132,
+            "elapsedMs": 991.12016
+          }
+        ],
+        "warm": [
+          {
+            "discoveryMs": 0.00108,
+            "setupMs": 3.72929,
+            "executionMs": 2.02217,
+            "teardownMs": 0.8635,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 132,
+            "elapsedMs": 6.61604
+          },
+          {
+            "discoveryMs": 0.00112,
+            "setupMs": 3.61558,
+            "executionMs": 1.57754,
+            "teardownMs": 0.67171,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 132,
+            "elapsedMs": 5.86595
+          },
+          {
+            "discoveryMs": 0.00108,
+            "setupMs": 3.53021,
+            "executionMs": 1.83308,
+            "teardownMs": 0.78496,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 132,
+            "elapsedMs": 6.14933
+          }
+        ]
+      },
+      "Changed paths": {
+        "cold": [
+          {
+            "discoveryMs": 0.04446,
+            "setupMs": 9.17463,
+            "executionMs": 1.52033,
+            "teardownMs": 1.28167,
+            "startupMs": 784.15292,
+            "shutdownMs": 183.33658,
+            "detected": [
+              "F1",
+              "F2",
+              "F7",
+              "F9"
+            ],
+            "observations": 33,
+            "elapsedMs": 979.51059
+          },
+          {
+            "discoveryMs": 0.04375,
+            "setupMs": 9.33342,
+            "executionMs": 1.67863,
+            "teardownMs": 1.37946,
+            "startupMs": 749.3745,
+            "shutdownMs": 180.93637,
+            "detected": [
+              "F1",
+              "F2",
+              "F7",
+              "F9"
+            ],
+            "observations": 33,
+            "elapsedMs": 942.74613
+          },
+          {
+            "discoveryMs": 0.04817,
+            "setupMs": 8.84913,
+            "executionMs": 1.91792,
+            "teardownMs": 1.12,
+            "startupMs": 806.75975,
+            "shutdownMs": 182.70513,
+            "detected": [
+              "F1",
+              "F2",
+              "F7",
+              "F9"
+            ],
+            "observations": 33,
+            "elapsedMs": 1001.4001
+          }
+        ],
+        "warm": [
+          {
+            "discoveryMs": 0.00892,
+            "setupMs": 3.90729,
+            "executionMs": 0.78646,
+            "teardownMs": 0.73858,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F2",
+              "F7",
+              "F9"
+            ],
+            "observations": 33,
+            "elapsedMs": 5.44125
+          },
+          {
+            "discoveryMs": 0.00458,
+            "setupMs": 3.21167,
+            "executionMs": 0.79729,
+            "teardownMs": 0.762,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F2",
+              "F7",
+              "F9"
+            ],
+            "observations": 33,
+            "elapsedMs": 4.77554
+          },
+          {
+            "discoveryMs": 0.00604,
+            "setupMs": 3.66258,
+            "executionMs": 0.81804,
+            "teardownMs": 0.75621,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F2",
+              "F7",
+              "F9"
+            ],
+            "observations": 33,
+            "elapsedMs": 5.24287
+          }
+        ]
+      },
+      "Guarded": {
+        "cold": [
+          {
+            "discoveryMs": 0.09004,
+            "setupMs": 8.50317,
+            "executionMs": 2.08054,
+            "teardownMs": 1.33438,
+            "startupMs": 741.85204,
+            "shutdownMs": 185.98646,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 88,
+            "elapsedMs": 939.84663
+          },
+          {
+            "discoveryMs": 0.04404,
+            "setupMs": 8.07338,
+            "executionMs": 2.14267,
+            "teardownMs": 1.72283,
+            "startupMs": 862.43183,
+            "shutdownMs": 177.68963,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 88,
+            "elapsedMs": 1052.10438
+          },
+          {
+            "discoveryMs": 0.03537,
+            "setupMs": 7.4395,
+            "executionMs": 1.77337,
+            "teardownMs": 0.96954,
+            "startupMs": 788.83617,
+            "shutdownMs": 186.14725,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 88,
+            "elapsedMs": 985.2012
+          }
+        ],
+        "warm": [
+          {
+            "discoveryMs": 0.00679,
+            "setupMs": 3.33329,
+            "executionMs": 1.13163,
+            "teardownMs": 0.71854,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 88,
+            "elapsedMs": 5.19025
+          },
+          {
+            "discoveryMs": 0.00613,
+            "setupMs": 3.92842,
+            "executionMs": 1.17254,
+            "teardownMs": 0.71837,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 88,
+            "elapsedMs": 5.82546
+          },
+          {
+            "discoveryMs": 0.00625,
+            "setupMs": 3.28288,
+            "executionMs": 1.53713,
+            "teardownMs": 0.75171,
+            "startupMs": 0,
+            "shutdownMs": 0,
+            "detected": [
+              "F1",
+              "F10",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8",
+              "F9"
+            ],
+            "observations": 88,
+            "elapsedMs": 5.57797
+          }
+        ]
+      }
+    }
+  }
+}

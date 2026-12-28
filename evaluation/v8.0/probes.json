@@ -1,0 +1,32 @@
+[
+  {
+    "probe": "receipt",
+    "label": "Receipt count",
+    "failed": false,
+    "repaired": true
+  },
+  {
+    "probe": "individual",
+    "label": "Individual amounts",
+    "failed": false,
+    "repaired": true
+  },
+  {
+    "probe": "serial",
+    "label": "Sequential refunds",
+    "failed": false,
+    "repaired": true
+  },
+  {
+    "probe": "concurrent",
+    "label": "Concurrent requests",
+    "failed": true,
+    "repaired": true
+  },
+  {
+    "probe": "conservation",
+    "label": "Total credits",
+    "failed": true,
+    "repaired": true
+  }
+]

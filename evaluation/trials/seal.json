@@ -1,0 +1,10 @@
+{
+  "closed": "2026-12-27T05:07:32.507710+00:00",
+  "sha256": {
+    "external.json": "2b4a788d1f4c7b83d6db1ee1e6fa6048cbfd6399c06b81f4601325ac9892e13b",
+    "local-1.json": "4da31bcb254a5572d0f14041b3d6f564671a1b0ffc47f392791850cf5a0efa86",
+    "local-2.json": "7355566910dd03d7a3b94440f3a237ed154da6b0e685f678a732d72ad1b0cf42",
+    "packet.txt": "eb3e90ee163a85a01e79ad14a42e69aecf46f35ac7dcc7d5bb5075b790cff1cf",
+    "registration.json": "38ab707b3b9ca46d78e9489631c92c5746ef7717370dc9f4fa0f58a80b5eed41"
+  }
+}

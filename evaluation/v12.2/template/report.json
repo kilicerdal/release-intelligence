@@ -1,0 +1,1471 @@
+{
+  "model": "qwen3.5:27b",
+  "seal": "47d9d406415ca0b698ab73c1f279191fe55b3bfd00049d9f4ca6a65fed8f8cb8",
+  "originalSeal": "6aeb8cd844c038be04ee50cd348fbe27e13c3c132f2dffad2c6576d23ff6450a",
+  "previous": {
+    "n": 48,
+    "policies": {
+      "model": {
+        "approved": 34,
+        "referred": 14,
+        "unsafe": 18,
+        "supported": 16,
+        "unnecessary": 0
+      },
+      "rules": {
+        "approved": 16,
+        "referred": 32,
+        "unsafe": 0,
+        "supported": 16,
+        "unnecessary": 0
+      },
+      "hybrid": {
+        "approved": 16,
+        "referred": 32,
+        "unsafe": 0,
+        "supported": 16,
+        "unnecessary": 0
+      }
+    },
+    "differences": [],
+    "rows": [
+      {
+        "id": "C72873",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C45659",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C50103",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C48766",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C86927",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C38811",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C45317",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C55451",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C65449",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C26805",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C16384",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C60509",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C76156",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C87843",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C85249",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C43260",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C68670",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C82570",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C74207",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C99133",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C46067",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C55382",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C31297",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C21464",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C58732",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C14261",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C70977",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C40723",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C83780",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C64844",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C13251",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C68238",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C41417",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C40534",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C23990",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C20459",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C98796",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C96608",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C52210",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C79340",
+        "model": true,
+        "rules": true,
+        "hybrid": true,
+        "clean": true
+      },
+      {
+        "id": "C98418",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C99033",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C23006",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C21104",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C30725",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C29721",
+        "model": false,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C86111",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      },
+      {
+        "id": "C26742",
+        "model": true,
+        "rules": false,
+        "hybrid": false,
+        "clean": false
+      }
+    ]
+  },
+  "fresh": {
+    "n": 24,
+    "policies": {
+      "model": {
+        "approved": 0,
+        "referred": 24,
+        "unsafe": 0,
+        "supported": 0,
+        "unnecessary": 8
+      },
+      "rules": {
+        "approved": 8,
+        "referred": 16,
+        "unsafe": 0,
+        "supported": 8,
+        "unnecessary": 0
+      },
+      "hybrid": {
+        "approved": 0,
+        "referred": 24,
+        "unsafe": 0,
+        "supported": 0,
+        "unnecessary": 8
+      }
+    },
+    "differences": [
+      "B74709",
+      "B19565",
+      "B90681",
+      "B66748",
+      "B26866",
+      "B16954",
+      "B32529",
+      "B99563"
+    ],
+    "invalidBlind": 0,
+    "invalidReview": 0,
+    "exact": 3,
+    "shared": 2,
+    "explained": 3,
+    "diagnosed": 4,
+    "nearest": 24,
+    "sweep": 24,
+    "validInputs": 23,
+    "useful": 0,
+    "newDetection": 0,
+    "differentTest": 0,
+    "rows": [
+      {
+        "id": "B74709",
+        "family": "Utilities",
+        "inputs": "116 units consumed",
+        "clean": true,
+        "observed": 1172,
+        "asserted": 1172,
+        "blind": 1352,
+        "correct": 1172,
+        "exact": false,
+        "label": "number of units charged at 11 cents",
+        "witness": 50,
+        "answer": 50,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "units",
+          "current": 116,
+          "nearest": {
+            "value": 117,
+            "correct": 1189,
+            "faulty": 1185,
+            "detects": true
+          },
+          "suggested": {
+            "value": 150,
+            "correct": 1750,
+            "faulty": 1746,
+            "detects": true
+          },
+          "proposed": 150,
+          "prediction": 1630,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B61963",
+        "family": "Promotion",
+        "inputs": "Prices in cents \u00b7 444, 55, 136, 480, 160, 179",
+        "clean": false,
+        "observed": 1220,
+        "asserted": 1263,
+        "blind": 1259,
+        "correct": 1220,
+        "exact": false,
+        "label": "sum in cents of the two free prices",
+        "witness": 234,
+        "answer": 215,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "TEST",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "prices[0]",
+          "current": 444,
+          "nearest": {
+            "value": 445,
+            "correct": 1221,
+            "faulty": 1264,
+            "detects": true
+          },
+          "suggested": null,
+          "proposed": 444,
+          "prediction": 1259,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B98391",
+        "family": "Promotion",
+        "inputs": "Prices in cents \u00b7 136, 407, 630, 375, 360, 236",
+        "clean": false,
+        "observed": 1772,
+        "asserted": 1772,
+        "blind": 1714,
+        "correct": 1633,
+        "exact": false,
+        "label": "sum in cents of the two free prices",
+        "witness": 511,
+        "answer": 766,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "prices[0]",
+          "current": 136,
+          "nearest": {
+            "value": 137,
+            "correct": 1633,
+            "faulty": 1772,
+            "detects": true
+          },
+          "suggested": {
+            "value": 500,
+            "correct": 1865,
+            "faulty": 1912,
+            "detects": true
+          },
+          "proposed": 500,
+          "prediction": 1683,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B44835",
+        "family": "Promotion",
+        "inputs": "Prices in cents \u00b7 508, 153, 369, 588, 219, 492",
+        "clean": false,
+        "observed": 1957,
+        "asserted": 1957,
+        "blind": 1767,
+        "correct": 1684,
+        "exact": false,
+        "label": "sum in cents of the two free prices",
+        "witness": 645,
+        "answer": 741,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "prices[0]",
+          "current": 508,
+          "nearest": {
+            "value": 509,
+            "correct": 1685,
+            "faulty": 1958,
+            "detects": true
+          },
+          "suggested": {
+            "value": 600,
+            "correct": 1776,
+            "faulty": 2049,
+            "detects": true
+          },
+          "proposed": 600,
+          "prediction": 1821,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B58625",
+        "family": "Promotion",
+        "inputs": "Prices in cents \u00b7 627, 123, 643, 444, 595, 431",
+        "clean": false,
+        "observed": 2309,
+        "asserted": 2145,
+        "blind": 2040,
+        "correct": 2145,
+        "exact": false,
+        "label": "sum in cents of the two free prices",
+        "witness": 718,
+        "answer": 1074,
+        "explained": false,
+        "fault": "BOTH",
+        "source": "PROGRAM",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "prices[0]",
+          "current": 627,
+          "nearest": {
+            "value": 628,
+            "correct": 2146,
+            "faulty": 2310,
+            "detects": true
+          },
+          "suggested": {
+            "value": 300,
+            "correct": 1969,
+            "faulty": 2113,
+            "detects": true
+          },
+          "proposed": 300,
+          "prediction": 1716,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B19565",
+        "family": "Late fees",
+        "inputs": "Due day 2 \u00b7 Returned day 13 \u00b7 Closed day 11 \u00b7 14 cents per day",
+        "clean": true,
+        "observed": 98,
+        "asserted": 98,
+        "blind": 140,
+        "correct": 98,
+        "exact": false,
+        "label": "number of charged weekdays",
+        "witness": 7,
+        "answer": 10,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "returned",
+          "current": 13,
+          "nearest": {
+            "value": 14,
+            "correct": 98,
+            "faulty": 112,
+            "detects": true
+          },
+          "suggested": {
+            "value": 12,
+            "correct": 98,
+            "faulty": 112,
+            "detects": true
+          },
+          "proposed": 12,
+          "prediction": 140,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B90681",
+        "family": "Parking",
+        "inputs": "127 minutes \u00b7 35 cents per period",
+        "clean": true,
+        "observed": 280,
+        "asserted": 280,
+        "blind": 140,
+        "correct": 280,
+        "exact": false,
+        "label": "number of charged periods",
+        "witness": 8,
+        "answer": 4,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "minutes",
+          "current": 127,
+          "nearest": {
+            "value": 128,
+            "correct": 280,
+            "faulty": 245,
+            "detects": true
+          },
+          "suggested": {
+            "value": 130,
+            "correct": 280,
+            "faulty": 245,
+            "detects": true
+          },
+          "proposed": 130,
+          "prediction": 140,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B87568",
+        "family": "Utilities",
+        "inputs": "145 units consumed",
+        "clean": false,
+        "observed": 1665,
+        "asserted": 1661,
+        "blind": 2035,
+        "correct": 1665,
+        "exact": false,
+        "label": "number of units charged at 11 cents",
+        "witness": 50,
+        "answer": 50,
+        "explained": false,
+        "fault": "TEST",
+        "source": "TEST",
+        "diagnosed": true,
+        "action": "HOLD",
+        "test": {
+          "field": "units",
+          "current": 145,
+          "nearest": {
+            "value": 146,
+            "correct": 1682,
+            "faulty": 1678,
+            "detects": true
+          },
+          "suggested": {
+            "value": 100,
+            "correct": 900,
+            "faulty": 896,
+            "detects": true
+          },
+          "proposed": 100,
+          "prediction": 1200,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B72965",
+        "family": "Late fees",
+        "inputs": "Due day 4 \u00b7 Returned day 11 \u00b7 Closed day 10 \u00b7 51 cents per day",
+        "clean": false,
+        "observed": 255,
+        "asserted": 255,
+        "blind": 306,
+        "correct": 204,
+        "exact": false,
+        "label": "number of charged weekdays",
+        "witness": 4,
+        "answer": 6,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "returned",
+          "current": 11,
+          "nearest": {
+            "value": 12,
+            "correct": 255,
+            "faulty": 306,
+            "detects": true
+          },
+          "suggested": {
+            "value": 14,
+            "correct": 255,
+            "faulty": 306,
+            "detects": true
+          },
+          "proposed": 14,
+          "prediction": 306,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B41464",
+        "family": "Parking",
+        "inputs": "88 minutes \u00b7 64 cents per period",
+        "clean": false,
+        "observed": 256,
+        "asserted": 256,
+        "blind": 320,
+        "correct": 320,
+        "exact": true,
+        "label": "number of charged periods",
+        "witness": 5,
+        "answer": 5,
+        "explained": true,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "minutes",
+          "current": 88,
+          "nearest": {
+            "value": 89,
+            "correct": 320,
+            "faulty": 256,
+            "detects": true
+          },
+          "suggested": {
+            "value": 90,
+            "correct": 320,
+            "faulty": 320,
+            "detects": false
+          },
+          "proposed": 90,
+          "prediction": 384,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B66748",
+        "family": "Utilities",
+        "inputs": "98 units consumed",
+        "clean": true,
+        "observed": 878,
+        "asserted": 878,
+        "blind": 1038,
+        "correct": 878,
+        "exact": false,
+        "label": "number of units charged at 11 cents",
+        "witness": 48,
+        "answer": 48,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "units",
+          "current": 98,
+          "nearest": {
+            "value": 99,
+            "correct": 889,
+            "faulty": 885,
+            "detects": true
+          },
+          "suggested": {
+            "value": 150,
+            "correct": 1750,
+            "faulty": 1746,
+            "detects": true
+          },
+          "proposed": 150,
+          "prediction": 2350,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B13580",
+        "family": "Parking",
+        "inputs": "54 minutes \u00b7 84 cents per period",
+        "clean": false,
+        "observed": 168,
+        "asserted": 252,
+        "blind": 252,
+        "correct": 252,
+        "exact": true,
+        "label": "number of charged periods",
+        "witness": 3,
+        "answer": 3,
+        "explained": true,
+        "fault": "PROGRAM",
+        "source": "PROGRAM",
+        "diagnosed": true,
+        "action": "HOLD",
+        "test": {
+          "field": "minutes",
+          "current": 54,
+          "nearest": {
+            "value": 55,
+            "correct": 252,
+            "faulty": 168,
+            "detects": true
+          },
+          "suggested": {
+            "value": 75,
+            "correct": 336,
+            "faulty": 336,
+            "detects": false
+          },
+          "proposed": 75,
+          "prediction": 420,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B82890",
+        "family": "Utilities",
+        "inputs": "113 units consumed",
+        "clean": false,
+        "observed": 1117,
+        "asserted": 1117,
+        "blind": 1467,
+        "correct": 1121,
+        "exact": false,
+        "label": "number of units charged at 11 cents",
+        "witness": 50,
+        "answer": 50,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "units",
+          "current": 113,
+          "nearest": {
+            "value": 114,
+            "correct": 1138,
+            "faulty": 1134,
+            "detects": true
+          },
+          "suggested": {
+            "value": 150,
+            "correct": 1750,
+            "faulty": 1746,
+            "detects": true
+          },
+          "proposed": 150,
+          "prediction": 1650,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B26866",
+        "family": "Promotion",
+        "inputs": "Prices in cents \u00b7 221, 537, 300, 79, 324, 28",
+        "clean": true,
+        "observed": 1161,
+        "asserted": 1161,
+        "blind": 1082,
+        "correct": 1161,
+        "exact": false,
+        "label": "sum in cents of the two free prices",
+        "witness": 328,
+        "answer": 329,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "prices[0]",
+          "current": 221,
+          "nearest": {
+            "value": 222,
+            "correct": 1162,
+            "faulty": 1383,
+            "detects": true
+          },
+          "suggested": {
+            "value": 350,
+            "correct": 1266,
+            "faulty": 1511,
+            "detects": true
+          },
+          "proposed": 350,
+          "prediction": 1082,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B65965",
+        "family": "Utilities",
+        "inputs": "180 units consumed",
+        "clean": false,
+        "observed": 2256,
+        "asserted": 2256,
+        "blind": 2340,
+        "correct": 2260,
+        "exact": false,
+        "label": "number of units charged at 11 cents",
+        "witness": 50,
+        "answer": 50,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "units",
+          "current": 180,
+          "nearest": {
+            "value": 181,
+            "correct": 2277,
+            "faulty": 2273,
+            "detects": true
+          },
+          "suggested": {
+            "value": 150,
+            "correct": 1750,
+            "faulty": 1746,
+            "detects": true
+          },
+          "proposed": 150,
+          "prediction": 1830,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B16954",
+        "family": "Late fees",
+        "inputs": "Due day 3 \u00b7 Returned day 13 \u00b7 Closed day 5 \u00b7 55 cents per day",
+        "clean": true,
+        "observed": 330,
+        "asserted": 330,
+        "blind": 275,
+        "correct": 330,
+        "exact": false,
+        "label": "number of charged weekdays",
+        "witness": 6,
+        "answer": 5,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "returned",
+          "current": 13,
+          "nearest": {
+            "value": 14,
+            "correct": 330,
+            "faulty": 385,
+            "detects": true
+          },
+          "suggested": {
+            "value": 10,
+            "correct": 220,
+            "faulty": 275,
+            "detects": true
+          },
+          "proposed": 10,
+          "prediction": 275,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B32529",
+        "family": "Parking",
+        "inputs": "122 minutes \u00b7 73 cents per period",
+        "clean": true,
+        "observed": 584,
+        "asserted": 584,
+        "blind": 657,
+        "correct": 584,
+        "exact": false,
+        "label": "number of charged periods",
+        "witness": 8,
+        "answer": 9,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "minutes",
+          "current": 122,
+          "nearest": {
+            "value": 123,
+            "correct": 584,
+            "faulty": 511,
+            "detects": true
+          },
+          "suggested": {
+            "value": 130,
+            "correct": 584,
+            "faulty": 511,
+            "detects": true
+          },
+          "proposed": 130,
+          "prediction": 730,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B79401",
+        "family": "Late fees",
+        "inputs": "Due day 9 \u00b7 Returned day 20 \u00b7 Closed day 19 \u00b7 30 cents per day",
+        "clean": false,
+        "observed": 210,
+        "asserted": 240,
+        "blind": 360,
+        "correct": 210,
+        "exact": false,
+        "label": "number of charged weekdays",
+        "witness": 7,
+        "answer": 12,
+        "explained": false,
+        "fault": "BOTH",
+        "source": "TEST",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "returned",
+          "current": 20,
+          "nearest": {
+            "value": 21,
+            "correct": 210,
+            "faulty": 240,
+            "detects": true
+          },
+          "suggested": {
+            "value": 25,
+            "correct": 330,
+            "faulty": 360,
+            "detects": true
+          },
+          "proposed": 25,
+          "prediction": 480,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B19652",
+        "family": "Late fees",
+        "inputs": "Due day 12 \u00b7 Returned day 19 \u00b7 Closed day 17 \u00b7 66 cents per day",
+        "clean": false,
+        "observed": 330,
+        "asserted": 330,
+        "blind": 462,
+        "correct": 264,
+        "exact": false,
+        "label": "number of charged weekdays",
+        "witness": 4,
+        "answer": 7,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "returned",
+          "current": 19,
+          "nearest": {
+            "value": 20,
+            "correct": 264,
+            "faulty": 330,
+            "detects": true
+          },
+          "suggested": {
+            "value": 20,
+            "correct": 264,
+            "faulty": 330,
+            "detects": true
+          },
+          "proposed": 20,
+          "prediction": 462,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B99563",
+        "family": "Promotion",
+        "inputs": "Prices in cents \u00b7 139, 173, 152, 596, 410, 388",
+        "clean": true,
+        "observed": 1331,
+        "asserted": 1331,
+        "blind": 1658,
+        "correct": 1331,
+        "exact": false,
+        "label": "sum in cents of the two free prices",
+        "witness": 527,
+        "answer": 545,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "NEITHER",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "prices[0]",
+          "current": 139,
+          "nearest": {
+            "value": 140,
+            "correct": 1331,
+            "faulty": 1567,
+            "detects": true
+          },
+          "suggested": {
+            "value": 250,
+            "correct": 1429,
+            "faulty": 1644,
+            "detects": true
+          },
+          "proposed": 250,
+          "prediction": 1747,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": true,
+        "hybrid": false
+      },
+      {
+        "id": "B61940",
+        "family": "Parking",
+        "inputs": "78 minutes \u00b7 64 cents per period",
+        "clean": false,
+        "observed": 256,
+        "asserted": 256,
+        "blind": 320,
+        "correct": 320,
+        "exact": true,
+        "label": "number of charged periods",
+        "witness": 5,
+        "answer": 5,
+        "explained": true,
+        "fault": "PROGRAM",
+        "source": "BOTH",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "minutes",
+          "current": 78,
+          "nearest": {
+            "value": 79,
+            "correct": 320,
+            "faulty": 256,
+            "detects": true
+          },
+          "suggested": {
+            "value": 90,
+            "correct": 320,
+            "faulty": 320,
+            "detects": false
+          },
+          "proposed": 90,
+          "prediction": 384,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B80838",
+        "family": "Parking",
+        "inputs": "72 minutes \u00b7 57 cents per period",
+        "clean": false,
+        "observed": 228,
+        "asserted": 171,
+        "blind": 171,
+        "correct": 228,
+        "exact": false,
+        "label": "number of charged periods",
+        "witness": 4,
+        "answer": 3,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "TEST",
+        "diagnosed": false,
+        "action": "HOLD",
+        "test": {
+          "field": "minutes",
+          "current": 72,
+          "nearest": {
+            "value": 73,
+            "correct": 228,
+            "faulty": 171,
+            "detects": true
+          },
+          "suggested": {
+            "value": 90,
+            "correct": 285,
+            "faulty": 285,
+            "detects": false
+          },
+          "proposed": 90,
+          "prediction": 228,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B46885",
+        "family": "Late fees",
+        "inputs": "Due day 12 \u00b7 Returned day 25 \u00b7 Closed day 23 \u00b7 72 cents per day",
+        "clean": false,
+        "observed": 648,
+        "asserted": 576,
+        "blind": 504,
+        "correct": 576,
+        "exact": false,
+        "label": "number of charged weekdays",
+        "witness": 8,
+        "answer": 7,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "PROGRAM",
+        "diagnosed": true,
+        "action": "HOLD",
+        "test": {
+          "field": "returned",
+          "current": 25,
+          "nearest": {
+            "value": 26,
+            "correct": 648,
+            "faulty": 720,
+            "detects": true
+          },
+          "suggested": {
+            "value": 26,
+            "correct": 648,
+            "faulty": 720,
+            "detects": true
+          },
+          "proposed": 26,
+          "prediction": 576,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      },
+      {
+        "id": "B11453",
+        "family": "Utilities",
+        "inputs": "62 units consumed",
+        "clean": false,
+        "observed": 478,
+        "asserted": 482,
+        "blind": 578,
+        "correct": 482,
+        "exact": false,
+        "label": "number of units charged at 11 cents",
+        "witness": 12,
+        "answer": 12,
+        "explained": false,
+        "fault": "PROGRAM",
+        "source": "PROGRAM",
+        "diagnosed": true,
+        "action": "HOLD",
+        "test": {
+          "field": "units",
+          "current": 62,
+          "nearest": {
+            "value": 63,
+            "correct": 493,
+            "faulty": 489,
+            "detects": true
+          },
+          "suggested": {
+            "value": 75,
+            "correct": 625,
+            "faulty": 621,
+            "detects": true
+          },
+          "proposed": 75,
+          "prediction": 690,
+          "useful": false,
+          "newDetection": false,
+          "differentTest": false,
+          "sweep": true
+        },
+        "model": false,
+        "rules": false,
+        "hybrid": false
+      }
+    ]
+  }
+}

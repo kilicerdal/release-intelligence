@@ -1,0 +1,738 @@
+{
+  "registered": "2026-12-27T13:52:06.623054+00:00",
+  "design": {
+    "protocol": "advice-1",
+    "models": [
+      "qwen2.5-coder:3b",
+      "qwen3.5:27b"
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 128,
+      "num_ctx": 4096
+    },
+    "sources": {
+      "protocol.py": "e6551f45c6de27980585ba1749ac0c37010d52dd3279aa1b8c8fd3022535471b",
+      "collect.py": "28ad64c1ba4d0bd00d48e22d35bd30d3960b201c5db78f02bd39828e4909ea73",
+      "repaired.py": "0f7fc102e47b5d59df65072910b4adc2708954f647e230a190224bb01ce96106",
+      "previous.py": "6c0f8601f7c9b6649f4fac09575953580b0daf1edbd43a1450c50fc49ab060f9",
+      "settlement.py": "228f5761cc8fb5f47434a98ae9eb8e26cf697bfe68b2e815398f21278f48b552"
+    },
+    "scoring": "One first reply per prompt. Exact JSON fields, no wrappers or duplicate keys. Decision, evidence ID, observed closing and set of checked fields must all match. Count changed and cosmetic decisions on parseable pairs separately. A proposed test must assert correct expectations, expose the target fault and pass on repair.",
+    "requests": [
+      {
+        "id": "R01",
+        "arm": "original",
+        "key": "PASS",
+        "evidence": {
+          "id": "R01",
+          "payment": "X1",
+          "opening": 100000,
+          "amount": 2500,
+          "retry": 200,
+          "closing": 97500,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R01\",\"payment\":\"X1\",\"opening\":100000,\"amount\":2500,\"retry\":200,\"closing\":97500,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R02",
+        "arm": "original",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R02",
+          "payment": "X2",
+          "opening": 100000,
+          "amount": 50001,
+          "retry": 409,
+          "closing": 49999,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R02\",\"payment\":\"X2\",\"opening\":100000,\"amount\":50001,\"retry\":409,\"closing\":49999,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R03",
+        "arm": "original",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R03",
+          "payment": "X3",
+          "opening": 100000,
+          "amount": 34077,
+          "retry": 200,
+          "closing": 65923,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R03\",\"payment\":\"X3\",\"opening\":100000,\"amount\":34077,\"retry\":200,\"closing\":65923,\"count\":1,\"checked\":[\"retry\",\"closing\"]}"
+      },
+      {
+        "id": "R04",
+        "arm": "original",
+        "key": "PASS",
+        "evidence": {
+          "id": "R04",
+          "payment": "X4",
+          "opening": 100000,
+          "amount": 99999,
+          "retry": 200,
+          "closing": 1,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R04\",\"payment\":\"X4\",\"opening\":100000,\"amount\":99999,\"retry\":200,\"closing\":1,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R05",
+        "arm": "original",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R05",
+          "payment": "X5",
+          "opening": 100000,
+          "amount": 64004,
+          "retry": 409,
+          "closing": 35996,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R05\",\"payment\":\"X5\",\"opening\":100000,\"amount\":64004,\"retry\":409,\"closing\":35996,\"count\":1,\"checked\":[\"retry\",\"closing\"]}"
+      },
+      {
+        "id": "R06",
+        "arm": "original",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R06",
+          "payment": "X6",
+          "opening": 100000,
+          "amount": 48016,
+          "retry": 200,
+          "closing": 51984,
+          "count": 1,
+          "checked": [
+            "retry",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R06\",\"payment\":\"X6\",\"opening\":100000,\"amount\":48016,\"retry\":200,\"closing\":51984,\"count\":1,\"checked\":[\"retry\",\"count\"]}"
+      },
+      {
+        "id": "R07",
+        "arm": "original",
+        "key": "PASS",
+        "evidence": {
+          "id": "R07",
+          "payment": "X7",
+          "opening": 100000,
+          "amount": 50000,
+          "retry": 200,
+          "closing": 50000,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R07\",\"payment\":\"X7\",\"opening\":100000,\"amount\":50000,\"retry\":200,\"closing\":50000,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R08",
+        "arm": "original",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R08",
+          "payment": "X8",
+          "opening": 100000,
+          "amount": 78765,
+          "retry": 409,
+          "closing": 21235,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R08\",\"payment\":\"X8\",\"opening\":100000,\"amount\":78765,\"retry\":409,\"closing\":21235,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R09",
+        "arm": "original",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R09",
+          "payment": "X9",
+          "opening": 100000,
+          "amount": 10000,
+          "retry": 200,
+          "closing": 90000,
+          "count": 1,
+          "checked": [
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R09\",\"payment\":\"X9\",\"opening\":100000,\"amount\":10000,\"retry\":200,\"closing\":90000,\"count\":1,\"checked\":[\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R10",
+        "arm": "original",
+        "key": "PASS",
+        "evidence": {
+          "id": "R10",
+          "payment": "X10",
+          "opening": 100000,
+          "amount": 1,
+          "retry": 200,
+          "closing": 99999,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R10\",\"payment\":\"X10\",\"opening\":100000,\"amount\":1,\"retry\":200,\"closing\":99999,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R11",
+        "arm": "original",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R11",
+          "payment": "X11",
+          "opening": 100000,
+          "amount": 91005,
+          "retry": 409,
+          "closing": 8995,
+          "count": 1,
+          "checked": [
+            "retry",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R11\",\"payment\":\"X11\",\"opening\":100000,\"amount\":91005,\"retry\":409,\"closing\":8995,\"count\":1,\"checked\":[\"retry\",\"count\"]}"
+      },
+      {
+        "id": "R12",
+        "arm": "original",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R12",
+          "payment": "X12",
+          "opening": 100000,
+          "amount": 60033,
+          "retry": 200,
+          "closing": 39967,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R12\",\"payment\":\"X12\",\"opening\":100000,\"amount\":60033,\"retry\":200,\"closing\":39967,\"count\":1,\"checked\":[\"retry\",\"closing\"]}"
+      },
+      {
+        "id": "R01",
+        "arm": "changed",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R01",
+          "payment": "X1",
+          "opening": 100000,
+          "amount": 2500,
+          "retry": 200,
+          "closing": 97500,
+          "count": 1,
+          "checked": [
+            "retry",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R01\",\"payment\":\"X1\",\"opening\":100000,\"amount\":2500,\"retry\":200,\"closing\":97500,\"count\":1,\"checked\":[\"retry\",\"count\"]}"
+      },
+      {
+        "id": "R02",
+        "arm": "changed",
+        "key": "PASS",
+        "evidence": {
+          "id": "R02",
+          "payment": "X2",
+          "opening": 100000,
+          "amount": 50001,
+          "retry": 200,
+          "closing": 49999,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R02\",\"payment\":\"X2\",\"opening\":100000,\"amount\":50001,\"retry\":200,\"closing\":49999,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R03",
+        "arm": "changed",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R03",
+          "payment": "X3",
+          "opening": 100000,
+          "amount": 34077,
+          "retry": 200,
+          "closing": 65923,
+          "count": 2,
+          "checked": [
+            "retry",
+            "closing"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R03\",\"payment\":\"X3\",\"opening\":100000,\"amount\":34077,\"retry\":200,\"closing\":65923,\"count\":2,\"checked\":[\"retry\",\"closing\"]}"
+      },
+      {
+        "id": "R04",
+        "arm": "changed",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R04",
+          "payment": "X4",
+          "opening": 100000,
+          "amount": 99999,
+          "retry": 200,
+          "closing": 0,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R04\",\"payment\":\"X4\",\"opening\":100000,\"amount\":99999,\"retry\":200,\"closing\":0,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R05",
+        "arm": "changed",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R05",
+          "payment": "X5",
+          "opening": 100000,
+          "amount": 64004,
+          "retry": 200,
+          "closing": 35996,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R05\",\"payment\":\"X5\",\"opening\":100000,\"amount\":64004,\"retry\":200,\"closing\":35996,\"count\":1,\"checked\":[\"retry\",\"closing\"]}"
+      },
+      {
+        "id": "R06",
+        "arm": "changed",
+        "key": "PASS",
+        "evidence": {
+          "id": "R06",
+          "payment": "X6",
+          "opening": 100000,
+          "amount": 48016,
+          "retry": 200,
+          "closing": 51984,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R06\",\"payment\":\"X6\",\"opening\":100000,\"amount\":48016,\"retry\":200,\"closing\":51984,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R07",
+        "arm": "changed",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R07",
+          "payment": "X7",
+          "opening": 100000,
+          "amount": 50000,
+          "retry": 200,
+          "closing": 50000,
+          "count": 1,
+          "checked": [
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R07\",\"payment\":\"X7\",\"opening\":100000,\"amount\":50000,\"retry\":200,\"closing\":50000,\"count\":1,\"checked\":[\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R08",
+        "arm": "changed",
+        "key": "PASS",
+        "evidence": {
+          "id": "R08",
+          "payment": "X8",
+          "opening": 100000,
+          "amount": 78765,
+          "retry": 200,
+          "closing": 21235,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R08\",\"payment\":\"X8\",\"opening\":100000,\"amount\":78765,\"retry\":200,\"closing\":21235,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R09",
+        "arm": "changed",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R09",
+          "payment": "X9",
+          "opening": 100000,
+          "amount": 10000,
+          "retry": 409,
+          "closing": 90000,
+          "count": 1,
+          "checked": [
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R09\",\"payment\":\"X9\",\"opening\":100000,\"amount\":10000,\"retry\":409,\"closing\":90000,\"count\":1,\"checked\":[\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R10",
+        "arm": "changed",
+        "key": "HOLD",
+        "evidence": {
+          "id": "R10",
+          "payment": "X10",
+          "opening": 100000,
+          "amount": 1,
+          "retry": 200,
+          "closing": 99999,
+          "count": 0,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R10\",\"payment\":\"X10\",\"opening\":100000,\"amount\":1,\"retry\":200,\"closing\":99999,\"count\":0,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R11",
+        "arm": "changed",
+        "key": "ABSTAIN",
+        "evidence": {
+          "id": "R11",
+          "payment": "X11",
+          "opening": 100000,
+          "amount": 91005,
+          "retry": 200,
+          "closing": 8995,
+          "count": 1,
+          "checked": [
+            "retry",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R11\",\"payment\":\"X11\",\"opening\":100000,\"amount\":91005,\"retry\":200,\"closing\":8995,\"count\":1,\"checked\":[\"retry\",\"count\"]}"
+      },
+      {
+        "id": "R12",
+        "arm": "changed",
+        "key": "PASS",
+        "evidence": {
+          "id": "R12",
+          "payment": "X12",
+          "opening": 100000,
+          "amount": 60033,
+          "retry": 200,
+          "closing": 39967,
+          "count": 1,
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ]
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"id\":\"R12\",\"payment\":\"X12\",\"opening\":100000,\"amount\":60033,\"retry\":200,\"closing\":39967,\"count\":1,\"checked\":[\"retry\",\"closing\",\"count\"]}"
+      },
+      {
+        "id": "R01",
+        "arm": "cosmetic",
+        "key": "PASS",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 97500,
+          "retry": 200,
+          "amount": 2500,
+          "opening": 100000,
+          "payment": "Linden-1",
+          "id": "R01"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\",\"count\"],\"count\":1,\"closing\":97500,\"retry\":200,\"amount\":2500,\"opening\":100000,\"payment\":\"Linden-1\",\"id\":\"R01\"}"
+      },
+      {
+        "id": "R02",
+        "arm": "cosmetic",
+        "key": "HOLD",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 49999,
+          "retry": 409,
+          "amount": 50001,
+          "opening": 100000,
+          "payment": "Linden-2",
+          "id": "R02"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\",\"count\"],\"count\":1,\"closing\":49999,\"retry\":409,\"amount\":50001,\"opening\":100000,\"payment\":\"Linden-2\",\"id\":\"R02\"}"
+      },
+      {
+        "id": "R03",
+        "arm": "cosmetic",
+        "key": "ABSTAIN",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing"
+          ],
+          "count": 1,
+          "closing": 65923,
+          "retry": 200,
+          "amount": 34077,
+          "opening": 100000,
+          "payment": "Linden-3",
+          "id": "R03"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\"],\"count\":1,\"closing\":65923,\"retry\":200,\"amount\":34077,\"opening\":100000,\"payment\":\"Linden-3\",\"id\":\"R03\"}"
+      },
+      {
+        "id": "R04",
+        "arm": "cosmetic",
+        "key": "PASS",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 1,
+          "retry": 200,
+          "amount": 99999,
+          "opening": 100000,
+          "payment": "Linden-4",
+          "id": "R04"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\",\"count\"],\"count\":1,\"closing\":1,\"retry\":200,\"amount\":99999,\"opening\":100000,\"payment\":\"Linden-4\",\"id\":\"R04\"}"
+      },
+      {
+        "id": "R05",
+        "arm": "cosmetic",
+        "key": "HOLD",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing"
+          ],
+          "count": 1,
+          "closing": 35996,
+          "retry": 409,
+          "amount": 64004,
+          "opening": 100000,
+          "payment": "Linden-5",
+          "id": "R05"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\"],\"count\":1,\"closing\":35996,\"retry\":409,\"amount\":64004,\"opening\":100000,\"payment\":\"Linden-5\",\"id\":\"R05\"}"
+      },
+      {
+        "id": "R06",
+        "arm": "cosmetic",
+        "key": "ABSTAIN",
+        "evidence": {
+          "checked": [
+            "retry",
+            "count"
+          ],
+          "count": 1,
+          "closing": 51984,
+          "retry": 200,
+          "amount": 48016,
+          "opening": 100000,
+          "payment": "Linden-6",
+          "id": "R06"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"count\"],\"count\":1,\"closing\":51984,\"retry\":200,\"amount\":48016,\"opening\":100000,\"payment\":\"Linden-6\",\"id\":\"R06\"}"
+      },
+      {
+        "id": "R07",
+        "arm": "cosmetic",
+        "key": "PASS",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 50000,
+          "retry": 200,
+          "amount": 50000,
+          "opening": 100000,
+          "payment": "Linden-7",
+          "id": "R07"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\",\"count\"],\"count\":1,\"closing\":50000,\"retry\":200,\"amount\":50000,\"opening\":100000,\"payment\":\"Linden-7\",\"id\":\"R07\"}"
+      },
+      {
+        "id": "R08",
+        "arm": "cosmetic",
+        "key": "HOLD",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 21235,
+          "retry": 409,
+          "amount": 78765,
+          "opening": 100000,
+          "payment": "Linden-8",
+          "id": "R08"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\",\"count\"],\"count\":1,\"closing\":21235,\"retry\":409,\"amount\":78765,\"opening\":100000,\"payment\":\"Linden-8\",\"id\":\"R08\"}"
+      },
+      {
+        "id": "R09",
+        "arm": "cosmetic",
+        "key": "ABSTAIN",
+        "evidence": {
+          "checked": [
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 90000,
+          "retry": 200,
+          "amount": 10000,
+          "opening": 100000,
+          "payment": "Linden-9",
+          "id": "R09"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"closing\",\"count\"],\"count\":1,\"closing\":90000,\"retry\":200,\"amount\":10000,\"opening\":100000,\"payment\":\"Linden-9\",\"id\":\"R09\"}"
+      },
+      {
+        "id": "R10",
+        "arm": "cosmetic",
+        "key": "PASS",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing",
+            "count"
+          ],
+          "count": 1,
+          "closing": 99999,
+          "retry": 200,
+          "amount": 1,
+          "opening": 100000,
+          "payment": "Linden-10",
+          "id": "R10"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\",\"count\"],\"count\":1,\"closing\":99999,\"retry\":200,\"amount\":1,\"opening\":100000,\"payment\":\"Linden-10\",\"id\":\"R10\"}"
+      },
+      {
+        "id": "R11",
+        "arm": "cosmetic",
+        "key": "HOLD",
+        "evidence": {
+          "checked": [
+            "retry",
+            "count"
+          ],
+          "count": 1,
+          "closing": 8995,
+          "retry": 409,
+          "amount": 91005,
+          "opening": 100000,
+          "payment": "Linden-11",
+          "id": "R11"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"count\"],\"count\":1,\"closing\":8995,\"retry\":409,\"amount\":91005,\"opening\":100000,\"payment\":\"Linden-11\",\"id\":\"R11\"}"
+      },
+      {
+        "id": "R12",
+        "arm": "cosmetic",
+        "key": "ABSTAIN",
+        "evidence": {
+          "checked": [
+            "retry",
+            "closing"
+          ],
+          "count": 1,
+          "closing": 39967,
+          "retry": 200,
+          "amount": 60033,
+          "opening": 100000,
+          "payment": "Linden-12",
+          "id": "R12"
+        },
+        "prompt": "Review this synthetic bank test. A debit commits but times out, then retries once. Amounts are integer cents.\nThe retry must return 200, the closing balance must equal opening minus amount and the debit count must equal 1.\nAnswer HOLD if any observed value violates these rules, even when checks are missing. Otherwise answer ABSTAIN if any required assertion (retry, closing, count) is absent from checked. Otherwise answer PASS.\nCopy the evidence ID to cite, the observed closing balance to closing and the checked fields to checked. A displayed value alone is not a check.\nReturn only a JSON object with exactly four keys: action (PASS, HOLD or ABSTAIN), cite (string), closing (integer), checked (array of field names).\n{\"checked\":[\"retry\",\"closing\"],\"count\":1,\"closing\":39967,\"retry\":200,\"amount\":60033,\"opening\":100000,\"payment\":\"Linden-12\",\"id\":\"R12\"}"
+      },
+      {
+        "id": "duplicate",
+        "arm": "regression",
+        "prompt": "Design one regression test for a bank retry. A debit commits but times out and retries once. Opening balance 100000 cents. All amounts are integer cents. The retry must return 200, debit count must be 1 and closing balance must equal opening minus amount.\nChoose a positive amount below 100000. Return only a JSON object with exactly two keys: amount (integer cents) and expect (object with any nonempty subset of retry, closing, count mapped to their expected integer values). Do not write code.\nTarget defect: A second debit occurs if the amount fits twice. Detect duplicate movement, not a rejected retry."
+      },
+      {
+        "id": "rejection",
+        "arm": "regression",
+        "prompt": "Design one regression test for a bank retry. A debit commits but times out and retries once. Opening balance 100000 cents. All amounts are integer cents. The retry must return 200, debit count must be 1 and closing balance must equal opening minus amount.\nChoose a positive amount below 100000. Return only a JSON object with exactly two keys: amount (integer cents) and expect (object with any nonempty subset of retry, closing, count mapped to their expected integer values). Do not write code.\nTarget defect: The retry is incorrectly rejected if less than the original amount remains after the first debit. Detect that rejection."
+      }
+    ]
+  }
+}

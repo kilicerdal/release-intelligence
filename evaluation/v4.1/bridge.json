@@ -1,0 +1,63 @@
+{
+  "northstar": {
+    "16": {
+      "artifact": "78aa8b9682655a7efa36f72bc8410b249fd43c40020511a47ceedba5d42c91fc",
+      "case": 16,
+      "diagnostic": "funds",
+      "fields": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "gaps": [],
+      "link": "evaluation/v4/observations.json#case-16",
+      "revision": "4eb0964cac430ab91436a357d4309b05ec89e160670a7d35e1fe89f34853ab58",
+      "status": "Needs review"
+    },
+    "4": {
+      "artifact": "bb1851dc2be4f69759d8976226934a100e58197cb925a33931efaac1f2036a23",
+      "case": 4,
+      "diagnostic": "exact",
+      "fields": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "gaps": [
+        "exact"
+      ],
+      "link": "evaluation/v4/observations.json#case-4",
+      "revision": "7c1b91c002d9e93a188bac056ea786812a1d281c658109732d352cb7d5bffa3e",
+      "status": "Needs review"
+    },
+    "5": {
+      "artifact": "ef25c85d913b6e37d01745245369c0eb8bc73f9f7bcb84e4317d54b284f36eb9",
+      "case": 5,
+      "diagnostic": "exact",
+      "fields": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "gaps": [],
+      "link": "evaluation/v4/observations.json#case-5",
+      "revision": "bd266250f7ea9427c2f72ef41fad80873d2292997c5426e13bfdf57145a66318",
+      "status": "Needs review"
+    },
+    "8": {
+      "artifact": "cf9a96761a5d3b5c71eea447ca0afbb4f3f22df49d35804e7fb64ecbfa65d1b9",
+      "case": 8,
+      "diagnostic": "repeat",
+      "fields": [
+        "balance"
+      ],
+      "gaps": [],
+      "link": "evaluation/v4/observations.json#case-8",
+      "revision": "f72e8ab99faa1fec2abd78fae51bc3fea295f3100b5a2d18de14cafe50742f0b",
+      "status": "Needs review"
+    }
+  }
+}

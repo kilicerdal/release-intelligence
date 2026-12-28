@@ -1,0 +1,92 @@
+{
+  "full": {
+    "dashboard": 452,
+    "passed": 2459,
+    "portable": 216,
+    "projects": {
+      "api": 8,
+      "chromium": 187,
+      "firefox": 187,
+      "webkit": 187
+    },
+    "stages": [
+      "accessibility",
+      "adjudication",
+      "adversarial",
+      "advice",
+      "arena",
+      "benchmarks",
+      "blind",
+      "blind-first",
+      "build",
+      "challenge",
+      "contract-study",
+      "contrast",
+      "counsel",
+      "dependencies",
+      "doctor",
+      "engineering",
+      "field",
+      "format",
+      "history",
+      "history-browser",
+      "independent",
+      "intake",
+      "intake-live",
+      "interop-live",
+      "java",
+      "java-mutations",
+      "java-regression",
+      "ledger",
+      "ledger-live",
+      "library",
+      "lint",
+      "mcp",
+      "playwright",
+      "portable",
+      "portable-contrast",
+      "postgres",
+      "prettier",
+      "production-smoke",
+      "public-review",
+      "pytest",
+      "python-mutations",
+      "recovery",
+      "redis",
+      "research",
+      "research-sweep",
+      "restore",
+      "reviewer-study",
+      "rollout",
+      "routes",
+      "scale",
+      "seed",
+      "showcase",
+      "signals",
+      "stop-postgres",
+      "studio",
+      "suites",
+      "suites-live",
+      "systems",
+      "systems-live",
+      "trials",
+      "typescript"
+    ],
+    "suites": {
+      "java": {
+        "inventory_sha256": "07ef5a21b07f24aaf7b468c39613ceae0171dd4c4ac1394c50f9f060f4bdd747",
+        "passed": 14
+      },
+      "playwright": {
+        "inventory_sha256": "0dc880cd66b26abd6b31066b614669fc629be127034a52ca19d4646126b4be7e",
+        "passed": 569
+      },
+      "pytest": {
+        "inventory_sha256": "2bcfd19bce9269e63634054cff5376def6455ae62afb7ee3bc140ba0b83f8ca6",
+        "passed": 1876
+      }
+    }
+  },
+  "scope": "Local full verification. Separate ZIP summaries bind these results to the final archive.",
+  "version": "Release-Intelligence-v13.4.0-rc.1"
+}

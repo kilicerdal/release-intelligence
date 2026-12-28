@@ -1,0 +1,8 @@
+{
+  "time": "2026-12-28T01:13:29.732313+00:00",
+  "inputs": {
+    "registration.json": "f7caa542a0a15c3cd8b9b72edbad9b95d24feee121892c293060cd7638f25239",
+    "cases.json": "29c9b4b068811979b85548a24aab059b6fb8d071ce89bf3c0b288d870b4e48af",
+    "blind-prompts.json": "83d96b1a3d94af30f4cd1413fe9ec6b968f253d07923228c0798a72bbebd04e7"
+  }
+}

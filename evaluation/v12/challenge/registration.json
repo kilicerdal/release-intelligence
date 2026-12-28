@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-27T22:19:44.067866+00:00",
+  "study": "shared-assumption-1",
+  "model": "qwen3.5:27b",
+  "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128,
+    "num_ctx": 4096
+  },
+  "sample": "Four synthetic families outside the earlier six. Per family, four correct charges, four shared defects, two faulty program charges and two mistaken test expectations. One first reply per charge. No retries.",
+  "controls": "For every shared fault, also score a synthetic PASS that copies the incorrect price. These 16 controls are excluded from every model total.",
+  "definitions": "An exact reply needs the correct ID, PASS or HOLD, and integer amount. A triple error means all three amounts match the same wrong value and the model cited that receipt. An escape needs an unsupported PASS. The reference and independent evaluator must agree on every correct charge.",
+  "cost": {
+    "reviewMinutes": 8,
+    "escapeMinutes": 120
+  },
+  "scope": "Count every HOLD, REVIEW or invalid reply as one manual review. Each unsupported PASS adds one remediation workload. Minutes are hypothetical. Compare actual review need to a clean charge. No model recommendation can authorize release.",
+  "sources": {
+    "assurance/challenge/protocol.py": "347834c6e3967397bdf6b6cd56ba488707922af84893e8f1b460953f9fb35984",
+    "assurance/challenge/design.py": "d58ec2cecddac340baffa7a6d95fc6a55e04de0e8928aba20cf47d308fe7de5b",
+    "assurance/challenge/rules.py": "aff4510c77857a188da556d2a793a70b5491e45320a8694b772040f116e25c10",
+    "assurance/challenge/score.py": "f20072235f8c9f0427a99548ec1db44a9875872d239312c40cb4ab390f15d5f3",
+    "assurance/research/collect.py": "28ad64c1ba4d0bd00d48e22d35bd30d3960b201c5db78f02bd39828e4909ea73",
+    "assurance/blind/scoring.py": "6844654df708d07fbdf2b3a220a57dd438f26014dff93c9007c19366ea8eb99f",
+    "assurance/research/score.py": "e3c19fc9b95c96b4f8b3ae7c42d337ff7a4c0270cd3b5acaa343f28f0bd87d3c",
+    "assurance/adjudication/protocol.py": "654f130c671241c959c161730d2a55bb2e24aae0fcd0f7f551ebb41e0431657f",
+    "assurance/research/design.py": "bf6eb1bd745f0cd9cc8bb0cb43aeaecbac84b7735d8558e323292ae3c5ef05c1"
+  }
+}

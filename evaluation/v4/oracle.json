@@ -1,0 +1,278 @@
+{
+  "1": {
+    "detectable": false,
+    "failures": {},
+    "family": "rounding_fee",
+    "state": "complete"
+  },
+  "10": {
+    "detectable": false,
+    "failures": {},
+    "family": "inclusive_boundary",
+    "state": "complete"
+  },
+  "11": {
+    "detectable": false,
+    "failures": {},
+    "family": "unknown_setting",
+    "state": "incomplete"
+  },
+  "12": {
+    "detectable": false,
+    "failures": {},
+    "family": "attempt_key",
+    "state": "complete"
+  },
+  "13": {
+    "detectable": false,
+    "failures": {},
+    "family": "second_timeout",
+    "state": "complete"
+  },
+  "14": {
+    "detectable": true,
+    "failures": {
+      "normal": [
+        "balance"
+      ],
+      "replay": [
+        "balance"
+      ]
+    },
+    "family": "rounding_fee",
+    "state": "complete"
+  },
+  "15": {
+    "detectable": false,
+    "failures": {},
+    "family": "settled_replay",
+    "state": "complete"
+  },
+  "16": {
+    "detectable": true,
+    "failures": {
+      "funds": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "high": [
+        "balance"
+      ]
+    },
+    "family": "overdraft_limit",
+    "state": "complete"
+  },
+  "17": {
+    "detectable": true,
+    "failures": {
+      "repeat": [
+        "balance"
+      ]
+    },
+    "family": "second_timeout",
+    "state": "complete"
+  },
+  "18": {
+    "detectable": false,
+    "failures": {},
+    "family": "overdraft_limit",
+    "state": "complete"
+  },
+  "19": {
+    "detectable": true,
+    "failures": {
+      "high": [
+        "statuses",
+        "state"
+      ]
+    },
+    "family": "authorization_order",
+    "state": "complete"
+  },
+  "2": {
+    "detectable": true,
+    "failures": {
+      "funds": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "high": [
+        "balance"
+      ]
+    },
+    "family": "overdraft_limit",
+    "state": "complete"
+  },
+  "20": {
+    "detectable": true,
+    "failures": {
+      "high": [
+        "statuses",
+        "state"
+      ],
+      "repeat": [
+        "balance",
+        "debits"
+      ],
+      "timeout": [
+        "balance",
+        "debits"
+      ]
+    },
+    "family": "attempt_key",
+    "state": "complete"
+  },
+  "21": {
+    "detectable": false,
+    "failures": {
+      "one_cent": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ]
+    },
+    "family": "minimum",
+    "state": "complete"
+  },
+  "22": {
+    "detectable": false,
+    "failures": {},
+    "family": "minimum",
+    "state": "complete"
+  },
+  "23": {
+    "detectable": true,
+    "failures": {
+      "replay": [
+        "balance"
+      ]
+    },
+    "family": "receipt",
+    "state": "complete"
+  },
+  "24": {
+    "detectable": false,
+    "failures": {},
+    "family": "receipt",
+    "state": "complete"
+  },
+  "25": {
+    "detectable": false,
+    "failures": {
+      "repeat": [
+        "balance"
+      ]
+    },
+    "family": "retry",
+    "state": "gap"
+  },
+  "26": {
+    "detectable": false,
+    "failures": {},
+    "family": "retry",
+    "state": "incomplete"
+  },
+  "27": {
+    "detectable": true,
+    "failures": {
+      "funds": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "high": [
+        "balance"
+      ]
+    },
+    "family": "overdraft",
+    "state": "incomplete"
+  },
+  "28": {
+    "detectable": false,
+    "failures": {},
+    "family": "overdraft",
+    "state": "complete"
+  },
+  "3": {
+    "detectable": false,
+    "failures": {},
+    "family": "logging",
+    "state": "complete"
+  },
+  "4": {
+    "detectable": false,
+    "failures": {
+      "exact": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "high": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ]
+    },
+    "family": "inclusive_boundary",
+    "state": "gap"
+  },
+  "5": {
+    "detectable": true,
+    "failures": {
+      "exact": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "high": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ]
+    },
+    "family": "inclusive_boundary",
+    "state": "complete"
+  },
+  "6": {
+    "detectable": true,
+    "failures": {
+      "replay": [
+        "balance"
+      ]
+    },
+    "family": "settled_replay",
+    "state": "complete"
+  },
+  "7": {
+    "detectable": false,
+    "failures": {},
+    "family": "authorization_order",
+    "state": "complete"
+  },
+  "8": {
+    "detectable": true,
+    "failures": {
+      "repeat": [
+        "balance"
+      ]
+    },
+    "family": "second_timeout",
+    "state": "complete"
+  },
+  "9": {
+    "detectable": false,
+    "failures": {},
+    "family": "retry_policy",
+    "state": "incomplete"
+  }
+}

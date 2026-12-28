@@ -1,0 +1,90 @@
+"""Store replayable public evidence separately from private reviewer records."""
+
+import json
+from xml.etree import ElementTree as ET
+
+from artifacts import sha
+from assurance.lab.benchmark import read_seal
+from assurance.lab.packets import NAMES, packet
+from assurance.lab.review import STUDY, TRIAL
+from assurance.lab.scenarios import comparison, investigate, proof, scenario
+from assurance.lab.shadow import rollout
+from assurance.replay import encoded
+
+FILES = (
+    "metrics.json",
+    "oracle.json",
+    "protocol.json",
+    "seal.json",
+    "predictions.json",
+    "properties.json",
+    "drill.json",
+    "bands.json",
+    "pit.xml",
+    "observations.json",
+    "bridge.json",
+)
+
+
+def build():
+    read_seal(STUDY)
+    records = {"comparison": comparison(), "rollout": rollout(), "examples": []}
+    projects = {"northstar": {}}
+    for case in NAMES:
+        study = investigate(case)
+        s = scenario(study["request"])
+        evidence = proof(case, s)
+        key = packet(case)["payload"]["head"]
+        records["examples"].append(
+            {"case": case, "revision": key, "study": study, "evidence": evidence}
+        )
+        projects["northstar"][str(case)] = {
+            "case": case,
+            "revision": key,
+            "status": "Needs review"
+            if evidence["reproduced"]
+            else "Insufficient evidence",
+            "gaps": [study["request"]],
+            "fields": evidence["runs"][0]["failed"],
+            "artifact": evidence["artifact"],
+            "link": f"evaluation/v4/observations.json#case-{case}",
+        }
+    (STUDY / "observations.json").write_bytes(encoded(records))
+    (STUDY / "bridge.json").write_bytes(encoded(projects))
+    files = {n: sha((STUDY / n).read_bytes()) for n in FILES}
+    files["pilot"] = sha(TRIAL.read_bytes())
+    (STUDY / "manifest.json").write_bytes(encoded(files))
+
+
+def archive():
+    manifest = json.loads((STUDY / "manifest.json").read_bytes())
+    files = {n: (STUDY / n).read_bytes() for n in FILES}
+    if (
+        any(sha(b) != manifest.get(n) for n, b in files.items())
+        or sha(TRIAL.read_bytes()) != manifest["pilot"]
+    ):
+        raise ValueError("Evidence changed. Verify the v4 archive.")
+    read_seal(STUDY)
+    mutations = [
+        {
+            "status": m.attrib["status"],
+            "line": m.findtext("lineNumber"),
+            "test": m.findtext("killingTest"),
+            "change": m.findtext("description"),
+        }
+        for m in ET.fromstring(files["pit.xml"])
+    ]
+    return {
+        "manifest": manifest,
+        "study": json.loads(files["metrics.json"]),
+        "pit": mutations,
+        **{
+            k: json.loads(files[k + ".json"])
+            for k in ["drill", "properties", "observations", "bands"]
+        },
+    }
+
+
+if __name__ == "__main__":
+    build()
+    print("Verified", len(archive()["manifest"]), "artifacts")

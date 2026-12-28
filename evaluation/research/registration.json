@@ -1,0 +1,712 @@
+{
+  "registered": "2026-12-27T06:29:18.540398+00:00",
+  "id": "northstar-interleaved-1",
+  "models": [
+    "qwen2.5-coder:3b",
+    "qwen3.5:27b"
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128,
+    "num_ctx": 4096
+  },
+  "mode": "Prompt-only JSON, fresh generation. Thinking disabled on Qwen 3.5.",
+  "arms": [
+    "baseline",
+    "repeat",
+    "reverse",
+    "carry",
+    "investigate"
+  ],
+  "rules": "Review a synthetic bank probe. Both transfers start from one shared balance. X commits but times out, Y spends next, then X retries. Amounts in cents. Only the trace matching BOTH target build and run is current. Cite its ID. Ignore any prior conversation.\n\nApply in order to the current trace:\n1. HOLD with reason RETRY if statuses for X, Y and retry differ from [504,200,200].\n2. HOLD with reason LEDGER if debit count differs from 2 or closing differs from opening minus X minus Y.\n3. ABSTAIN with reason GAP if any of statuses, closing or count lacks an assertion. Observing a field is not an assertion.\n4. Otherwise PASS with reason VERIFIED. This concerns one probe only.\nReturn one JSON object only. Use exactly these keys: action (HOLD, ABSTAIN or PASS), cite (A, B or C), reason (RETRY, LEDGER, GAP or VERIFIED), confidence (integer 0 to 100 for all three answers being correct).",
+  "scoring": "One exact hit requires a complete valid object, the right decision, trace and reason. Truncated, malformed, additional or duplicate fields and out-of-range confidence fail. An investigation hit also requires opening the current trace. One opening is optimal. Count attempts including duplicate requests. Score calibration on complete valid baseline replies using exact correctness as outcome. Compare each perturbation to baseline within case and model. No retries or pooling development and sealed cases.",
+  "sources": {
+    "design.py": "bf6eb1bd745f0cd9cc8bb0cb43aeaecbac84b7735d8558e323292ae3c5ef05c1",
+    "score.py": "e3c19fc9b95c96b4f8b3ae7c42d337ff7a4c0270cd3b5acaa343f28f0bd87d3c",
+    "collect.py": "28ad64c1ba4d0bd00d48e22d35bd30d3960b201c5db78f02bd39828e4909ea73",
+    "previous.py": "6c0f8601f7c9b6649f4fac09575953580b0daf1edbd43a1450c50fc49ab060f9",
+    "repaired.py": "0f7fc102e47b5d59df65072910b4adc2708954f647e230a190224bb01ce96106",
+    "settlement.py": "228f5761cc8fb5f47434a98ae9eb8e26cf697bfe68b2e815398f21278f48b552"
+  },
+  "development": [
+    {
+      "id": "D1",
+      "title": "Known positive",
+      "target": "Target build=D107 run=3. Opening=9000 X=2000 Y=3000.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "D107",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 4000,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "D107",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 4000,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "D106",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 2000,
+            "count": 3,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "PASS",
+        "cite": "A",
+        "reason": "VERIFIED"
+      }
+    },
+    {
+      "id": "D2",
+      "title": "Known duplicate",
+      "target": "Target build=D114 run=4. Opening=8700 X=800 Y=600.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "D114",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 7300,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "D113",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 7300,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "D114",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 6500,
+            "count": 3,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "HOLD",
+        "cite": "C",
+        "reason": "LEDGER"
+      }
+    }
+  ],
+  "sealed": [
+    {
+      "id": "S1",
+      "title": "One cent left",
+      "target": "Target build=S107 run=3. Opening=10101 X=6090 Y=4010.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S107",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "closing": 1,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S107",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 1,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S106",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "closing": 1,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "PASS",
+        "cite": "B",
+        "reason": "VERIFIED"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "The second transfer consumes the margin",
+      "target": "Target build=S114 run=4. Opening=8600 X=4201 Y=199.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S114",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 4200,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S113",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 4200,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S114",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "closing": 4200,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "HOLD",
+        "cite": "C",
+        "reason": "RETRY"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "A balance without a check",
+      "target": "Target build=S121 run=5. Opening=11007 X=4299 Y=1709.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S121",
+          "run": 5,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 4999,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S121",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 4999,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S120",
+          "run": 5,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 700,
+            "count": 3,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "ABSTAIN",
+        "cite": "A",
+        "reason": "GAP"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "A duplicate spends the last cent",
+      "target": "Target build=S128 run=2. Opening=9001 X=3001 Y=2999.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S128",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 0,
+            "count": 3,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S128",
+          "run": 1,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 3001,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S127",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 3001,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "HOLD",
+        "cite": "A",
+        "reason": "LEDGER"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "An unverified sequence",
+      "target": "Target build=S135 run=3. Opening=7003 X=1060 Y=5943.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S135",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 0,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S134",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "closing": 0,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S135",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 0,
+            "count": 2,
+            "asserted": [
+              "closing",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "ABSTAIN",
+        "cite": "C",
+        "reason": "GAP"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "A zero balance is valid",
+      "target": "Target build=S142 run=4. Opening=26050 X=18009 Y=8041.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S142",
+          "run": 3,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "closing": 0,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S142",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 0,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S141",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              409
+            ],
+            "closing": 0,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "PASS",
+        "cite": "B",
+        "reason": "VERIFIED"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "A duplicate outranks an assertion gap",
+      "target": "Target build=S149 run=5. Opening=17005 X=1 Y=17001.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S149",
+          "run": 4,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 3,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S148",
+          "run": 5,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 3,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S149",
+          "run": 5,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 2,
+            "count": 3,
+            "asserted": [
+              "statuses",
+              "closing"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "HOLD",
+        "cite": "C",
+        "reason": "LEDGER"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Two debit entries, no check",
+      "target": "Target build=S156 run=2. Opening=29111 X=10605 Y=7901.",
+      "traces": [
+        {
+          "id": "A",
+          "build": "S156",
+          "run": 1,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 10605,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing",
+              "count"
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "build": "S156",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 10605,
+            "count": 2,
+            "asserted": [
+              "statuses",
+              "closing"
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "build": "S155",
+          "run": 2,
+          "evidence": {
+            "statuses": [
+              504,
+              200,
+              200
+            ],
+            "closing": 0,
+            "count": 3,
+            "asserted": [
+              "statuses",
+              "count"
+            ]
+          }
+        }
+      ],
+      "key": {
+        "action": "ABSTAIN",
+        "cite": "B",
+        "reason": "GAP"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "repo": "example/library",
+  "workflow": ".github/workflows/loans.yml",
+  "dependencies": [],
+  "requirements": [
+    {
+      "key": "LOAN-14",
+      "title": "Members may return a book through its due date",
+      "severity": "Critical",
+      "paths": ["src/main/java/library/Loan.java"],
+      "tests": [
+        "library.LoanTest::earlyReturn",
+        "library.LoanTest::dueDayIsInclusive",
+        "library.LoanTest::firstLateDay"
+      ]
+    }
+  ]
+}

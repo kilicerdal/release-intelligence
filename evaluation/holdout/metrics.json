@@ -1,0 +1,19 @@
+{
+  "n": 30,
+  "defective": 15,
+  "safe": 15,
+  "ci_detected": 8,
+  "rules_flagged": 14,
+  "safe_flagged": 10,
+  "misses": [
+    4
+  ],
+  "trials": 16,
+  "accepted": 16,
+  "first_test_detected": {
+    "next": 2,
+    "ai": 2
+  },
+  "ai_with_rules_fallback": 2,
+  "hours_of_human_review_measured": false
+}

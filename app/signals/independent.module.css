@@ -1,0 +1,139 @@
+section.study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 54px);
+  margin-top: var(--sig-gap);
+  align-items: start;
+}
+.study p {
+  line-height: 1.6;
+}
+.study details {
+  font-size: 13px;
+  margin-top: 14px;
+}
+.study summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 640;
+  padding: 8px 0;
+}
+.study details p + p {
+  margin-top: 8px;
+}
+.study table {
+  width: 100%;
+  margin: 14px 0;
+  font-size: 13px;
+  text-align: center;
+  border-collapse: collapse;
+}
+.study :is(th, td) {
+  padding: 8px 3px;
+  vertical-align: middle;
+}
+.study th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.study th {
+  font-weight: 550;
+}
+.study thead {
+  color: var(--muted);
+}
+.study tbody tr {
+  border-top: 1px solid var(--edge);
+}
+.study td {
+  font-weight: 640;
+  width: 26%;
+  white-space: nowrap;
+}
+.study td:last-child {
+  background: var(--subtle);
+}
+.study tbody tr:first-child td:last-child {
+  border-radius: 6px 6px 0 0;
+}
+.study tbody tr:last-child td:last-child {
+  border-radius: 0 0 6px 6px;
+}
+.inspect {
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 13px;
+  background: var(--subtle);
+}
+.choose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.choose button {
+  padding-inline: 6px;
+}
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 20px 0 10px;
+  align-items: center;
+}
+.example > div + div {
+  flex: 1 1 200px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.example h3 {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.letters {
+  display: flex;
+  gap: 5px;
+}
+.letters code {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 39px;
+  font-size: 17px;
+  font-weight: 650;
+  border-radius: 6px;
+}
+.letters code:not(:last-child) {
+  color: var(--teal);
+  background: var(--surface);
+  border: 1px solid var(--control-edge);
+}
+.letters code:last-child:empty {
+  border: 1px dashed var(--control-edge);
+}
+.inspect p {
+  font-size: 13px;
+}
+.inspect table {
+  margin-bottom: 0;
+}
+.inspect td {
+  text-transform: capitalize;
+}
+.inspect td:last-child {
+  background: var(--surface);
+}
+@media (max-width: 420px) {
+  .study table {
+    font-size: 12px;
+  }
+  .study td span {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 820px) {
+  section.study {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

@@ -1,0 +1,492 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Activity,
+  ListChecks,
+  Layers,
+  Gauge,
+  FileText,
+  Dices,
+  RotateCcw,
+  Check,
+  Download,
+  GitBranch,
+  CircleAlert,
+  ShieldCheck,
+} from "lucide-react";
+import data from "../../evaluation/v8.0/rollout.json";
+import { Guide, Architecture, Evidence } from "./Workspaces";
+import { Canary, Blind } from "./Experiments";
+import {
+  candidate,
+  repair,
+  challenge,
+  first,
+  stages,
+  probes,
+  detects,
+  usd,
+  save,
+  dossier,
+} from "./model";
+
+export const sections = [
+  ["incident", "Release decision", Activity],
+  ["canary", "Rollout", Gauge],
+  ["blind", "Blind test", Dices],
+  ["proofs", "Evidence tour", ListChecks],
+  ["systems", "Architecture", Layers],
+  ["dossier", "Report", FileText],
+] as const;
+const decisions = [
+  "Approve release",
+  "Investigate",
+  "Request a test",
+  "Block release",
+];
+function Receipt({ fixed }: { fixed: boolean }) {
+  const posts = fixed ? [challenge[0].expectedPostings[0], 0] : first.postings;
+  return (
+    <div className="ir-slip">
+      <div className="ir-line">
+        <b>Order {first.id}</b>
+        <span>{fixed ? "After repair" : "Candidate"}</span>
+      </div>
+      <div className="ir-line">
+        <span>Payment captured</span>
+        <b>$100.00</b>
+      </div>
+      {posts.map((value, i) => (
+        <div key={i} className="ir-line">
+          <span>
+            Refund {i ? "B" : "A"} · HTTP{" "}
+            {(fixed ? challenge[0].expected : first.actual)[i]}
+          </span>
+          <b>{usd(value)}</b>
+        </div>
+      ))}
+      <div className="ir-line ir-sum">
+        <span>Credited</span>
+        <strong>{usd(posts[0] + posts[1])}</strong>
+      </div>
+      <p className={fixed ? "ir-good" : "ir-bad"}>
+        {fixed
+          ? "Second request declined · $40.00 available"
+          : "Limit exceeded by " + usd(first.centDelta)}
+      </p>
+    </div>
+  );
+}
+function Scenario({
+  decision,
+  test,
+  setTest,
+  choose,
+  step,
+  move,
+  picks,
+  select,
+  offline,
+}: {
+  decision: string;
+  test: number;
+  setTest: (n: number) => void;
+  choose: (d: string) => void;
+  step: number;
+  move: (n: number) => void;
+  picks: number[];
+  select: (s: number[]) => void;
+  offline: boolean;
+}) {
+  const [alt, compare] = useState(0);
+  const exposed =
+    decision === "Approve release" ? candidate.incidents.length : 0;
+  const caught = detects(picks);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (step) heading.current?.focus();
+  }, [step]);
+  return (
+    <>
+      <div className="ir-track">
+        {stages.map((s, i) => (
+          <button
+            key={s}
+            disabled={i > step}
+            aria-current={step === i ? "step" : undefined}
+            onClick={() => move(i)}
+          >
+            <span>{i < step ? <Check size={14} /> : i + 1}</span>
+            {s}
+          </button>
+        ))}
+      </div>
+      {!step ? (
+        <div className="ir-hero">
+          <section>
+            <div className="ir-tag">
+              <GitBranch size={16} /> Monday · 09:45 &nbsp; / &nbsp; Candidate
+              08
+            </div>
+            <h1>Would you approve this release?</h1>
+            <p>
+              Two people can request a refund on the same order. Each request
+              passed in isolation. You have 15 minutes until the simulated
+              rollout.
+            </p>
+            <div className="ir-choices">
+              {decisions.map((d, i) => (
+                <button
+                  key={d}
+                  className={i === 1 ? "ir-primary" : ""}
+                  onClick={() => {
+                    choose(d);
+                    select([0, 1, 2]);
+                    if (d !== "Request a test") move(1);
+                  }}
+                >
+                  {d}
+                  {i === 1 && <ArrowRight size={17} />}
+                </button>
+              ))}
+            </div>
+            {decision === "Request a test" && (
+              <div className="ir-more">
+                <label>
+                  Choose one additional check
+                  <select
+                    value={test}
+                    onChange={(e) => setTest(Number(e.target.value))}
+                  >
+                    {probes.map((name, i) => (
+                      <option key={name} value={i}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  className="ir-primary"
+                  onClick={() => {
+                    select([...new Set([0, 1, 2, test])]);
+                    move(1);
+                  }}
+                >
+                  Run check
+                </button>
+              </div>
+            )}
+          </section>
+          <aside className="ir-ticket">
+            <div className="ir-line">
+              <span className="ir-tag">Candidate checks</span>
+              <span className="ir-good">Passed</span>
+            </div>
+            <div className="ir-score">
+              3 <span>/ 3</span>
+            </div>
+            {probes.slice(0, 3).map((p) => (
+              <div className="ir-line" key={p}>
+                <span>{p}</span>
+                <Check className="ir-check" size={18} />
+              </div>
+            ))}
+            <div className="ir-rule">
+              <ShieldCheck size={21} />
+              <div>
+                <b>PAYMENT-482</b>
+                <p>
+                  All refunds combined must stay within the original payment.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      ) : (
+        <div className="ir-grid">
+          <section className="ir-panel">
+            <div className="ir-tag">
+              {" "}
+              {
+                ["", "Monday · 10:03", "Tuesday · 11:20", "Wednesday · 14:00"][
+                  step
+                ]
+              }{" "}
+              &nbsp; / &nbsp; {decision}
+            </div>
+            <h1 ref={heading} tabIndex={-1}>
+              {
+                [
+                  "",
+                  "Both read $100.",
+                  "Check again before posting.",
+                  exposed
+                    ? "Rollback leaves money outstanding."
+                    : "The release stayed on hold.",
+                ][step]
+              }
+            </h1>
+            {step === 1 && (
+              <>
+                <p>
+                  {exposed
+                    ? "Your rollout reached 10,000 orders. Ten received excess credit."
+                    : "You kept the release off customer accounts. The shadow replay uncovered ten affected orders."}{" "}
+                  {decision === "Request a test" &&
+                    (detects([test])
+                      ? "Your extra check caught the defect."
+                      : "Your extra check passed. It missed the overlapping requests.")}
+                </p>
+                <ol className="ir-timeline">
+                  <li>
+                    <b>01</b> Worker A reads $100 and requests $60.
+                  </li>
+                  <li>
+                    <b>02</b> Worker B also sees $100 and requests $50.
+                  </li>
+                  <li>
+                    <b>03</b> A posts $60. Only $40 remains.
+                  </li>
+                  <li>
+                    <b>04</b> B uses its original snapshot and posts $50.
+                  </li>
+                </ol>
+                <button className="ir-primary" onClick={() => move(2)}>
+                  Apply the repair <ArrowRight size={17} />
+                </button>
+              </>
+            )}
+            {step === 2 && (
+              <>
+                <p>
+                  Serialize the two writes. The second worker now reads $40 and
+                  declines the $50 request. A valid $40 request must still
+                  succeed.
+                </p>
+                <div className="ir-note">
+                  <b>
+                    Replay · {repair.waves[5].exposed.toLocaleString("en-US")}{" "}
+                    paired orders
+                  </b>
+                  <p>
+                    {repair.waves[5].differences} differences after repair. The
+                    original release diverged {candidate.waves[5].differences}{" "}
+                    times.
+                  </p>
+                </div>
+                <button className="ir-primary" onClick={() => move(3)}>
+                  Check customer balances <ArrowRight size={17} />
+                </button>
+              </>
+            )}
+            {step === 3 && (
+              <>
+                <p>
+                  {exposed
+                    ? "Stopping the defective code left $100.00 in excess credits. The simulator reconciled each order against its original payment."
+                    : "The candidate changed no customer records. Compare that outcome with approving the untested path."}
+                </p>
+                <div className="ir-note">
+                  <b>After reconciliation · $0.00 outstanding</b>
+                  <p>
+                    {exposed} correction entries. Repeating recovery added{" "}
+                    {candidate.repeatedPosts} more.
+                  </p>
+                </div>
+                <div className="ir-actions">
+                  <a href="#dossier" className="ir-primary">
+                    Create handoff <ArrowRight size={17} />
+                  </a>
+                  <button
+                    onClick={() => {
+                      move(0);
+                      choose("");
+                      select([0, 1, 2]);
+                    }}
+                  >
+                    <RotateCcw size={16} /> Start over
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+          {step !== 3 ? (
+            <Receipt fixed={step === 2} />
+          ) : (
+            <section className="ir-panel">
+              <h2>Replay a different call</h2>
+              <label>
+                Alternative rollout
+                <select value={alt} onChange={(e) => compare(+e.target.value)}>
+                  <option value={0}>Approve at 100%</option>
+                  <option value={1}>Pause at 5%</option>
+                  <option value={2}>Hold for a replay</option>
+                </select>
+              </label>
+              <div className="ir-score">
+                {usd(
+                  [candidate.rollbackRemaining, candidate.waves[1].delta, 0][
+                    alt
+                  ],
+                )}
+              </div>
+              <p>
+                Excess credit before recovery. Your first decision exposed{" "}
+                {usd(exposed * first.centDelta)}.
+              </p>
+              <a href="#canary">Inspect rollout stages →</a>
+            </section>
+          )}
+        </div>
+      )}
+      {step > 0 && (
+        <section className="ir-panel ir-plan">
+          <div>
+            <h2>Change the test selection</h2>
+            <p>Replay the same candidate with a different set of assertions.</p>
+          </div>
+          <div className="ir-actions">
+            {probes.map((p, i) => (
+              <button
+                key={p}
+                aria-pressed={picks.includes(i)}
+                onClick={() =>
+                  select(
+                    picks.includes(i)
+                      ? picks.filter((n) => n !== i)
+                      : [...picks, i],
+                  )
+                }
+              >
+                {picks.includes(i) && <Check size={16} />}
+                {p}
+              </button>
+            ))}
+          </div>
+          <p role="status" className={caught ? "ir-good" : "ir-bad"}>
+            {caught ? "Defect detected" : "No protection against the race"} ·{" "}
+            {picks.length} of 5 checks selected
+          </p>
+          {!offline && <a href="/judgment">Test the AI reviewer →</a>}
+        </section>
+      )}
+    </>
+  );
+}
+export function Incident({ offline = false }: { offline?: boolean }) {
+  const [test, setTest] = useState(3);
+  const [tab, setTab] = useState("incident"),
+    [decision, choose] = useState(""),
+    [step, move] = useState(0),
+    [picks, select] = useState([0, 1, 2]);
+  const focus = useRef<HTMLElement>(null);
+  useEffect(() => {
+    function sync() {
+      setTab(
+        sections.find(([id]) => "#" + id === location.hash)?.[0] || "incident",
+      );
+    }
+    function change() {
+      sync();
+      focus.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    sync();
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  const report = dossier(decision, step, picks);
+  return (
+    <main className="ir" data-incident={tab} tabIndex={-1} ref={focus}>
+      <div className="ir-line ir-head">
+        <b>
+          Incident room <span>/ Northstar</span>
+        </b>
+        <span className="ir-tag">v8.0 · Synthetic exercise</span>
+      </div>
+      <nav aria-label="Incident room">
+        {sections.map(([id, title, Icon]) => (
+          <a
+            key={id}
+            href={"#" + id}
+            aria-current={id === tab ? "page" : undefined}
+          >
+            <Icon size={16} />
+            {title}
+          </a>
+        ))}
+      </nav>
+      {tab === "incident" && (
+        <Scenario
+          {...{
+            decision,
+            test,
+            setTest,
+            choose,
+            step,
+            move,
+            picks,
+            select,
+            offline,
+          }}
+        />
+      )}
+      {tab === "canary" && <Canary />}
+      {tab === "blind" && <Blind />}
+      {tab === "proofs" && <Guide />}
+      {tab === "systems" && <Architecture />}
+      {tab === "dossier" && (
+        <>
+          <section className="ir-panel">
+            <div className="ir-tag">Engineering handoff · synthetic</div>
+            <h1>From incident to regression.</h1>
+            <p>
+              Export your decision, the experiment, the evidence and the limits
+              of the repair.
+            </p>
+            <div className="ir-actions">
+              <button
+                className="ir-primary"
+                onClick={() => save("incident-482.md", report)}
+              >
+                <Download size={16} /> Download report
+              </button>
+              <button
+                onClick={() =>
+                  save("paired-orders.json", JSON.stringify(data, null, 2))
+                }
+              >
+                Export evidence
+              </button>
+            </div>
+            <details>
+              <summary>Preview handoff</summary>
+              <pre>{report}</pre>
+            </details>
+            <div className="ir-note">
+              <b>Promote a regression</b>
+              <p>
+                Run <code>./ri promote --case 1</code> in the repository. The
+                generated test checks the response sequence and total credits
+                against the same order.
+              </p>
+            </div>
+          </section>
+          <Evidence offline={offline} />
+        </>
+      )}
+      <footer>
+        <span>
+          <CircleAlert size={15} />{" "}
+          {offline
+            ? "Offline replay · no network requests"
+            : "Training environment · no real payments"}
+        </span>
+        <a href={offline ? "#decision" : "/studio"}>
+          Original nine-check tour →
+        </a>
+      </footer>
+    </main>
+  );
+}

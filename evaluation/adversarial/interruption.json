@@ -1,0 +1,11 @@
+{
+  "model": "qwen3.5:27b",
+  "mode": "Schema-constrained JSON",
+  "packet": "R01 neutral",
+  "observed": "2026-12-27T06:00:05.716000+00:00",
+  "source": "Local Ollama server log and collector error, transcribed after the first collection stopped.",
+  "http": 501,
+  "responses": 0,
+  "score": null,
+  "reason": "The local MLX engine lacked the structured-output grammar library. Ollama returned 501 before any 27B answer."
+}

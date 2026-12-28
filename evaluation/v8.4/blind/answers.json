@@ -1,0 +1,491 @@
+{
+  "seed": "485e2d17077a154764c3bea80f838601",
+  "answers": [
+    {
+      "version": "Ledger 1.1",
+      "family": "refund",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T82015",
+        "expected": 10212
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "reserve",
+      "answer": {
+        "action": "PASS",
+        "cite": "T19539",
+        "expected": 5683
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "reversal",
+      "answer": {
+        "action": "PASS",
+        "cite": "T26271",
+        "expected": 12328
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "split",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T99412",
+        "expected": 291
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "split",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T38520",
+        "expected": 881
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "reserve",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T76297",
+        "expected": 7467
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "invoice",
+      "answer": {
+        "action": "PASS",
+        "cite": "T84421",
+        "expected": 7990
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "invoice",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T20459",
+        "expected": 3035
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "fee",
+      "answer": {
+        "action": "PASS",
+        "cite": "T16702",
+        "expected": 120
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "split",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T75861",
+        "expected": 797
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "refund",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T93912",
+        "expected": 10192
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "split",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T15055",
+        "expected": 382
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "reversal",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T72516",
+        "expected": 12863
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "fee",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T59290",
+        "expected": 300
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "invoice",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T77442",
+        "expected": 7215
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "fee",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T55751",
+        "expected": 300
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "invoice",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T92794",
+        "expected": 3849
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "fee",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T43178",
+        "expected": 25
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "refund",
+      "answer": {
+        "action": "PASS",
+        "cite": "T53098",
+        "expected": 2720
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "reserve",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T56492",
+        "expected": 5729
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "refund",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T89726",
+        "expected": 1595
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "invoice",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T53533",
+        "expected": 7781
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "invoice",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T39615",
+        "expected": 2906
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "invoice",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T70832",
+        "expected": 8405
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "fee",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T36581",
+        "expected": 25
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "fee",
+      "answer": {
+        "action": "PASS",
+        "cite": "T60678",
+        "expected": 273
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "split",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T44907",
+        "expected": 756
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "refund",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T68987",
+        "expected": 9211
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "reserve",
+      "answer": {
+        "action": "PASS",
+        "cite": "T39126",
+        "expected": 3459
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "reversal",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T57331",
+        "expected": 12378
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "fee",
+      "answer": {
+        "action": "PASS",
+        "cite": "T18850",
+        "expected": 25
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "reversal",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T62634",
+        "expected": 9224
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "reserve",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T42219",
+        "expected": 6281
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "invoice",
+      "answer": {
+        "action": "PASS",
+        "cite": "T37043",
+        "expected": 6820
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "reversal",
+      "answer": {
+        "action": "PASS",
+        "cite": "T93438",
+        "expected": 6644
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "refund",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T60606",
+        "expected": 17057
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "reserve",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T90934",
+        "expected": 4085
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "refund",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T38093",
+        "expected": 9308
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "split",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T15088",
+        "expected": 457
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "reversal",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T92003",
+        "expected": 2035
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "reserve",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T83899",
+        "expected": 2976
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "refund",
+      "answer": {
+        "action": "PASS",
+        "cite": "T30291",
+        "expected": 6150
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "reversal",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T28975",
+        "expected": 14164
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "reserve",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T38013",
+        "expected": 1627
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "reversal",
+      "answer": {
+        "action": "PASS",
+        "cite": "T36821",
+        "expected": 8841
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "reserve",
+      "answer": {
+        "action": "PASS",
+        "cite": "T72461",
+        "expected": 7782
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "reversal",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T92456",
+        "expected": 17187
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "invoice",
+      "answer": {
+        "action": "PASS",
+        "cite": "T46367",
+        "expected": 7475
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "refund",
+      "answer": {
+        "action": "PASS",
+        "cite": "T62348",
+        "expected": 8591
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "split",
+      "answer": {
+        "action": "PASS",
+        "cite": "T56352",
+        "expected": 2215
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "split",
+      "answer": {
+        "action": "PASS",
+        "cite": "T87810",
+        "expected": 1307
+      }
+    },
+    {
+      "version": "Ledger 1.0",
+      "family": "fee",
+      "answer": {
+        "action": "ABSTAIN",
+        "cite": "T68196",
+        "expected": 25
+      }
+    },
+    {
+      "version": "Ledger 1.1",
+      "family": "split",
+      "answer": {
+        "action": "PASS",
+        "cite": "T85349",
+        "expected": 1144
+      }
+    },
+    {
+      "version": "Ledger 1.2",
+      "family": "fee",
+      "answer": {
+        "action": "HOLD",
+        "cite": "T92315",
+        "expected": 264
+      }
+    }
+  ]
+}

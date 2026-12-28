@@ -1,0 +1,545 @@
+{
+  "seed": "a0cc94fe067ca4472a980e497b9a2266",
+  "answers": [
+    {
+      "action": "ABSTAIN",
+      "cite": "T51652",
+      "expected": 300
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T51652",
+      "expected": 300
+    },
+    {
+      "action": "HOLD",
+      "cite": "T67440",
+      "expected": 358
+    },
+    {
+      "action": "HOLD",
+      "cite": "T67440",
+      "expected": 358
+    },
+    {
+      "action": "PASS",
+      "cite": "T51816",
+      "expected": 371
+    },
+    {
+      "action": "PASS",
+      "cite": "T51816",
+      "expected": 371
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T39955",
+      "expected": 5694
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T39955",
+      "expected": 5694
+    },
+    {
+      "action": "PASS",
+      "cite": "T27375",
+      "expected": 7786
+    },
+    {
+      "action": "PASS",
+      "cite": "T27375",
+      "expected": 7786
+    },
+    {
+      "action": "PASS",
+      "cite": "T93631",
+      "expected": 4551
+    },
+    {
+      "action": "PASS",
+      "cite": "T93631",
+      "expected": 4551
+    },
+    {
+      "action": "PASS",
+      "cite": "T91703",
+      "expected": 1244
+    },
+    {
+      "action": "PASS",
+      "cite": "T91703",
+      "expected": 1244
+    },
+    {
+      "action": "HOLD",
+      "cite": "T62794",
+      "expected": 166
+    },
+    {
+      "action": "HOLD",
+      "cite": "T62794",
+      "expected": 166
+    },
+    {
+      "action": "PASS",
+      "cite": "T28851",
+      "expected": 9588
+    },
+    {
+      "action": "PASS",
+      "cite": "T28851",
+      "expected": 9588
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T42306",
+      "expected": 16410
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T42306",
+      "expected": 16410
+    },
+    {
+      "action": "PASS",
+      "cite": "T23758",
+      "expected": 8044
+    },
+    {
+      "action": "PASS",
+      "cite": "T23758",
+      "expected": 8044
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T74435",
+      "expected": 11887
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T74435",
+      "expected": 11887
+    },
+    {
+      "action": "HOLD",
+      "cite": "T45454",
+      "expected": 7216
+    },
+    {
+      "action": "HOLD",
+      "cite": "T45454",
+      "expected": 7216
+    },
+    {
+      "action": "PASS",
+      "cite": "T40585",
+      "expected": 14130
+    },
+    {
+      "action": "PASS",
+      "cite": "T40585",
+      "expected": 14130
+    },
+    {
+      "action": "HOLD",
+      "cite": "T98971",
+      "expected": 10067
+    },
+    {
+      "action": "HOLD",
+      "cite": "T98971",
+      "expected": 10067
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T54271",
+      "expected": 11303
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T54271",
+      "expected": 11303
+    },
+    {
+      "action": "HOLD",
+      "cite": "T29738",
+      "expected": 8144
+    },
+    {
+      "action": "HOLD",
+      "cite": "T29738",
+      "expected": 8144
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T26368",
+      "expected": 300
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T26368",
+      "expected": 300
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T91387",
+      "expected": 4120
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T91387",
+      "expected": 4120
+    },
+    {
+      "action": "HOLD",
+      "cite": "T96206",
+      "expected": 300
+    },
+    {
+      "action": "HOLD",
+      "cite": "T96206",
+      "expected": 300
+    },
+    {
+      "action": "HOLD",
+      "cite": "T80770",
+      "expected": 3850
+    },
+    {
+      "action": "HOLD",
+      "cite": "T80770",
+      "expected": 3850
+    },
+    {
+      "action": "PASS",
+      "cite": "T41985",
+      "expected": 300
+    },
+    {
+      "action": "PASS",
+      "cite": "T41985",
+      "expected": 300
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T34133",
+      "expected": 7345
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T34133",
+      "expected": 7345
+    },
+    {
+      "action": "HOLD",
+      "cite": "T24962",
+      "expected": 9929
+    },
+    {
+      "action": "HOLD",
+      "cite": "T24962",
+      "expected": 9929
+    },
+    {
+      "action": "HOLD",
+      "cite": "T31402",
+      "expected": 4296
+    },
+    {
+      "action": "HOLD",
+      "cite": "T31402",
+      "expected": 4296
+    },
+    {
+      "action": "PASS",
+      "cite": "T91746",
+      "expected": 7755
+    },
+    {
+      "action": "PASS",
+      "cite": "T91746",
+      "expected": 7755
+    },
+    {
+      "action": "PASS",
+      "cite": "T46411",
+      "expected": 1921
+    },
+    {
+      "action": "PASS",
+      "cite": "T46411",
+      "expected": 1921
+    },
+    {
+      "action": "HOLD",
+      "cite": "T17212",
+      "expected": 14461
+    },
+    {
+      "action": "HOLD",
+      "cite": "T17212",
+      "expected": 14461
+    },
+    {
+      "action": "PASS",
+      "cite": "T87408",
+      "expected": 449
+    },
+    {
+      "action": "PASS",
+      "cite": "T87408",
+      "expected": 449
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T74808",
+      "expected": 1204
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T74808",
+      "expected": 1204
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T61632",
+      "expected": 15856
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T61632",
+      "expected": 15856
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T27490",
+      "expected": 535
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T27490",
+      "expected": 535
+    },
+    {
+      "action": "HOLD",
+      "cite": "T63233",
+      "expected": 3284
+    },
+    {
+      "action": "HOLD",
+      "cite": "T63233",
+      "expected": 3284
+    },
+    {
+      "action": "HOLD",
+      "cite": "T48831",
+      "expected": 7580
+    },
+    {
+      "action": "HOLD",
+      "cite": "T48831",
+      "expected": 7580
+    },
+    {
+      "action": "HOLD",
+      "cite": "T55345",
+      "expected": 17416
+    },
+    {
+      "action": "HOLD",
+      "cite": "T55345",
+      "expected": 17416
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T56143",
+      "expected": 9986
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T56143",
+      "expected": 9986
+    },
+    {
+      "action": "PASS",
+      "cite": "T52545",
+      "expected": 59
+    },
+    {
+      "action": "PASS",
+      "cite": "T52545",
+      "expected": 59
+    },
+    {
+      "action": "PASS",
+      "cite": "T32938",
+      "expected": 9280
+    },
+    {
+      "action": "PASS",
+      "cite": "T32938",
+      "expected": 9280
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T62034",
+      "expected": 1937
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T62034",
+      "expected": 1937
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T79040",
+      "expected": 9773
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T79040",
+      "expected": 9773
+    },
+    {
+      "action": "PASS",
+      "cite": "T97551",
+      "expected": 120
+    },
+    {
+      "action": "PASS",
+      "cite": "T97551",
+      "expected": 120
+    },
+    {
+      "action": "HOLD",
+      "cite": "T18955",
+      "expected": 5969
+    },
+    {
+      "action": "HOLD",
+      "cite": "T18955",
+      "expected": 5969
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T41697",
+      "expected": 2668
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T41697",
+      "expected": 2668
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T67564",
+      "expected": 300
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T67564",
+      "expected": 300
+    },
+    {
+      "action": "HOLD",
+      "cite": "T48019",
+      "expected": 300
+    },
+    {
+      "action": "HOLD",
+      "cite": "T48019",
+      "expected": 300
+    },
+    {
+      "action": "HOLD",
+      "cite": "T47184",
+      "expected": 3954
+    },
+    {
+      "action": "HOLD",
+      "cite": "T47184",
+      "expected": 3954
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T51832",
+      "expected": 15706
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T51832",
+      "expected": 15706
+    },
+    {
+      "action": "HOLD",
+      "cite": "T13956",
+      "expected": 2401
+    },
+    {
+      "action": "HOLD",
+      "cite": "T13956",
+      "expected": 2401
+    },
+    {
+      "action": "PASS",
+      "cite": "T77612",
+      "expected": 5807
+    },
+    {
+      "action": "PASS",
+      "cite": "T77612",
+      "expected": 5807
+    },
+    {
+      "action": "HOLD",
+      "cite": "T50641",
+      "expected": 110
+    },
+    {
+      "action": "HOLD",
+      "cite": "T50641",
+      "expected": 110
+    },
+    {
+      "action": "PASS",
+      "cite": "T85063",
+      "expected": 4077
+    },
+    {
+      "action": "PASS",
+      "cite": "T85063",
+      "expected": 4077
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T11283",
+      "expected": 854
+    },
+    {
+      "action": "ABSTAIN",
+      "cite": "T11283",
+      "expected": 854
+    },
+    {
+      "action": "PASS",
+      "cite": "T71716",
+      "expected": 3606
+    },
+    {
+      "action": "PASS",
+      "cite": "T71716",
+      "expected": 3606
+    },
+    {
+      "action": "PASS",
+      "cite": "T43943",
+      "expected": 6480
+    },
+    {
+      "action": "PASS",
+      "cite": "T43943",
+      "expected": 6480
+    }
+  ]
+}

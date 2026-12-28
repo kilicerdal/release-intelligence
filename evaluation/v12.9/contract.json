@@ -1,0 +1,6 @@
+{
+  "requirement": "LOAN-14",
+  "due": "2028-02-29",
+  "lastOnTime": "2028-02-29",
+  "test": "library.LoanTest::dueDayIsInclusive"
+}

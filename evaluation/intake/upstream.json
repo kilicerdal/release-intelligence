@@ -1,0 +1,106 @@
+{
+  "policy": {
+    "repo": "python-jsonschema/jsonschema",
+    "workflow": ".github/workflows/ci.yml",
+    "dependencies": [],
+    "requirements": [
+      {
+        "key": "VAL-10",
+        "title": "Redefine and remove types",
+        "severity": "High",
+        "paths": [
+          "jsonschema/_types.py"
+        ],
+        "tests": [
+          "jsonschema.tests.test_types.TestTypeChecker::test_checks_can_be_added_at_init",
+          "jsonschema.tests.test_types.TestTypeChecker::test_is_type",
+          "jsonschema.tests.test_types.TestTypeChecker::test_is_unknown_type",
+          "jsonschema.tests.test_types.TestTypeChecker::test_redefine_existing_type",
+          "jsonschema.tests.test_types.TestTypeChecker::test_redefine_many",
+          "jsonschema.tests.test_types.TestTypeChecker::test_remove",
+          "jsonschema.tests.test_types.TestTypeChecker::test_remove_multiple",
+          "jsonschema.tests.test_types.TestTypeChecker::test_remove_unknown_type",
+          "jsonschema.tests.test_types.TestTypeChecker::test_repr",
+          "jsonschema.tests.test_types.TestTypeChecker::test_type_check_can_raise_key_error"
+        ]
+      },
+      {
+        "key": "VAL-11",
+        "title": "Extend a custom validator",
+        "severity": "High",
+        "paths": [
+          "jsonschema/_types.py"
+        ],
+        "tests": [
+          "jsonschema.tests.test_types.TestCustomTypes::test_object_can_be_extended",
+          "jsonschema.tests.test_types.TestCustomTypes::test_object_extensions_can_handle_custom_validators",
+          "jsonschema.tests.test_types.TestCustomTypes::test_object_extensions_require_custom_validators",
+          "jsonschema.tests.test_types.TestCustomTypes::test_simple_type_can_be_extended",
+          "jsonschema.tests.test_types.TestCustomTypes::test_unknown_type"
+        ]
+      },
+      {
+        "key": "VAL-12",
+        "title": "Compare scalar values",
+        "severity": "High",
+        "paths": [
+          "jsonschema/_utils.py"
+        ],
+        "tests": [
+          "jsonschema.tests.test_utils.TestEqual::test_nan",
+          "jsonschema.tests.test_utils.TestEqual::test_none"
+        ]
+      },
+      {
+        "key": "VAL-13",
+        "title": "Compare nested dictionaries",
+        "severity": "High",
+        "paths": [
+          "jsonschema/_utils.py"
+        ],
+        "tests": [
+          "jsonschema.tests.test_utils.TestDictEqual::test_additional_key",
+          "jsonschema.tests.test_utils.TestDictEqual::test_empty_dictionaries",
+          "jsonschema.tests.test_utils.TestDictEqual::test_equal_dictionaries",
+          "jsonschema.tests.test_utils.TestDictEqual::test_equal_dictionaries_with_nan",
+          "jsonschema.tests.test_utils.TestDictEqual::test_missing_key",
+          "jsonschema.tests.test_utils.TestDictEqual::test_missing_value",
+          "jsonschema.tests.test_utils.TestDictEqual::test_mixed_nested_equal",
+          "jsonschema.tests.test_utils.TestDictEqual::test_nested_dict_unequal",
+          "jsonschema.tests.test_utils.TestDictEqual::test_nested_equal",
+          "jsonschema.tests.test_utils.TestDictEqual::test_nested_list_unequal",
+          "jsonschema.tests.test_utils.TestDictEqual::test_one_none",
+          "jsonschema.tests.test_utils.TestDictEqual::test_same_item"
+        ]
+      },
+      {
+        "key": "VAL-14",
+        "title": "Compare ordered lists",
+        "severity": "High",
+        "paths": [
+          "jsonschema/_utils.py"
+        ],
+        "tests": [
+          "jsonschema.tests.test_utils.TestListEqual::test_empty_list",
+          "jsonschema.tests.test_utils.TestListEqual::test_equal_lists",
+          "jsonschema.tests.test_utils.TestListEqual::test_equal_lists_with_nan",
+          "jsonschema.tests.test_utils.TestListEqual::test_equal_nested_lists",
+          "jsonschema.tests.test_utils.TestListEqual::test_first_list_larger",
+          "jsonschema.tests.test_utils.TestListEqual::test_list_with_none_equal",
+          "jsonschema.tests.test_utils.TestListEqual::test_list_with_none_unequal",
+          "jsonschema.tests.test_utils.TestListEqual::test_one_none",
+          "jsonschema.tests.test_utils.TestListEqual::test_same_list",
+          "jsonschema.tests.test_utils.TestListEqual::test_second_list_larger",
+          "jsonschema.tests.test_utils.TestListEqual::test_unequal_nested_lists",
+          "jsonschema.tests.test_utils.TestListEqual::test_unsorted_lists"
+        ]
+      }
+    ]
+  },
+  "revision": "installed-4.26.0",
+  "changed": [
+    "jsonschema/_types.py",
+    "jsonschema/_utils.py"
+  ],
+  "report": "<testsuites name=\"pytest tests\">\n  <testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"41\">\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_checks_can_be_added_at_init\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_is_type\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_is_unknown_type\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_redefine_existing_type\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_redefine_many\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_remove\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_remove_multiple\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_remove_unknown_type\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_repr\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestTypeChecker\" name=\"test_type_check_can_raise_key_error\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestCustomTypes\" name=\"test_object_can_be_extended\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestCustomTypes\" name=\"test_object_extensions_can_handle_custom_validators\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestCustomTypes\" name=\"test_object_extensions_require_custom_validators\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestCustomTypes\" name=\"test_simple_type_can_be_extended\" />\n    <testcase classname=\"jsonschema.tests.test_types.TestCustomTypes\" name=\"test_unknown_type\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestEqual\" name=\"test_nan\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestEqual\" name=\"test_none\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_additional_key\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_empty_dictionaries\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_equal_dictionaries\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_equal_dictionaries_with_nan\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_missing_key\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_missing_value\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_mixed_nested_equal\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_nested_dict_unequal\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_nested_equal\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_nested_list_unequal\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_one_none\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestDictEqual\" name=\"test_same_item\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_empty_list\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_equal_lists\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_equal_lists_with_nan\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_equal_nested_lists\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_first_list_larger\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_list_with_none_equal\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_list_with_none_unequal\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_one_none\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_same_list\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_second_list_larger\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_unequal_nested_lists\" />\n    <testcase classname=\"jsonschema.tests.test_utils.TestListEqual\" name=\"test_unsorted_lists\" />\n  </testsuite>\n</testsuites>"
+}

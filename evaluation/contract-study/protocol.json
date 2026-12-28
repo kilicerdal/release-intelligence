@@ -1,0 +1,17 @@
+{
+  "name": "Dispatch",
+  "version": 1,
+  "candidate": "Release Intelligence v5.0.0-rc.2",
+  "scope": "Synthetic OpenAPI 3.1 comparisons designed for this local run after the RC2 checker was frozen. No outside reviewer, trusted timestamp or claim of general accuracy.",
+  "selection": "Use all 12 courier families. For each direction and family supply one breaking and one compatible change. Keep the eight additional policy controls separate.",
+  "unit": "One POST operation with one changing JSON message schema. In requests the old client sends to the new server. In responses the new server sends to the old client.",
+  "answers": "Independent Python business predicates identify excluded and rejected zero-based message positions. A reachable rejection means Breaking. Otherwise a scored case is Compatible. The eight policy controls require Review.",
+  "sequence": [
+    "Archive schemas, key, source fingerprints, validator version and scoring rule before comparing any example.",
+    "Compare the schemas without supplying the key. Write all ordered verdict lists before opening the key for scoring.",
+    "Score each list exactly once. Preserve mismatches and record the prediction and report fingerprints."
+  ],
+  "scoring": "A direct match requires exactly one finding with the expected verdict. An empty result, additional finding, review or error cannot count as a direct match on a scored case. The strict screen flags Breaking or Review. A compatible case flagged is a false alarm. A breaking case without either flag is missed. Report comparison errors separately.",
+  "policy": "For the two controls per category, require exactly one Review. Report separately from the 48 scored comparisons.",
+  "acceptance": "Require 48 direct matches, eight exact policy controls and zero errors. A mismatch must remain visible even if the strict screen still flags the change. No exclusions, retries or outcome-driven tuning."
+}

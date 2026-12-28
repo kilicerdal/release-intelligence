@@ -1,0 +1,272 @@
+{
+  "budget": 350,
+  "equivalent": [],
+  "invalid": [],
+  "results": [
+    {
+      "actual": {
+        "balance": 99998,
+        "debits": 2,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          504,
+          200
+        ]
+      },
+      "expected": {
+        "balance": 99999,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          504,
+          200
+        ]
+      },
+      "input": {
+        "amount": 1,
+        "checks": [
+          "statuses",
+          "balance",
+          "debits",
+          "state",
+          "identity"
+        ],
+        "opening": 100000,
+        "timeouts": [
+          true,
+          false
+        ]
+      },
+      "killed_by": [
+        "balance",
+        "debits"
+      ],
+      "mutant": "Attempt-specific key",
+      "seed": 18406,
+      "status": "Killed"
+    },
+    {
+      "actual": {
+        "balance": 49999,
+        "debits": 1,
+        "identity": true,
+        "state": "unconfirmed",
+        "statuses": [
+          504,
+          409
+        ]
+      },
+      "expected": {
+        "balance": 49999,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          504,
+          200
+        ]
+      },
+      "input": {
+        "amount": 50001,
+        "checks": [
+          "statuses",
+          "balance",
+          "debits",
+          "state",
+          "identity"
+        ],
+        "opening": 100000,
+        "timeouts": [
+          true,
+          false
+        ]
+      },
+      "killed_by": [
+        "statuses",
+        "state"
+      ],
+      "mutant": "Late reconciliation",
+      "seed": 18406,
+      "status": "Killed"
+    },
+    {
+      "actual": {
+        "balance": 100000,
+        "debits": 0,
+        "identity": true,
+        "state": "pending",
+        "statuses": [
+          409
+        ]
+      },
+      "expected": {
+        "balance": 0,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          200
+        ]
+      },
+      "input": {
+        "amount": 100000,
+        "checks": [
+          "statuses",
+          "balance",
+          "debits",
+          "state",
+          "identity"
+        ],
+        "opening": 100000,
+        "timeouts": [
+          false
+        ]
+      },
+      "killed_by": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "mutant": "Exclusive limit",
+      "seed": 18406,
+      "status": "Killed"
+    },
+    {
+      "actual": {
+        "balance": 99998,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          504,
+          200,
+          200
+        ]
+      },
+      "expected": {
+        "balance": 99999,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          504,
+          200,
+          200
+        ]
+      },
+      "input": {
+        "amount": 1,
+        "checks": [
+          "statuses",
+          "balance",
+          "debits",
+          "state",
+          "identity"
+        ],
+        "opening": 100000,
+        "timeouts": [
+          true,
+          false,
+          false
+        ]
+      },
+      "killed_by": [
+        "balance"
+      ],
+      "mutant": "Phantom debit",
+      "seed": 18406,
+      "status": "Killed"
+    },
+    {
+      "actual": {
+        "balance": 99998,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          200,
+          200
+        ]
+      },
+      "expected": {
+        "balance": 99999,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          200,
+          200
+        ]
+      },
+      "input": {
+        "amount": 1,
+        "checks": [
+          "statuses",
+          "balance",
+          "debits",
+          "state",
+          "identity"
+        ],
+        "opening": 100000,
+        "timeouts": [
+          false,
+          false
+        ]
+      },
+      "killed_by": [
+        "balance"
+      ],
+      "mutant": "Repeated callback",
+      "seed": 18406,
+      "status": "Killed"
+    },
+    {
+      "actual": {
+        "balance": 100000,
+        "debits": 0,
+        "identity": true,
+        "state": "pending",
+        "statuses": [
+          409
+        ]
+      },
+      "expected": {
+        "balance": 99999,
+        "debits": 1,
+        "identity": true,
+        "state": "settled",
+        "statuses": [
+          200
+        ]
+      },
+      "input": {
+        "amount": 1,
+        "checks": [
+          "statuses",
+          "balance",
+          "debits",
+          "state",
+          "identity"
+        ],
+        "opening": 100000,
+        "timeouts": [
+          false
+        ]
+      },
+      "killed_by": [
+        "statuses",
+        "balance",
+        "debits",
+        "state"
+      ],
+      "mutant": "Minimum payment",
+      "seed": 18406,
+      "status": "Killed"
+    }
+  ],
+  "seed": 18406,
+  "survivors": []
+}

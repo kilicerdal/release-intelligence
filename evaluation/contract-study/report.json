@@ -1,0 +1,30 @@
+{
+  "comparisons": {
+    "request": {
+      "breaks": 12,
+      "compatible": 12,
+      "direct_breaks": 12,
+      "direct_clears": 12,
+      "review_flags": 0,
+      "strict_false_alarms": 0,
+      "strict_misses": 0
+    },
+    "response": {
+      "breaks": 12,
+      "compatible": 12,
+      "direct_breaks": 12,
+      "direct_clears": 12,
+      "review_flags": 0,
+      "strict_false_alarms": 0,
+      "strict_misses": 0
+    }
+  },
+  "errors": 0,
+  "mismatches": {},
+  "name": "Dispatch",
+  "passed": true,
+  "policy_controls": {
+    "exact_reviews": 8,
+    "total": 8
+  }
+}

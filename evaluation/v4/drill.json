@@ -1,0 +1,163 @@
+{
+  "crash": {
+    "after_restart": {
+      "balance": 0,
+      "debits": 1,
+      "events": 2,
+      "state": "settled"
+    },
+    "after_retry": {
+      "balance": 0,
+      "debits": 1,
+      "events": 2,
+      "state": "settled"
+    },
+    "amount": 100000,
+    "at_commit": {
+      "balance": 0,
+      "debits": 1,
+      "events": 1,
+      "state": "debited"
+    },
+    "exit": 73,
+    "payment": 1,
+    "recovery_ms": 353.22
+  },
+  "events": {
+    "correct_final": "settled",
+    "naive_final": "debited",
+    "negative_control": [
+      "settled",
+      "debited"
+    ],
+    "seed": 8461,
+    "timeline": [
+      {
+        "applied": true,
+        "event": 2,
+        "kind": "settled",
+        "state": "settled",
+        "tick_ms": 0
+      },
+      {
+        "applied": true,
+        "event": 1,
+        "kind": "debited",
+        "state": "settled",
+        "tick_ms": 250
+      },
+      {
+        "applied": false,
+        "event": 2,
+        "kind": "settled",
+        "state": "settled",
+        "tick_ms": 500
+      },
+      {
+        "applied": false,
+        "event": 2,
+        "kind": "settled",
+        "state": "settled",
+        "tick_ms": 750
+      },
+      {
+        "applied": false,
+        "event": 1,
+        "kind": "debited",
+        "state": "settled",
+        "tick_ms": 1000
+      },
+      {
+        "applied": false,
+        "event": 1,
+        "kind": "debited",
+        "state": "settled",
+        "tick_ms": 1250
+      }
+    ]
+  },
+  "load": {
+    "burst": {
+      "error_rate": 0.0,
+      "fallback": "Rules",
+      "p95_ms": 5.56,
+      "p99_ms": 13.14,
+      "passed": true,
+      "queue_p95_ms": 44.63,
+      "requests": 48,
+      "seconds": 0.0626,
+      "seed": 8461,
+      "stalled": 1,
+      "throughput": 767.2,
+      "unique": 24,
+      "violations": 0,
+      "workers": 4
+    },
+    "ordinary": {
+      "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+      "attempts": 1,
+      "error_rate": 0.0,
+      "p95_ms": 8.97,
+      "p99_ms": 9.46,
+      "passed": true,
+      "payments": 24,
+      "queue_p95_ms": 24.12,
+      "requests": 24,
+      "seconds": 0.0339,
+      "seed": 8461,
+      "throughput": 708.4,
+      "violations": 0,
+      "workers": 6
+    },
+    "storm": {
+      "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+      "attempts": 5,
+      "error_rate": 0.0,
+      "p95_ms": 9.95,
+      "p99_ms": 12.0,
+      "passed": true,
+      "payments": 24,
+      "queue_p95_ms": 146.74,
+      "requests": 120,
+      "seconds": 0.1659,
+      "seed": 8461,
+      "throughput": 723.4,
+      "violations": 0,
+      "workers": 6
+    }
+  },
+  "migration": {
+    "backfill_updates": [
+      1,
+      0
+    ],
+    "client_amounts": [
+      100000,
+      2500
+    ],
+    "constraint_blocked": true,
+    "dump_sha256": "bf06449899f36fcd154df55bb4bfd7771dafb10f3e6a3dede6149641cc73882a",
+    "point": "2026-12-26T18:32:00.443677+00:00",
+    "recovered": {
+      "accounts": 2,
+      "audit": 4,
+      "balance": 97500,
+      "digest": "6f190127a3cc332d99f9aae2cb74912798523d95cdaa1427056254cc1c8be3ee",
+      "payments": [
+        1,
+        2
+      ]
+    },
+    "restore_ms": 91.85,
+    "snapshot": {
+      "accounts": 2,
+      "audit": 4,
+      "balance": 97500,
+      "digest": "6f190127a3cc332d99f9aae2cb74912798523d95cdaa1427056254cc1c8be3ee",
+      "payments": [
+        1,
+        2
+      ]
+    }
+  }
+}

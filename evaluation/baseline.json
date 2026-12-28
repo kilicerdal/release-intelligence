@@ -1,0 +1,91 @@
+{
+  "revision": "724cb9e17954dc7918899c00c01f022aa39b15bf269825d93850e8da68c7a15c",
+  "policy": "northstar-3",
+  "inputs": {
+    "bank/settlement.py": "228f5761cc8fb5f47434a98ae9eb8e26cf697bfe68b2e815398f21278f48b552",
+    "observations.py": "911426a2e5fe1731996eba1dee966441a73e82140da640b6765f59014054d224",
+    "intelligence.py": "1df70f03c57f42d454207f407f7e53a946e84b0ec96994f458b0e8c685568d88",
+    "bank/observe.py": "4415e187e69291db0a6381f92b80b0da730efe332b9dcdd5c4de383d3ef9382e",
+    "tests/probe_timeout.py": "1d20ce2b297372da029ddeb063941a2a4ea6a7aa7bc160a61904f777dbb094ea",
+    "demo/settlement.before": "6c0f8601f7c9b6649f4fac09575953580b0daf1edbd43a1450c50fc49ab060f9",
+    "demo/requirements.json": "d5a26362bea37e2d79d0de65d0eb5bfd7893deddeb9951c8770c2d2c41241009",
+    "bank/api.py": "8e4750759fb11c90a3a9be896b3a4db744ccf4ed6ea180753dc8c147553bbb20",
+    "tests/test_bank.py": "17b726b10ec9376c0647e1c1ac299ab5b04e7876e08fb2b7f451da03bc6495e9",
+    "e2e/bank.spec.ts": "377cfeb7dfe50a1adfbf8323584b32c702aed04ef71b3ea698e317fa49a0c1bc",
+    "app/portal/page.tsx": "16c21c6bdb8ae6cfa5d2b4ba188bfe8b4e2527a5c35ce893a63138dd1a79bb84",
+    "analysis_engine.py": "69b51dd2cd222325b37897b01df4619a0cfbb7b8f731b0a408313061836bd6d1",
+    "requirements.txt": "c9864dac4e2df4cb6990dbefa418eac0c3dda2548088aaaed16766e460568ce0",
+    "package-lock.json": "6b0795879f55b215c703a90e554b058cab68328547cff8f4bd34d785ee96b884",
+    "collect.py": "c3bbefd994f1c9c97fdeebeb2342d02bddb027997c0794ad649a9b76ebe68ad9",
+    "artifacts.py": "fe1c6f2069fd56a57cb8aea5460f3f23553bf0cca89f43004bb3174d776885a4",
+    "github_import.py": "1b49ada48e200f800e29f2690fe0db8bd87bf6ec242b8d5059cf7fe3990242b2",
+    "next.config.mjs": "2eb22ab7bcb5d7491dffdd8503f7058f69707a179bb48c93cfa63d0631181894",
+    "app/layout.tsx": "639abb6f7a13f5ccbe34663aeab7aaece8c766a2caa6c0ea48cd0e892b7ebea6",
+    "server.py": "23462562b80eb0f1f51f544dd959fc86b879790fc2b96a15b33c0c7197896954",
+    "telemetry.py": "5d4df0706cea3d1f1f386a103789cf66e85e0ef7c895c0e7897ac7c567477373",
+    "access.py": "916bf08f0e711bcead4f5ab486c23eb582d9fece83ed2acbc69a8e3a8abf4507",
+    "playwright.config.ts": "5fc22400d9b51fde8f0ca53db9583c44b744b0c71a2f1346c19d856ec680e905"
+  },
+  "benchmarks": {
+    "evaluation/holdout/metrics.json": "caaeb3684c011ef30657f4112415427a5d8bb7c4c86342fefa9911d5eb90185f",
+    "evaluation/holdout/oracle.json": "cb8341c3d9387387a6f34be503a35e744482b19c6ddd4c611937f16327cb2ea6",
+    "evaluation/holdout/predictions.json": "2d609923e1ce56f597e0626ab741924e88973fc9a344f7f84bf1b90c7f9fc07b",
+    "evaluation/v1/inputs.json": "c0c5b6774d2638bb22282571d3f4623819855d1f3ce41118d98cd75e4eb27649",
+    "evaluation/v1/labels.json": "dadec6031572a1fc356b70dbd367e72dcbbea8c940069e4344aebcada0ea9ae2",
+    "evaluation/v1/metrics.json": "ffc0833b3043373dd903637d9d45577755d8ba38c5b935868c8e98268ea301f4",
+    "evaluation/v1/predictions.json": "ea3c634bcdd27d5af8836b3db4b2110021d6933f6c10de558bac2254cb7bde61"
+  },
+  "tests": [
+    [
+      "test_opening_balance",
+      "passed"
+    ],
+    [
+      "test_pending_payment",
+      "passed"
+    ],
+    [
+      "test_invalid_amount",
+      "passed"
+    ],
+    [
+      "test_confirmed_debit",
+      "passed"
+    ],
+    [
+      "test_insufficient_funds",
+      "passed"
+    ],
+    [
+      "test_completed_replay",
+      "passed"
+    ],
+    [
+      "test_timeout_retry",
+      "failure"
+    ],
+    [
+      "view account",
+      "passed"
+    ],
+    [
+      "create payment",
+      "passed"
+    ],
+    [
+      "confirm settlement",
+      "passed"
+    ]
+  ],
+  "candidate": [
+    "test_opening_balance",
+    "test_pending_payment",
+    "test_invalid_amount",
+    "test_confirmed_debit",
+    "test_insufficient_funds",
+    "test_completed_replay",
+    "view account",
+    "create payment",
+    "confirm settlement"
+  ]
+}

@@ -1,0 +1,113 @@
+import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { once } from "node:events";
+
+test("a nested Pages path serves the whole tour from one HTML document", async ({
+  page,
+}) => {
+  const html = await readFile("demo/interactive/index.html");
+  const mount = "/release-intelligence/";
+  const seen: string[] = [],
+    errors: string[] = [];
+  const server = createServer((req, res) => {
+    seen.push(req.method + " " + req.url);
+    if (req.method !== "GET" || req.url !== mount) {
+      res.writeHead(404).end();
+      return;
+    }
+    res
+      .writeHead(200, {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+      })
+      .end(html);
+  });
+  server.listen(0, "127.0.0.1");
+  try {
+    await once(server, "listening");
+    const address = server.address();
+    if (!address || typeof address === "string")
+      throw Error("Missing local port");
+    const url = "http://127.0.0.1:" + address.port + mount;
+    page.on("pageerror", (err) => errors.push(err.message));
+    await page.route(/^https?:/, (route) => {
+      if (route.request().url().split("#")[0] === url) return route.continue();
+      errors.push("Unexpected request to " + route.request().url());
+      return route.abort();
+    });
+    await page.goto(url);
+    await expect(page.locator("main h1")).toHaveText(
+      "Would you ship this build?",
+    );
+    const open = (name: string) =>
+      page.getByRole("link", { name, exact: true }).press("Enter");
+    const show = (id: string) =>
+      expect(page.locator('main[data-exercise="' + id + '"]')).toBeVisible();
+    await expect(page.locator("main a").first()).toHaveAccessibleName(
+      "Take the five-minute challenge",
+    );
+    await expect(page.locator("main a").first()).toHaveAttribute(
+      "href",
+      "#case-review",
+    );
+    await expect(
+      page.getByRole("link", { name: "Trace the architecture", exact: true }),
+    ).toHaveAttribute("href", "#system-trace");
+    await open("Review the Java change");
+    await show("java");
+    // A later animation frame can steal Enter from the next link. Check
+    // focus when the result first appears, before any subsequent frame.
+    const reveal = await page.evaluateHandle(() => {
+      const state = { focused: false };
+      const observer = new MutationObserver(() => {
+        const result = document.querySelector("[data-result=held]");
+        if (!result) return;
+        state.focused = document.activeElement === result;
+        observer.disconnect();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      return state;
+    });
+    await page.getByRole("button", { name: "Hold for a test" }).click();
+    await expect(page.locator("[data-result=held]")).toBeVisible();
+    expect(await reveal.evaluate((state) => state.focused)).toBe(true);
+    await reveal.dispose();
+    await open("Trace all five builds");
+    await show("java-baseline");
+    await page.getByRole("link", { name: "Change + test" }).click();
+    await expect(page).toHaveURL(url + "#java-regression");
+    await page.reload();
+    await show("java-regression");
+    await expect(page.locator("main")).toContainText(
+      "Expected false · Observed true",
+    );
+    await open("All cases");
+    await show("home");
+    await open("Compare repairs");
+    await show("compare");
+    await open("All cases");
+    await show("home");
+    await open("AI vs. rules");
+    await show("ai-challenge");
+    await expect(page.locator("[data-answer]")).toHaveCount(0);
+    // Legacy deep links must keep working alongside the current first visit.
+    await page.evaluate(() => {
+      location.hash = "simulator";
+    });
+    await page.getByRole("button", { name: "Request 2", exact: true }).click();
+    await expect(page.locator(".st-result")).toContainText("$25.00 missing");
+    await page.locator(".st-nav a[href='#report']").click();
+    await expect(page).toHaveURL(url + "#report");
+    await expect(page.locator(".st-report")).toContainText("$950.00");
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "Download PDF" }),
+    ).toBeVisible();
+    expect(seen).toEqual(Array(3).fill("GET " + mount));
+    expect(errors).toEqual([]);
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});

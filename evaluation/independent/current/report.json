@@ -1,0 +1,185 @@
+{
+  "cases": 186,
+  "defects": 102,
+  "paired_disagreements": 0,
+  "families": {
+    "enum": {
+      "primary": {
+        "tp": 23,
+        "tn": 22,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 23,
+        "tn": 22,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "maxItems": {
+      "primary": {
+        "tp": 2,
+        "tn": 4,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 2,
+        "tn": 4,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "maxLength": {
+      "primary": {
+        "tp": 2,
+        "tn": 5,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 2,
+        "tn": 5,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "maximum": {
+      "primary": {
+        "tp": 2,
+        "tn": 6,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 2,
+        "tn": 6,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "minItems": {
+      "primary": {
+        "tp": 2,
+        "tn": 4,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 2,
+        "tn": 4,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "minLength": {
+      "primary": {
+        "tp": 3,
+        "tn": 4,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 3,
+        "tn": 4,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "minimum": {
+      "primary": {
+        "tp": 3,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 3,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "required": {
+      "primary": {
+        "tp": 6,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 6,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    },
+    "type": {
+      "primary": {
+        "tp": 59,
+        "tn": 21,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      },
+      "paired": {
+        "tp": 59,
+        "tn": 21,
+        "fp": 0,
+        "fn": 0,
+        "errors": 0,
+        "review_only": 0
+      }
+    }
+  },
+  "primary": {
+    "tp": 102,
+    "tn": 84,
+    "fp": 0,
+    "fn": 0,
+    "errors": 0,
+    "review_only": 0
+  },
+  "paired": {
+    "tp": 102,
+    "tn": 84,
+    "fp": 0,
+    "fn": 0,
+    "errors": 0,
+    "review_only": 0
+  }
+}

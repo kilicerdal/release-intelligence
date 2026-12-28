@@ -1,0 +1,7280 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "contractReference": "baseline",
+  "revisions": [
+    {
+      "id": "R1",
+      "title": "Reconciled release",
+      "provider": "repaired",
+      "contract": "baseline",
+      "deadline": 80,
+      "note": "Reference contract and one posting per payment. The receipt reader waits up to 80 ms.",
+      "digest": "2672e3326f19b28d63d66d3f0b53876bf336108a377cbf60c9e3e083fbd4db22",
+      "parent": "root",
+      "tests": [
+        {
+          "id": "once",
+          "name": "Confirm once",
+          "requirement": "SET-101",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "once",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "timeout",
+          "name": "Lost confirmation",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "timeout",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "repeat",
+          "name": "Two lost responses",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "repeat",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "half",
+          "name": "Half the balance",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 50000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "half",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "boundary",
+          "name": "Above half",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 50001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "boundary",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "full",
+          "name": "Full balance",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 100000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "full",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "over",
+          "name": "Exceeds funds",
+          "requirement": "SET-102",
+          "source": "bank/repaired.py",
+          "amount": 100001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "over",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "replay",
+          "name": "Replay a success",
+          "requirement": "SET-103",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "replay",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt visibility",
+          "requirement": "UI-01",
+          "source": "assurance/signals/replay.py",
+          "amount": 0,
+          "runs": [
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 18,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 47,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 26,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 62,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 38,
+              "deadline": 80
+            }
+          ],
+          "revision": "R1",
+          "environment": "controlled",
+          "test": "receipt",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        }
+      ],
+      "groups": [],
+      "risk": {
+        "total": 0,
+        "factors": [
+          {
+            "name": "Repeated failures",
+            "count": 0,
+            "weight": 15,
+            "limit": 45,
+            "points": 0,
+            "view": "failures"
+          },
+          {
+            "name": "Breaking changes",
+            "count": 0,
+            "weight": 10,
+            "limit": 30,
+            "points": 0,
+            "view": "contract"
+          },
+          {
+            "name": "Intermittent tests",
+            "count": 0,
+            "weight": 10,
+            "limit": 10,
+            "points": 0,
+            "view": "stability"
+          },
+          {
+            "name": "Incomplete checks",
+            "count": 0,
+            "weight": 15,
+            "limit": 15,
+            "points": 0,
+            "view": "stability"
+          }
+        ]
+      },
+      "changes": []
+    },
+    {
+      "id": "R2",
+      "title": "Key by attempt",
+      "provider": "original",
+      "contract": "baseline",
+      "deadline": 80,
+      "note": "The debit key now includes an attempt number. Some retries move money twice.",
+      "digest": "de245d5dbfb81e96c90f6da6176a7654bdc195ed73056f722d5e4c65f7fb050c",
+      "parent": "2672e3326f19b28d63d66d3f0b53876bf336108a377cbf60c9e3e083fbd4db22",
+      "tests": [
+        {
+          "id": "once",
+          "name": "Confirm once",
+          "requirement": "SET-101",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "once",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "timeout",
+          "name": "Lost confirmation",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "timeout",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "repeat",
+          "name": "Two lost responses",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "repeat",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "half",
+          "name": "Half the balance",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 50000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "half",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "boundary",
+          "name": "Above half",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 50001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "boundary",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "full",
+          "name": "Full balance",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 100000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "full",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "over",
+          "name": "Exceeds funds",
+          "requirement": "SET-102",
+          "source": "bank/settlement.py",
+          "amount": 100001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "over",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "replay",
+          "name": "Replay a success",
+          "requirement": "SET-103",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "replay",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt visibility",
+          "requirement": "UI-01",
+          "source": "assurance/signals/replay.py",
+          "amount": 0,
+          "runs": [
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 18,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 47,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 26,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 62,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 38,
+              "deadline": 80
+            }
+          ],
+          "revision": "R2",
+          "environment": "controlled",
+          "test": "receipt",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        }
+      ],
+      "groups": [
+        {
+          "signature": "duplicate-balance-debits",
+          "name": "Repeated debit",
+          "fields": [
+            "balance",
+            "debits"
+          ],
+          "hypothesis": "An attempt-specific key could post an existing payment again.",
+          "experiment": "Compare posting keys after a lost confirmation. Retry with a stable payment ID and assert both count and balance.",
+          "members": [
+            {
+              "test": "timeout",
+              "attempt": 1
+            },
+            {
+              "test": "timeout",
+              "attempt": 2
+            },
+            {
+              "test": "timeout",
+              "attempt": 3
+            },
+            {
+              "test": "timeout",
+              "attempt": 4
+            },
+            {
+              "test": "timeout",
+              "attempt": 5
+            },
+            {
+              "test": "repeat",
+              "attempt": 1
+            },
+            {
+              "test": "repeat",
+              "attempt": 2
+            },
+            {
+              "test": "repeat",
+              "attempt": 3
+            },
+            {
+              "test": "repeat",
+              "attempt": 4
+            },
+            {
+              "test": "repeat",
+              "attempt": 5
+            },
+            {
+              "test": "half",
+              "attempt": 1
+            },
+            {
+              "test": "half",
+              "attempt": 2
+            },
+            {
+              "test": "half",
+              "attempt": 3
+            },
+            {
+              "test": "half",
+              "attempt": 4
+            },
+            {
+              "test": "half",
+              "attempt": 5
+            }
+          ],
+          "tests": [
+            "timeout",
+            "repeat",
+            "half"
+          ],
+          "first": "R2",
+          "previous": "R1"
+        },
+        {
+          "signature": "rejected-state-statuses",
+          "name": "Valid retry refused",
+          "fields": [
+            "state",
+            "statuses"
+          ],
+          "hypothesis": "The funds check may precede the lookup for an existing debit.",
+          "experiment": "Retry $500.01 after the debit posts. Check for HTTP 200 with one debit before and after moving the lookup.",
+          "members": [
+            {
+              "test": "boundary",
+              "attempt": 1
+            },
+            {
+              "test": "boundary",
+              "attempt": 2
+            },
+            {
+              "test": "boundary",
+              "attempt": 3
+            },
+            {
+              "test": "boundary",
+              "attempt": 4
+            },
+            {
+              "test": "boundary",
+              "attempt": 5
+            },
+            {
+              "test": "full",
+              "attempt": 1
+            },
+            {
+              "test": "full",
+              "attempt": 2
+            },
+            {
+              "test": "full",
+              "attempt": 3
+            },
+            {
+              "test": "full",
+              "attempt": 4
+            },
+            {
+              "test": "full",
+              "attempt": 5
+            }
+          ],
+          "tests": [
+            "boundary",
+            "full"
+          ],
+          "first": "R2",
+          "previous": "R1"
+        }
+      ],
+      "risk": {
+        "total": 45,
+        "factors": [
+          {
+            "name": "Repeated failures",
+            "count": 5,
+            "weight": 15,
+            "limit": 45,
+            "points": 45,
+            "view": "failures"
+          },
+          {
+            "name": "Breaking changes",
+            "count": 0,
+            "weight": 10,
+            "limit": 30,
+            "points": 0,
+            "view": "contract"
+          },
+          {
+            "name": "Intermittent tests",
+            "count": 0,
+            "weight": 10,
+            "limit": 10,
+            "points": 0,
+            "view": "stability"
+          },
+          {
+            "name": "Incomplete checks",
+            "count": 0,
+            "weight": 15,
+            "limit": 15,
+            "points": 0,
+            "view": "stability"
+          }
+        ]
+      },
+      "changes": []
+    },
+    {
+      "id": "R3",
+      "title": "Require channel",
+      "provider": "original",
+      "contract": "required-channel",
+      "deadline": 40,
+      "note": "A proposed contract requires a channel, caps amounts at $500 and relaxes the receipt ID guarantee. The poll deadline falls to 40 ms.",
+      "digest": "b0d7b16b6f088eb64ea378cefe2971b0c6b290dee6ed54d9381647098829b80f",
+      "parent": "de245d5dbfb81e96c90f6da6176a7654bdc195ed73056f722d5e4c65f7fb050c",
+      "tests": [
+        {
+          "id": "once",
+          "name": "Confirm once",
+          "requirement": "SET-101",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "once",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "timeout",
+          "name": "Lost confirmation",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 95000,
+                "debits": 2,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "timeout",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "repeat",
+          "name": "Two lost responses",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 92500,
+                "debits": 3,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "repeat",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "half",
+          "name": "Half the balance",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 50000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 2,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "half",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "boundary",
+          "name": "Above half",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 50001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "boundary",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "full",
+          "name": "Full balance",
+          "requirement": "SET-104",
+          "source": "bank/settlement.py",
+          "amount": 100000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "full",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "over",
+          "name": "Exceeds funds",
+          "requirement": "SET-102",
+          "source": "bank/settlement.py",
+          "amount": 100001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "over",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "replay",
+          "name": "Replay a success",
+          "requirement": "SET-103",
+          "source": "bank/settlement.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "replay",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt visibility",
+          "requirement": "UI-01",
+          "source": "assurance/signals/replay.py",
+          "amount": 0,
+          "runs": [
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 18,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": false
+              },
+              "arrival": 47,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 26,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": false
+              },
+              "arrival": 62,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 38,
+              "deadline": 40
+            }
+          ],
+          "revision": "R3",
+          "environment": "controlled",
+          "test": "receipt",
+          "outcomes": [
+            "pass",
+            "fail",
+            "pass",
+            "fail",
+            "pass"
+          ],
+          "label": "Intermittent",
+          "passes": 3,
+          "failures": 2,
+          "missing": 0,
+          "switches": 4
+        }
+      ],
+      "groups": [
+        {
+          "signature": "duplicate-balance-debits",
+          "name": "Repeated debit",
+          "fields": [
+            "balance",
+            "debits"
+          ],
+          "hypothesis": "An attempt-specific key could post an existing payment again.",
+          "experiment": "Compare posting keys after a lost confirmation. Retry with a stable payment ID and assert both count and balance.",
+          "members": [
+            {
+              "test": "timeout",
+              "attempt": 1
+            },
+            {
+              "test": "timeout",
+              "attempt": 2
+            },
+            {
+              "test": "timeout",
+              "attempt": 3
+            },
+            {
+              "test": "timeout",
+              "attempt": 4
+            },
+            {
+              "test": "timeout",
+              "attempt": 5
+            },
+            {
+              "test": "repeat",
+              "attempt": 1
+            },
+            {
+              "test": "repeat",
+              "attempt": 2
+            },
+            {
+              "test": "repeat",
+              "attempt": 3
+            },
+            {
+              "test": "repeat",
+              "attempt": 4
+            },
+            {
+              "test": "repeat",
+              "attempt": 5
+            },
+            {
+              "test": "half",
+              "attempt": 1
+            },
+            {
+              "test": "half",
+              "attempt": 2
+            },
+            {
+              "test": "half",
+              "attempt": 3
+            },
+            {
+              "test": "half",
+              "attempt": 4
+            },
+            {
+              "test": "half",
+              "attempt": 5
+            }
+          ],
+          "tests": [
+            "timeout",
+            "repeat",
+            "half"
+          ],
+          "first": "R2",
+          "previous": "R1"
+        },
+        {
+          "signature": "rejected-state-statuses",
+          "name": "Valid retry refused",
+          "fields": [
+            "state",
+            "statuses"
+          ],
+          "hypothesis": "The funds check may precede the lookup for an existing debit.",
+          "experiment": "Retry $500.01 after the debit posts. Check for HTTP 200 with one debit before and after moving the lookup.",
+          "members": [
+            {
+              "test": "boundary",
+              "attempt": 1
+            },
+            {
+              "test": "boundary",
+              "attempt": 2
+            },
+            {
+              "test": "boundary",
+              "attempt": 3
+            },
+            {
+              "test": "boundary",
+              "attempt": 4
+            },
+            {
+              "test": "boundary",
+              "attempt": 5
+            },
+            {
+              "test": "full",
+              "attempt": 1
+            },
+            {
+              "test": "full",
+              "attempt": 2
+            },
+            {
+              "test": "full",
+              "attempt": 3
+            },
+            {
+              "test": "full",
+              "attempt": 4
+            },
+            {
+              "test": "full",
+              "attempt": 5
+            }
+          ],
+          "tests": [
+            "boundary",
+            "full"
+          ],
+          "first": "R2",
+          "previous": "R1"
+        },
+        {
+          "signature": "late-visible",
+          "name": "Receipt not yet visible",
+          "fields": [
+            "visible"
+          ],
+          "hypothesis": "The read deadline may expire before the receipt arrives.",
+          "experiment": "Compare the same arrival schedule at 40 ms and 80 ms. Check the receipt independently of settlement.",
+          "members": [
+            {
+              "test": "receipt",
+              "attempt": 2
+            },
+            {
+              "test": "receipt",
+              "attempt": 4
+            }
+          ],
+          "tests": [
+            "receipt"
+          ],
+          "first": "R3",
+          "previous": "R2"
+        }
+      ],
+      "risk": {
+        "total": 85,
+        "factors": [
+          {
+            "name": "Repeated failures",
+            "count": 5,
+            "weight": 15,
+            "limit": 45,
+            "points": 45,
+            "view": "failures"
+          },
+          {
+            "name": "Breaking changes",
+            "count": 3,
+            "weight": 10,
+            "limit": 30,
+            "points": 30,
+            "view": "contract"
+          },
+          {
+            "name": "Intermittent tests",
+            "count": 1,
+            "weight": 10,
+            "limit": 10,
+            "points": 10,
+            "view": "stability"
+          },
+          {
+            "name": "Incomplete checks",
+            "count": 0,
+            "weight": 15,
+            "limit": 15,
+            "points": 0,
+            "view": "stability"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].amount",
+          "reason": "maximum changed from 10000000 to 50000."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Existing clients omit this newly required request field."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Response 200 [application/json].id",
+          "reason": "The response no longer guarantees this field."
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Reuse debit key",
+      "provider": "stable",
+      "contract": "required-channel",
+      "deadline": 40,
+      "note": "Debits use the payment ID again. A funds check still runs before the existing posting is recognized.",
+      "digest": "28baed99f39687efc4e7b5f16669674671fa7119273d0a15a180803aa63980c4",
+      "parent": "b0d7b16b6f088eb64ea378cefe2971b0c6b290dee6ed54d9381647098829b80f",
+      "tests": [
+        {
+          "id": "once",
+          "name": "Confirm once",
+          "requirement": "SET-101",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "once",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "timeout",
+          "name": "Lost confirmation",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "timeout",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "repeat",
+          "name": "Two lost responses",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "repeat",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "half",
+          "name": "Half the balance",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 50000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "half",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "boundary",
+          "name": "Above half",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 50001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "boundary",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "full",
+          "name": "Full balance",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 100000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "full",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "over",
+          "name": "Exceeds funds",
+          "requirement": "SET-102",
+          "source": "bank/previous.py",
+          "amount": 100001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "over",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "replay",
+          "name": "Replay a success",
+          "requirement": "SET-103",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "replay",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt visibility",
+          "requirement": "UI-01",
+          "source": "assurance/signals/replay.py",
+          "amount": 0,
+          "runs": [
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 18,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": false
+              },
+              "arrival": 47,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 26,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": false
+              },
+              "arrival": 62,
+              "deadline": 40
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 38,
+              "deadline": 40
+            }
+          ],
+          "revision": "R4",
+          "environment": "controlled",
+          "test": "receipt",
+          "outcomes": [
+            "pass",
+            "fail",
+            "pass",
+            "fail",
+            "pass"
+          ],
+          "label": "Intermittent",
+          "passes": 3,
+          "failures": 2,
+          "missing": 0,
+          "switches": 4
+        }
+      ],
+      "groups": [
+        {
+          "signature": "rejected-state-statuses",
+          "name": "Valid retry refused",
+          "fields": [
+            "state",
+            "statuses"
+          ],
+          "hypothesis": "The funds check may precede the lookup for an existing debit.",
+          "experiment": "Retry $500.01 after the debit posts. Check for HTTP 200 with one debit before and after moving the lookup.",
+          "members": [
+            {
+              "test": "boundary",
+              "attempt": 1
+            },
+            {
+              "test": "boundary",
+              "attempt": 2
+            },
+            {
+              "test": "boundary",
+              "attempt": 3
+            },
+            {
+              "test": "boundary",
+              "attempt": 4
+            },
+            {
+              "test": "boundary",
+              "attempt": 5
+            },
+            {
+              "test": "full",
+              "attempt": 1
+            },
+            {
+              "test": "full",
+              "attempt": 2
+            },
+            {
+              "test": "full",
+              "attempt": 3
+            },
+            {
+              "test": "full",
+              "attempt": 4
+            },
+            {
+              "test": "full",
+              "attempt": 5
+            }
+          ],
+          "tests": [
+            "boundary",
+            "full"
+          ],
+          "first": "R2",
+          "previous": "R1"
+        },
+        {
+          "signature": "late-visible",
+          "name": "Receipt not yet visible",
+          "fields": [
+            "visible"
+          ],
+          "hypothesis": "The read deadline may expire before the receipt arrives.",
+          "experiment": "Compare the same arrival schedule at 40 ms and 80 ms. Check the receipt independently of settlement.",
+          "members": [
+            {
+              "test": "receipt",
+              "attempt": 2
+            },
+            {
+              "test": "receipt",
+              "attempt": 4
+            }
+          ],
+          "tests": [
+            "receipt"
+          ],
+          "first": "R3",
+          "previous": "R2"
+        }
+      ],
+      "risk": {
+        "total": 70,
+        "factors": [
+          {
+            "name": "Repeated failures",
+            "count": 2,
+            "weight": 15,
+            "limit": 45,
+            "points": 30,
+            "view": "failures"
+          },
+          {
+            "name": "Breaking changes",
+            "count": 3,
+            "weight": 10,
+            "limit": 30,
+            "points": 30,
+            "view": "contract"
+          },
+          {
+            "name": "Intermittent tests",
+            "count": 1,
+            "weight": 10,
+            "limit": 10,
+            "points": 10,
+            "view": "stability"
+          },
+          {
+            "name": "Incomplete checks",
+            "count": 0,
+            "weight": 15,
+            "limit": 15,
+            "points": 0,
+            "view": "stability"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].amount",
+          "reason": "maximum changed from 10000000 to 50000."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Existing clients omit this newly required request field."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Response 200 [application/json].id",
+          "reason": "The response no longer guarantees this field."
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "Restore compatibility",
+      "provider": "stable",
+      "contract": "extended",
+      "deadline": 80,
+      "note": "Make channel optional, restore the previous amount range and receipt ID guarantee, and return to an 80 ms wait.",
+      "digest": "c89abb2ad417a94b7705ec12689b0c0a4a1a2c5f3ec4d27d88057732bf8c87cd",
+      "parent": "28baed99f39687efc4e7b5f16669674671fa7119273d0a15a180803aa63980c4",
+      "tests": [
+        {
+          "id": "once",
+          "name": "Confirm once",
+          "requirement": "SET-101",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "once",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "timeout",
+          "name": "Lost confirmation",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "timeout",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "repeat",
+          "name": "Two lost responses",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "repeat",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "half",
+          "name": "Half the balance",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 50000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "half",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "boundary",
+          "name": "Above half",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 50001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "boundary",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "full",
+          "name": "Full balance",
+          "requirement": "SET-104",
+          "source": "bank/previous.py",
+          "amount": 100000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  409
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "unconfirmed"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "full",
+          "outcomes": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ],
+          "label": "Failed",
+          "passes": 0,
+          "failures": 5,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "over",
+          "name": "Exceeds funds",
+          "requirement": "SET-102",
+          "source": "bank/previous.py",
+          "amount": 100001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "over",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "replay",
+          "name": "Replay a success",
+          "requirement": "SET-103",
+          "source": "bank/previous.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "replay",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt visibility",
+          "requirement": "UI-01",
+          "source": "assurance/signals/replay.py",
+          "amount": 0,
+          "runs": [
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 18,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 47,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 26,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 62,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 38,
+              "deadline": 80
+            }
+          ],
+          "revision": "R5",
+          "environment": "controlled",
+          "test": "receipt",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        }
+      ],
+      "groups": [
+        {
+          "signature": "rejected-state-statuses",
+          "name": "Valid retry refused",
+          "fields": [
+            "state",
+            "statuses"
+          ],
+          "hypothesis": "The funds check may precede the lookup for an existing debit.",
+          "experiment": "Retry $500.01 after the debit posts. Check for HTTP 200 with one debit before and after moving the lookup.",
+          "members": [
+            {
+              "test": "boundary",
+              "attempt": 1
+            },
+            {
+              "test": "boundary",
+              "attempt": 2
+            },
+            {
+              "test": "boundary",
+              "attempt": 3
+            },
+            {
+              "test": "boundary",
+              "attempt": 4
+            },
+            {
+              "test": "boundary",
+              "attempt": 5
+            },
+            {
+              "test": "full",
+              "attempt": 1
+            },
+            {
+              "test": "full",
+              "attempt": 2
+            },
+            {
+              "test": "full",
+              "attempt": 3
+            },
+            {
+              "test": "full",
+              "attempt": 4
+            },
+            {
+              "test": "full",
+              "attempt": 5
+            }
+          ],
+          "tests": [
+            "boundary",
+            "full"
+          ],
+          "first": "R2",
+          "previous": "R1"
+        }
+      ],
+      "risk": {
+        "total": 30,
+        "factors": [
+          {
+            "name": "Repeated failures",
+            "count": 2,
+            "weight": 15,
+            "limit": 45,
+            "points": 30,
+            "view": "failures"
+          },
+          {
+            "name": "Breaking changes",
+            "count": 0,
+            "weight": 10,
+            "limit": 30,
+            "points": 0,
+            "view": "contract"
+          },
+          {
+            "name": "Intermittent tests",
+            "count": 0,
+            "weight": 10,
+            "limit": 10,
+            "points": 0,
+            "view": "stability"
+          },
+          {
+            "name": "Incomplete checks",
+            "count": 0,
+            "weight": 15,
+            "limit": 15,
+            "points": 0,
+            "view": "stability"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Added an optional request field."
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "title": "Reconcile first",
+      "provider": "repaired",
+      "contract": "extended",
+      "deadline": 80,
+      "note": "Look up the original debit before checking funds. Valid high-value retries can now finish.",
+      "digest": "f0adfc628f2e2da0b1f7e62e1d7d58a6d9a10e9bb718850b229581b7631813cd",
+      "parent": "c89abb2ad417a94b7705ec12689b0c0a4a1a2c5f3ec4d27d88057732bf8c87cd",
+      "tests": [
+        {
+          "id": "once",
+          "name": "Confirm once",
+          "requirement": "SET-101",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "once",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "timeout",
+          "name": "Lost confirmation",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "timeout",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "repeat",
+          "name": "Two lost responses",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  504,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "repeat",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "half",
+          "name": "Half the balance",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 50000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 50000,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "half",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "boundary",
+          "name": "Above half",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 50001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 49999,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "boundary",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "full",
+          "name": "Full balance",
+          "requirement": "SET-104",
+          "source": "bank/repaired.py",
+          "amount": 100000,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  504,
+                  200
+                ],
+                "balance": 0,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "full",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "over",
+          "name": "Exceeds funds",
+          "requirement": "SET-102",
+          "source": "bank/repaired.py",
+          "amount": 100001,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              },
+              "actual": {
+                "statuses": [
+                  409
+                ],
+                "balance": 100000,
+                "debits": 0,
+                "state": "pending"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "over",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "replay",
+          "name": "Replay a success",
+          "requirement": "SET-103",
+          "source": "bank/repaired.py",
+          "amount": 2500,
+          "runs": [
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            },
+            {
+              "expected": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              },
+              "actual": {
+                "statuses": [
+                  200,
+                  200
+                ],
+                "balance": 97500,
+                "debits": 1,
+                "state": "settled"
+              }
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "replay",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt visibility",
+          "requirement": "UI-01",
+          "source": "assurance/signals/replay.py",
+          "amount": 0,
+          "runs": [
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 18,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 47,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 26,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 62,
+              "deadline": 80
+            },
+            {
+              "expected": {
+                "visible": true
+              },
+              "actual": {
+                "visible": true
+              },
+              "arrival": 38,
+              "deadline": 80
+            }
+          ],
+          "revision": "R6",
+          "environment": "controlled",
+          "test": "receipt",
+          "outcomes": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "label": "Passed",
+          "passes": 5,
+          "failures": 0,
+          "missing": 0,
+          "switches": 0
+        }
+      ],
+      "groups": [],
+      "risk": {
+        "total": 0,
+        "factors": [
+          {
+            "name": "Repeated failures",
+            "count": 0,
+            "weight": 15,
+            "limit": 45,
+            "points": 0,
+            "view": "failures"
+          },
+          {
+            "name": "Breaking changes",
+            "count": 0,
+            "weight": 10,
+            "limit": 30,
+            "points": 0,
+            "view": "contract"
+          },
+          {
+            "name": "Intermittent tests",
+            "count": 0,
+            "weight": 10,
+            "limit": 10,
+            "points": 0,
+            "view": "stability"
+          },
+          {
+            "name": "Incomplete checks",
+            "count": 0,
+            "weight": 15,
+            "limit": 15,
+            "points": 0,
+            "view": "stability"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Added an optional request field."
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "before": "baseline",
+      "after": "baseline",
+      "changes": []
+    },
+    {
+      "before": "baseline",
+      "after": "required-channel",
+      "changes": [
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].amount",
+          "reason": "maximum changed from 10000000 to 50000."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Existing clients omit this newly required request field."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Response 200 [application/json].id",
+          "reason": "The response no longer guarantees this field."
+        }
+      ]
+    },
+    {
+      "before": "baseline",
+      "after": "extended",
+      "changes": [
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Added an optional request field."
+        }
+      ]
+    },
+    {
+      "before": "required-channel",
+      "after": "baseline",
+      "changes": [
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].amount",
+          "reason": "maximum changed from 50000 to 10000000."
+        },
+        {
+          "kind": "Review",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Field no longer documented. Check how old clients are handled."
+        },
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Response 200 [application/json].id",
+          "reason": "Response field is now guaranteed."
+        }
+      ]
+    },
+    {
+      "before": "required-channel",
+      "after": "required-channel",
+      "changes": []
+    },
+    {
+      "before": "required-channel",
+      "after": "extended",
+      "changes": [
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].amount",
+          "reason": "maximum changed from 50000 to 10000000."
+        },
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Request field became optional."
+        },
+        {
+          "kind": "Compatible",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Response 200 [application/json].id",
+          "reason": "Response field is now guaranteed."
+        }
+      ]
+    },
+    {
+      "before": "extended",
+      "after": "baseline",
+      "changes": [
+        {
+          "kind": "Review",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "A previously documented optional field was removed."
+        }
+      ]
+    },
+    {
+      "before": "extended",
+      "after": "required-channel",
+      "changes": [
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].amount",
+          "reason": "maximum changed from 10000000 to 50000."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Request [application/json].channel",
+          "reason": "Existing clients omit this newly required request field."
+        },
+        {
+          "kind": "Breaking",
+          "operation": "POST /accounts/{account}/payments",
+          "field": "Response 200 [application/json].id",
+          "reason": "The response no longer guarantees this field."
+        }
+      ]
+    },
+    {
+      "before": "extended",
+      "after": "extended",
+      "changes": []
+    }
+  ]
+}

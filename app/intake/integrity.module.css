@@ -1,0 +1,92 @@
+.summary,
+.summary > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.summary {
+  justify-content: space-between;
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+}
+.summary strong {
+  font-size: 16px;
+}
+.summary span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 20px;
+}
+.item {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  padding: 9px;
+  min-height: 44px;
+  gap: 8px;
+}
+.item small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.item:hover {
+  background: var(--hover);
+}
+.item[aria-pressed="true"] {
+  background: var(--selected);
+  box-shadow: inset 3px 0 var(--teal);
+}
+.item:nth-of-type(3n + 1):not(:first-of-type) {
+  margin-top: 8px;
+}
+.ok {
+  color: var(--success);
+}
+.stop {
+  color: var(--danger);
+}
+.example {
+  background: #132d40;
+  color: #d8fcf3;
+  font:
+    13px/1.75 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 22px 0;
+  padding: 20px;
+  border-radius: 12px;
+}
+.label {
+  font-size: 16px;
+  font-weight: 680;
+}
+.next {
+  background: var(--subtle);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+}
+.next p {
+  margin-top: 6px;
+  color: var(--secondary);
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .item {
+    padding: 8px;
+  }
+}

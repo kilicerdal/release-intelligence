@@ -1,0 +1,27 @@
+{
+  "policy": {
+    "repo": "certifi/python-certifi",
+    "workflow": ".github/workflows/ci.yml",
+    "dependencies": [],
+    "requirements": [
+      {
+        "key": "CRT-1",
+        "title": "Certificate bundle packaging",
+        "severity": "High",
+        "paths": [
+          "certifi/core.py"
+        ],
+        "tests": [
+          "certifi.tests.test_certify.TestCertifi::test_cabundle_exists",
+          "certifi.tests.test_certify.TestCertifi::test_py_typed_exists",
+          "certifi.tests.test_certify.TestCertifi::test_read_contents"
+        ]
+      }
+    ]
+  },
+  "changed": [
+    "certifi/core.py"
+  ],
+  "revision": "2026.11.20",
+  "report": "<testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"3\"><testcase classname=\"certifi.tests.test_certify.TestCertifi\" name=\"test_cabundle_exists\" /><testcase classname=\"certifi.tests.test_certify.TestCertifi\" name=\"test_py_typed_exists\" /><testcase classname=\"certifi.tests.test_certify.TestCertifi\" name=\"test_read_contents\" /></testsuite></testsuites>"
+}

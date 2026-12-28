@@ -1,0 +1,15 @@
+{
+ "project":"parcel",
+ "repo":"parcel/dispatch",
+ "number":27,
+ "title":"Include 500 g parcels in free delivery",
+ "branch":"fix/quote-boundary",
+ "component":"examples/parcel/quote.py",
+ "journey":"Quote a shipment",
+ "route":"GET /quote",
+ "classname":"examples.parcel.test_quote",
+ "requirements":[
+  {"key":"SHP-501","title":"Free delivery threshold","severity":"High","rule":"A parcel weighing exactly 500 g qualifies for free delivery.","tests":["test_quote[boundary]"]},
+  {"key":"SHP-502","title":"Standard rate","severity":"High","rule":"A parcel weighing 501 g costs 450 cents to ship.","tests":["test_quote[above]"]}
+ ]
+}

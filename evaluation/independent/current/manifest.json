@@ -1,0 +1,11 @@
+{
+  "scope": "Post-disclosure regression on the original examples and labels.",
+  "protocol_sha256": "946330ddbdba8960837addfabdc4bfb5b198c4bce535096f2302a971fc08c595",
+  "inputs_sha256": "5c1cb4e6a322b77d5b11cdd2e717882c60df1bbbd591bc211f21ad071e7bb116",
+  "labels_sha256": "11a5de85cd52ea9b30861fe9800acc87de25fd1a386b41aad0750151465444b6",
+  "comparator_sha256": {
+    "assurance/signals/contracts.py": "b67ff2b26c64f984a0862a5479052127715e489adcac4a6d41d56b5e51afce02",
+    "assurance/signals/finite.py": "ebd5e2c4f0d3dec913a4d994a6b324723d9e3a74c66dd1d106f7ff5af6b206ef"
+  },
+  "jsonschema": "4.26.0"
+}

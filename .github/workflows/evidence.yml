@@ -1,0 +1,178 @@
+name: Release evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EVIDENCE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Compare both commits locally before permitting the optional demo export.
+          fetch-depth: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.RI_DEMO_EVIDENCE_HEAD == github.event.pull_request.head.sha && '0' || '1' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install isolated test dependencies
+        run: |
+          echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+          if ! command -v redis-server >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y redis-server
+          fi
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          python -m venv .local/bridge
+          .local/bridge/bin/pip install -r requirements-mcp.txt
+          npm ci
+          npx playwright install --with-deps chromium firefox webkit --only-shell
+      - name: Check Git blobs, working files, links and historical evidence
+        run: .venv/bin/python scripts/package_release.py --staged --check
+      - name: Verify the checkout and require its candidate evidence
+        id: checked
+        env:
+          RI_DEMO_EVIDENCE_HEAD: ${{ vars.RI_DEMO_EVIDENCE_HEAD }}
+        run: |
+          export EVIDENCE_TESTED="$(git rev-parse HEAD)"
+          export EVIDENCE_AFTER="$(date -u +%s)"
+          sh verify.sh ci
+          .venv/bin/python -m scripts.ci_evidence
+      - uses: actions/upload-artifact@v4
+        if: >-
+          success() && steps.checked.outputs.demo == 'true' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.repo.full_name == github.repository &&
+          github.head_ref == 'ri-demo/retry' && github.base_ref == 'ri-demo/baseline' &&
+          github.event.pull_request.state == 'open' && github.event.pull_request.draft == false &&
+          github.event.pull_request.changed_files == 1 &&
+          vars.RI_DEMO_EVIDENCE_HEAD == github.event.pull_request.head.sha
+        with:
+          name: release-evidence-${{ github.run_attempt }}
+          path: .local/evidence.zip
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: verification-${{ github.run_attempt }}
+          path: |
+            .local/public-summary.json
+            .local/public-summary.md
+            .local/public-cases.json
+            .local/check_executions.py
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3
+      - name: Show verified test totals
+        if: success()
+        run: cat .local/public-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Summarize failure without copying private runner data
+        if: failure()
+        run: python3 scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: verification-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/failure-diagnostics.json
+          if-no-files-found: error
+          retention-days: 3
+
+  recovery:
+    env:
+      EVIDENCE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install recovery dependencies
+        run: |
+          echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+      - name: Rehearse a crash and restore in a new private cluster
+        run: |
+          export EVIDENCE_TESTED="$(git rev-parse HEAD)"
+          sh verify.sh recovery
+          .venv/bin/python -m scripts.ci_evidence --recovery
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: recovery-${{ github.run_attempt }}
+          path: .local/public-recovery.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3
+      - name: Summarize recovery failure without copying private runner data
+        if: failure()
+        run: python3 scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: recovery-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/failure-diagnostics.json
+          if-no-files-found: error
+          retention-days: 3
+
+  receipt:
+    needs: [verify, recovery]
+    if: success() && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/launch.py
+            scripts/check_executions.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/recovery
+      - name: Match both artifacts to this commit and workflow attempt
+        run: |
+          python3 -I -S scripts/check_executions.py \
+            "$RUNNER_TEMP/primary/public-cases.json" \
+            "$RUNNER_TEMP/primary/public-summary.json" \
+            --recovery "$RUNNER_TEMP/recovery/public-recovery.json" \
+            --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - name: Link this run and the main branch status badge
+        run: |
+          {
+            printf '## Release evidence\n\n'
+            printf '[Inspect this run](%s/%s/actions/runs/%s) · Commit `%s`\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA"
+            printf 'The badge below tracks the latest evidence run on main.\n\n```md\n'
+            python3 scripts/launch.py links "$GITHUB_REPOSITORY"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"

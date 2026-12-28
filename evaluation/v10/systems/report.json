@@ -1,0 +1,641 @@
+{
+  "identity": {
+    "deliveries": 7,
+    "journal": [
+      {
+        "cents": 2500,
+        "owner": "r-1",
+        "posting": "entry-1"
+      },
+      {
+        "cents": 2500,
+        "owner": "r-2",
+        "posting": "entry-2"
+      },
+      {
+        "cents": -2500,
+        "owner": "undo-1",
+        "posting": "entry-3"
+      }
+    ],
+    "receipts": [
+      {
+        "posting": "entry-1",
+        "request": {
+          "cents": 2500,
+          "key": "r-1",
+          "reverses": null
+        }
+      },
+      {
+        "posting": "entry-2",
+        "request": {
+          "cents": 2500,
+          "key": "r-2",
+          "reverses": null
+        }
+      },
+      {
+        "posting": "entry-3",
+        "request": {
+          "cents": 2500,
+          "key": "undo-1",
+          "reverses": "r-1"
+        }
+      },
+      {
+        "posting": null,
+        "request": {
+          "cents": 2500,
+          "key": "undo-2",
+          "reverses": "r-1"
+        }
+      }
+    ],
+    "remainingCents": 2500,
+    "scenarios": [
+      {
+        "detail": "Two $25 refunds have distinct request and posting IDs.",
+        "name": "Equal credits",
+        "status": "Accepted"
+      },
+      {
+        "detail": "Retry returned the first receipt without a new posting.",
+        "name": "Lost response",
+        "status": "Accepted"
+      },
+      {
+        "detail": "One reversal restored $25. A second reversal ID was declined.",
+        "name": "Reversal retry",
+        "status": "Accepted"
+      },
+      {
+        "detail": "Incorrect posting ownership, order or amount",
+        "name": "Equal amounts, swapped owners",
+        "status": "Rejected"
+      },
+      {
+        "detail": "Incorrect posting ownership, order or amount",
+        "name": "Missing accepted posting",
+        "status": "Rejected"
+      },
+      {
+        "detail": "Incorrect posting ownership, order or amount",
+        "name": "Duplicate posting",
+        "status": "Rejected"
+      },
+      {
+        "detail": "Incorrect posting ownership, order or amount",
+        "name": "Duplicate ID",
+        "status": "Rejected"
+      },
+      {
+        "detail": "Incorrect posting ownership, order or amount",
+        "name": "Wrong reversal",
+        "status": "Rejected"
+      },
+      {
+        "detail": "Request key reused with a different payload",
+        "name": "Conflicting retry",
+        "status": "Rejected"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "afterDefault": "USD",
+      "beforeDefault": "USD",
+      "changedRows": 0,
+      "changes": [],
+      "columns": [
+        {
+          "after": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          },
+          "before": null,
+          "column": "reference"
+        }
+      ],
+      "downRestored": true,
+      "name": "Add an optional reference",
+      "restored": true,
+      "risks": [],
+      "rows": 4,
+      "verdict": "PASS"
+    },
+    {
+      "afterDefault": "USD",
+      "beforeDefault": "USD",
+      "changedRows": 3,
+      "changes": [
+        {
+          "after": {
+            "amountCents": 10000,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "before": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "id": "p1"
+        },
+        {
+          "after": {
+            "amountCents": 2500,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "before": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "id": "p2"
+        },
+        {
+          "after": {
+            "amountCents": 1300,
+            "currency": "EUR",
+            "memo": "Shared order"
+          },
+          "before": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          },
+          "id": "p4"
+        }
+      ],
+      "columns": [
+        {
+          "after": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,0)"
+          },
+          "before": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "column": "amount"
+        }
+      ],
+      "downRestored": false,
+      "name": "Remove fractional precision",
+      "restored": true,
+      "risks": [
+        "Changed type on amount",
+        "Payment data changed on 3 rows",
+        "Reverse migration alone lost original values"
+      ],
+      "rows": 4,
+      "verdict": "BLOCK"
+    },
+    {
+      "afterDefault": "EUR",
+      "beforeDefault": "USD",
+      "changedRows": 0,
+      "changes": [],
+      "columns": [
+        {
+          "after": {
+            "default": "'EUR'::text",
+            "required": true,
+            "type": "text"
+          },
+          "before": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "column": "currency"
+        }
+      ],
+      "downRestored": true,
+      "name": "Change the default currency",
+      "restored": true,
+      "risks": [
+        "Changed default on currency",
+        "New payments default to EUR instead of USD"
+      ],
+      "rows": 4,
+      "verdict": "BLOCK"
+    },
+    {
+      "afterDefault": "USD",
+      "beforeDefault": "USD",
+      "changedRows": 2,
+      "changes": [
+        {
+          "after": {
+            "amountCents": 10019,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "before": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "id": "p1"
+        },
+        {
+          "after": {
+            "amountCents": 2550,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "before": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "id": "p2"
+        }
+      ],
+      "columns": [],
+      "downRestored": true,
+      "name": "Move one cent between customers",
+      "restored": true,
+      "risks": [
+        "Payment data changed on 2 rows"
+      ],
+      "rows": 4,
+      "verdict": "BLOCK"
+    },
+    {
+      "afterDefault": "USD",
+      "beforeDefault": "USD",
+      "changedRows": 3,
+      "changes": [
+        {
+          "after": {
+            "amountCents": 10020,
+            "currency": "USD"
+          },
+          "before": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "id": "p1"
+        },
+        {
+          "after": {
+            "amountCents": 2549,
+            "currency": "USD"
+          },
+          "before": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "id": "p2"
+        },
+        {
+          "after": {
+            "amountCents": 1250,
+            "currency": "EUR"
+          },
+          "before": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          },
+          "id": "p4"
+        }
+      ],
+      "columns": [
+        {
+          "after": null,
+          "before": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          },
+          "column": "memo"
+        }
+      ],
+      "downRestored": false,
+      "name": "Drop payment notes",
+      "restored": true,
+      "risks": [
+        "Removed column memo",
+        "Payment data changed on 3 rows",
+        "Reverse migration alone lost original values"
+      ],
+      "rows": 4,
+      "verdict": "BLOCK"
+    }
+  ],
+  "observationSha256": "079d2dfa7b20a7c611a8980f174ff5c8a87bded2c0bca0666bb351cbbf578de2",
+  "schedules": {
+    "cases": [
+      {
+        "legal": 2,
+        "name": "two writers",
+        "permutations": 2,
+        "unsafe": 2,
+        "writers": 2
+      },
+      {
+        "legal": 4,
+        "name": "unrelated third writer",
+        "permutations": 6,
+        "unsafe": 6,
+        "writers": 3
+      },
+      {
+        "legal": 24,
+        "name": "one cent over",
+        "permutations": 24,
+        "unsafe": 24,
+        "writers": 4
+      },
+      {
+        "legal": 24,
+        "name": "exact four-way split",
+        "permutations": 24,
+        "unsafe": 0,
+        "writers": 4
+      }
+    ],
+    "orders": 56,
+    "rejected": 32,
+    "repaired": 56,
+    "repeats": 2
+  },
+  "scope": "Synthetic refund schedules and payment data. Local PostgreSQL and loopback service runs.",
+  "services": [
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 0,
+        "pending": 0,
+        "receiverCents": 0,
+        "senderCents": 10000
+      },
+      "converged": true,
+      "interruption": "Debit worker exits before commit",
+      "name": "write-open",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Debit worker exits after commit",
+      "name": "write-saved",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "TCP request ends halfway through delivery",
+      "name": "cut-request",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Credit worker exits before commit",
+      "name": "credit-open",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Credit worker exits after commit",
+      "name": "credit-saved",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "TCP acknowledgment ends halfway through delivery",
+      "name": "cut-reply",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Relay exits before marking delivery complete",
+      "name": "checkpoint-open",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Relay exits after marking delivery complete",
+      "name": "checkpoint-saved",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    }
+  ],
+  "sourceSha256": "fced6577b6a26ac61055445ce017d45f508a8c44a6718021fd959c4f2a007bcb"
+}

@@ -1,0 +1,43 @@
+{
+  "candidate": {
+    "comparison": {
+      "base": "49ba5f1a581ea62c1afdc72c3a306248a2002b7e",
+      "changed": [
+        "catalog.py"
+      ],
+      "checkedAgainstGit": true,
+      "digest": "1ac338d43e03f3720556450fb8dd18bdb37b4458961c664a220032dd279fde80",
+      "head": "b15b50e9783a45fdbd5705501f75ab73d27798d5"
+    },
+    "decision": "BLOCK",
+    "evidence": "Imported JUnit, execution identity unverified",
+    "exitCode": 1,
+    "findings": [
+      {
+        "line": 1,
+        "message": "Ignore case and match canonically equivalent title spellings while preserving accents \u00b7 1 failed assertion",
+        "path": "catalog.py",
+        "requirement": "TITLE-28",
+        "severity": "error",
+        "tests": [
+          "test_catalog::test_combining_acute"
+        ]
+      }
+    ]
+  },
+  "repair": {
+    "comparison": {
+      "base": "b15b50e9783a45fdbd5705501f75ab73d27798d5",
+      "changed": [
+        "catalog.py"
+      ],
+      "checkedAgainstGit": true,
+      "digest": "c64978cd54386fd555c7061c3955cbf595de89b744e6da62f8986c5b4fd63e19",
+      "head": "3cc2797686703fc4a7950a3437941ac5824fa59e"
+    },
+    "decision": "MAPPED CHECKS PASSED",
+    "evidence": "Imported JUnit, execution identity unverified",
+    "exitCode": 3,
+    "findings": []
+  }
+}

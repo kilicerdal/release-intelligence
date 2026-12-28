@@ -1,0 +1,12 @@
+{
+  "closed": "2026-12-27T06:02:23.137711+00:00",
+  "sha256": {
+    "registration.json": "70ae17ffb2a906a1e9e7ec2caeaa822dd9ae45e8623193ff5ac3b622203b16a6",
+    "local-1.json": "48bd23119733acd7494e346c988e5477cfd51164580b6fc3739405c8b05eedb3",
+    "local-2.json": "b2394480cabc67db4849a158672a73743f9e9c519390d2f619d8b53b21c53f36",
+    "started.json": "ee9f50229ddacecd5439ab912872c24dfdf151a9f3e38d31b39aef35546cc107",
+    "interruption.json": "167aa09ed4798111a8c8707e9e0fbdc59e8ed4d62311f25fb0d718f9656fc817",
+    "followup.json": "0c25ad88da744c289454ca2848b83a90a89aed06f900f01769b44755373636c1",
+    "followup-started.json": "039a959ff07c2ccbbc7e30e8f727aaa722710d666271d8a351a85dbbe6793c74"
+  }
+}

@@ -1,0 +1,2951 @@
+{
+  "recorded": "2026-12-27T05:03:33+00:00",
+  "protocol": {
+    "schema": 1,
+    "cards": [
+      240,
+      1200,
+      4800
+    ],
+    "readers": [
+      1,
+      4,
+      8
+    ],
+    "reads_per_pass": 96,
+    "warmup_per_reader": 1,
+    "passes": 2,
+    "size": 12,
+    "queries": [
+      {
+        "status": "All",
+        "page": 1,
+        "projects": null
+      },
+      {
+        "status": "All",
+        "page": 2,
+        "projects": null
+      },
+      {
+        "status": "Critical",
+        "page": 1,
+        "projects": null
+      },
+      {
+        "status": "Pending",
+        "page": 1,
+        "projects": [
+          "northstar"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "schema.sql": "d8c929716e5c6071154262968cec689ad1d7a414e07619cc35e4d5a9e250ff8d",
+    "assurance/benchmarks.py": "116ac25f51c92ced4db73d362874d9f8517ed3a64d124a4d09be85d7cb604c49",
+    "assurance/review_index.py": "1d00042889a957d6dc4ce0b6e372ee5370f156ef8def2619e85a3d84210e8622",
+    "assurance/junit.py": "44c8255aaf5502119915821480b6a8cdc3d92257fa12e95d6b63ee618c9c3b43",
+    "assurance/lab/scenarios.py": "7f8c1c1320e7337341969ac876e65239019de41d6544f376a39c3bf21074f383",
+    "assurance/replay.py": "8c86a526af0cd18d2f2595a688ae8485e183c6b3e302234bb4ecc7c98f92012d",
+    "assurance/study.py": "f5e1edbe3f4db5c71f6f60925846383587e022899889f9e3bdb33832fcb04f3d",
+    "bank/api.py": "792d6fcbbd86dd2e8a084a0aa50a5d7bfb65ca9a5304edb4e213537c91b4db1c",
+    "bank/settlement.py": "228f5761cc8fb5f47434a98ae9eb8e26cf697bfe68b2e815398f21278f48b552",
+    "bank/previous.py": "6c0f8601f7c9b6649f4fac09575953580b0daf1edbd43a1450c50fc49ab060f9",
+    "bank/repaired.py": "0f7fc102e47b5d59df65072910b4adc2708954f647e230a190224bb01ce96106",
+    "examples/java/src/main/java/ri/LegacyReceipt.java": "532d1c0581d72fe1f7c02392e374e5c080f59939b0910ac7ae0f0928087ff4e1",
+    "examples/java/src/test/java/ri/LegacyReceiptTest.java": "7ed26a141c541c29c8a7a0a8f15595adc38d4d1525c70da249fadca8df8ca9da",
+    "evaluation/v4/pit.xml": "a591a81d28b16634b89d70b871a397b31173b0059a2f7f1e8e7442e2e5b8543f"
+  },
+  "python": {
+    "probes": [
+      {
+        "name": "Pay once",
+        "amount": 2500,
+        "lost": [
+          false
+        ],
+        "expected": {
+          "statuses": [
+            200
+          ],
+          "balance": 97500,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      },
+      {
+        "name": "Retry once",
+        "amount": 2500,
+        "lost": [
+          true,
+          false
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 97500,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      },
+      {
+        "name": "Retry above half",
+        "amount": 50001,
+        "lost": [
+          true,
+          false
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            200
+          ],
+          "balance": 49999,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      },
+      {
+        "name": "Spend all",
+        "amount": 100000,
+        "lost": [
+          false
+        ],
+        "expected": {
+          "statuses": [
+            200
+          ],
+          "balance": 0,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      },
+      {
+        "name": "Retry twice",
+        "amount": 2500,
+        "lost": [
+          true,
+          true,
+          false
+        ],
+        "expected": {
+          "statuses": [
+            504,
+            504,
+            200
+          ],
+          "balance": 97500,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      },
+      {
+        "name": "Replay success",
+        "amount": 2500,
+        "lost": [
+          false,
+          false
+        ],
+        "expected": {
+          "statuses": [
+            200,
+            200
+          ],
+          "balance": 97500,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      },
+      {
+        "name": "Pay one cent",
+        "amount": 1,
+        "lost": [
+          false
+        ],
+        "expected": {
+          "statuses": [
+            200
+          ],
+          "balance": 99999,
+          "debits": 1,
+          "state": "settled",
+          "identity": true
+        }
+      }
+    ],
+    "mutants": [
+      {
+        "name": "Attempt-specific key",
+        "source": "bank/settlement.py",
+        "effect": "A new debit key on each attempt can charge the customer twice.",
+        "results": [
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "balance",
+              "debits"
+            ],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 95000,
+              "debits": 2,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "statuses",
+              "state"
+            ],
+            "actual": {
+              "statuses": [
+                504,
+                409
+              ],
+              "balance": 49999,
+              "debits": 1,
+              "state": "unconfirmed",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 0,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "balance",
+              "debits"
+            ],
+            "actual": {
+              "statuses": [
+                504,
+                504,
+                200
+              ],
+              "balance": 92500,
+              "debits": 3,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 99999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Late reconciliation",
+        "source": "bank/previous.py",
+        "effect": "The funds check runs before recognition of the existing debit. A retry can be rejected even after the money moved.",
+        "results": [
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "statuses",
+              "state"
+            ],
+            "actual": {
+              "statuses": [
+                504,
+                409
+              ],
+              "balance": 49999,
+              "debits": 1,
+              "state": "unconfirmed",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 0,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 99999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Exclusive limit",
+        "source": "assurance/replay.py",
+        "effect": "The first request rejects a payment equal to the opening balance.",
+        "results": [
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 49999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "actual": {
+              "statuses": [
+                409
+              ],
+              "balance": 100000,
+              "debits": 0,
+              "state": "pending",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 99999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Phantom debit",
+        "source": "assurance/study.py",
+        "effect": "The third attempt subtracts another payment without adding a ledger entry. Only the balance check catches it.",
+        "results": [
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 49999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 0,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "balance"
+            ],
+            "actual": {
+              "statuses": [
+                504,
+                504,
+                200
+              ],
+              "balance": 95000,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 99999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Repeated callback",
+        "source": "assurance/study.py",
+        "effect": "A completed transfer can lose money when its success is replayed. The ledger still has a single debit.",
+        "results": [
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 49999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 0,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "balance"
+            ],
+            "actual": {
+              "statuses": [
+                200,
+                200
+              ],
+              "balance": 95000,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 99999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "Minimum payment",
+        "source": "assurance/lab/scenarios.py",
+        "effect": "The provider rejects a valid one-cent payment.",
+        "results": [
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                200
+              ],
+              "balance": 49999,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200
+              ],
+              "balance": 0,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                504,
+                504,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [],
+            "actual": {
+              "statuses": [
+                200,
+                200
+              ],
+              "balance": 97500,
+              "debits": 1,
+              "state": "settled",
+              "identity": true
+            }
+          },
+          {
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "actual": {
+              "statuses": [
+                409
+              ],
+              "balance": 100000,
+              "debits": 0,
+              "state": "pending",
+              "identity": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "java": [
+    {
+      "line": 8,
+      "code": "if (status == 409) return \"INSUFFICIENT\".equals(error);",
+      "index": 5,
+      "operator": "NegateConditionalsMutator",
+      "change": "negated conditional",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    },
+    {
+      "line": 8,
+      "code": "if (status == 409) return \"INSUFFICIENT\".equals(error);",
+      "index": 9,
+      "operator": "BooleanFalseReturnValsMutator",
+      "change": "replaced boolean return with false for ri/LegacyReceipt::accepts",
+      "test": "recognizesOnlyDocumentedErrors",
+      "status": "KILLED"
+    },
+    {
+      "line": 8,
+      "code": "if (status == 409) return \"INSUFFICIENT\".equals(error);",
+      "index": 9,
+      "operator": "BooleanTrueReturnValsMutator",
+      "change": "replaced boolean return with true for ri/LegacyReceipt::accepts",
+      "test": "recognizesOnlyDocumentedErrors",
+      "status": "KILLED"
+    },
+    {
+      "line": 9,
+      "code": "return status == 200 && amount != null && amount == 2500",
+      "index": 15,
+      "operator": "NegateConditionalsMutator",
+      "change": "negated conditional",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    },
+    {
+      "line": 9,
+      "code": "return status == 200 && amount != null && amount == 2500",
+      "index": 17,
+      "operator": "NegateConditionalsMutator",
+      "change": "negated conditional",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    },
+    {
+      "line": 9,
+      "code": "return status == 200 && amount != null && amount == 2500",
+      "index": 21,
+      "operator": "NegateConditionalsMutator",
+      "change": "negated conditional",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    },
+    {
+      "line": 9,
+      "code": "return status == 200 && amount != null && amount == 2500",
+      "index": 40,
+      "operator": "BooleanTrueReturnValsMutator",
+      "change": "replaced boolean return with true for ri/LegacyReceipt::accepts",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    },
+    {
+      "line": 10,
+      "code": "&& \"cent\".equals(unit) && \"settled\".equals(state);",
+      "index": 27,
+      "operator": "NegateConditionalsMutator",
+      "change": "negated conditional",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    },
+    {
+      "line": 10,
+      "code": "&& \"cent\".equals(unit) && \"settled\".equals(state);",
+      "index": 31,
+      "operator": "NegateConditionalsMutator",
+      "change": "negated conditional",
+      "test": "verifiesMoneyAndState",
+      "status": "KILLED"
+    }
+  ],
+  "scale": {
+    "postgres": 170011,
+    "cases": [
+      {
+        "cards": 240,
+        "readers": 1,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                2776,
+                2628,
+                2416,
+                2231,
+                2075,
+                2374,
+                2318,
+                2004,
+                1822,
+                2125,
+                1856,
+                1498,
+                1515,
+                1926,
+                2046,
+                1391,
+                2167,
+                1819,
+                1759,
+                1665,
+                2459,
+                2073,
+                1514,
+                1100,
+                1479,
+                1494,
+                1368,
+                1051,
+                1578,
+                1774,
+                1771,
+                1362,
+                1622,
+                1492,
+                1723,
+                1548,
+                2025,
+                1813,
+                1633,
+                1367,
+                2221,
+                1980,
+                1885,
+                1199,
+                1728,
+                2063,
+                1680,
+                1115,
+                1520,
+                1483,
+                2123,
+                1415,
+                1820,
+                2011,
+                1697,
+                1396,
+                1631,
+                1491,
+                1385,
+                1412,
+                2422,
+                2325,
+                1792,
+                1388,
+                1951,
+                1544,
+                1786,
+                1511,
+                1586,
+                1512,
+                2449,
+                1209,
+                1462,
+                1708,
+                1840,
+                1517,
+                1901,
+                1644,
+                1988,
+                1394,
+                2173,
+                1964,
+                1723,
+                1236,
+                1780,
+                1742,
+                1650,
+                1356,
+                1676,
+                1981,
+                1706,
+                1129,
+                1681,
+                1847,
+                1746,
+                1257
+              ]
+            ],
+            "wall_us": 167653
+          },
+          {
+            "workers_us": [
+              [
+                2104,
+                1985,
+                2471,
+                2009,
+                2078,
+                1804,
+                1643,
+                1566,
+                1767,
+                1933,
+                1428,
+                1564,
+                1700,
+                1599,
+                1492,
+                1249,
+                1598,
+                1456,
+                1342,
+                1033,
+                1466,
+                1553,
+                2180,
+                1463,
+                1588,
+                1709,
+                1685,
+                1403,
+                1767,
+                1527,
+                1373,
+                1115,
+                1438,
+                2003,
+                1701,
+                1516,
+                1544,
+                1469,
+                1818,
+                1296,
+                1747,
+                1931,
+                1464,
+                1508,
+                1630,
+                1486,
+                1364,
+                1118,
+                1511,
+                1488,
+                1343,
+                1043,
+                1427,
+                1509,
+                1351,
+                1672,
+                1600,
+                1496,
+                1533,
+                1611,
+                1761,
+                1661,
+                1549,
+                1191,
+                1495,
+                1649,
+                1676,
+                1155,
+                1478,
+                2270,
+                1374,
+                1157,
+                2116,
+                1715,
+                1424,
+                1071,
+                1792,
+                1753,
+                1412,
+                1065,
+                1495,
+                1538,
+                1414,
+                1297,
+                1892,
+                1677,
+                1488,
+                1535,
+                1808,
+                1555,
+                1413,
+                1144,
+                1610,
+                2077,
+                1649,
+                1875
+              ]
+            ],
+            "wall_us": 151622
+          }
+        ],
+        "p50": 1611,
+        "p95": 2318,
+        "p99": 2628,
+        "rate": 601.36,
+        "samples_sha256": "a7eda2458fc2186b1b903625c7dd7b110e7a42fb8805576763ea7b27a38ef7ab"
+      },
+      {
+        "cards": 240,
+        "readers": 4,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                5204,
+                4268,
+                6456,
+                4597,
+                4518,
+                3159,
+                4005,
+                4029,
+                2548,
+                3407,
+                3299,
+                3063,
+                4243,
+                3752,
+                4388,
+                2657,
+                4458,
+                4071,
+                3425,
+                2635,
+                4289,
+                2824,
+                3153,
+                4227
+              ],
+              [
+                4495,
+                5039,
+                6607,
+                4421,
+                3337,
+                2165,
+                2786,
+                4088,
+                4579,
+                3944,
+                2871,
+                2902,
+                4638,
+                3881,
+                4088,
+                3376,
+                4315,
+                4011,
+                3707,
+                3070,
+                4322,
+                2831,
+                3196,
+                3529
+              ],
+              [
+                4143,
+                4243,
+                2717,
+                5150,
+                4878,
+                3725,
+                3722,
+                4098,
+                4698,
+                3768,
+                3086,
+                3621,
+                4477,
+                3515,
+                4119,
+                3381,
+                4208,
+                3708,
+                3786,
+                2597,
+                3714,
+                2085,
+                4507,
+                3528
+              ],
+              [
+                4929,
+                5060,
+                5738,
+                4110,
+                3138,
+                2456,
+                3384,
+                4059,
+                4063,
+                4533,
+                3404,
+                3165,
+                4371,
+                3710,
+                4652,
+                3258,
+                3259,
+                4026,
+                3295,
+                3133,
+                3072,
+                2759,
+                3819,
+                3404
+              ]
+            ],
+            "wall_us": 92867
+          },
+          {
+            "workers_us": [
+              [
+                4817,
+                3233,
+                2498,
+                3172,
+                5745,
+                2506,
+                3161,
+                2769,
+                3615,
+                3533,
+                2598,
+                2628,
+                4115,
+                3738,
+                3491,
+                3756,
+                3330,
+                4072,
+                3401,
+                3728,
+                3850,
+                3449,
+                2917,
+                4630
+              ],
+              [
+                4996,
+                4344,
+                3314,
+                4234,
+                3584,
+                2669,
+                3634,
+                3473,
+                2542,
+                3491,
+                3306,
+                4609,
+                3018,
+                2971,
+                3040,
+                3075,
+                3763,
+                4065,
+                3599,
+                3024,
+                3648,
+                3600,
+                3031,
+                4359
+              ],
+              [
+                4770,
+                4524,
+                3691,
+                4469,
+                3406,
+                2741,
+                3933,
+                4497,
+                3349,
+                3085,
+                3815,
+                2549,
+                3592,
+                3518,
+                3874,
+                3650,
+                3908,
+                3353,
+                3571,
+                4523,
+                3677,
+                3186,
+                4209,
+                1769
+              ],
+              [
+                3727,
+                3472,
+                2999,
+                3675,
+                5290,
+                3131,
+                3674,
+                2973,
+                3503,
+                3949,
+                3364,
+                4190,
+                3638,
+                3594,
+                3096,
+                2783,
+                3449,
+                3940,
+                4187,
+                3112,
+                3169,
+                3853,
+                4169,
+                3877
+              ]
+            ],
+            "wall_us": 87702
+          }
+        ],
+        "p50": 3648,
+        "p95": 4996,
+        "p99": 6456,
+        "rate": 1063.31,
+        "samples_sha256": "17c3ee49af4390eb80b620dfbf83dae2de997c80512737592b689d9f01f9a5aa"
+      },
+      {
+        "cards": 240,
+        "readers": 8,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                10370,
+                11158,
+                9328,
+                9035,
+                11308,
+                10286,
+                8960,
+                10995,
+                12960,
+                10736,
+                8778,
+                12024
+              ],
+              [
+                11321,
+                11003,
+                11376,
+                11179,
+                12062,
+                12208,
+                9635,
+                12498,
+                11354,
+                12004,
+                8932,
+                9088
+              ],
+              [
+                11069,
+                11822,
+                10310,
+                12138,
+                12339,
+                13485,
+                12186,
+                10907,
+                11876,
+                9878,
+                12054,
+                5372
+              ],
+              [
+                11381,
+                11514,
+                11867,
+                10835,
+                13259,
+                10230,
+                11057,
+                11089,
+                9797,
+                13116,
+                11019,
+                7588
+              ],
+              [
+                12235,
+                11411,
+                11902,
+                10886,
+                11460,
+                11630,
+                14992,
+                10247,
+                8797,
+                11166,
+                11564,
+                6765
+              ],
+              [
+                11966,
+                9411,
+                13432,
+                10482,
+                11168,
+                11675,
+                9960,
+                11954,
+                11659,
+                8611,
+                10251,
+                8644
+              ],
+              [
+                10389,
+                11131,
+                8555,
+                14209,
+                10281,
+                12371,
+                7682,
+                10751,
+                9842,
+                9326,
+                10448,
+                13406
+              ],
+              [
+                10294,
+                11702,
+                11671,
+                11394,
+                16727,
+                11273,
+                12696,
+                11546,
+                11691,
+                13754,
+                8112,
+                3773
+              ]
+            ],
+            "wall_us": 135378
+          },
+          {
+            "workers_us": [
+              [
+                9981,
+                10698,
+                9466,
+                9640,
+                10107,
+                8794,
+                10583,
+                12663,
+                12519,
+                9139,
+                14315,
+                9204
+              ],
+              [
+                10348,
+                10537,
+                10110,
+                10304,
+                8516,
+                9353,
+                11220,
+                7578,
+                10214,
+                12702,
+                9875,
+                11134
+              ],
+              [
+                10145,
+                9895,
+                13299,
+                12599,
+                13022,
+                10778,
+                9079,
+                10024,
+                8775,
+                12176,
+                11172,
+                8604
+              ],
+              [
+                10701,
+                9108,
+                9045,
+                9999,
+                10558,
+                13136,
+                12241,
+                9757,
+                10500,
+                12453,
+                9793,
+                10337
+              ],
+              [
+                12392,
+                10399,
+                8606,
+                10605,
+                9140,
+                15393,
+                10196,
+                10892,
+                13613,
+                12988,
+                9391,
+                6378
+              ],
+              [
+                12120,
+                9784,
+                9822,
+                6651,
+                9929,
+                11112,
+                11380,
+                9019,
+                10068,
+                14201,
+                8799,
+                11178
+              ],
+              [
+                11312,
+                13409,
+                12688,
+                10896,
+                9816,
+                10567,
+                12281,
+                11355,
+                8575,
+                13050,
+                13009,
+                4125
+              ],
+              [
+                11557,
+                12414,
+                14748,
+                11721,
+                13004,
+                14231,
+                9239,
+                12925,
+                8588,
+                13225,
+                7243,
+                2543
+              ]
+            ],
+            "wall_us": 132005
+          }
+        ],
+        "p50": 10896,
+        "p95": 13613,
+        "p99": 15393,
+        "rate": 718.07,
+        "samples_sha256": "22214ff666d9b8fc717843c28dc0855cfd6283face522b092f75000821c26c97"
+      },
+      {
+        "cards": 1200,
+        "readers": 1,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                6273,
+                6171,
+                6027,
+                4135,
+                6648,
+                6277,
+                5437,
+                3664,
+                6591,
+                6033,
+                5021,
+                3182,
+                5230,
+                5627,
+                5063,
+                3060,
+                5175,
+                6180,
+                6366,
+                3671,
+                5889,
+                5680,
+                5281,
+                4047,
+                5988,
+                5915,
+                6759,
+                4185,
+                6521,
+                5629,
+                5614,
+                3330,
+                6210,
+                6197,
+                5325,
+                3700,
+                5551,
+                5678,
+                5682,
+                3309,
+                5431,
+                5061,
+                4957,
+                3205,
+                5224,
+                5500,
+                4646,
+                3240,
+                5299,
+                5531,
+                5487,
+                3232,
+                5461,
+                5297,
+                4578,
+                2757,
+                5006,
+                4896,
+                4342,
+                2522,
+                5082,
+                5165,
+                4676,
+                2854,
+                4897,
+                5194,
+                4325,
+                2562,
+                4686,
+                4733,
+                4607,
+                2632,
+                4648,
+                5007,
+                4643,
+                2941,
+                5239,
+                5422,
+                4638,
+                2527,
+                5546,
+                5384,
+                4730,
+                3616,
+                5176,
+                5155,
+                5250,
+                2996,
+                5363,
+                5282,
+                5360,
+                3252,
+                5688,
+                5043,
+                4412,
+                2970
+              ]
+            ],
+            "wall_us": 465912
+          },
+          {
+            "workers_us": [
+              [
+                5119,
+                5359,
+                5231,
+                3377,
+                5581,
+                5478,
+                4343,
+                2884,
+                4992,
+                5217,
+                4575,
+                2821,
+                4924,
+                4867,
+                4290,
+                2502,
+                5028,
+                5080,
+                4363,
+                2514,
+                5276,
+                5322,
+                4548,
+                2897,
+                5128,
+                4714,
+                4199,
+                2637,
+                5260,
+                5259,
+                4508,
+                2517,
+                4646,
+                4768,
+                4340,
+                2689,
+                4961,
+                5336,
+                4754,
+                2766,
+                4893,
+                4723,
+                4114,
+                3202,
+                5303,
+                5321,
+                4661,
+                3143,
+                5057,
+                5057,
+                4459,
+                2853,
+                4983,
+                5747,
+                4338,
+                2470,
+                4903,
+                4921,
+                4295,
+                2590,
+                4768,
+                4878,
+                4911,
+                2684,
+                4627,
+                4639,
+                4595,
+                2541,
+                4610,
+                4763,
+                4680,
+                2626,
+                4790,
+                4888,
+                4352,
+                2466,
+                4586,
+                4853,
+                4892,
+                2840,
+                5071,
+                5102,
+                4553,
+                2744,
+                5255,
+                4914,
+                4149,
+                2479,
+                4794,
+                5032,
+                4899,
+                2666,
+                4721,
+                4955,
+                4451,
+                2572
+              ]
+            ],
+            "wall_us": 414596
+          }
+        ],
+        "p50": 4867,
+        "p95": 6180,
+        "p99": 6648,
+        "rate": 218.06,
+        "samples_sha256": "19c8b8eaaf3bcc74e996661211dc05fa593dab08a04f6dbaac48bdf8b461d713"
+      },
+      {
+        "cards": 1200,
+        "readers": 4,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                7585,
+                7061,
+                6181,
+                4144,
+                7042,
+                7256,
+                6165,
+                4294,
+                5623,
+                5846,
+                6284,
+                3162,
+                6190,
+                5027,
+                4855,
+                4010,
+                6147,
+                7162,
+                6042,
+                4930,
+                5915,
+                5964,
+                8173,
+                4617
+              ],
+              [
+                8111,
+                6235,
+                3934,
+                6273,
+                7886,
+                5641,
+                3550,
+                6520,
+                6218,
+                4987,
+                3232,
+                6329,
+                5980,
+                5277,
+                3605,
+                5688,
+                6638,
+                7282,
+                4523,
+                5746,
+                4976,
+                5109,
+                2802,
+                7714
+              ],
+              [
+                6968,
+                4623,
+                5838,
+                6395,
+                6222,
+                3629,
+                6358,
+                7424,
+                5751,
+                3421,
+                6915,
+                6132,
+                6332,
+                2973,
+                5272,
+                5755,
+                5593,
+                5149,
+                5350,
+                5738,
+                5387,
+                3384,
+                6565,
+                7511
+              ],
+              [
+                5013,
+                5542,
+                5598,
+                5469,
+                4155,
+                6731,
+                7098,
+                6915,
+                4547,
+                5875,
+                7023,
+                5432,
+                4966,
+                5852,
+                5728,
+                6092,
+                4284,
+                7175,
+                6971,
+                6140,
+                2890,
+                7083,
+                8059,
+                6550
+              ]
+            ],
+            "wall_us": 141366
+          },
+          {
+            "workers_us": [
+              [
+                7885,
+                6196,
+                5259,
+                4067,
+                7677,
+                6637,
+                5065,
+                3379,
+                7337,
+                6737,
+                5608,
+                2723,
+                4809,
+                4848,
+                4701,
+                3390,
+                6427,
+                6866,
+                4968,
+                2716,
+                6226,
+                5079,
+                4796,
+                2720
+              ],
+              [
+                7999,
+                5938,
+                4024,
+                7272,
+                7304,
+                4920,
+                4054,
+                5646,
+                6795,
+                6718,
+                4011,
+                4958,
+                5164,
+                5721,
+                2775,
+                5776,
+                5180,
+                6120,
+                3228,
+                5197,
+                5899,
+                4985,
+                2817,
+                4965
+              ],
+              [
+                7217,
+                4069,
+                5963,
+                7231,
+                6863,
+                3618,
+                5436,
+                6407,
+                6339,
+                4830,
+                5042,
+                4946,
+                4424,
+                2633,
+                6193,
+                5648,
+                5765,
+                4513,
+                4861,
+                4998,
+                5482,
+                2965,
+                5203,
+                5929
+              ],
+              [
+                5790,
+                5306,
+                6036,
+                6669,
+                5273,
+                5348,
+                5678,
+                5188,
+                4647,
+                5799,
+                5371,
+                5760,
+                2887,
+                5526,
+                6169,
+                5234,
+                3858,
+                5376,
+                5379,
+                4548,
+                2698,
+                5903,
+                5933,
+                5229
+              ]
+            ],
+            "wall_us": 127513
+          }
+        ],
+        "p50": 5623,
+        "p95": 7511,
+        "p99": 8111,
+        "rate": 714.08,
+        "samples_sha256": "02a04b65c2afc623576da0d290bd03438486d079503e300a1a1765fb581c9aae"
+      },
+      {
+        "cards": 1200,
+        "readers": 8,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                14939,
+                11981,
+                8997,
+                7761,
+                11513,
+                6254,
+                8423,
+                7164,
+                8728,
+                8500,
+                7880,
+                7379
+              ],
+              [
+                13392,
+                13060,
+                5654,
+                11860,
+                10688,
+                5613,
+                7150,
+                8311,
+                10604,
+                8096,
+                5488,
+                9999
+              ],
+              [
+                13240,
+                7055,
+                11610,
+                11704,
+                9619,
+                3896,
+                7874,
+                8069,
+                9695,
+                7510,
+                9741,
+                6128
+              ],
+              [
+                13162,
+                14306,
+                9773,
+                8143,
+                8898,
+                5872,
+                9168,
+                7348,
+                8100,
+                9486,
+                9532,
+                8195
+              ],
+              [
+                15501,
+                14665,
+                10284,
+                7455,
+                10093,
+                9159,
+                5991,
+                8691,
+                9806,
+                9148,
+                9028,
+                3198
+              ],
+              [
+                16476,
+                15903,
+                9137,
+                9020,
+                7730,
+                7630,
+                5189,
+                9355,
+                10296,
+                8221,
+                3974,
+                10177
+              ],
+              [
+                17597,
+                11680,
+                11794,
+                7483,
+                7749,
+                4099,
+                10185,
+                9862,
+                8253,
+                7028,
+                7444,
+                8991
+              ],
+              [
+                12456,
+                12799,
+                7542,
+                10134,
+                8830,
+                6659,
+                6843,
+                6974,
+                8234,
+                9449,
+                8566,
+                5329
+              ]
+            ],
+            "wall_us": 113496
+          },
+          {
+            "workers_us": [
+              [
+                15611,
+                13079,
+                11773,
+                8288,
+                10242,
+                11810,
+                10916,
+                8993,
+                9415,
+                7850,
+                7945,
+                3035
+              ],
+              [
+                16620,
+                10768,
+                7839,
+                8882,
+                11188,
+                9485,
+                3561,
+                6530,
+                8199,
+                11089,
+                8740,
+                5228
+              ],
+              [
+                13956,
+                9729,
+                6573,
+                10462,
+                13005,
+                3339,
+                12817,
+                9777,
+                9361,
+                4479,
+                12264,
+                6876
+              ],
+              [
+                13377,
+                12225,
+                6754,
+                8380,
+                8125,
+                8847,
+                10918,
+                9843,
+                6616,
+                9199,
+                10851,
+                5405
+              ],
+              [
+                12961,
+                13878,
+                10019,
+                4869,
+                13916,
+                11580,
+                5252,
+                7657,
+                12160,
+                11883,
+                4881,
+                4932
+              ],
+              [
+                14655,
+                11934,
+                7992,
+                8495,
+                14071,
+                12136,
+                8403,
+                7156,
+                10419,
+                10474,
+                6890,
+                5376
+              ],
+              [
+                12161,
+                5728,
+                11207,
+                10740,
+                12762,
+                4207,
+                12727,
+                11347,
+                9617,
+                5416,
+                10478,
+                7311
+              ],
+              [
+                12710,
+                14432,
+                10968,
+                7667,
+                9695,
+                10946,
+                5633,
+                9226,
+                9453,
+                11377,
+                6313,
+                7502
+              ]
+            ],
+            "wall_us": 119063
+          }
+        ],
+        "p50": 9148,
+        "p95": 14432,
+        "p99": 16620,
+        "rate": 825.6,
+        "samples_sha256": "ddbe00e046d9c78e15e49492174344964eecc4bf872a2918df5665225cdac767"
+      },
+      {
+        "cards": 4800,
+        "readers": 1,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                18759,
+                19362,
+                16412,
+                9461,
+                18650,
+                18553,
+                16208,
+                9154,
+                18426,
+                18792,
+                16602,
+                8482,
+                17873,
+                18875,
+                16862,
+                8832,
+                18069,
+                18477,
+                16725,
+                8527,
+                17609,
+                17912,
+                16287,
+                8616,
+                18022,
+                18466,
+                16816,
+                9327,
+                18380,
+                18147,
+                16370,
+                9262,
+                17818,
+                18291,
+                16750,
+                9058,
+                18061,
+                18185,
+                16581,
+                8689,
+                18111,
+                18016,
+                17308,
+                8785,
+                17892,
+                17916,
+                16675,
+                8899,
+                17848,
+                18346,
+                17045,
+                9047,
+                18318,
+                18889,
+                16995,
+                8647,
+                18005,
+                20528,
+                16736,
+                8763,
+                17985,
+                18300,
+                16805,
+                8830,
+                18184,
+                18652,
+                17417,
+                8983,
+                18337,
+                18913,
+                16851,
+                9169,
+                18171,
+                18806,
+                17458,
+                9179,
+                18176,
+                17989,
+                16106,
+                8362,
+                17503,
+                17777,
+                16475,
+                8870,
+                17998,
+                18673,
+                16576,
+                8709,
+                18094,
+                18765,
+                16530,
+                9072,
+                18151,
+                18472,
+                17112,
+                8967
+              ]
+            ],
+            "wall_us": 1495143
+          },
+          {
+            "workers_us": [
+              [
+                19559,
+                19219,
+                16403,
+                9314,
+                18279,
+                18687,
+                16011,
+                9423,
+                18118,
+                18665,
+                16474,
+                8542,
+                17932,
+                18162,
+                17039,
+                8703,
+                17909,
+                18026,
+                17396,
+                8596,
+                18093,
+                18086,
+                16369,
+                9057,
+                18302,
+                18986,
+                17015,
+                8868,
+                18820,
+                18470,
+                17907,
+                9041,
+                19066,
+                18408,
+                17946,
+                11677,
+                21003,
+                20321,
+                18358,
+                9796,
+                20108,
+                20602,
+                18470,
+                9794,
+                20131,
+                19923,
+                18005,
+                9899,
+                21675,
+                19856,
+                19027,
+                9171,
+                21473,
+                18922,
+                16401,
+                8568,
+                18769,
+                18313,
+                16583,
+                8725,
+                18306,
+                18592,
+                16737,
+                8548,
+                17939,
+                18651,
+                16578,
+                9351,
+                18140,
+                18178,
+                16813,
+                10605,
+                19099,
+                19319,
+                19361,
+                9661,
+                19425,
+                18518,
+                17798,
+                9159,
+                18365,
+                19196,
+                16826,
+                9594,
+                18746,
+                18593,
+                17177,
+                9178,
+                18450,
+                18134,
+                16391,
+                8499,
+                17782,
+                18378,
+                16271,
+                8371
+              ]
+            ],
+            "wall_us": 1543418
+          }
+        ],
+        "p50": 17873,
+        "p95": 19856,
+        "p99": 21473,
+        "rate": 63.19,
+        "samples_sha256": "cdcbcc2831f55e4014975d7c6ec4fd2d342e8587ef4884d27335f63cc44559ad"
+      },
+      {
+        "cards": 4800,
+        "readers": 4,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                22736,
+                20099,
+                55093,
+                21147,
+                20276,
+                19180,
+                16300,
+                9440,
+                19277,
+                19922,
+                17528,
+                9056,
+                19375,
+                19622,
+                17489,
+                10422,
+                19167,
+                19175,
+                17553,
+                10253,
+                18906,
+                20035,
+                17277,
+                8986
+              ],
+              [
+                21633,
+                18976,
+                9564,
+                62720,
+                25063,
+                16720,
+                9872,
+                19654,
+                19816,
+                18443,
+                9210,
+                19069,
+                19142,
+                18023,
+                9078,
+                18993,
+                18363,
+                16933,
+                8671,
+                18543,
+                18735,
+                17490,
+                9069,
+                18193
+              ],
+              [
+                19183,
+                11457,
+                19123,
+                68128,
+                17484,
+                9597,
+                18682,
+                19973,
+                17438,
+                9666,
+                18872,
+                19163,
+                16962,
+                9380,
+                18546,
+                18992,
+                17136,
+                8726,
+                18929,
+                18609,
+                17308,
+                8891,
+                19594,
+                19409
+              ],
+              [
+                11442,
+                20240,
+                19355,
+                57979,
+                13244,
+                20641,
+                18674,
+                16259,
+                9559,
+                19810,
+                18805,
+                17191,
+                8723,
+                18464,
+                19295,
+                17230,
+                9992,
+                19568,
+                19174,
+                17625,
+                9845,
+                18654,
+                19331,
+                17626
+              ]
+            ],
+            "wall_us": 448644
+          },
+          {
+            "workers_us": [
+              [
+                21015,
+                19417,
+                16244,
+                9290,
+                19644,
+                19006,
+                16120,
+                9529,
+                19676,
+                19971,
+                17089,
+                9174,
+                19126,
+                19137,
+                17519,
+                9328,
+                18769,
+                18900,
+                38977,
+                9413,
+                19914,
+                19243,
+                17526,
+                9244
+              ],
+              [
+                20616,
+                17216,
+                8933,
+                19358,
+                19986,
+                16251,
+                9168,
+                19237,
+                19845,
+                18101,
+                9011,
+                20326,
+                19605,
+                16883,
+                9764,
+                18875,
+                20070,
+                18062,
+                28403,
+                21133,
+                19441,
+                16942,
+                8908,
+                19109
+              ],
+              [
+                18255,
+                9488,
+                18925,
+                19874,
+                17420,
+                8895,
+                19098,
+                20278,
+                16430,
+                9708,
+                19640,
+                21026,
+                17352,
+                9041,
+                20009,
+                19881,
+                17388,
+                10325,
+                32002,
+                20393,
+                17852,
+                9339,
+                19554,
+                19234
+              ],
+              [
+                11015,
+                19064,
+                18754,
+                16251,
+                9932,
+                18606,
+                19389,
+                16622,
+                10175,
+                19520,
+                19079,
+                18888,
+                9989,
+                18570,
+                19861,
+                17293,
+                10043,
+                18740,
+                40492,
+                17524,
+                9265,
+                19063,
+                19272,
+                17639
+              ]
+            ],
+            "wall_us": 415513
+          }
+        ],
+        "p50": 18609,
+        "p95": 22736,
+        "p99": 62720,
+        "rate": 222.18,
+        "samples_sha256": "c0e240f0f7c65b0148bf79f2344122afecefe214eed58f51c4a95ec91f30634d"
+      },
+      {
+        "cards": 4800,
+        "readers": 8,
+        "passes": [
+          {
+            "workers_us": [
+              [
+                28530,
+                22863,
+                18809,
+                10642,
+                27985,
+                25074,
+                19086,
+                9499,
+                26632,
+                21598,
+                22415,
+                10597
+              ],
+              [
+                28580,
+                22716,
+                11786,
+                19402,
+                25612,
+                20208,
+                10723,
+                20757,
+                22313,
+                18277,
+                11405,
+                22612
+              ],
+              [
+                27383,
+                12431,
+                19096,
+                23423,
+                24596,
+                12232,
+                22474,
+                24552,
+                20626,
+                13049,
+                21664,
+                20112
+              ],
+              [
+                16560,
+                20678,
+                19850,
+                19622,
+                9860,
+                20594,
+                22543,
+                19982,
+                13153,
+                25650,
+                23783,
+                21548
+              ],
+              [
+                28195,
+                24091,
+                18153,
+                9978,
+                28442,
+                22227,
+                18916,
+                11507,
+                22458,
+                21719,
+                18261,
+                9301
+              ],
+              [
+                27890,
+                20790,
+                10169,
+                22577,
+                28729,
+                19678,
+                11929,
+                22211,
+                25681,
+                20865,
+                10454,
+                20685
+              ],
+              [
+                25346,
+                11230,
+                20679,
+                22346,
+                22046,
+                10488,
+                23197,
+                20215,
+                18000,
+                12429,
+                20493,
+                20421
+              ],
+              [
+                18772,
+                20120,
+                20811,
+                21310,
+                17902,
+                20007,
+                23270,
+                19567,
+                12420,
+                21863,
+                20589,
+                21258
+              ]
+            ],
+            "wall_us": 243869
+          },
+          {
+            "workers_us": [
+              [
+                30530,
+                19533,
+                18985,
+                11492,
+                24452,
+                21377,
+                18088,
+                11867,
+                24916,
+                22575,
+                17946,
+                9990
+              ],
+              [
+                31020,
+                17473,
+                12023,
+                23605,
+                27201,
+                16077,
+                11164,
+                22870,
+                21206,
+                19364,
+                9546,
+                20574
+              ],
+              [
+                25472,
+                13498,
+                21877,
+                24451,
+                22481,
+                12475,
+                21787,
+                22522,
+                16858,
+                10685,
+                23077,
+                22402
+              ],
+              [
+                20170,
+                23131,
+                20558,
+                21038,
+                15974,
+                20222,
+                21398,
+                18995,
+                12144,
+                20393,
+                21853,
+                21203
+              ],
+              [
+                28149,
+                21526,
+                18852,
+                12163,
+                22257,
+                22514,
+                19280,
+                10794,
+                23283,
+                22201,
+                18171,
+                9604
+              ],
+              [
+                29417,
+                17493,
+                11812,
+                24585,
+                27442,
+                16373,
+                12453,
+                21672,
+                24643,
+                20480,
+                9401,
+                22385
+              ],
+              [
+                24616,
+                11530,
+                21913,
+                22972,
+                21601,
+                11706,
+                22429,
+                21004,
+                17444,
+                11417,
+                21835,
+                21663
+              ],
+              [
+                17269,
+                24226,
+                19836,
+                21295,
+                15201,
+                19240,
+                22956,
+                20692,
+                11503,
+                21435,
+                21186,
+                19198
+              ]
+            ],
+            "wall_us": 238197
+          }
+        ],
+        "p50": 20678,
+        "p95": 27985,
+        "p99": 30530,
+        "rate": 398.29,
+        "samples_sha256": "d76b393a2818ee76709968673f5142d5296739e2ce5c30afc9f1360f1edfb653"
+      }
+    ]
+  }
+}

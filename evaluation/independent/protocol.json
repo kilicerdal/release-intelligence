@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "source": "https://github.com/json-schema-org/JSON-Schema-Test-Suite",
+  "revision": "3fd78f0414f164251f040e7aa9c0b386ebc06971",
+  "directory": "tests/draft2020-12",
+  "files": ["enum", "maxItems", "maxLength", "maximum", "minItems", "minLength", "minimum", "required", "type"],
+  "selection": "All groups and all examples from the nine keyword files, in file order, retaining duplicates. No exclusions.",
+  "unit": "One upstream example, identified by keyword and one-based group and test positions.",
+  "comparator": "assurance/signals/contracts.py",
+  "comparator_sha256": "16aabb35619b7a8761a8cf9864b3cab7a75af96e2b6fc600827dac3fea07d4b6",
+  "direction": "Old POST request body accepts exactly the test value. New body uses the upstream schema unchanged, under OpenAPI 3.1.0.",
+  "primary": "Singleton enum only.",
+  "paired": "Same singleton enum plus redundant JSON type, exact numeric bounds, exact string or array lengths, or required object keys when present. A whole-valued number has integer type. No target schema or answer is used to generate these constraints.",
+  "prediction": "Use strict screening. Any Breaking or Review finding flags the change. A comparison error is recorded separately and counted as incorrect.",
+  "expected": "Flag iff the upstream valid field is false. Join labels only after both predictions are complete.",
+  "measures": "Confusion counts, errors and review-only flags by family and in total. Count paired disagreements separately. Never pool the two encodings."
+}

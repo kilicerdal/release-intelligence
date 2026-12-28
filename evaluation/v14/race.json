@@ -1,0 +1,821 @@
+[
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 4000,
+    "blockedBy": "Wallet",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": -1000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ],
+        [
+          2,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          -1000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "wait",
+    "first": "Wallet",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 4000,
+    "blockedBy": "Wallet",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ],
+        [
+          2,
+          "Portal",
+          5000,
+          10000,
+          0,
+          4000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "wait",
+    "first": "Wallet",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 5000,
+    "blockedBy": "Portal",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": -1000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ],
+        [
+          2,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          -1000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "wait",
+    "first": "Portal",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 5000,
+    "blockedBy": "Portal",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ],
+        [
+          2,
+          "Wallet",
+          6000,
+          10000,
+          0,
+          5000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "wait",
+    "first": "Portal",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 4000,
+    "blockedBy": "Wallet",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "final": {
+      "remaining": 5000,
+      "journal": [
+        [
+          2,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "rollback",
+    "first": "Wallet",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 4000,
+    "blockedBy": "Wallet",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "final": {
+      "remaining": 5000,
+      "journal": [
+        [
+          2,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "rollback",
+    "first": "Wallet",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 5000,
+    "blockedBy": "Portal",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "final": {
+      "remaining": 4000,
+      "journal": [
+        [
+          2,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "rollback",
+    "first": "Portal",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 5000,
+    "blockedBy": "Portal",
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "final": {
+      "remaining": 4000,
+      "journal": [
+        [
+          2,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "rollback",
+    "first": "Portal",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 4000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": -1000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ],
+        [
+          2,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          -1000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "stale",
+    "first": "Wallet",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 4000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ],
+        [
+          2,
+          "Portal",
+          5000,
+          10000,
+          0,
+          4000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "stale",
+    "first": "Wallet",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 5000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": -1000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ],
+        [
+          2,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          -1000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "stale",
+    "first": "Portal",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      10000
+    ],
+    "held": 5000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ],
+        [
+          2,
+          "Wallet",
+          6000,
+          10000,
+          0,
+          5000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "stale",
+    "first": "Portal",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      4000
+    ],
+    "held": 4000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ],
+        [
+          2,
+          "Portal",
+          5000,
+          4000,
+          0,
+          4000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "serial",
+    "first": "Wallet",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      4000
+    ],
+    "held": 4000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 4000,
+      "journal": [
+        [
+          1,
+          "Wallet",
+          6000,
+          10000,
+          6000,
+          4000
+        ],
+        [
+          2,
+          "Portal",
+          5000,
+          4000,
+          0,
+          4000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "serial",
+    "first": "Wallet",
+    "policy": "guarded"
+  },
+  {
+    "opening": [
+      10000,
+      5000
+    ],
+    "held": 5000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ],
+        [
+          2,
+          "Wallet",
+          6000,
+          5000,
+          0,
+          5000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "serial",
+    "first": "Portal",
+    "policy": "candidate"
+  },
+  {
+    "opening": [
+      10000,
+      5000
+    ],
+    "held": 5000,
+    "blockedBy": null,
+    "during": {
+      "remaining": 10000,
+      "journal": []
+    },
+    "released": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ]
+      ]
+    },
+    "final": {
+      "remaining": 5000,
+      "journal": [
+        [
+          1,
+          "Portal",
+          5000,
+          10000,
+          5000,
+          5000
+        ],
+        [
+          2,
+          "Wallet",
+          6000,
+          5000,
+          0,
+          5000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "serial",
+    "first": "Portal",
+    "policy": "guarded"
+  },
+  {
+    "opening": {
+      "balances": {
+        "Wallet": 10000,
+        "Portal": 10000
+      },
+      "legs": []
+    },
+    "held": {
+      "Wallet": 4000,
+      "Portal": 5000
+    },
+    "during": {
+      "balances": {
+        "Wallet": 10000,
+        "Portal": 10000
+      },
+      "legs": []
+    },
+    "cycle": [
+      [
+        "Wallet",
+        "Portal"
+      ],
+      [
+        "Portal",
+        "Wallet"
+      ]
+    ],
+    "victim": "Wallet",
+    "sqlstate": "40P01",
+    "survivor": {
+      "balances": {
+        "Portal": 5000,
+        "Wallet": 15000
+      },
+      "legs": [
+        [
+          "Portal",
+          "Portal",
+          1,
+          -5000
+        ],
+        [
+          "Portal",
+          "Wallet",
+          1,
+          5000
+        ]
+      ]
+    },
+    "retry": "Wallet",
+    "final": {
+      "balances": {
+        "Wallet": 9000,
+        "Portal": 11000
+      },
+      "legs": [
+        [
+          "Portal",
+          "Portal",
+          1,
+          -5000
+        ],
+        [
+          "Portal",
+          "Wallet",
+          1,
+          5000
+        ],
+        [
+          "Wallet",
+          "Wallet",
+          2,
+          -6000
+        ],
+        [
+          "Wallet",
+          "Portal",
+          2,
+          6000
+        ]
+      ]
+    },
+    "format": "ri-race-1",
+    "schedule": "deadlock"
+  }
+]

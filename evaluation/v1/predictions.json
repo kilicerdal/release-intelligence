@@ -1,0 +1,468 @@
+{
+  "sha256": {
+    "intelligence.py": "1df70f03c57f42d454207f407f7e53a946e84b0ec96994f458b0e8c685568d88",
+    "observations.py": "911426a2e5fe1731996eba1dee966441a73e82140da640b6765f59014054d224",
+    "analyst.py": "da3569b101e9cf04e7024a53aaa13f46e3d1f82ad55a6c0f6ad8625ee305bcc4",
+    "local_model.py": "3a7b7a0871976b76eea4eb73609da92085b956581315eac5327eb0beb14cd2f0",
+    "benchmark.py": "a057e997a518c7ae8d56fa982824fa3ec9f450aa293478ad318e563fedf3a63c",
+    "evaluation/v1/inputs.json": "c0c5b6774d2638bb22282571d3f4623819855d1f3ce41118d98cd75e4eb27649"
+  },
+  "predictions": [
+    {
+      "id": "RI-6155",
+      "status": "Ready",
+      "rule_ms": 0.017,
+      "top": null,
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-1127",
+      "status": "Needs review",
+      "rule_ms": 0.0107,
+      "top": "R-00",
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-9193",
+      "status": "Ready",
+      "rule_ms": 0.0067,
+      "top": null,
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-6337",
+      "status": "Needs review",
+      "rule_ms": 0.0114,
+      "top": "SET-104",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.993,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 46,
+          "input_tokens": 457,
+          "output": "{\n  \"requirement\": \"SET-104\",\n  \"test\": \"timeout\",\n  \"added_line\": \"key = request.sequence\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-104",
+            "test": "timeout",
+            "added_line": "key = request.sequence",
+            "explanation": "timeout_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying retrying the same payment after a timeout."
+        },
+        "qwen2.5:3b": {
+          "seconds": 1.169,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 46,
+          "input_tokens": 457,
+          "output": "{\n  \"requirement\": \"SET-104\",\n  \"test\": \"timeout\",\n  \"added_line\": \"key = request.sequence\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-104",
+            "test": "timeout",
+            "added_line": "key = request.sequence",
+            "explanation": "timeout_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying retrying the same payment after a timeout."
+        }
+      }
+    },
+    {
+      "id": "RI-4664",
+      "status": "Needs review",
+      "rule_ms": 0.3242,
+      "top": "reserve",
+      "category": "Unknown",
+      "models": {}
+    },
+    {
+      "id": "RI-2162",
+      "status": "Insufficient evidence",
+      "rule_ms": 0.0142,
+      "top": "Evidence integrity",
+      "category": "Environment issue",
+      "models": {}
+    },
+    {
+      "id": "RI-8255",
+      "status": "Insufficient evidence",
+      "rule_ms": 0.0059,
+      "top": "Evidence integrity",
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-7369",
+      "status": "Needs review",
+      "rule_ms": 0.009,
+      "top": "reserve",
+      "category": "Unknown",
+      "models": {}
+    },
+    {
+      "id": "RI-1395",
+      "status": "Needs review",
+      "rule_ms": 0.0116,
+      "top": "SET-103",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.931,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 46,
+          "input_tokens": 463,
+          "output": "{\n  \"requirement\": \"SET-103\",\n  \"test\": \"replay\",\n  \"added_line\": \"if paid: return receipt\",\n  \"explanation\": \"replay_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-103",
+            "test": "replay",
+            "added_line": "if paid: return receipt",
+            "explanation": "replay_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying a completed payment replay."
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.956,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 48,
+          "input_tokens": 463,
+          "output": "{\n  \"requirement\": \"SET-103\",\n  \"test\": \"timeout\",\n  \"added_line\": \"if paid: return receipt\",\n  \"explanation\": \"replay_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        }
+      }
+    },
+    {
+      "id": "RI-8018",
+      "status": "Needs review",
+      "rule_ms": 0.0212,
+      "top": "SET-103",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.899,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 45,
+          "input_tokens": 462,
+          "output": "{\n  \"requirement\": \"SET-103\",\n  \"test\": \"replay\",\n  \"added_line\": \"return previous_receipt()\",\n  \"explanation\": \"replay_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-103",
+            "test": "replay",
+            "added_line": "return previous_receipt()",
+            "explanation": "replay_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying a completed payment replay."
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.922,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 47,
+          "input_tokens": 462,
+          "output": "{\n  \"requirement\": \"SET-103\",\n  \"test\": \"timeout\",\n  \"added_line\": \"return previous_receipt()\",\n  \"explanation\": \"replay_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        }
+      }
+    },
+    {
+      "id": "RI-4185",
+      "status": "Needs review",
+      "rule_ms": 0.0226,
+      "top": "SET-101",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.897,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 44,
+          "input_tokens": 462,
+          "output": "{\n  \"requirement\": \"SET-101\",\n  \"test\": \"funds\",\n  \"added_line\": \"post_transfer(payment)\",\n  \"explanation\": \"funds_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.912,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 44,
+          "input_tokens": 462,
+          "output": "{\n  \"requirement\": \"SET-101\",\n  \"test\": \"timeout\",\n  \"added_line\": \"post_transfer(payment)\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        }
+      }
+    },
+    {
+      "id": "RI-6440",
+      "status": "Insufficient evidence",
+      "rule_ms": 0.0157,
+      "top": "Evidence integrity",
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-4592",
+      "status": "Needs review",
+      "rule_ms": 0.0212,
+      "top": "SET-101",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.919,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 47,
+          "input_tokens": 463,
+          "output": "{\n  \"requirement\": \"SET-101\",\n  \"test\": \"timeout\",\n  \"added_line\": \"balance = balance - amount\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.924,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 47,
+          "input_tokens": 463,
+          "output": "{\n  \"requirement\": \"SET-101\",\n  \"test\": \"timeout\",\n  \"added_line\": \"balance = balance - amount\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        }
+      }
+    },
+    {
+      "id": "RI-5855",
+      "status": "Insufficient evidence",
+      "rule_ms": 0.0141,
+      "top": "Evidence integrity",
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-3689",
+      "status": "Needs review",
+      "rule_ms": 0.0148,
+      "top": "SET-104",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.91,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 45,
+          "input_tokens": 465,
+          "output": "{\n  \"requirement\": \"SET-104\",\n  \"test\": \"timeout\",\n  \"added_line\": \"provider.submit(id, retry=True)\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-104",
+            "test": "timeout",
+            "added_line": "provider.submit(id, retry=True)",
+            "explanation": "timeout_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying retrying the same payment after a timeout."
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.935,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 47,
+          "input_tokens": 465,
+          "output": "{\n  \"requirement\": \"SET-104\",\n  \"test\": \"timeout\",\n  \"added_line\": \"provider.submit(id, retry=True)\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-104",
+            "test": "timeout",
+            "added_line": "provider.submit(id, retry=True)",
+            "explanation": "timeout_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying retrying the same payment after a timeout."
+        }
+      }
+    },
+    {
+      "id": "RI-3852",
+      "status": "Needs review",
+      "rule_ms": 0.0222,
+      "top": "SET-102",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.901,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 48,
+          "input_tokens": 465,
+          "output": "{\n  \"requirement\": \"SET-102\",\n  \"test\": \"funds\",\n  \"added_line\": \"if amount > available: reject()\",\n  \"explanation\": \"funds_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-102",
+            "test": "funds",
+            "added_line": "if amount > available: reject()",
+            "explanation": "funds_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying rejection for insufficient funds."
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.911,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 49,
+          "input_tokens": 465,
+          "output": "{\n  \"requirement\": \"SET-102\",\n  \"test\": \"timeout\",\n  \"added_line\": \"if amount > available: reject()\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        }
+      }
+    },
+    {
+      "id": "RI-1639",
+      "status": "Ready",
+      "rule_ms": 0.0148,
+      "top": null,
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-1114",
+      "status": "Needs review",
+      "rule_ms": 0.0135,
+      "top": "SET-102",
+      "category": null,
+      "models": {
+        "qwen2.5-coder:3b": {
+          "seconds": 0.795,
+          "model": "qwen2.5-coder:3b",
+          "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+          "tokens": 44,
+          "input_tokens": 464,
+          "output": "{\n  \"requirement\": \"SET-102\",\n  \"test\": \"funds\",\n  \"added_line\": \"verify_limit(wallet)\",\n  \"explanation\": \"funds_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": true,
+          "choice": {
+            "requirement": "SET-102",
+            "test": "funds",
+            "added_line": "verify_limit(wallet)",
+            "explanation": "funds_unchecked"
+          },
+          "summary": "0 passing checks called this endpoint without directly verifying rejection for insufficient funds."
+        },
+        "qwen2.5:3b": {
+          "seconds": 0.8,
+          "model": "qwen2.5:3b",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "tokens": 45,
+          "input_tokens": 464,
+          "output": "{\n  \"requirement\": \"SET-102\",\n  \"test\": \"timeout\",\n  \"added_line\": \"verify_limit(wallet)\",\n  \"explanation\": \"timeout_unchecked\"\n}",
+          "api_fees_usd": 0,
+          "accepted": false,
+          "reason": "Recommendation lacks matching critical gap or source evidence"
+        }
+      }
+    },
+    {
+      "id": "RI-9041",
+      "status": "Needs review",
+      "rule_ms": 0.0262,
+      "top": "reserve",
+      "category": "Test issue",
+      "models": {}
+    },
+    {
+      "id": "RI-5154",
+      "status": "Ready",
+      "rule_ms": 0.0065,
+      "top": null,
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-1795",
+      "status": "Needs review",
+      "rule_ms": 0.0095,
+      "top": "reserve",
+      "category": "Product defect",
+      "models": {}
+    },
+    {
+      "id": "RI-5804",
+      "status": "Needs review",
+      "rule_ms": 0.005,
+      "top": "R-10",
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-4579",
+      "status": "Needs review",
+      "rule_ms": 0.008,
+      "top": "reserve",
+      "category": "Unknown",
+      "models": {}
+    },
+    {
+      "id": "RI-1132",
+      "status": "Needs review",
+      "rule_ms": 0.006,
+      "top": "reserve",
+      "category": "Unknown",
+      "models": {}
+    },
+    {
+      "id": "RI-9334",
+      "status": "Ready",
+      "rule_ms": 0.0038,
+      "top": null,
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-9175",
+      "status": "Insufficient evidence",
+      "rule_ms": 0.0037,
+      "top": "Evidence integrity",
+      "category": null,
+      "models": {}
+    },
+    {
+      "id": "RI-8314",
+      "status": "Needs review",
+      "rule_ms": 0.007,
+      "top": "reserve",
+      "category": "Unknown",
+      "models": {}
+    },
+    {
+      "id": "RI-9384",
+      "status": "Needs review",
+      "rule_ms": 0.0056,
+      "top": "reserve",
+      "category": "Environment issue",
+      "models": {}
+    }
+  ]
+}

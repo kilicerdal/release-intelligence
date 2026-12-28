@@ -1,0 +1,12 @@
+[
+  {"revision":"R3","environment":"controlled","test":"receipt","attempt":1,"outcome":"pass"},
+  {"revision":"R3","environment":"controlled","test":"receipt","attempt":2,"outcome":"fail"},
+  {"revision":"R3","environment":"controlled","test":"receipt","attempt":3,"outcome":"pass"},
+  {"revision":"R3","environment":"controlled","test":"receipt","attempt":4,"outcome":"fail"},
+  {"revision":"R3","environment":"controlled","test":"receipt","attempt":5,"outcome":"pass"},
+  {"revision":"R5","environment":"controlled","test":"receipt","attempt":1,"outcome":"pass"},
+  {"revision":"R5","environment":"controlled","test":"receipt","attempt":2,"outcome":"pass"},
+  {"revision":"R5","environment":"controlled","test":"receipt","attempt":3,"outcome":"pass"},
+  {"revision":"R5","environment":"controlled","test":"receipt","attempt":4,"outcome":"pass"},
+  {"revision":"R5","environment":"controlled","test":"receipt","attempt":5,"outcome":"pass"}
+]

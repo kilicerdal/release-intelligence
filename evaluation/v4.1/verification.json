@@ -1,0 +1,246 @@
+{
+  "release": "v4.1.0-rc.2",
+  "scope": "Local macOS release candidate, synthetic data. No hosted CI or new model requests.",
+  "started_utc": "2026-12-27T04:16:21.879969+00:00",
+  "totals": {
+    "tests": 476,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.19
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 0.7
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.16
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.16
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 6.62
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.71
+    },
+    "production-smoke": {
+      "revision": "cbc12c1f4845f45acea82e9ea0a1c2d225ffc0d7a43f13bf346b61ac1d52c103",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 8.48
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 16.08,
+      "counts": {
+        "tests": 304,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 3.72,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 47.09,
+      "counts": {
+        "tests": 158,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "projects": {
+        "chromium": 50,
+        "firefox": 50,
+        "webkit": 50,
+        "api": 8
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 5.63
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 2.45
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 1.58
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 3.88
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 0.89
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.11
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.46
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.48
+    }
+  },
+  "details": {
+    "mutations": {
+      "java": {
+        "killed": 9,
+        "survived": 0
+      },
+      "python": {
+        "killed": 6,
+        "survived": 0
+      }
+    },
+    "review_queue": {
+      "page_size": 5,
+      "samples": [
+        {
+          "reviews": 10,
+          "queries": 1,
+          "ms": 3.26
+        },
+        {
+          "reviews": 100,
+          "queries": 1,
+          "ms": 3.14
+        }
+      ],
+      "note": "Single observations, not a throughput benchmark."
+    },
+    "mcp": {
+      "allowed_reads": 9,
+      "denied_requests": 11
+    },
+    "accessibility": {
+      "axe_scans": 30,
+      "reported_violations": 0,
+      "incomplete_color_contrast_scans": 8,
+      "rendered_contrast_followups": [
+        {
+          "route": "/",
+          "width": 390,
+          "samples": 7,
+          "minimum_ratio": 5.312
+        },
+        {
+          "route": "/workbench",
+          "width": 390,
+          "samples": 12,
+          "minimum_ratio": 7.55
+        },
+        {
+          "route": "/workbench#ai-study",
+          "width": 390,
+          "samples": 3,
+          "minimum_ratio": 8.288
+        },
+        {
+          "route": "/lab",
+          "width": 390,
+          "samples": 20,
+          "minimum_ratio": 6.999
+        },
+        {
+          "route": "/",
+          "width": 1360,
+          "samples": 7,
+          "minimum_ratio": 5.148
+        },
+        {
+          "route": "/workbench",
+          "width": 1360,
+          "samples": 12,
+          "minimum_ratio": 8.301
+        },
+        {
+          "route": "/workbench#ai-study",
+          "width": 1360,
+          "samples": 3,
+          "minimum_ratio": 8.615
+        },
+        {
+          "route": "/lab",
+          "width": 1360,
+          "samples": 20,
+          "minimum_ratio": 8.831
+        }
+      ],
+      "scope": "Automated checks in Chromium, targeted screen-reader walkthrough recorded separately."
+    }
+  },
+  "separate_local_checks": {
+    "compose": {
+      "candidate_status": "Needs review",
+      "candidate_tests": 9,
+      "reused_database_on_restart": true,
+      "same_local_password": true
+    },
+    "gallery_widths": [
+      320,
+      390,
+      768,
+      1360
+    ],
+    "decoded_video": {
+      "long_form_chapters": 19,
+      "short_form_seconds": 60,
+      "short_form_frames": 1440
+    },
+    "screen_reader": {
+      "application": "Orca 43.1",
+      "browser": "Firefox ESR 153.9.0",
+      "os": "Debian 12",
+      "zoom_percent": [
+        100,
+        200
+      ],
+      "observed_case": 8,
+      "announced_found_by": "3B",
+      "method": "Keyboard navigation, Orca speech transcript, virtual audio output."
+    }
+  }
+}

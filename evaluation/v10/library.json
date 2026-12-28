@@ -1,0 +1,103 @@
+{
+  "schema": "ri-project-1",
+  "repo": "example/library",
+  "revisions": [
+    {
+      "name": "baseline",
+      "id": "95fa000b72ef09c34d52acff82f89b6dad1ce477",
+      "tests": {}
+    },
+    {
+      "name": "defective",
+      "id": "50785f709afeb12a3ff25d19290500243607343c",
+      "tests": {
+        "library.LoanTest::dueDayIsInclusive": "failure",
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    },
+    {
+      "name": "repair",
+      "id": "eeec4d27f4cea0893d271a7633742ad1f9b7ab78",
+      "tests": {
+        "library.LoanTest::dueDayIsInclusive": "passed",
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "base": "95fa000b72ef09c34d52acff82f89b6dad1ce477",
+      "head": "50785f709afeb12a3ff25d19290500243607343c",
+      "files": [
+        {
+          "path": "src/main/java/library/Loan.java",
+          "added": 1,
+          "removed": 1,
+          "patch": "diff --git src/main/java/library/Loan.java src/main/java/library/Loan.java\nindex b777826..2c397e2 100644\n--- src/main/java/library/Loan.java\n+++ src/main/java/library/Loan.java\n@@ -5,5 +5,5 @@ import java.time.LocalDate;\n public record Loan(LocalDate dueDate) {\n     public boolean overdue(LocalDate today) {\n-        return today.compareTo(dueDate) > 0;\n+        return !today.isBefore(dueDate);\n     }\n }\n"
+        }
+      ]
+    },
+    {
+      "base": "95fa000b72ef09c34d52acff82f89b6dad1ce477",
+      "head": "eeec4d27f4cea0893d271a7633742ad1f9b7ab78",
+      "files": [
+        {
+          "path": "src/main/java/library/Loan.java",
+          "added": 1,
+          "removed": 1,
+          "patch": "diff --git src/main/java/library/Loan.java src/main/java/library/Loan.java\nindex b777826..86fe582 100644\n--- src/main/java/library/Loan.java\n+++ src/main/java/library/Loan.java\n@@ -5,5 +5,5 @@ import java.time.LocalDate;\n public record Loan(LocalDate dueDate) {\n     public boolean overdue(LocalDate today) {\n-        return today.compareTo(dueDate) > 0;\n+        return today.isAfter(dueDate);\n     }\n }\n"
+        }
+      ]
+    },
+    {
+      "base": "50785f709afeb12a3ff25d19290500243607343c",
+      "head": "95fa000b72ef09c34d52acff82f89b6dad1ce477",
+      "files": [
+        {
+          "path": "src/main/java/library/Loan.java",
+          "added": 1,
+          "removed": 1,
+          "patch": "diff --git src/main/java/library/Loan.java src/main/java/library/Loan.java\nindex 2c397e2..b777826 100644\n--- src/main/java/library/Loan.java\n+++ src/main/java/library/Loan.java\n@@ -5,5 +5,5 @@ import java.time.LocalDate;\n public record Loan(LocalDate dueDate) {\n     public boolean overdue(LocalDate today) {\n-        return !today.isBefore(dueDate);\n+        return today.compareTo(dueDate) > 0;\n     }\n }\n"
+        }
+      ]
+    },
+    {
+      "base": "50785f709afeb12a3ff25d19290500243607343c",
+      "head": "eeec4d27f4cea0893d271a7633742ad1f9b7ab78",
+      "files": [
+        {
+          "path": "src/main/java/library/Loan.java",
+          "added": 1,
+          "removed": 1,
+          "patch": "diff --git src/main/java/library/Loan.java src/main/java/library/Loan.java\nindex 2c397e2..86fe582 100644\n--- src/main/java/library/Loan.java\n+++ src/main/java/library/Loan.java\n@@ -5,5 +5,5 @@ import java.time.LocalDate;\n public record Loan(LocalDate dueDate) {\n     public boolean overdue(LocalDate today) {\n-        return !today.isBefore(dueDate);\n+        return today.isAfter(dueDate);\n     }\n }\n"
+        }
+      ]
+    },
+    {
+      "base": "eeec4d27f4cea0893d271a7633742ad1f9b7ab78",
+      "head": "95fa000b72ef09c34d52acff82f89b6dad1ce477",
+      "files": [
+        {
+          "path": "src/main/java/library/Loan.java",
+          "added": 1,
+          "removed": 1,
+          "patch": "diff --git src/main/java/library/Loan.java src/main/java/library/Loan.java\nindex 86fe582..b777826 100644\n--- src/main/java/library/Loan.java\n+++ src/main/java/library/Loan.java\n@@ -5,5 +5,5 @@ import java.time.LocalDate;\n public record Loan(LocalDate dueDate) {\n     public boolean overdue(LocalDate today) {\n-        return today.isAfter(dueDate);\n+        return today.compareTo(dueDate) > 0;\n     }\n }\n"
+        }
+      ]
+    },
+    {
+      "base": "eeec4d27f4cea0893d271a7633742ad1f9b7ab78",
+      "head": "50785f709afeb12a3ff25d19290500243607343c",
+      "files": [
+        {
+          "path": "src/main/java/library/Loan.java",
+          "added": 1,
+          "removed": 1,
+          "patch": "diff --git src/main/java/library/Loan.java src/main/java/library/Loan.java\nindex 86fe582..2c397e2 100644\n--- src/main/java/library/Loan.java\n+++ src/main/java/library/Loan.java\n@@ -5,5 +5,5 @@ import java.time.LocalDate;\n public record Loan(LocalDate dueDate) {\n     public boolean overdue(LocalDate today) {\n-        return today.isAfter(dueDate);\n+        return !today.isBefore(dueDate);\n     }\n }\n"
+        }
+      ]
+    }
+  ]
+}

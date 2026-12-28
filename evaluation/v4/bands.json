@@ -1,0 +1,239 @@
+{
+  "bands": {
+    "burst": {
+      "median": 4.13,
+      "p95_ms": [
+        4.54,
+        3.85,
+        4.13
+      ],
+      "review": false,
+      "review_above_ms": 8.26,
+      "validation_ms": 3.95
+    },
+    "ordinary": {
+      "median": 8.93,
+      "p95_ms": [
+        8.98,
+        8.93,
+        8.3
+      ],
+      "review": false,
+      "review_above_ms": 17.86,
+      "validation_ms": 8.8
+    },
+    "storm": {
+      "median": 8.19,
+      "p95_ms": [
+        8.16,
+        8.5,
+        8.19
+      ],
+      "review": false,
+      "review_above_ms": 16.38,
+      "validation_ms": 8.4
+    }
+  },
+  "baselines": [
+    {
+      "burst": {
+        "error_rate": 0.0,
+        "fallback": "Rules",
+        "p95_ms": 4.54,
+        "p99_ms": 12.32,
+        "passed": true,
+        "queue_p95_ms": 38.04,
+        "requests": 48,
+        "seconds": 0.0521,
+        "seed": 8461,
+        "stalled": 1,
+        "throughput": 921.3,
+        "unique": 24,
+        "violations": 0,
+        "workers": 4
+      },
+      "ordinary": {
+        "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+        "attempts": 1,
+        "error_rate": 0.0,
+        "p95_ms": 8.98,
+        "p99_ms": 9.31,
+        "passed": true,
+        "payments": 24,
+        "queue_p95_ms": 24.02,
+        "requests": 24,
+        "seconds": 0.0343,
+        "seed": 8461,
+        "throughput": 700.5,
+        "violations": 0,
+        "workers": 6
+      },
+      "storm": {
+        "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+        "attempts": 5,
+        "error_rate": 0.0,
+        "p95_ms": 8.16,
+        "p99_ms": 8.93,
+        "passed": true,
+        "payments": 24,
+        "queue_p95_ms": 127.2,
+        "requests": 120,
+        "seconds": 0.1407,
+        "seed": 8461,
+        "throughput": 852.8,
+        "violations": 0,
+        "workers": 6
+      }
+    },
+    {
+      "burst": {
+        "error_rate": 0.0,
+        "fallback": "Rules",
+        "p95_ms": 3.85,
+        "p99_ms": 11.05,
+        "passed": true,
+        "queue_p95_ms": 36.17,
+        "requests": 48,
+        "seconds": 0.0514,
+        "seed": 8461,
+        "stalled": 1,
+        "throughput": 934.0,
+        "unique": 24,
+        "violations": 0,
+        "workers": 4
+      },
+      "ordinary": {
+        "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+        "attempts": 1,
+        "error_rate": 0.0,
+        "p95_ms": 8.93,
+        "p99_ms": 8.97,
+        "passed": true,
+        "payments": 24,
+        "queue_p95_ms": 23.1,
+        "requests": 24,
+        "seconds": 0.032,
+        "seed": 8461,
+        "throughput": 748.9,
+        "violations": 0,
+        "workers": 6
+      },
+      "storm": {
+        "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+        "attempts": 5,
+        "error_rate": 0.0,
+        "p95_ms": 8.5,
+        "p99_ms": 8.85,
+        "passed": true,
+        "payments": 24,
+        "queue_p95_ms": 128.47,
+        "requests": 120,
+        "seconds": 0.1426,
+        "seed": 8461,
+        "throughput": 841.4,
+        "violations": 0,
+        "workers": 6
+      }
+    },
+    {
+      "burst": {
+        "error_rate": 0.0,
+        "fallback": "Rules",
+        "p95_ms": 4.13,
+        "p99_ms": 10.87,
+        "passed": true,
+        "queue_p95_ms": 35.67,
+        "requests": 48,
+        "seconds": 0.051,
+        "seed": 8461,
+        "stalled": 1,
+        "throughput": 941.1,
+        "unique": 24,
+        "violations": 0,
+        "workers": 4
+      },
+      "ordinary": {
+        "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+        "attempts": 1,
+        "error_rate": 0.0,
+        "p95_ms": 8.3,
+        "p99_ms": 8.72,
+        "passed": true,
+        "payments": 24,
+        "queue_p95_ms": 23.55,
+        "requests": 24,
+        "seconds": 0.033,
+        "seed": 8461,
+        "throughput": 728.2,
+        "violations": 0,
+        "workers": 6
+      },
+      "storm": {
+        "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+        "attempts": 5,
+        "error_rate": 0.0,
+        "p95_ms": 8.19,
+        "p99_ms": 9.14,
+        "passed": true,
+        "payments": 24,
+        "queue_p95_ms": 127.73,
+        "requests": 120,
+        "seconds": 0.1418,
+        "seed": 8461,
+        "throughput": 846.1,
+        "violations": 0,
+        "workers": 6
+      }
+    }
+  ],
+  "validation": {
+    "burst": {
+      "error_rate": 0.0,
+      "fallback": "Rules",
+      "p95_ms": 3.95,
+      "p99_ms": 10.49,
+      "passed": true,
+      "queue_p95_ms": 35.56,
+      "requests": 48,
+      "seconds": 0.0512,
+      "seed": 8461,
+      "stalled": 1,
+      "throughput": 937.2,
+      "unique": 24,
+      "violations": 0,
+      "workers": 4
+    },
+    "ordinary": {
+      "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+      "attempts": 1,
+      "error_rate": 0.0,
+      "p95_ms": 8.8,
+      "p99_ms": 9.76,
+      "passed": true,
+      "payments": 24,
+      "queue_p95_ms": 25.25,
+      "requests": 24,
+      "seconds": 0.0341,
+      "seed": 8461,
+      "throughput": 703.7,
+      "violations": 0,
+      "workers": 6
+    },
+    "storm": {
+      "amounts_sha256": "ee5fe5b12edecf64d2f42b0db30ffd24ddc96087585fd0799b1d844e9ff19291",
+      "attempts": 5,
+      "error_rate": 0.0,
+      "p95_ms": 8.4,
+      "p99_ms": 8.81,
+      "passed": true,
+      "payments": 24,
+      "queue_p95_ms": 135.24,
+      "requests": 120,
+      "seconds": 0.1501,
+      "seed": 8461,
+      "throughput": 799.4,
+      "violations": 0,
+      "workers": 6
+    }
+  }
+}

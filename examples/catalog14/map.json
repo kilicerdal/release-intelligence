@@ -1,0 +1,18 @@
+{
+  "repo": "example/exhibition-catalog",
+  "workflow": ".github/workflows/catalog.yml",
+  "dependencies": [],
+  "requirements": [
+    {
+      "key": "TITLE-28",
+      "title": "Ignore case and match canonically equivalent title spellings while preserving accents",
+      "severity": "Critical",
+      "paths": ["catalog.py"],
+      "tests": [
+        "test_catalog::test_simple_case",
+        "test_catalog::test_accent_matters",
+        "test_catalog::test_combining_acute"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "release": "v4.2.0-rc.1",
+  "scope": "Local full suite on macOS with synthetic data. Recorded AI replay only during verification. No hosted CI.",
+  "started_utc": "2026-12-27T04:43:22.646150+00:00",
+  "totals": {
+    "tests": 579,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.22
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 1.0
+    },
+    "studio": {
+      "exit": 0,
+      "seconds": 0.22
+    },
+    "arena": {
+      "exit": 0,
+      "seconds": 0.94
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.17
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.19
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 9.04
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.73
+    },
+    "production-smoke": {
+      "revision": "e40deb3b61d6eaa31df65f4d2e13c453db800b37950eb27cbbda8b5ad288483a",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 9.57
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 18.49,
+      "counts": {
+        "tests": 356,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 4.36,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 66.55,
+      "counts": {
+        "tests": 209,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "projects": {
+        "chromium": 67,
+        "firefox": 67,
+        "webkit": 67,
+        "api": 8
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 16.52
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 2.51
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 1.67
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 4.11
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 1.04
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.15
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.53
+    },
+    "engineering": {
+      "exit": 0,
+      "seconds": 3.68
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.74
+    }
+  },
+  "details": {
+    "simulator_provider_combinations": 312,
+    "mutations": {
+      "python_detected": 6,
+      "java_detected": 9,
+      "survived": 0
+    },
+    "accessibility": {
+      "states": 108,
+      "violations": 0,
+      "contrast_followups": 28
+    },
+    "engineering": {
+      "postgres_drills": 4,
+      "traces": 27,
+      "timed_attempts": 1440,
+      "delay_controls_detected": 3,
+      "ordinary_alerts": 0
+    }
+  },
+  "separate_local_checks": {
+    "contrast_scope": "Extended after the full run to both themes and all routes flagged for follow-up. Also part of the packaged runner.",
+    "rendered_samples": 270,
+    "contrast": [
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/studio",
+        "samples": 16,
+        "minimum_ratio": 5.604
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/arena",
+        "samples": 3,
+        "minimum_ratio": 5.717
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/engineering",
+        "samples": 6,
+        "minimum_ratio": 10.594
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/",
+        "samples": 7,
+        "minimum_ratio": 5.312
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/workbench",
+        "samples": 12,
+        "minimum_ratio": 7.55
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/workbench#ai-study",
+        "samples": 3,
+        "minimum_ratio": 8.288
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "route": "/lab",
+        "samples": 20,
+        "minimum_ratio": 6.999
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/studio",
+        "samples": 16,
+        "minimum_ratio": 9.649
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/arena",
+        "samples": 3,
+        "minimum_ratio": 5.717
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/engineering",
+        "samples": 7,
+        "minimum_ratio": 7.96
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/",
+        "samples": 7,
+        "minimum_ratio": 5.148
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/workbench",
+        "samples": 12,
+        "minimum_ratio": 8.301
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/workbench#ai-study",
+        "samples": 3,
+        "minimum_ratio": 8.615
+      },
+      {
+        "theme": "light",
+        "width": 1360,
+        "route": "/lab",
+        "samples": 20,
+        "minimum_ratio": 8.831
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/studio",
+        "samples": 16,
+        "minimum_ratio": 5.604
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/arena",
+        "samples": 3,
+        "minimum_ratio": 7.551
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/engineering",
+        "samples": 6,
+        "minimum_ratio": 10.594
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/",
+        "samples": 7,
+        "minimum_ratio": 7.639
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/workbench",
+        "samples": 12,
+        "minimum_ratio": 7.55
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/workbench#ai-study",
+        "samples": 3,
+        "minimum_ratio": 8.288
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "route": "/lab",
+        "samples": 20,
+        "minimum_ratio": 6.999
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/studio",
+        "samples": 16,
+        "minimum_ratio": 9.649
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/arena",
+        "samples": 3,
+        "minimum_ratio": 8.519
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/engineering",
+        "samples": 7,
+        "minimum_ratio": 7.96
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/",
+        "samples": 7,
+        "minimum_ratio": 7.932
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/workbench",
+        "samples": 12,
+        "minimum_ratio": 8.301
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/workbench#ai-study",
+        "samples": 3,
+        "minimum_ratio": 8.615
+      },
+      {
+        "theme": "dark",
+        "width": 1360,
+        "route": "/lab",
+        "samples": 20,
+        "minimum_ratio": 8.831
+      }
+    ],
+    "docker": {
+      "stack_healthy": true,
+      "same_database_on_restart": true,
+      "same_password": true,
+      "portable_bundle_rebuilt": true,
+      "evidence_revision_matches": true
+    },
+    "sha256": {
+      "demo/interactive/index.html": "bb2b57d96fdd74a6a12d161b72a61592dab0a21cd083a6227c412da2c5dd2457",
+      "evaluation/engineering/report.json": "865f9b09c7966c3382b0905ce4e791b3e51b56a680ef6303ff3d4337491b4aa0",
+      "evaluation/arena/manifest.json": "f7d1d26177e7ea054020485957977c515ea56c2e429abfaef91b81e0ce5d480a",
+      "showcase/Northstar-release-brief.pdf": "f310ce1cc5c1720d15ea39969e0af89de936211c1043eff836d2a47dfeded990",
+      "scripts/contrast.cjs": "b5893bf0ae3ddf92767b2fc4de01f4883de341d8406a296d2c58fcb37f8b9a61"
+    }
+  }
+}

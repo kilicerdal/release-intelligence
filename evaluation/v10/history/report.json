@@ -1,0 +1,614 @@
+{
+  "historical": {
+    "repo": "kilicerdal/eai-engineering",
+    "cases": [
+      {
+        "id": "STORY-1",
+        "title": "Missing project disclosure",
+        "requirement": "All four project disclosures contain a problem, decision, evidence and limitation.",
+        "path": "src/lib/signature-experience.ts",
+        "checks": [
+          {
+            "role": "before",
+            "commit": "6bd869c0de74a29bb5985a36ab194b32ff29a177",
+            "status": "BLOCK",
+            "observation": "Agent disclosure missing. Three of four projects have all four fields.",
+            "original": "FAIL · expected three cards, rendered four"
+          },
+          {
+            "role": "repair",
+            "commit": "270a0f8a6d61f4f567f5df989a07597771a40281",
+            "status": "PASS",
+            "observation": "All four projects have a problem, decision, evidence and limitation.",
+            "original": "PASS · four cards and four labels per card"
+          },
+          {
+            "role": "control",
+            "commit": "4fde40923d4d642b4e623559e370ad553d38eb78",
+            "status": "PASS",
+            "observation": "All four projects have a problem, decision, evidence and limitation.",
+            "original": "PASS · four cards and four labels per card"
+          }
+        ]
+      },
+      {
+        "id": "NAV-2",
+        "title": "Navigation checked too early",
+        "requirement": "On a desktop with delayed navigation, reach the home link without attempting a hidden phone menu.",
+        "path": "tests/browser/foundation-quality-v14.spec.ts",
+        "checks": [
+          {
+            "role": "before",
+            "commit": "291bc3414fceaf78e1944f6e39a080f8dd53b1a8",
+            "status": "BLOCK",
+            "observation": "The immediate check sent a desktop visitor to a hidden phone control.",
+            "original": "FAIL · hidden toggle timed out"
+          },
+          {
+            "role": "repair",
+            "commit": "fc4c4a969add4d61926861b7d3b849e8a94fde92",
+            "status": "PASS",
+            "observation": "The desktop helper reached the home link after navigation attached.",
+            "original": "PASS · home link visible"
+          },
+          {
+            "role": "control",
+            "commit": "430f930c846be7fdd72bb4d777a0b1a39a7dae4c",
+            "status": "PASS",
+            "observation": "The desktop helper reached the home link after navigation attached.",
+            "original": "PASS · home link visible"
+          }
+        ]
+      },
+      {
+        "id": "LINK-3",
+        "title": "Ambiguous result link",
+        "requirement": "Select the checkout result inside the case actions when another link shares the same destination.",
+        "path": "tests/browser/engineering-studio.spec.ts",
+        "checks": [
+          {
+            "role": "before",
+            "commit": "ced5cfb66a0f52804ed8e78e431a13f9d3fe5646",
+            "status": "BLOCK",
+            "observation": "The checkout link matched two destinations with the same href.",
+            "original": "FAIL · strict locator matched two elements"
+          },
+          {
+            "role": "repair",
+            "commit": "7c684c2197f4314018176857e2599d54db820ec4",
+            "status": "PASS",
+            "observation": "Checkout and claim journeys selected only the intended result links.",
+            "original": "PASS · two scoped journeys"
+          },
+          {
+            "role": "control",
+            "commit": "5f6faa0927db65f995a65b433f0254e978fa2b29",
+            "status": "PASS",
+            "observation": "Checkout and claim journeys selected only the intended result links.",
+            "original": "PASS · two scoped journeys"
+          }
+        ]
+      }
+    ],
+    "falseApprovals": 0,
+    "falseRejections": 0,
+    "unresolved": 0
+  },
+  "bisect": {
+    "status": "FOUND",
+    "count": 100,
+    "firstBad": "f8947cbb2fee8ecb4b769a0c90ec17e5b3bdab54",
+    "parent": "aa498ab1a6b784d804d50c0a1fd0f8dd97c1ba42",
+    "culpritIndex": 73,
+    "path": "rules/refund.json",
+    "steps": [
+      {
+        "index": 1,
+        "commit": "83cb9fab50dc641f78e09501eeb4eb7eff8c9037",
+        "status": "PASS"
+      },
+      {
+        "index": 100,
+        "commit": "2a8b642c9f63e8964c62f89ac2770bd33f7d54b2",
+        "status": "BLOCK"
+      },
+      {
+        "index": 50,
+        "commit": "b4bbcdff19b372a8ba058e2455eccda9b9970128",
+        "status": "PASS"
+      },
+      {
+        "index": 75,
+        "commit": "f63f4304f00430165a29aaa4f108c989ed20b2c5",
+        "status": "BLOCK"
+      },
+      {
+        "index": 62,
+        "commit": "2dc850dcd30a9791f6ff7f9c39ba1964659becc8",
+        "status": "PASS"
+      },
+      {
+        "index": 68,
+        "commit": "73d3129fd859c2c4715d9d9c3e881fa3e871325b",
+        "status": "PASS"
+      },
+      {
+        "index": 71,
+        "commit": "fcf632bf3d1c87eed9fd79acac114e39d043a122",
+        "status": "PASS"
+      },
+      {
+        "index": 73,
+        "commit": "f8947cbb2fee8ecb4b769a0c90ec17e5b3bdab54",
+        "status": "BLOCK"
+      },
+      {
+        "index": 72,
+        "commit": "aa498ab1a6b784d804d50c0a1fd0f8dd97c1ba42",
+        "status": "PASS"
+      },
+      {
+        "index": 72,
+        "commit": "aa498ab1a6b784d804d50c0a1fd0f8dd97c1ba42",
+        "status": "PASS"
+      },
+      {
+        "index": 73,
+        "commit": "f8947cbb2fee8ecb4b769a0c90ec17e5b3bdab54",
+        "status": "BLOCK"
+      }
+    ],
+    "prefixChecks": 71,
+    "causalChanges": [
+      {
+        "line": 3,
+        "lastLine": 3,
+        "before": "\"graceCents\": 0,",
+        "after": "\"graceCents\": 1,"
+      }
+    ],
+    "line": 3,
+    "lastLine": 3,
+    "before": "\"graceCents\": 0,",
+    "after": "\"graceCents\": 1,"
+  },
+  "merge": {
+    "branches": [
+      {
+        "name": "main",
+        "commit": "4ed90d778a3fdc182ff963d0a96054c6355f5f57",
+        "status": "PASS",
+        "actual": 0,
+        "receipts": []
+      },
+      {
+        "name": "wallet",
+        "commit": "1ef87b30cd19024538b45919fa20eebbf967afd1",
+        "status": "PASS",
+        "actual": 6000,
+        "receipts": [
+          {
+            "channel": "wallet",
+            "status": 200,
+            "credit": 6000
+          }
+        ]
+      },
+      {
+        "name": "portal",
+        "commit": "ca4c780e187e075027defcf108588d417988de30",
+        "status": "PASS",
+        "actual": 5000,
+        "receipts": [
+          {
+            "channel": "portal",
+            "status": 200,
+            "credit": 5000
+          }
+        ]
+      },
+      {
+        "name": "merged",
+        "commit": "c69b85580c883746d2b07c8d15d0134c2ccd3a2b",
+        "status": "BLOCK",
+        "actual": 11000,
+        "receipts": [
+          {
+            "channel": "wallet",
+            "status": 200,
+            "credit": 6000
+          },
+          {
+            "channel": "portal",
+            "status": 200,
+            "credit": 5000
+          }
+        ]
+      }
+    ],
+    "flags": [
+      {
+        "a": false,
+        "b": false,
+        "status": "PASS",
+        "actual": 0,
+        "receipts": [],
+        "guarded": {
+          "status": "PASS",
+          "actual": 0,
+          "receipts": []
+        }
+      },
+      {
+        "a": false,
+        "b": true,
+        "status": "PASS",
+        "actual": 5000,
+        "receipts": [
+          {
+            "channel": "portal",
+            "status": 200,
+            "credit": 5000
+          }
+        ],
+        "guarded": {
+          "status": "PASS",
+          "actual": 5000,
+          "receipts": [
+            {
+              "channel": "portal",
+              "status": 200,
+              "credit": 5000
+            }
+          ]
+        }
+      },
+      {
+        "a": true,
+        "b": false,
+        "status": "PASS",
+        "actual": 6000,
+        "receipts": [
+          {
+            "channel": "wallet",
+            "status": 200,
+            "credit": 6000
+          }
+        ],
+        "guarded": {
+          "status": "PASS",
+          "actual": 6000,
+          "receipts": [
+            {
+              "channel": "wallet",
+              "status": 200,
+              "credit": 6000
+            }
+          ]
+        }
+      },
+      {
+        "a": true,
+        "b": true,
+        "status": "BLOCK",
+        "actual": 11000,
+        "receipts": [
+          {
+            "channel": "wallet",
+            "status": 200,
+            "credit": 6000
+          },
+          {
+            "channel": "portal",
+            "status": 200,
+            "credit": 5000
+          }
+        ],
+        "guarded": {
+          "status": "PASS",
+          "actual": 6000,
+          "receipts": [
+            {
+              "channel": "wallet",
+              "status": 200,
+              "credit": 6000
+            },
+            {
+              "channel": "portal",
+              "status": 409,
+              "credit": 0
+            }
+          ]
+        }
+      }
+    ],
+    "deployments": [
+      {
+        "order": "wallet → portal → guard",
+        "status": "BLOCK",
+        "excessCents": 1000,
+        "states": [
+          {
+            "installed": "wallet",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              }
+            ]
+          },
+          {
+            "installed": "portal",
+            "status": "BLOCK",
+            "actual": 11000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 200,
+                "credit": 5000
+              }
+            ]
+          },
+          {
+            "installed": "guard",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 409,
+                "credit": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": "wallet → guard → portal",
+        "status": "PASS",
+        "excessCents": 0,
+        "states": [
+          {
+            "installed": "wallet",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              }
+            ]
+          },
+          {
+            "installed": "guard",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              }
+            ]
+          },
+          {
+            "installed": "portal",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 409,
+                "credit": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": "portal → wallet → guard",
+        "status": "BLOCK",
+        "excessCents": 1000,
+        "states": [
+          {
+            "installed": "portal",
+            "status": "PASS",
+            "actual": 5000,
+            "receipts": [
+              {
+                "channel": "portal",
+                "status": 200,
+                "credit": 5000
+              }
+            ]
+          },
+          {
+            "installed": "wallet",
+            "status": "BLOCK",
+            "actual": 11000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 200,
+                "credit": 5000
+              }
+            ]
+          },
+          {
+            "installed": "guard",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 409,
+                "credit": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": "portal → guard → wallet",
+        "status": "PASS",
+        "excessCents": 0,
+        "states": [
+          {
+            "installed": "portal",
+            "status": "PASS",
+            "actual": 5000,
+            "receipts": [
+              {
+                "channel": "portal",
+                "status": 200,
+                "credit": 5000
+              }
+            ]
+          },
+          {
+            "installed": "guard",
+            "status": "PASS",
+            "actual": 5000,
+            "receipts": [
+              {
+                "channel": "portal",
+                "status": 200,
+                "credit": 5000
+              }
+            ]
+          },
+          {
+            "installed": "wallet",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 409,
+                "credit": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": "guard → wallet → portal",
+        "status": "PASS",
+        "excessCents": 0,
+        "states": [
+          {
+            "installed": "guard",
+            "status": "PASS",
+            "actual": 0,
+            "receipts": []
+          },
+          {
+            "installed": "wallet",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              }
+            ]
+          },
+          {
+            "installed": "portal",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 409,
+                "credit": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": "guard → portal → wallet",
+        "status": "PASS",
+        "excessCents": 0,
+        "states": [
+          {
+            "installed": "guard",
+            "status": "PASS",
+            "actual": 0,
+            "receipts": []
+          },
+          {
+            "installed": "portal",
+            "status": "PASS",
+            "actual": 5000,
+            "receipts": [
+              {
+                "channel": "portal",
+                "status": 200,
+                "credit": 5000
+              }
+            ]
+          },
+          {
+            "installed": "wallet",
+            "status": "PASS",
+            "actual": 6000,
+            "receipts": [
+              {
+                "channel": "wallet",
+                "status": 200,
+                "credit": 6000
+              },
+              {
+                "channel": "portal",
+                "status": 409,
+                "credit": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

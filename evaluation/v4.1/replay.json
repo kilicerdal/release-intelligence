@@ -1,0 +1,1721 @@
+{
+  "changes": [
+    {
+      "case": 2,
+      "controls": [
+        {
+          "input": {
+            "amount": 100000,
+            "checks": [
+              "statuses",
+              "balance",
+              "debits",
+              "state",
+              "identity"
+            ],
+            "opening": 100000,
+            "timeouts": [
+              true,
+              false
+            ]
+          },
+          "test": "high",
+          "v4": {
+            "actual": {
+              "balance": 100000,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "failed": [
+              "balance"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          "v4.1": {
+            "actual": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          }
+        },
+        {
+          "input": {
+            "amount": 100001,
+            "checks": [
+              "statuses",
+              "balance",
+              "debits",
+              "state",
+              "identity"
+            ],
+            "opening": 100000,
+            "timeouts": [
+              true,
+              false
+            ]
+          },
+          "test": "funds",
+          "v4": {
+            "actual": {
+              "balance": 200001,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          "v4.1": {
+            "actual": {
+              "balance": -1,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "controls": [
+        {
+          "input": {
+            "amount": 100000,
+            "checks": [
+              "statuses",
+              "balance",
+              "debits",
+              "state",
+              "identity"
+            ],
+            "opening": 100000,
+            "timeouts": [
+              true,
+              false
+            ]
+          },
+          "test": "high",
+          "v4": {
+            "actual": {
+              "balance": 100000,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "failed": [
+              "balance"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          "v4.1": {
+            "actual": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          }
+        },
+        {
+          "input": {
+            "amount": 100001,
+            "checks": [
+              "statuses",
+              "balance",
+              "debits",
+              "state",
+              "identity"
+            ],
+            "opening": 100000,
+            "timeouts": [
+              true,
+              false
+            ]
+          },
+          "test": "funds",
+          "v4": {
+            "actual": {
+              "balance": 200001,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          "v4.1": {
+            "actual": {
+              "balance": -1,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        }
+      ]
+    },
+    {
+      "case": 27,
+      "controls": [
+        {
+          "input": {
+            "amount": 100000,
+            "checks": [
+              "statuses",
+              "balance",
+              "debits",
+              "state",
+              "identity"
+            ],
+            "opening": 100000,
+            "timeouts": [
+              true,
+              false
+            ]
+          },
+          "test": "high",
+          "v4": {
+            "actual": {
+              "balance": 100000,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "failed": [
+              "balance"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          "v4.1": {
+            "actual": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          }
+        },
+        {
+          "input": {
+            "amount": 100001,
+            "checks": [
+              "statuses",
+              "balance",
+              "debits",
+              "state",
+              "identity"
+            ],
+            "opening": 100000,
+            "timeouts": [
+              true,
+              false
+            ]
+          },
+          "test": "funds",
+          "v4": {
+            "actual": {
+              "balance": 200001,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          "v4.1": {
+            "actual": {
+              "balance": -1,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        }
+      ]
+    }
+  ],
+  "corrected_discoveries": {
+    "fallback": 9,
+    "qwen2.5-coder:3b": 3,
+    "qwen3.5:27b": 3,
+    "rules": 9,
+    "selective": 9
+  },
+  "corrected_oracle": {
+    "1": {
+      "detectable": false,
+      "failures": {},
+      "family": "rounding_fee",
+      "state": "complete"
+    },
+    "10": {
+      "detectable": false,
+      "failures": {},
+      "family": "inclusive_boundary",
+      "state": "complete"
+    },
+    "11": {
+      "detectable": false,
+      "failures": {},
+      "family": "unknown_setting",
+      "state": "incomplete"
+    },
+    "12": {
+      "detectable": false,
+      "failures": {},
+      "family": "attempt_key",
+      "state": "complete"
+    },
+    "13": {
+      "detectable": false,
+      "failures": {},
+      "family": "second_timeout",
+      "state": "complete"
+    },
+    "14": {
+      "detectable": true,
+      "failures": {
+        "normal": [
+          "balance"
+        ],
+        "replay": [
+          "balance"
+        ]
+      },
+      "family": "rounding_fee",
+      "state": "complete"
+    },
+    "15": {
+      "detectable": false,
+      "failures": {},
+      "family": "settled_replay",
+      "state": "complete"
+    },
+    "16": {
+      "detectable": true,
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "overdraft_limit",
+      "state": "complete"
+    },
+    "17": {
+      "detectable": true,
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "family": "second_timeout",
+      "state": "complete"
+    },
+    "18": {
+      "detectable": false,
+      "failures": {},
+      "family": "overdraft_limit",
+      "state": "complete"
+    },
+    "19": {
+      "detectable": true,
+      "failures": {
+        "high": [
+          "statuses",
+          "state"
+        ]
+      },
+      "family": "authorization_order",
+      "state": "complete"
+    },
+    "2": {
+      "detectable": true,
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "overdraft_limit",
+      "state": "complete"
+    },
+    "20": {
+      "detectable": true,
+      "failures": {
+        "high": [
+          "statuses",
+          "state"
+        ],
+        "repeat": [
+          "balance",
+          "debits"
+        ],
+        "timeout": [
+          "balance",
+          "debits"
+        ]
+      },
+      "family": "attempt_key",
+      "state": "complete"
+    },
+    "21": {
+      "detectable": false,
+      "failures": {
+        "one_cent": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "minimum",
+      "state": "complete"
+    },
+    "22": {
+      "detectable": false,
+      "failures": {},
+      "family": "minimum",
+      "state": "complete"
+    },
+    "23": {
+      "detectable": true,
+      "failures": {
+        "replay": [
+          "balance"
+        ]
+      },
+      "family": "receipt",
+      "state": "complete"
+    },
+    "24": {
+      "detectable": false,
+      "failures": {},
+      "family": "receipt",
+      "state": "complete"
+    },
+    "25": {
+      "detectable": false,
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "family": "retry",
+      "state": "gap"
+    },
+    "26": {
+      "detectable": false,
+      "failures": {},
+      "family": "retry",
+      "state": "incomplete"
+    },
+    "27": {
+      "detectable": true,
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "overdraft",
+      "state": "incomplete"
+    },
+    "28": {
+      "detectable": false,
+      "failures": {},
+      "family": "overdraft",
+      "state": "complete"
+    },
+    "3": {
+      "detectable": false,
+      "failures": {},
+      "family": "logging",
+      "state": "complete"
+    },
+    "4": {
+      "detectable": false,
+      "failures": {
+        "exact": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "inclusive_boundary",
+      "state": "gap"
+    },
+    "5": {
+      "detectable": true,
+      "failures": {
+        "exact": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "inclusive_boundary",
+      "state": "complete"
+    },
+    "6": {
+      "detectable": true,
+      "failures": {
+        "replay": [
+          "balance"
+        ]
+      },
+      "family": "settled_replay",
+      "state": "complete"
+    },
+    "7": {
+      "detectable": false,
+      "failures": {},
+      "family": "authorization_order",
+      "state": "complete"
+    },
+    "8": {
+      "detectable": true,
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "family": "second_timeout",
+      "state": "complete"
+    },
+    "9": {
+      "detectable": false,
+      "failures": {},
+      "family": "retry_policy",
+      "state": "incomplete"
+    }
+  },
+  "fixture": "v4.1",
+  "new_model_requests": 0,
+  "original_grades": [
+    {
+      "case": 1,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "rules",
+          "selection": "normal",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "statuses",
+            "balance",
+            "debits",
+            "state"
+          ],
+          "line": 1,
+          "method": "rules",
+          "selection": "funds",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "grades": [
+        {
+          "citation": "Priority only",
+          "credited": false,
+          "failed_fields": [],
+          "line": null,
+          "method": "rules",
+          "selection": "exact",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "exact",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": null,
+          "method": "qwen3.5:27b",
+          "selection": null,
+          "state": "Abstained"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "grades": [
+        {
+          "citation": "Priority only",
+          "credited": false,
+          "failed_fields": [],
+          "line": null,
+          "method": "rules",
+          "selection": "normal",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen2.5-coder:3b",
+          "selection": "replay",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "statuses",
+            "balance",
+            "debits",
+            "state"
+          ],
+          "line": 2,
+          "method": "rules",
+          "selection": "exact",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "rules",
+          "selection": "replay",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "replay",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "rules",
+          "selection": "high",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "rules",
+          "selection": "replay",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "repeat",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "grades": [
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": null,
+          "method": "rules",
+          "selection": null,
+          "state": "Abstained"
+        },
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": 10,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Unsupported test"
+        },
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": null,
+          "method": "qwen3.5:27b",
+          "selection": null,
+          "state": "Abstained"
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "exact",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "grades": [
+        {
+          "citation": "Priority only",
+          "credited": false,
+          "failed_fields": [],
+          "line": null,
+          "method": "rules",
+          "selection": "exact",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": null,
+          "method": "qwen3.5:27b",
+          "selection": null,
+          "state": "Abstained"
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "timeout",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 13,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "rules",
+          "selection": "repeat",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "repeat",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "repeat",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 14,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "rules",
+          "selection": "normal",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 15,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "rules",
+          "selection": "replay",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "rules",
+          "selection": "timeout",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 2,
+          "method": "rules",
+          "selection": "repeat",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "replay",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "repeat",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 18,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "funds",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 19,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "statuses",
+            "state"
+          ],
+          "line": 2,
+          "method": "rules",
+          "selection": "high",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 2,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 20,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance",
+            "debits"
+          ],
+          "line": 1,
+          "method": "rules",
+          "selection": "timeout",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance",
+            "debits"
+          ],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 21,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "funds",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "funds",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 22,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "normal",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "exact",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 23,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "rules",
+          "selection": "replay",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "balance"
+          ],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 24,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "replay",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "exact",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Accepted"
+        }
+      ]
+    },
+    {
+      "case": 25,
+      "grades": [
+        {
+          "citation": "Priority only",
+          "credited": false,
+          "failed_fields": [],
+          "line": null,
+          "method": "rules",
+          "selection": "funds",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 102,
+          "method": "qwen2.5-coder:3b",
+          "selection": "funds",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "normal",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 26,
+      "grades": [
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": null,
+          "method": "rules",
+          "selection": null,
+          "state": "Abstained"
+        },
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Unsupported test"
+        },
+        {
+          "citation": "Unscored",
+          "credited": false,
+          "failed_fields": null,
+          "line": null,
+          "method": "qwen3.5:27b",
+          "selection": null,
+          "state": "Abstained"
+        }
+      ]
+    },
+    {
+      "case": 27,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": true,
+          "failed_fields": [
+            "statuses",
+            "balance",
+            "debits",
+            "state"
+          ],
+          "line": 1,
+          "method": "rules",
+          "selection": "funds",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    },
+    {
+      "case": 28,
+      "grades": [
+        {
+          "citation": "Supported",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "rules",
+          "selection": "funds",
+          "state": "Accepted"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen2.5-coder:3b",
+          "selection": "timeout",
+          "state": "Weak citation"
+        },
+        {
+          "citation": "Rejected",
+          "credited": false,
+          "failed_fields": [],
+          "line": 1,
+          "method": "qwen3.5:27b",
+          "selection": "replay",
+          "state": "Weak citation"
+        }
+      ]
+    }
+  ],
+  "original_usage": {
+    "fallback": {
+      "requests": 0,
+      "retries": 0,
+      "reused": 28,
+      "timed_trials": 0,
+      "trials": 28
+    },
+    "qwen2.5-coder:3b": {
+      "requests": 28,
+      "retries": 0,
+      "reused": 0,
+      "timed_trials": 28,
+      "trials": 28
+    },
+    "qwen3.5:27b": {
+      "requests": 29,
+      "retries": 1,
+      "reused": 0,
+      "timed_trials": 28,
+      "trials": 28
+    },
+    "rules": {
+      "requests": 0,
+      "retries": 0,
+      "reused": 0,
+      "timed_trials": 0,
+      "trials": 28
+    },
+    "selective": {
+      "requests": 0,
+      "retries": 0,
+      "reused": 8,
+      "timed_trials": 0,
+      "trials": 28
+    }
+  },
+  "source": "v4 sealed selections"
+}

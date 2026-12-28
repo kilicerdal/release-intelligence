@@ -1,0 +1,1983 @@
+{
+  "kind": "Synthetic settlement comparison",
+  "opening_cents": 100000,
+  "runs": [
+    {
+      "variant": "original",
+      "revision": "ce2c0ea97c345b86517b6370798b51c54c54309a47474221cf23782460874796",
+      "policy": "assertions-2",
+      "status": "Needs review",
+      "cases": [
+        {
+          "name": "timeout_2500",
+          "proof": {
+            "name": "timeout_2500",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 2,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 95000,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "timeout"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 95000,
+              "passed": false,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 2,
+              "passed": false,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "timeout_50000",
+          "proof": {
+            "name": "timeout_50000",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 50000,
+            "debits": 2,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "timeout"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": false,
+              "expected": 50000,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 2,
+              "passed": false,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_50001",
+          "proof": {
+            "name": "high_50001",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "unconfirmed",
+            "amount": 50001,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 49999,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 49999,
+              "passed": true,
+              "expected": 49999,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "unconfirmed",
+              "passed": false,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_99999",
+          "proof": {
+            "name": "high_99999",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "unconfirmed",
+            "amount": 99999,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 1,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "unconfirmed",
+              "passed": false,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_100000",
+          "proof": {
+            "name": "high_100000",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "unconfirmed",
+            "amount": 100000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "unconfirmed",
+              "passed": false,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "funds_100001",
+          "proof": {
+            "name": "funds_100001",
+            "calls": [
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "pending",
+            "amount": 100001,
+            "debits": 0,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 100000,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "funds"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 100000,
+              "passed": true,
+              "expected": 100000,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "pending",
+              "passed": true,
+              "expected": "pending",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              409
+            ],
+            [
+              false,
+              409
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-102"
+        },
+        {
+          "name": "exact_100000",
+          "proof": {
+            "name": "exact_100000",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 100000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "exact"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-105"
+        },
+        {
+          "name": "replay_2500",
+          "proof": {
+            "name": "replay_2500",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "replay"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-103"
+        },
+        {
+          "name": "repeat_2500",
+          "proof": {
+            "name": "repeat_2500",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 3,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 92500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "repeat"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 92500,
+              "passed": false,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 3,
+              "passed": false,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "normal_2500",
+          "proof": {
+            "name": "normal_2500",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "normal"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-101"
+        }
+      ]
+    },
+    {
+      "variant": "stable",
+      "revision": "64ec8f4111553a84d02b55ef00f5eb535596ac2d6fe8a3e22916dce0477d13ed",
+      "policy": "assertions-2",
+      "status": "Needs review",
+      "cases": [
+        {
+          "name": "timeout_2500",
+          "proof": {
+            "name": "timeout_2500",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "timeout"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "timeout_50000",
+          "proof": {
+            "name": "timeout_50000",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 50000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 50000,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "timeout"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 50000,
+              "passed": true,
+              "expected": 50000,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_50001",
+          "proof": {
+            "name": "high_50001",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "unconfirmed",
+            "amount": 50001,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 49999,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 49999,
+              "passed": true,
+              "expected": 49999,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "unconfirmed",
+              "passed": false,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_99999",
+          "proof": {
+            "name": "high_99999",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "unconfirmed",
+            "amount": 99999,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 1,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "unconfirmed",
+              "passed": false,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_100000",
+          "proof": {
+            "name": "high_100000",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "unconfirmed",
+            "amount": 100000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "unconfirmed",
+              "passed": false,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "failure",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "funds_100001",
+          "proof": {
+            "name": "funds_100001",
+            "calls": [
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "pending",
+            "amount": 100001,
+            "debits": 0,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 100000,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "funds"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 100000,
+              "passed": true,
+              "expected": 100000,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "pending",
+              "passed": true,
+              "expected": "pending",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              409
+            ],
+            [
+              false,
+              409
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-102"
+        },
+        {
+          "name": "exact_100000",
+          "proof": {
+            "name": "exact_100000",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 100000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "exact"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-105"
+        },
+        {
+          "name": "replay_2500",
+          "proof": {
+            "name": "replay_2500",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "replay"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-103"
+        },
+        {
+          "name": "repeat_2500",
+          "proof": {
+            "name": "repeat_2500",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "repeat"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "normal_2500",
+          "proof": {
+            "name": "normal_2500",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "normal"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-101"
+        }
+      ]
+    },
+    {
+      "variant": "repaired",
+      "revision": "f6c7fc7b87ebc3cdb99f43d3c91f7eba860f95cbbf87d78f2a37ba66cf57f4ea",
+      "policy": "assertions-2",
+      "status": "Ready",
+      "cases": [
+        {
+          "name": "timeout_2500",
+          "proof": {
+            "name": "timeout_2500",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "timeout"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "timeout_50000",
+          "proof": {
+            "name": "timeout_50000",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 50000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 50000,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "timeout"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 50000,
+              "passed": true,
+              "expected": 50000,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_50001",
+          "proof": {
+            "name": "high_50001",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 50001,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 49999,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 49999,
+              "passed": true,
+              "expected": 49999,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_99999",
+          "proof": {
+            "name": "high_99999",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 99999,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 1,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "high_100000",
+          "proof": {
+            "name": "high_100000",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 100000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "high"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "funds_100001",
+          "proof": {
+            "name": "funds_100001",
+            "calls": [
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 409,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "pending",
+            "amount": 100001,
+            "debits": 0,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 100000,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "funds"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 100000,
+              "passed": true,
+              "expected": 100000,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "pending",
+              "passed": true,
+              "expected": "pending",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              409
+            ],
+            [
+              false,
+              409
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-102"
+        },
+        {
+          "name": "exact_100000",
+          "proof": {
+            "name": "exact_100000",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 100000,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 0,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "exact"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 0,
+              "passed": true,
+              "expected": 0,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-105"
+        },
+        {
+          "name": "replay_2500",
+          "proof": {
+            "name": "replay_2500",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "replay"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-103"
+        },
+        {
+          "name": "repeat_2500",
+          "proof": {
+            "name": "repeat_2500",
+            "calls": [
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 504,
+                "payment": 1,
+                "timeout": true
+              },
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "repeat"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              true,
+              504
+            ],
+            [
+              true,
+              504
+            ],
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-104"
+        },
+        {
+          "name": "normal_2500",
+          "proof": {
+            "name": "normal_2500",
+            "calls": [
+              {
+                "status": 200,
+                "payment": 1,
+                "timeout": false
+              }
+            ],
+            "state": "settled",
+            "amount": 2500,
+            "debits": 1,
+            "origin": "captured",
+            "source": "assurance/replay.py · exercise",
+            "balance": 97500,
+            "checked": [
+              "balance",
+              "debits",
+              "state"
+            ],
+            "payment": 1,
+            "scenario": "normal"
+          },
+          "assertions": [
+            {
+              "field": "balance",
+              "actual": 97500,
+              "passed": true,
+              "expected": 97500,
+              "operator": "=="
+            },
+            {
+              "field": "debits",
+              "actual": 1,
+              "passed": true,
+              "expected": 1,
+              "operator": "=="
+            },
+            {
+              "field": "state",
+              "actual": "settled",
+              "passed": true,
+              "expected": "settled",
+              "operator": "=="
+            }
+          ],
+          "expectedCalls": [
+            [
+              false,
+              200
+            ]
+          ],
+          "status": "passed",
+          "requirement": "SET-101"
+        }
+      ]
+    }
+  ]
+}

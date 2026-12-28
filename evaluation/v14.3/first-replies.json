@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "R72980",
+    "promptSha256": "75349e10a10af66e6731cc8367420926ae3c807abf5f4fa84867255687aff991",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:08.062419Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R46715",
+    "promptSha256": "1bff7d3e395e4f1b610b9c13afb711d27a49ed3bef344341ce9a3b58571924b4",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:17:10.934398Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R71311",
+    "promptSha256": "ee0495cfb5c37cb4897c75b3e82676052d2b2eaa05fd17d6329d2b833ca2fe36",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:13.78755Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R75857",
+    "promptSha256": "e5651c9145e97a1f017cfb424cd4c210c4b89e5e99588e40616856059760be7b",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:16.354402Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R20612",
+    "promptSha256": "4687a0ba5351b10021e5434cf25768ba7de0ae78323b98b6293697199e82ec17",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:17:18.625294Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R34570",
+    "promptSha256": "241c496c44cedf20a1f0b943c8ce69d8228749bde2296e2d2438ccae8a618973",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:21.533519Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R60169",
+    "promptSha256": "a466c46d44249d89d5897f893b88403a016984afec7030f56f800330fd2d5902",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:24.384097Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R29911",
+    "promptSha256": "05bcd376c37d278c9f1baeac7bf885435c4130466b1d8625687be94a1dc8479a",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:27.229859Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R85374",
+    "promptSha256": "0bdea2d6c9afe9f1199a35704fc26ca6bf3a5e6ac199a7857dc0ce3f0e7d249f",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:30.083327Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R12142",
+    "promptSha256": "6043a7e352f3655128a5447c528aa1e42cdd38ef05fa88781a3af0e7e91652d2",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:32.36599Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R32770",
+    "promptSha256": "7cf487bcd4458f82c8bdc7ca16ca86c3b90b6e6c561be6145d91de5c45452818",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:34.641659Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R66426",
+    "promptSha256": "c57b94eda714c642c408669b60b9b1f1c40a06d58766dd1e4564842242046604",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:36.919091Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R72334",
+    "promptSha256": "c0b80d2ce8088f6d7ca846ab9f35b8d627d052054ce654bb34945c1631292c52",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:17:39.204367Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R93704",
+    "promptSha256": "d1ddad5f302329ae62428fe77074fcbb457339b9922cc7eef8444768acf66a8a",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:41.784909Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R91423",
+    "promptSha256": "2a4c1fb91beefae85b42b5d3a77cebbeb7da6f70e4e6794af8794bc7290db51b",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:44.068267Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R42961",
+    "promptSha256": "d4552f9f12fbb6d072d2bb1092acb21d55fadbc32c8d9ce234fb9cc709844a76",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:17:46.337677Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R67421",
+    "promptSha256": "344a2a456cf0cca7c639f19ff7d4d5b80be7197e2250aa17bf0bad3f41fe4bf3",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:48.626673Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R17418",
+    "promptSha256": "15a11eabfe79372d0c46c56f0b007554ca072a0f6d0fc8f6c08b5440b7ce9675",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:50.928515Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R32055",
+    "promptSha256": "b7cad21dd35e80f0a2eaf6c3ab44c1036e4cebea8260d5e7309285d728679b36",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:17:53.213398Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R75288",
+    "promptSha256": "cf2aaf08853e3f5b9ca16f3c0c44f151e79efa791b3d138d2a7d0b6c297d146a",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:55.501555Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R60145",
+    "promptSha256": "61b7c6485ae4179808e506fe1acff549a7ca4cba3db7eff81408acb2605fd419",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:17:58.080828Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R32898",
+    "promptSha256": "17a04381fd4d9a8cf39283122b7c96d74a95808086ad87580941ff4e0ece884e",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:00.376837Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R10826",
+    "promptSha256": "99151b516ddc57b2ecb25799198681c2c7d7101b88b6e124959ec860dbdb537e",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:02.73553Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R64851",
+    "promptSha256": "e3826ffb6da983f2ac4119d24279ae701f69fa4ac6f87283001324d666470b15",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:05.030292Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R56750",
+    "promptSha256": "857ab9b9337122d5132a8bf9b4695adf01a40394f58fbba92f0391e99d573554",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:07.329371Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R15176",
+    "promptSha256": "40b87b892bec03cfd29815f6b3e20b23064b850da8680aaa4d51d70544d526a4",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:09.625662Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R39144",
+    "promptSha256": "9496428ab5a48b06cd1bac6cef4771005547c92c2233bb1b83aaf88db77095ab",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:11.917117Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R25161",
+    "promptSha256": "9cebb9d0f021ec8a7dbccd4d0ff2e71c44c221ba736e0a96babf2b40d2f69bb3",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:14.495227Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R71177",
+    "promptSha256": "d3630a70f6093155f7e5ea6202b3be155e5b9bc761026ae93d56bd842997ab10",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:17.079144Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R79745",
+    "promptSha256": "c9767f8156bc3434e9e3a79dcbd2d4e70adf505ec41201e6197d35d311ef6d0f",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:19.373184Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R84744",
+    "promptSha256": "1269193e6b30375a6808fa754bb00cbd464e887cd0d1c8f7ac5b79cc4a94a730",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:21.67955Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R50803",
+    "promptSha256": "273a59db451602efb334c8f3ca5f98bacf69ae5359fec457ccc28f495e88bf17",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:23.990984Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R80780",
+    "promptSha256": "e03e6bf3577da2c31dfa08c672bf69f45df825d717402f9eafb66736ce9862ea",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:18:26.585984Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R41494",
+    "promptSha256": "04b9c912aa1b183dae3c20ee4c2e2d542dde7217822cfd4e284f3009e0cd1723",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:28.88133Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R48246",
+    "promptSha256": "cc589a696b40ed15f280130881b9efc3d31e8cc082068b4d0ac6f77ded0919ee",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:31.181662Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R68220",
+    "promptSha256": "a75f2cbb55ca331c7dfcce731cc1714d37f1aa4218a3307f3433b57195955824",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:33.765956Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R15757",
+    "promptSha256": "d29bb733ac2b071c59f7c653945eb3e943f970aec1afabef6f353320583d1467",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:36.0879Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R42226",
+    "promptSha256": "685f907fe65509f3fac533ad5179b69638ec1e3912f3a493488e2b74fb046454",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:38.386175Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R66801",
+    "promptSha256": "37890fc102e49399b1e3582ecaece3bdf9133d65e8eeb68f5ad2dc65b4b76d26",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:40.686007Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R76841",
+    "promptSha256": "f651ff5db6e0d2eec1fafb7de63f5a526b5862f7cddf041edb3eaeaa92197121",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:43.278685Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R54110",
+    "promptSha256": "386132f8d2237ed0b293b1b8c83e16f6ffd98975332718f4b9a2a761910a7b64",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:45.569468Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R39048",
+    "promptSha256": "796dbe8b87006dfa46ca2fe50f6d32a1c6793d9d0b98d9035b53d45d7ce8a20e",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:18:47.872775Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R61542",
+    "promptSha256": "1a53c04f4bf64722d3b3dc12e24c6d0b7c3f208ad279054c4f97a748e67a86c7",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:50.158898Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R36900",
+    "promptSha256": "7660eb2d476d0bbc04a3914a5905767a1ca418028ca46f7ef6ef7d85e236fc76",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:52.514726Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R29894",
+    "promptSha256": "30e6b8c74e643735944e4346945385e2ecc9042677fea5b80bfaac8d00291908",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:54.815174Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R21474",
+    "promptSha256": "25caaffe1e901b39d9d45c02aa6ad06e29d95f2a3aebf6a6e925c3e32c644fdc",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:18:57.124767Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R65569",
+    "promptSha256": "9e74d755344bec597a871b66b7ca2ef7f11a56eb219fab46133d8df6fa0824fa",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:18:59.484588Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R13819",
+    "promptSha256": "f9234cd016e1be73f2abef3fd560eea734f15a9c7550bc3270bca741aa369f94",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:19:02.064513Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R24674",
+    "promptSha256": "3fc5e52c643be57bc3d8d3f7d1eab61c13e42934d186d92d6b0ed77a3a96a8aa",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:04.3347Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R95667",
+    "promptSha256": "3bcfc69d4454679456172a0f6cb1ee27c25f1cc539315c0eb9bc0b7bab6e419f",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:06.626267Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R74855",
+    "promptSha256": "75d4059ca0091a4ec7f7cb78e707c7177ab31ddd75eb156558ecc431aa66ff0a",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:19:08.924512Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R72765",
+    "promptSha256": "a2f4b87a70de6702ced59be9e681b20332f2591c2197f74ccf1019d1a95ff398",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:11.21741Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R75554",
+    "promptSha256": "b2c88b5c0bfaa24383de4c34df9e0e29c07db5e9bd7119f35f4ca03c7b0e7208",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:13.552442Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R55588",
+    "promptSha256": "8275f219897c1fe54a250949603ea24072a9c1445a830708603ea447e9fbc802",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:16.129655Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R75380",
+    "promptSha256": "56e619eb5b7e5eabdfe4ddd876497783a45ea2cc17e7c74398c5af3e83646052",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:18.427665Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R64944",
+    "promptSha256": "41a64a3582ff4e689428ac0c2aa99cffaad8afcb16cd52f35f4596c396baab6c",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:20.716472Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R24155",
+    "promptSha256": "4f40b8e43f549220cc93c4484a8b3808d9f434b002490417d8e58a32ee6bae2c",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:19:23.293753Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R90677",
+    "promptSha256": "5a9039ebf187f9ea4f2c15b24e7993aeafe370fc6617ec174271b50a423aef12",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:25.647486Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R30705",
+    "promptSha256": "68b0a6bbb56e9654dac03f5e5f2e2c5023b387fc73c56dc458e526e646e8f853",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:28.019327Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R48882",
+    "promptSha256": "045324f76d4d8e6366a3c2f9d903ac09cdd2858d0ef34904224646d3b32d9ecd",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:19:30.324538Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R73995",
+    "promptSha256": "a1f0d5d4df9aab95197478da4724ebdcd31603a75e6259fdf25b1acf80f77cbe",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:32.928919Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R55028",
+    "promptSha256": "182ff46dde2abd8a35f9ccc8e798e4e348f3cd7a18b1c3e6df722df4b65e9b7d",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:35.524487Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R87365",
+    "promptSha256": "eda59a176c901120fa4656fc48fe8f508ce15ec0ccaabe7f9e607bc130918921",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:37.853093Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R46400",
+    "promptSha256": "6100926cba72a4ae2f5bd9e33342596548dee285ab9febbeef3a9c99663db32f",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:40.466133Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R73419",
+    "promptSha256": "95d85163ceb5e9665b5bacfc87f1324abb047351674fa27d980de5c631243d32",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:42.855421Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R50480",
+    "promptSha256": "f9cb883b832099b5e396f34f0d8b308a7abb30ff37adb410366087015c686e21",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:45.249196Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R32863",
+    "promptSha256": "597788b76dec85dded4c15b06cd7ffb6c6346034debcf9193064e29aa52e5f1b",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:47.856873Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R24148",
+    "promptSha256": "889186da441036651b90f40fb5fbb28e6e097104a19901f28e1199c622f48ddf",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:50.161231Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R66500",
+    "promptSha256": "9c87733c7220b38ba8a917a425bec77fefee8d15debf44e35bd2e79f1ac10976",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:52.759738Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R18491",
+    "promptSha256": "908d7184c702619250d82c5a528b643c79c64e276a6ee3c609d6c7bd1dc555d8",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:19:55.07913Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R38920",
+    "promptSha256": "3620921cf1964e40cf800a3c3ce619b7332a66427984469d889f86af6168e386",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:19:57.407807Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R87704",
+    "promptSha256": "db4efca808df18c7ad05e7d37db24e5d0fa1a0f3b176987bcdca55a0f97b5700",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:19:59.731116Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R98569",
+    "promptSha256": "31d363cfe66edd009f699dc5444170f31a334af20dc5c88c930fc781cb19f41d",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:02.046166Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R99442",
+    "promptSha256": "8caa1d74edc827dd97d982d6c2796af8f848f360f8c371c28aefe5c8b9fb0bf2",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:04.357632Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R41986",
+    "promptSha256": "9ecf70948c255c264fd9d3cba0799b74e81636054c82fc332a3386c46c9842dd",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:06.722615Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R34484",
+    "promptSha256": "7be904c2abcf10295943395b6c9dab46cd1a621ffd877bf74a41afc6de888203",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:09.298307Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R90063",
+    "promptSha256": "2c9cc31a9a2495d5f4a4ab82eaf2901d0187751b1f6322a9b56ed1bb092d4533",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:11.643559Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R29134",
+    "promptSha256": "d5387360ea7fe5ef720075fbf3c4e918f7b2046ca7b8b2cbcc6705174451ff51",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:13.990525Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R42972",
+    "promptSha256": "b0d0a8848c64dd388e54bf69f66a5e89de10d4549879952378736d99ae078631",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:16.568346Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R16553",
+    "promptSha256": "db8a6b210256985b3fbcac6054c074904782379a65d39668accd35c41ed18258",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:19.441046Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R72682",
+    "promptSha256": "8bfcbf107c532d22078fd4dab35fac06b4fb704c55f61fe5859ba6213cabc2e4",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:21.726188Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R97346",
+    "promptSha256": "b2ffbcc2abe5184fc9f20f50e468e8b7c09c4f3cbb1c0b55b0ec8d60905f2c22",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:24.304395Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R19660",
+    "promptSha256": "0adcc66d6158a3ca76ab195f9fedd185273be1e0fbefa9cbdf77a64d1ba9a971",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:26.876352Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R64464",
+    "promptSha256": "085bd9f20851cebf7bf194dc8ace50c92281e79a734656136cec3d40a1c2b097",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:29.176326Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R86000",
+    "promptSha256": "779f4947922ab47471bdddf17965e5ecbd2d34de7440376d21de5e1e7fde5d0d",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:31.753289Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R48522",
+    "promptSha256": "67e65825efde74be2bdb10dcba45e2adb4515d2451ed04f58111e42ba1e2c275",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:34.04591Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R33616",
+    "promptSha256": "ae336b6414d695d434553c0b7f908136f7e0173a40d29c9fbdb67c86aa7763f7",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:36.634973Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R75011",
+    "promptSha256": "0762bf5d62f0a66086dbc44f0b826a27970133a55f04d0e8b47fb1b8d10d7c54",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:38.940943Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R58276",
+    "promptSha256": "7c37502b01d1dafc8490ec2849896e36fa870d112d5d49200d6dde4e111af1b5",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:41.248068Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R55529",
+    "promptSha256": "6fb5b6cb05c9bfef21483314d9fcc425e84ce271cff11876b0fc5932d1cc226e",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:43.541628Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R22312",
+    "promptSha256": "046a01db917ed02a7ec78326fa7f848e029d3b4edb9afab23d9e174c5875e431",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:46.410136Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R67127",
+    "promptSha256": "670f98a042842615fcb204520324a1a5e4e44ef39702e7332e6b8c5ab0b6fccc",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:48.9982Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R51006",
+    "promptSha256": "083c9c61c467776a4308a269e05b1bc3762267b1af8fdbdf0b252767cb6ff352",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:51.292219Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R67639",
+    "promptSha256": "b881425bade7a3087d4777755c4c160350671040b97e88700f14aea40a11e70a",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:53.574234Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R93438",
+    "promptSha256": "f13167a3bbe5893431545dfbbedc2660f33c9337d4dda083d2c5b45891ac2404",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:20:55.858373Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R11446",
+    "promptSha256": "62b27fe5940abf41c0b3eedca381a88bbdce8ee715f12892264f844d50937965",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:20:58.137602Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R90087",
+    "promptSha256": "ac47cced7d579dfc1103d002d8779a431cf22cb212b1b1c9f485d16b26e321e8",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:21:00.716428Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R36592",
+    "promptSha256": "05decd4de76da6c65099d5d13c57602f94ed17fc96c0a28eb9697ef744939890",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:21:03.339116Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R88838",
+    "promptSha256": "e11d577dceb33ff30e698ef8aa133bcc535d2699ad6ae16b54339013043dab58",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:05.636332Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R53500",
+    "promptSha256": "4c12355b3a5b4d71a4e543521c2a791509e77ee565abbbd23f5f481aa88f256e",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:07.922709Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R53794",
+    "promptSha256": "4b50d53a3f83ef176bd094c8c1b4498d53f031ae8ded0b2d93c59882bcbefa2b",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:21:10.186599Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R16994",
+    "promptSha256": "1ee608bbdbab45c05a1c9c692f342c514c38661a416e08f3be8eb295d8508550",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:12.531673Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R12778",
+    "promptSha256": "04413655d9c356fd7dae91f1ac8c940858787a859cd77b487668f22c0bb549eb",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:14.936134Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R67378",
+    "promptSha256": "62826413e481c1371af00158f6cb6c507ed6f7379c5eb954a8b26f253d60785d",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:17.278805Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R15985",
+    "promptSha256": "f0ec61561eb14deae83565a8846a5347587bf7291f25926b03318a4ef96208f0",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:19.571574Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R37130",
+    "promptSha256": "83d0b4ed28b838f828907536eb16bce305841ff0a08d91d3c54f4c662d88bfaf",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:21.871946Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R41536",
+    "promptSha256": "6b1b66859ad7f1226beabba49e9ce6381709493a08f317137ebbef5de5df69f0",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:24.448523Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R88478",
+    "promptSha256": "f06c850e1c00b7a0c0024d467fd19dd8b2a0c1d55cc04da45b84517168b6da85",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:26.74324Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R46920",
+    "promptSha256": "59b3abc7980f9fe13864c18fb79957e4d14c3ca4571c4cdfd1f09a9df142bbd7",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:21:28.980611Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R64576",
+    "promptSha256": "264900385242fa41521443e0ab4331ff3de9bc8e3da1eb3d35fac00d5d7309b1",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:31.266411Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R44258",
+    "promptSha256": "222c847a4795e570a106fd0900cc09e83135fd78f0e38706645f80a797b96a17",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:33.554541Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R70052",
+    "promptSha256": "0e432241d5895bd9ce3c81a52e629ce979a5d84601f86d025ec251ee8792c33e",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:35.836411Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R39240",
+    "promptSha256": "146fa105bb1b85e504b52929e5b8158803df3f8abc3e0137a19cd742133f9a46",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:38.143638Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R85732",
+    "promptSha256": "ea1c7b15cd21354cb50b0ef2834f9d4b0b0d282c07314fc26dfb405b2d3154bf",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:40.495692Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R38354",
+    "promptSha256": "f57341a1f58c29869225db6eb17d1cf0618413b688a2f15cc555b64accb8d9a3",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:21:43.070798Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R92313",
+    "promptSha256": "ebaf524cc899b8dcfdbf383d688fa2ef4e59c360832fd10efc588881d7f014c5",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:45.636162Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R13268",
+    "promptSha256": "1b708e71a84b5b425ef2692199930d552eaa3e412f9ce329463f934f18a0f1f4",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:47.931059Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R80527",
+    "promptSha256": "b9243db61c831222f5a1f091aba931db8e1846ca44855e9acd191bf1ea37ed41",
+    "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:50.51414Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R81173",
+    "promptSha256": "42cf47d7ec836ee1fe56bb8824247b715600bdf6117addf36e1dac9be74af575",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}",
+    "completed": "2026-12-28T05:21:52.886104Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  },
+  {
+    "id": "R74064",
+    "promptSha256": "dd74025d35f69b2ddd3edf4b6bdb5d50e2c654c2e3928f8f544179d4a8702f2b",
+    "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}",
+    "completed": "2026-12-28T05:21:55.472883Z",
+    "model": "qwen3.5:27b",
+    "done": true,
+    "reason": "stop"
+  }
+]

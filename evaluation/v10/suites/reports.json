@@ -1,0 +1,38 @@
+[
+  {
+    "revision": "6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a",
+    "environment": "linux-jdk21",
+    "workflow": "loans",
+    "run": 144,
+    "attempt": 3,
+    "shard": "loans",
+    "report": "<testsuite tests=\"3\"><testcase classname=\"loans.Checks\" name=\"accepted\" /><testcase classname=\"loans.Checks\" name=\"rejected\" /><testcase classname=\"loans.Checks\" name=\"boundary\" /></testsuite>"
+  },
+  {
+    "revision": "6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a",
+    "environment": "linux-jdk21",
+    "workflow": "loans",
+    "run": 144,
+    "attempt": 3,
+    "shard": "deposits",
+    "report": "<testsuite tests=\"3\"><testcase classname=\"deposits.Checks\" name=\"accepted\" /><testcase classname=\"deposits.Checks\" name=\"rejected\" /><testcase classname=\"deposits.Checks\" name=\"boundary\" /></testsuite>"
+  },
+  {
+    "revision": "6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a",
+    "environment": "linux-jdk21",
+    "workflow": "loans",
+    "run": 144,
+    "attempt": 3,
+    "shard": "returns",
+    "report": "<testsuite tests=\"3\"><testcase classname=\"returns.Checks\" name=\"accepted\" /><testcase classname=\"returns.Checks\" name=\"rejected\" /><testcase classname=\"returns.Checks\" name=\"boundary\" /></testsuite>"
+  },
+  {
+    "revision": "6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a",
+    "environment": "linux-jdk21",
+    "workflow": "loans",
+    "run": 144,
+    "attempt": 3,
+    "shard": "catalog",
+    "report": "<testsuite tests=\"3\"><testcase classname=\"catalog.Checks\" name=\"accepted\" /><testcase classname=\"catalog.Checks\" name=\"rejected\" /><testcase classname=\"catalog.Checks\" name=\"boundary\" /></testsuite>"
+  }
+]

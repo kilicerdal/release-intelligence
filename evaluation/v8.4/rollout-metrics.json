@@ -1,0 +1,529 @@
+{
+  "scope": "Synthetic refund orders, one seeded race, no production traffic",
+  "trace": {
+    "id": 240,
+    "original": 10000,
+    "requests": [
+      6000,
+      5000
+    ],
+    "oracle": {
+      "statuses": [
+        200,
+        409
+      ],
+      "postings": [
+        6000
+      ]
+    },
+    "stable": {
+      "statuses": [
+        200,
+        409
+      ],
+      "postings": [
+        6000
+      ]
+    },
+    "candidate": {
+      "statuses": [
+        200,
+        200
+      ],
+      "postings": [
+        6000,
+        5000
+      ]
+    },
+    "repair": {
+      "statuses": [
+        200,
+        409
+      ],
+      "postings": [
+        6000
+      ]
+    }
+  },
+  "selectedProbes": [
+    "receipt",
+    "individual",
+    "serial"
+  ],
+  "fullProbes": [
+    "receipt",
+    "individual",
+    "conservation",
+    "serial",
+    "concurrent"
+  ],
+  "releases": [
+    {
+      "version": "stable",
+      "orders": 10000,
+      "unsafeOrders": 0,
+      "safeOrders": 10000,
+      "selected": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 10000,
+        "firstEscape": null,
+        "escapedDefects": []
+      },
+      "full": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 10000,
+        "firstEscape": null,
+        "escapedDefects": []
+      },
+      "replay": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 10000,
+        "firstEscape": null,
+        "escapedDefects": []
+      }
+    },
+    {
+      "version": "candidate",
+      "orders": 10000,
+      "unsafeOrders": 10,
+      "safeOrders": 9990,
+      "selected": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": true,
+        "falseRejection": false,
+        "falseApprovals": 10,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 9990,
+        "firstEscape": 240,
+        "escapedDefects": [
+          "PAYMENT-482"
+        ]
+      },
+      "full": {
+        "decision": "BLOCK",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 10,
+        "trueApprovals": 9990,
+        "firstEscape": null,
+        "escapedDefects": []
+      },
+      "replay": {
+        "decision": "BLOCK",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 10,
+        "trueApprovals": 9990,
+        "firstEscape": null,
+        "escapedDefects": []
+      }
+    },
+    {
+      "version": "repair",
+      "orders": 10000,
+      "unsafeOrders": 0,
+      "safeOrders": 10000,
+      "selected": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 10000,
+        "firstEscape": null,
+        "escapedDefects": []
+      },
+      "full": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 10000,
+        "firstEscape": null,
+        "escapedDefects": []
+      },
+      "replay": {
+        "decision": "CLEAR IN SIMULATION",
+        "falseApproval": false,
+        "falseRejection": false,
+        "falseApprovals": 0,
+        "falseRejections": 0,
+        "trueRejections": 0,
+        "trueApprovals": 10000,
+        "firstEscape": null,
+        "escapedDefects": []
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "case": 1,
+      "passed": {
+        "stable": true,
+        "candidate": false,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt"
+      ]
+    },
+    {
+      "case": 2,
+      "passed": {
+        "stable": true,
+        "candidate": true,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt",
+        "reordered",
+        "offsetting"
+      ]
+    },
+    {
+      "case": 3,
+      "passed": {
+        "stable": true,
+        "candidate": false,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt"
+      ]
+    },
+    {
+      "case": 4,
+      "passed": {
+        "stable": true,
+        "candidate": false,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt"
+      ]
+    },
+    {
+      "case": 5,
+      "passed": {
+        "stable": true,
+        "candidate": true,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt",
+        "reordered",
+        "offsetting"
+      ]
+    },
+    {
+      "case": 6,
+      "passed": {
+        "stable": true,
+        "candidate": false,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt"
+      ]
+    },
+    {
+      "case": 7,
+      "passed": {
+        "stable": true,
+        "candidate": true,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt",
+        "reordered",
+        "offsetting"
+      ]
+    },
+    {
+      "case": 8,
+      "passed": {
+        "stable": true,
+        "candidate": false,
+        "repair": true
+      },
+      "rejectedFaults": [
+        "omitted",
+        "duplicate",
+        "amount",
+        "noninteger",
+        "receipt"
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "rule": "violation",
+      "guard": "not reference_ok",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        false,
+        true
+      ],
+      "expected": true,
+      "observed": false
+    },
+    {
+      "rule": "violation",
+      "guard": "not reference_ok",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        true,
+        true
+      ],
+      "expected": false,
+      "observed": true
+    },
+    {
+      "rule": "violation",
+      "guard": "not release_ok",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        true,
+        false
+      ],
+      "expected": true,
+      "observed": false
+    },
+    {
+      "rule": "violation",
+      "guard": "not release_ok",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        true,
+        true
+      ],
+      "expected": false,
+      "observed": true
+    },
+    {
+      "rule": "wave_action",
+      "guard": "differences",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        1,
+        1
+      ],
+      "expected": "Pause",
+      "observed": "Observe"
+    },
+    {
+      "rule": "wave_action",
+      "guard": "differences",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        0,
+        1
+      ],
+      "expected": "Observe",
+      "observed": "Pause"
+    },
+    {
+      "rule": "wave_action",
+      "guard": "cohorts < 2",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        0,
+        1
+      ],
+      "expected": "Observe",
+      "observed": "Continue"
+    },
+    {
+      "rule": "wave_action",
+      "guard": "cohorts < 2",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        0,
+        2
+      ],
+      "expected": "Continue",
+      "observed": "Observe"
+    },
+    {
+      "rule": "decision",
+      "guard": "blocked",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        true,
+        true,
+        false
+      ],
+      "expected": "BLOCK",
+      "observed": "REVIEW"
+    },
+    {
+      "rule": "decision",
+      "guard": "blocked",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        false,
+        true,
+        false
+      ],
+      "expected": "REVIEW",
+      "observed": "BLOCK"
+    },
+    {
+      "rule": "decision",
+      "guard": "review",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        false,
+        true,
+        false
+      ],
+      "expected": "REVIEW",
+      "observed": "MAPPED CHECKS PASSED"
+    },
+    {
+      "rule": "decision",
+      "guard": "review",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        false,
+        false,
+        true
+      ],
+      "expected": "CLEAR IN SIMULATION",
+      "observed": "REVIEW"
+    },
+    {
+      "rule": "decision",
+      "guard": "simulated",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        false,
+        false,
+        true
+      ],
+      "expected": "CLEAR IN SIMULATION",
+      "observed": "MAPPED CHECKS PASSED"
+    },
+    {
+      "rule": "decision",
+      "guard": "simulated",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        false,
+        false,
+        false
+      ],
+      "expected": "MAPPED CHECKS PASSED",
+      "observed": "CLEAR IN SIMULATION"
+    },
+    {
+      "rule": "enforcement_code",
+      "guard": "verdict == 'BLOCK'",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        "BLOCK"
+      ],
+      "expected": 1,
+      "observed": 3
+    },
+    {
+      "rule": "enforcement_code",
+      "guard": "verdict == 'BLOCK'",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        "MAPPED CHECKS PASSED"
+      ],
+      "expected": 3,
+      "observed": 1
+    },
+    {
+      "rule": "enforcement_code",
+      "guard": "verdict == 'CLEAR IN SIMULATION'",
+      "forced": false,
+      "status": "Killed",
+      "inputs": [
+        "CLEAR IN SIMULATION"
+      ],
+      "expected": 0,
+      "observed": 3
+    },
+    {
+      "rule": "enforcement_code",
+      "guard": "verdict == 'CLEAR IN SIMULATION'",
+      "forced": true,
+      "status": "Killed",
+      "inputs": [
+        "MAPPED CHECKS PASSED"
+      ],
+      "expected": 3,
+      "observed": 0
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+/* Shared interaction states */
+:is(input, select, textarea) {
+  color: var(--ink);
+  background-color: var(--surface);
+}
+:is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.text-slate-500,
+.text-slate-600 {
+  color: var(--muted);
+}
+a,
+button {
+  text-underline-offset: 3px;
+  touch-action: manipulation;
+}
+:is(a, button, select, summary):focus-visible {
+  border-radius: 5px;
+}
+nav :focus-visible,
+section :is(.line, .labOption):focus-visible {
+  outline-offset: -3px;
+}
+html[data-theme="dark"] dialog::backdrop {
+  background: #030b1599;
+}
+html[data-theme="dark"] pre {
+  background: #091723;
+}
+html[data-theme="dark"] .terrain .trail {
+  stroke: var(--warning);
+}
+
+/* Workspace switcher */
+.siteHead .brand,
+.siteLinks a {
+  white-space: nowrap;
+}
+.brand:hover {
+  text-decoration: none;
+}
+.siteLinks a {
+  color: var(--secondary);
+  gap: 6px;
+}
+.siteLinks .tourLink,
+.siteLinks a:hover {
+  color: var(--teal);
+}
+.workspaceTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.workspaceTools button {
+  min-height: 38px;
+  min-width: 38px;
+  padding: 7px 9px;
+  gap: 8px;
+  font-size: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--edge);
+}
+.workspaceTools button:hover,
+header .siteHead .siteToggle:hover {
+  color: var(--teal);
+  background: var(--hover);
+  border-color: var(--control-edge);
+}
+.workspaceTools kbd,
+.commandKeys kbd {
+  font:
+    550 12px/1.4 "Inter Variable",
+    sans-serif;
+}
+html[data-theme="dark"] .toDark,
+html:not([data-theme="dark"]) .toLight {
+  display: none;
+}
+@media (max-width: 1150px) {
+  header .wrap.siteHead {
+    gap: 6px;
+  }
+  .workspaceTools button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .siteLinks .sandbox {
+    border: none;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 500px) {
+  .workspaceTools kbd,
+  .siteToggle span {
+    display: none;
+  }
+  header .siteHead .siteToggle {
+    width: 40px;
+  }
+}
+@media (max-width: 355px) {
+  .siteHead .brand img {
+    width: 26px;
+  }
+  header .wrap.siteHead .brand {
+    font-size: 14px;
+  }
+  header .wrap.siteHead,
+  .workspaceTools {
+    gap: 4px;
+  }
+  .workspaceTools button,
+  header .siteHead .siteToggle {
+    width: 36px;
+    min-width: 36px;
+    padding: 6px;
+  }
+}
+
+/* Palette. The native dialog provides a focus trap and makes the page inert. */
+html:has(.commandDialog[open]) {
+  overflow: hidden;
+}
+.commandDialog {
+  width: min(550px, 94vw);
+  max-height: 90dvh;
+  margin: min(16dvh, 120px) auto auto;
+  border: 1px solid var(--edge);
+}
+.commandDialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 80dvh;
+}
+.commandSearch,
+.commandKeys,
+.commandKeys span,
+.commandDialog [role="option"] {
+  display: flex;
+  align-items: center;
+}
+.commandSearch {
+  gap: 12px;
+  padding: 10px 13px 10px 20px;
+  color: var(--teal);
+  border-bottom: 1px solid var(--edge);
+}
+.commandSearch > svg {
+  height: 21px;
+  width: 21px;
+}
+.commandSearch input {
+  font-size: 16px;
+  padding: 8px 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.commandSearch:has(input:focus) {
+  border-color: var(--teal);
+  box-shadow: inset 0 -1px var(--teal);
+}
+.commandSearch input:focus-visible {
+  outline: none;
+}
+.commandSearch button {
+  margin: 0;
+  padding: 10px;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+}
+.commandSearch button:hover {
+  background: var(--hover);
+}
+#commandResults {
+  overflow: auto;
+  padding: 8px;
+  max-height: 390px;
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+}
+.commandDialog [role="option"] {
+  min-height: 46px;
+  gap: 12px;
+  padding: 9px 13px;
+  cursor: pointer;
+  font-weight: 570;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+}
+.commandDialog [role="option"] svg {
+  color: var(--muted);
+}
+.commandDialog [aria-selected="true"] {
+  color: var(--teal);
+  background: var(--selected);
+  box-shadow: inset 3px 0 var(--teal);
+}
+.commandDialog [aria-selected="true"] svg {
+  color: currentColor;
+}
+.commandGroup {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.commandDialog p {
+  text-align: center;
+  padding: 20px 18px 36px;
+}
+.commandKeys {
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--edge);
+  background: var(--subtle);
+}
+.commandKeys span {
+  gap: 4px;
+}
+.commandCount {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.commandKeys svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 500px), (max-height: 540px) {
+  .commandDialog {
+    margin-top: 4dvh;
+  }
+  .commandDialog[open] {
+    max-height: 88dvh;
+  }
+  .commandKeys {
+    display: none;
+  }
+  .commandDialog [role="option"] {
+    gap: 8px;
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .commandSearch {
+    gap: 7px;
+    padding-inline: 14px 8px;
+  }
+}
+
+.workspaceNotice {
+  max-width: 600px;
+  margin-block: clamp(40px, 12vh, 130px);
+}
+.workspaceNotice section {
+  padding: clamp(22px, 4vw, 42px);
+  overflow-wrap: anywhere;
+}
+.workspaceNotice small {
+  color: var(--teal);
+}
+.workspaceNotice h1 {
+  margin: 12px 0;
+}
+.workspaceNotice section > div {
+  display: flex;
+  gap: 16px 22px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.workspaceNotice a {
+  min-height: 40px;
+}
+
+.siteLinks .directoryTrigger {
+  background: var(--subtle);
+  color: var(--ink);
+  padding: 9px 12px;
+}
+.siteLinks a[aria-current],
+.siteLinks .directoryTrigger:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+html:has(.workspaceDirectory[open]) {
+  overflow: hidden;
+}
+.workspaceDirectory {
+  width: min(730px, 94vw);
+  max-height: 88dvh;
+  padding: 0;
+  margin: auto;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+}
+.directoryHead,
+.directoryFoot {
+  padding: 12px 22px;
+  background: var(--surface);
+}
+.directoryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.directoryHead h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.directoryFoot {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--edge);
+}
+.directoryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 32px;
+  padding: 18px 22px;
+}
+.directoryGrid h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 0 0 5px 10px;
+}
+.directoryGrid a {
+  padding: 8px 10px;
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.directoryGrid svg {
+  color: var(--teal);
+}
+.directoryGrid a:hover,
+.directoryGrid a[aria-current] {
+  background: var(--hover);
+  color: var(--teal);
+}
+.directoryGrid a[aria-current]::after {
+  content: "Here";
+  font-size: 12px;
+  margin-left: auto;
+}
+@media (max-width: 1150px) {
+  .siteLinks .directoryTrigger {
+    justify-content: start;
+    min-height: 44px;
+  }
+}
+@media (max-width: 620px) {
+  .directoryHead {
+    position: sticky;
+    top: 0;
+  }
+  .directoryGrid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 20px;
+  }
+  .directoryGrid a {
+    min-height: 44px;
+    scroll-margin-top: 80px;
+  }
+}
+.directorySearch {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 20px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--edge);
+  color: var(--muted);
+}
+.directorySearch input {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px;
+  padding: 9px;
+  background: var(--surface);
+  border: 1px solid var(--control-edge);
+  color: var(--ink);
+  font-size: 14px;
+}
+.directorySearch input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.directorySearch span {
+  font-weight: 550;
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  .directorySearch {
+    padding: 12px 14px;
+  }
+  .directorySearch svg {
+    display: none;
+  }
+  .directorySearch input {
+    font-size: 16px;
+  }
+}

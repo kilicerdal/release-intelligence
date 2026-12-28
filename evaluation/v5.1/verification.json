@@ -1,0 +1,234 @@
+{
+  "release": "v5.1.0-rc.1",
+  "scope": "Local macOS full suite. Counts are executions. Additional clean ZIP run recorded outside the archive. No hosted CI or deployment.",
+  "started_utc": "2026-12-27T06:09:12.600888Z",
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.24
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 1.42
+    },
+    "studio": {
+      "exit": 0,
+      "seconds": 0.25
+    },
+    "arena": {
+      "exit": 0,
+      "seconds": 1.14
+    },
+    "signals": {
+      "exit": 0,
+      "seconds": 0.27
+    },
+    "independent": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "contract-study": {
+      "exit": 0,
+      "seconds": 0.13
+    },
+    "adversarial": {
+      "exit": 0,
+      "seconds": 0.27
+    },
+    "benchmarks": {
+      "exit": 0,
+      "seconds": 0.88
+    },
+    "trials": {
+      "exit": 0,
+      "seconds": 0.05
+    },
+    "public-review": {
+      "exit": 0,
+      "seconds": 0.31
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.18
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.25
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 9.73
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.69
+    },
+    "production-smoke": {
+      "revision": "1bc5286726a96df154ee7adc1687f937e78f3206078d175d46e51c0929a9f381",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 9.32,
+      "evidence_sha256": "4ed78ba8c5caf504ffa9a53e79b71a96f0ac04dc6e31d7d49a334f2a954c3364"
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 21.65,
+      "counts": {
+        "tests": 641,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 3.66,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 81.74,
+      "counts": {
+        "tests": 284,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "projects": {
+        "chromium": 92,
+        "firefox": 92,
+        "webkit": 92,
+        "api": 8
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 25.44
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 7.76
+    },
+    "portable": {
+      "exit": 0,
+      "seconds": 2.38
+    },
+    "portable-contrast": {
+      "exit": 0,
+      "seconds": 1.97
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 1.69
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 3.74
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 0.93
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.08
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.48
+    },
+    "engineering": {
+      "exit": 0,
+      "seconds": 3.63
+    },
+    "scale": {
+      "exit": 0,
+      "seconds": 8.5
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.53
+    }
+  },
+  "totals": {
+    "tests": 939,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "additional_evidence": {
+    "quick_tests_included": 237,
+    "workflow_rehearsal": "Local ci with synthetic run, attempt and commit. Verified upload-ready ZIP, no upload.",
+    "local_candidate_sha256": "77c5e63d7e869cd32aaab0aabe26d5ad07701cd55d6eff3793eee18725197b86",
+    "docker": {
+      "endpoints_per_start": 11,
+      "tested_starts": 2,
+      "same_revision": true,
+      "replayed_each_start": [
+        "Dispatch",
+        "paired AI"
+      ]
+    },
+    "automated_scans": 196,
+    "violations": 0,
+    "contrast": {
+      "samples": 298,
+      "minimum": 5.148
+    },
+    "offline_layouts": 60,
+    "offline_contrast": {
+      "samples": 96,
+      "minimum": 5.604
+    },
+    "workloads": {
+      "java-mutations": "Java mutations \u00b7 9 killed, 0 survived",
+      "python-mutations": "Python mutations \u00b7 6 killed, 0 survived",
+      "scale": "5/6 baseline survivors, 0/6 expanded survivors, 9 PIT kills, 1728 queue reads (run)",
+      "engineering": "Engineering \u00b7 4 drills, 3 delay controls, 27 reservation traces, 0 timing alerts",
+      "recovery": "Recovery \u00b7 crash, reordered events, migration, restore and 3 workloads passed"
+    },
+    "sha256": {
+      "evaluation/v5.1/dependencies.json": "99dad8b155327bd2de06ad447ecda936c4f3ac932254d7aeb8f7720ec6df7c8e",
+      "evaluation/contract-study/seal.json": "5b602b1d7d992b31b9415e14587ebef81812fbd0efd9bedeaa1e72557d06e6b9",
+      "evaluation/contract-study/report.json": "9aa5c5531387eceb6099b62fa8d164e32585799ea05dc5554be2ba30bbee8a83",
+      "evaluation/contract-study/predictions.json": "d654aeee5fb1dd39a1d015849e8227c958682407e6a8823c46d9c2cd33180964",
+      "evaluation/adversarial/registration.json": "70ae17ffb2a906a1e9e7ec2caeaa822dd9ae45e8623193ff5ac3b622203b16a6",
+      "evaluation/adversarial/seal.json": "1ccd76fca6d8c1eb51d105f946ef7dcd776edde63bb51e9e172edfc84fd39f0d",
+      "evaluation/adversarial/report.json": "d72cc9b1d624ddc276c51f7a24844860cd215fc8409f011a0003cca7b1dd7745",
+      "evaluation/independent/current/report.json": "50a90d725e177b70af722b0a67246e9afd06f22e7c7a06faab66c3c40f9bf3d7",
+      "app/briefing/Briefing.tsx": "12ee79f5c9c6dab4260fcb130b0baf027be1418a2ab4e505c106f32a6b3b2c3b",
+      "app/briefing/page.tsx": "bf40b5d5496d21543d698d125b0469ccab013df6863805b23c257957aeab6360",
+      "app/briefing/briefing.module.css": "8ae744118e71bbf1ec4e937ca4704d74f288e6c30f79a8a53c33ba097da39880",
+      "showcase/briefing-v51.png": "de5f6e86725be15dc714b5debcd4470c73cd2854919f5b2e597c3ec80f3b056c",
+      "demo/interactive/index.html": "79db203a56b946c8516af03e7d09ae582098bb47494f2093810a73c9d38ac2da",
+      ".github/workflows/evidence.yml": "c0402031aa264e80f36cbae488734f18f447e89d500aefd2def8c2121c919a7d",
+      "scripts/ci_evidence.py": "c5302847342f975f2da2139d8abf9b7610353f256d72362a6fa8f0fc47d7e908",
+      "scripts/verify.py": "31e47cab34b0636f6b06bd7375869afe2bf8df2f9b8b5ee0dcdd5d44ad5989ee",
+      "scripts/publication.py": "fb4618c34f6ad341365568095d26436f5da50f7c9a475bf0840e5446030fd8dc",
+      "scripts/package_release.py": "437f9b034dedb51dbdc15d2810b5c60e4244ab98c5921b436371682b0add56ff",
+      "docs/CASE_STUDY.md": "ba47fd0ecf5bf0244ba968bfd031134852d1637f9b61eb7155e68bef701667cd",
+      "docs/INTERVIEW.md": "31271e88ad783e7c14b729d2117f289981b9cd9910d8012925cd8d54468a3607"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "RI-1114": {
+    "category": null,
+    "priority": "SET-102",
+    "scenario": "reworded green gap",
+    "test": "funds",
+    "verdict": "Needs review"
+  },
+  "RI-1127": {
+    "category": null,
+    "priority": null,
+    "scenario": "unmapped behavior",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-1132": {
+    "category": "Product defect",
+    "priority": null,
+    "scenario": "unrecognized product assertion",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-1395": {
+    "category": null,
+    "priority": "SET-103",
+    "scenario": "green gap",
+    "test": "replay",
+    "verdict": "Needs review"
+  },
+  "RI-1639": {
+    "category": null,
+    "priority": null,
+    "scenario": "safe",
+    "test": null,
+    "verdict": "Ready"
+  },
+  "RI-1795": {
+    "category": "Product defect",
+    "priority": null,
+    "scenario": "wrong debit count",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-2162": {
+    "category": "Environment issue",
+    "priority": null,
+    "scenario": "interrupted",
+    "test": null,
+    "verdict": "Insufficient evidence"
+  },
+  "RI-3689": {
+    "category": null,
+    "priority": "SET-104",
+    "scenario": "green gap",
+    "test": "timeout",
+    "verdict": "Needs review"
+  },
+  "RI-3852": {
+    "category": null,
+    "priority": "SET-102",
+    "scenario": "green gap",
+    "test": "funds",
+    "verdict": "Needs review"
+  },
+  "RI-4185": {
+    "category": null,
+    "priority": "SET-101",
+    "scenario": "reworded green gap",
+    "test": "normal",
+    "verdict": "Needs review"
+  },
+  "RI-4579": {
+    "category": "Unknown",
+    "priority": null,
+    "scenario": "flaky symptom",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-4592": {
+    "category": null,
+    "priority": "SET-101",
+    "scenario": "green gap",
+    "test": "normal",
+    "verdict": "Needs review"
+  },
+  "RI-4664": {
+    "category": "Unknown",
+    "priority": null,
+    "scenario": "missing failure details",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-5154": {
+    "category": null,
+    "priority": null,
+    "scenario": "safe",
+    "test": null,
+    "verdict": "Ready"
+  },
+  "RI-5804": {
+    "category": null,
+    "priority": null,
+    "scenario": "unmapped behavior",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-5855": {
+    "category": null,
+    "priority": null,
+    "scenario": "missing suite",
+    "test": null,
+    "verdict": "Insufficient evidence"
+  },
+  "RI-6155": {
+    "category": null,
+    "priority": null,
+    "scenario": "safe",
+    "test": null,
+    "verdict": "Ready"
+  },
+  "RI-6337": {
+    "category": null,
+    "priority": "SET-104",
+    "scenario": "reworded green gap",
+    "test": "timeout",
+    "verdict": "Needs review"
+  },
+  "RI-6440": {
+    "category": null,
+    "priority": null,
+    "scenario": "expired run",
+    "test": null,
+    "verdict": "Insufficient evidence"
+  },
+  "RI-7369": {
+    "category": "Environment issue",
+    "priority": null,
+    "scenario": "unrecognized infrastructure signal",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-8018": {
+    "category": null,
+    "priority": "SET-103",
+    "scenario": "reworded green gap",
+    "test": "replay",
+    "verdict": "Needs review"
+  },
+  "RI-8255": {
+    "category": null,
+    "priority": null,
+    "scenario": "stale revision",
+    "test": null,
+    "verdict": "Insufficient evidence"
+  },
+  "RI-8314": {
+    "category": "Unknown",
+    "priority": null,
+    "scenario": "conflicting symptoms",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-9041": {
+    "category": "Test issue",
+    "priority": null,
+    "scenario": "ambiguous selector",
+    "test": null,
+    "verdict": "Needs review"
+  },
+  "RI-9175": {
+    "category": null,
+    "priority": null,
+    "scenario": "incomplete logs",
+    "test": null,
+    "verdict": "Insufficient evidence"
+  },
+  "RI-9193": {
+    "category": null,
+    "priority": null,
+    "scenario": "safe",
+    "test": null,
+    "verdict": "Ready"
+  },
+  "RI-9334": {
+    "category": null,
+    "priority": null,
+    "scenario": "safe",
+    "test": null,
+    "verdict": "Ready"
+  },
+  "RI-9384": {
+    "category": "Environment issue",
+    "priority": null,
+    "scenario": "runner dependency",
+    "test": null,
+    "verdict": "Needs review"
+  }
+}

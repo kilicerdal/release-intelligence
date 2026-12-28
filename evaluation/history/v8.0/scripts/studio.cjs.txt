@@ -1,0 +1,64 @@
+const { buildSync } = require("esbuild");
+const { readFileSync, mkdirSync, writeFileSync } = require("node:fs");
+const { dirname, resolve } = require("node:path");
+process.chdir(resolve(__dirname, ".."));
+
+const js = buildSync({
+  entryPoints: ["demo/studio-entry.tsx"],
+  bundle: true,
+  platform: "browser",
+  target: "es2020",
+  jsx: "automatic",
+  preserveSymlinks: true,
+  minify: true,
+  legalComments: "inline",
+  write: false,
+  define: { "process.env.NODE_ENV": '"production"' },
+}).outputFiles[0].text;
+const read = (file) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+const notices = [
+  "react/LICENSE",
+  "react-dom/LICENSE",
+  "scheduler/LICENSE",
+  "lucide-react/LICENSE",
+  "@fontsource-variable/inter/LICENSE",
+  "pdf-lib/LICENSE.md",
+  "pdf-lib/node_modules/tslib/LICENSE.txt",
+  "pdf-lib/node_modules/tslib/CopyrightNotice.txt",
+  "@pdf-lib/standard-fonts/LICENSE.md",
+  "@pdf-lib/upng/LICENSE",
+  "pako/LICENSE",
+]
+  .map((path) => path + "\n" + read("node_modules/" + path))
+  .join("\n\n");
+const font = readFileSync(
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+).toString("base64");
+const html = `<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive tour · Release Intelligence</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Inter Variable";font-weight:100 900;src:url(data:font/woff2;base64,${font}) format("woff2")}
+body{margin:0;background:#f4f7fa}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#081d2b}
+${read("app/studio/studio.css")}
+${read("app/incident/incident.css")}
+</style>
+</head><body><div id="root"></div><noscript>Enable JavaScript to play this local release scenario. No network connection is required.</noscript>
+<template id="third-party-licenses">${notices.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</template>
+<script>${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>
+`;
+const file = "demo/interactive/index.html";
+if (process.argv.includes("--check")) {
+  if (read(file) !== html)
+    throw Error(
+      "Portable demo differs from its source. Run npm run demo:build.",
+    );
+} else {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+}
+console.log(file + " · " + Buffer.byteLength(html) + " bytes");

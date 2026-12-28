@@ -1,0 +1,10 @@
+# Fingerprinted reports and bundled source use LF, including on autocrlf checkouts.
+* text=auto eol=lf
+ri text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.sha256 text eol=lf
+*.png binary -eol
+*.pdf binary -eol
+*.mp4 binary -eol

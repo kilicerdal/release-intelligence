@@ -1,0 +1,9 @@
+from unicodedata import normalize
+
+
+def lookup_key(text):
+    return normalize("NFD", text.casefold())
+
+
+def matches(title, query):
+    return lookup_key(title) == lookup_key(query)

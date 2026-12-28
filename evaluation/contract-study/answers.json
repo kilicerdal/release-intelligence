@@ -1,0 +1,386 @@
+{
+  "006bffee3574": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A short label has two to four Unicode code points before normalization."
+  },
+  "0450cecc8c52": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A zone needs a three-character depot code. Only a bay number may accompany it."
+  },
+  "121172643c24": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A pallet occupies one to three bins numbered 0 through 7."
+  },
+  "1465069a047d": {
+    "excluded": [
+      0
+    ],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "The sensor suppresses readings below minus five. Cold storage also rejects readings above three."
+  },
+  "15a8fd6a3419": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "If present, the notification flag must be a boolean or null."
+  },
+  "17fe01aa7d64": {
+    "excluded": [
+      0
+    ],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The sensor suppresses readings below minus five. Cold storage also rejects readings above three."
+  },
+  "1b35b23efa50": {
+    "excluded": [
+      2
+    ],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The sensor suppresses readings below minus five. Cold storage also rejects readings above three."
+  },
+  "1d5853ca4db5": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "The priority code is null, false, 1 or the text rush. Booleans and numbers differ."
+  },
+  "22594ac7cec2": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A zone needs a three-character depot code. Only a bay number may accompany it."
+  },
+  "22f6ad4cc61e": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "The scale reports whole grams above 50 through 10,000."
+  },
+  "25b55f7610d4": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The seal is a closed manifest with verification true and leg sequence [1, 2]."
+  },
+  "25fd1c90ad70": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The seal is a closed manifest with verification true and leg sequence [1, 2]."
+  },
+  "272e8f984bb8": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "If present, the notification flag must be a boolean or null."
+  },
+  "2de0562caf8c": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A parcel requires a size in millimetres with positive integral length and width."
+  },
+  "38e8d40fcbe3": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A fee may be zero and must stay below 25 credits."
+  },
+  "3a335b922740": {
+    "expected": "Review",
+    "rule": "unknown dialect"
+  },
+  "515030ced6ae": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A fee may be zero and must stay below 25 credits."
+  },
+  "57aa6a187452": {
+    "expected": "Review",
+    "rule": "unsupported rule"
+  },
+  "58ac9472cf80": {
+    "expected": "Review",
+    "rule": "unsupported rule"
+  },
+  "59f6f7f29304": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "If present, the notification flag must be a boolean or null."
+  },
+  "5df95d37f1da": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A short label has two to four Unicode code points before normalization."
+  },
+  "6298937669df": {
+    "excluded": [
+      0
+    ],
+    "expected": "Breaking",
+    "rejected": [
+      2
+    ],
+    "rule": "The sensor suppresses readings below minus five. Cold storage also rejects readings above three."
+  },
+  "63cd3c5fedff": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "If present, the notification flag must be a boolean or null."
+  },
+  "64876ad31123": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A scan list contains one or more records. Each holds only a Boolean signature flag."
+  },
+  "6c25d431db39": {
+    "expected": "Review",
+    "rule": "composition"
+  },
+  "6f4f416b7ac3": {
+    "expected": "Review",
+    "rule": "unknown dialect"
+  },
+  "70a31f900103": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A short label has two to four Unicode code points before normalization."
+  },
+  "70b1a104b2c6": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A pallet occupies one to three bins numbered 0 through 7."
+  },
+  "74bf9613e741": {
+    "expected": "Review",
+    "rule": "composition"
+  },
+  "7a9bde0a3a5d": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The priority code is null, false, 1 or the text rush. Booleans and numbers differ."
+  },
+  "7b13077607b0": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A parcel requires a size in millimetres with positive integral length and width."
+  },
+  "88a88787d506": {
+    "excluded": [
+      1
+    ],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "Only text references can leave the sender. The receiver accepts at most five code points."
+  },
+  "8a236b3413d2": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A scan list contains one or more records. Each holds only a Boolean signature flag."
+  },
+  "8f6952ebb73b": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A zone needs a three-character depot code. Only a bay number may accompany it."
+  },
+  "92c8e57ee355": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A pallet occupies one to three bins numbered 0 through 7."
+  },
+  "9be94120ddaf": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "The priority code is null, false, 1 or the text rush. Booleans and numbers differ."
+  },
+  "a16e847cbb8e": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "A short label has two to four Unicode code points before normalization."
+  },
+  "a224c9d5bc2c": {
+    "excluded": [
+      2
+    ],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "Only text references can leave the sender. The receiver accepts at most five code points."
+  },
+  "a49466f59dbc": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      1
+    ],
+    "rule": "A fee may be zero and must stay below 25 credits."
+  },
+  "a49ad98b7992": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The scale reports whole grams above 50 through 10,000."
+  },
+  "a6281ecd4aaf": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "The seal is a closed manifest with verification true and leg sequence [1, 2]."
+  },
+  "a7bcd2ffe3c0": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A parcel requires a size in millimetres with positive integral length and width."
+  },
+  "aa7948d6f024": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "A parcel requires a size in millimetres with positive integral length and width."
+  },
+  "b0a64c636ef7": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The scale reports whole grams above 50 through 10,000."
+  },
+  "b1d511ebe4c1": {
+    "excluded": [
+      0
+    ],
+    "expected": "Breaking",
+    "rejected": [
+      2
+    ],
+    "rule": "Only text references can leave the sender. The receiver accepts at most five code points."
+  },
+  "b5f05999d241": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "The priority code is null, false, 1 or the text rush. Booleans and numbers differ."
+  },
+  "b666e8b10ad3": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A scan list contains one or more records. Each holds only a Boolean signature flag."
+  },
+  "b8d6d0bfc519": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      2
+    ],
+    "rule": "A fee may be zero and must stay below 25 credits."
+  },
+  "b92dd58a6b47": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "The seal is a closed manifest with verification true and leg sequence [1, 2]."
+  },
+  "bb554329d3a3": {
+    "expected": "Review",
+    "rule": "empty sending domain"
+  },
+  "c2748ebdc24a": {
+    "excluded": [
+      0
+    ],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "Only text references can leave the sender. The receiver accepts at most five code points."
+  },
+  "d0a5db57ff49": {
+    "excluded": [],
+    "expected": "Compatible",
+    "rejected": [],
+    "rule": "A pallet occupies one to three bins numbered 0 through 7."
+  },
+  "d4b1a9a5c1b5": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "A zone needs a three-character depot code. Only a bay number may accompany it."
+  },
+  "d7b5598bb1dc": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "The scale reports whole grams above 50 through 10,000."
+  },
+  "f73364076944": {
+    "excluded": [],
+    "expected": "Breaking",
+    "rejected": [
+      0
+    ],
+    "rule": "A scan list contains one or more records. Each holds only a Boolean signature flag."
+  },
+  "fa3ff462b34d": {
+    "expected": "Review",
+    "rule": "empty sending domain"
+  }
+}

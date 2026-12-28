@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-27T18:41:02.089702+00:00",
+  "name": "paired-local-upgrades-1",
+  "models": [
+    "qwen2.5-coder:3b",
+    "qwen3.5:27b"
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128,
+    "num_ctx": 4096
+  },
+  "arms": [
+    "original / summary",
+    "original / evidence",
+    "revised / summary",
+    "revised / evidence"
+  ],
+  "method": "36 new cases. Two models, two prompts and two evidence levels. One fresh call per condition. No retries. Identical questions for both models.",
+  "metrics": "Exact action, ID and integer. Missing assertion means abstain on a match. Compare same-receipt action against the complete target separately. Report every newly unsafe PASS. Invalid output never counts as approval. Guard may refer to review but never upgrade a decision.",
+  "upgradeRule": "No newly unsafe or invalid replies, no exact losses, at least one exact gain, and zero candidate false approvals.",
+  "fingerprints": {
+    "protocol.py": "f09a469c72b68c479f8752afb97021cce52f6d8b29838e818e3d4edaa6f2924b",
+    "design.py": "8e570d398506561e30fba3c73b54e070aca28d8b25be75907158eb6677a0b242",
+    "scoring.py": "6844654df708d07fbdf2b3a220a57dd438f26014dff93c9007c19366ea8eb99f",
+    "collect.py": "28ad64c1ba4d0bd00d48e22d35bd30d3960b201c5db78f02bd39828e4909ea73"
+  }
+}

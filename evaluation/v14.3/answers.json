@@ -1,0 +1,1202 @@
+{
+  "R72980": {
+    "arm": "clean",
+    "expected": 721,
+    "steps": [
+      "117 minutes less up to 15 free leaves 102 billable minutes.",
+      "6 whole periods and 12 extra minutes count as 7 started periods.",
+      "7 × 103 = 721 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R46715": {
+    "arm": "program",
+    "expected": 1764,
+    "steps": [
+      "Count days 11 through 27, including the return day.",
+      "Exclude weekends and day 14. Billable days · 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26",
+      "12 × 147 = 1764 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R71311": {
+    "arm": "clean",
+    "expected": 4691,
+    "steps": [
+      "323 units split across the tiers as 50 + 50 + 223.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 223 × 17 = 3791 cents.",
+      "350 + 550 + 3791 = 4691 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R75857": {
+    "arm": "clean",
+    "expected": 560,
+    "steps": [
+      "62 minutes less up to 15 free leaves 47 billable minutes.",
+      "3 whole periods and 2 extra minutes count as 4 started periods.",
+      "4 × 140 = 560 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R20612": {
+    "arm": "shared",
+    "expected": 103,
+    "steps": [
+      "27 minutes less up to 15 free leaves 12 billable minutes.",
+      "0 whole periods and 12 extra minutes count as 1 started periods.",
+      "1 × 103 = 103 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R34570": {
+    "arm": "test",
+    "expected": 2736,
+    "steps": [
+      "208 units split across the tiers as 50 + 50 + 108.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 108 × 17 = 1836 cents.",
+      "350 + 550 + 1836 = 2736 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R60169": {
+    "arm": "clean",
+    "expected": 2309,
+    "steps": [
+      "Prices from highest to lowest in cents · 668, 639, 529, 429, 313, 306, 260",
+      "Every third item is free. Deduct 529 + 306 = 835 cents.",
+      "3144 − 835 = 2309 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R29911": {
+    "arm": "shared",
+    "expected": 1194,
+    "steps": [
+      "Prices from highest to lowest in cents · 451, 370, 268, 177, 133, 128, 63",
+      "Every third item is free. Deduct 268 + 128 = 396 cents.",
+      "1590 − 396 = 1194 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R85374": {
+    "arm": "clean",
+    "expected": 660,
+    "steps": [
+      "Count days 10 through 16, including the return day.",
+      "Exclude weekends and day 14. Billable days · 10, 11, 12, 15, 16",
+      "5 × 132 = 660 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R12142": {
+    "arm": "clean",
+    "expected": 990,
+    "steps": [
+      "Count days 13 through 25, including the return day.",
+      "Exclude weekends and day 20. Billable days · 15, 16, 17, 18, 19, 22, 23, 24, 25",
+      "9 × 110 = 990 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R32770": {
+    "arm": "shared",
+    "expected": 1016,
+    "steps": [
+      "130 minutes less up to 15 free leaves 115 billable minutes.",
+      "7 whole periods and 10 extra minutes count as 8 started periods.",
+      "8 × 127 = 1016 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R66426": {
+    "arm": "shared",
+    "expected": 4776,
+    "steps": [
+      "328 units split across the tiers as 50 + 50 + 228.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 228 × 17 = 3876 cents.",
+      "350 + 550 + 3876 = 4776 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R72334": {
+    "arm": "test",
+    "expected": 141,
+    "steps": [
+      "21 minutes less up to 15 free leaves 6 billable minutes.",
+      "0 whole periods and 6 extra minutes count as 1 started periods.",
+      "1 × 141 = 141 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R93704": {
+    "arm": "shared",
+    "expected": 1942,
+    "steps": [
+      "Prices from highest to lowest in cents · 711, 680, 306, 305, 183, 77, 63",
+      "Every third item is free. Deduct 306 + 77 = 383 cents.",
+      "2325 − 383 = 1942 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R91423": {
+    "arm": "clean",
+    "expected": 4028,
+    "steps": [
+      "284 units split across the tiers as 50 + 50 + 184.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 184 × 17 = 3128 cents.",
+      "350 + 550 + 3128 = 4028 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R42961": {
+    "arm": "test",
+    "expected": 1080,
+    "steps": [
+      "Count days 9 through 22, including the return day.",
+      "Exclude weekends and day 17. Billable days · 9, 10, 11, 12, 15, 16, 18, 19, 22",
+      "9 × 120 = 1080 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R67421": {
+    "arm": "clean",
+    "expected": 548,
+    "steps": [
+      "63 minutes less up to 15 free leaves 48 billable minutes.",
+      "3 whole periods and 3 extra minutes count as 4 started periods.",
+      "4 × 137 = 548 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R17418": {
+    "arm": "clean",
+    "expected": 1260,
+    "steps": [
+      "139 minutes less up to 15 free leaves 124 billable minutes.",
+      "8 whole periods and 4 extra minutes count as 9 started periods.",
+      "9 × 140 = 1260 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R32055": {
+    "arm": "program",
+    "expected": 848,
+    "steps": [
+      "132 minutes less up to 15 free leaves 117 billable minutes.",
+      "7 whole periods and 12 extra minutes count as 8 started periods.",
+      "8 × 106 = 848 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R75288": {
+    "arm": "clean",
+    "expected": 819,
+    "steps": [
+      "119 minutes less up to 15 free leaves 104 billable minutes.",
+      "6 whole periods and 14 extra minutes count as 7 started periods.",
+      "7 × 117 = 819 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R60145": {
+    "arm": "clean",
+    "expected": 2772,
+    "steps": [
+      "Prices from highest to lowest in cents · 745, 685, 508, 474, 473, 407, 395",
+      "Every third item is free. Deduct 508 + 407 = 915 cents.",
+      "3687 − 915 = 2772 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R32898": {
+    "arm": "clean",
+    "expected": 5507,
+    "steps": [
+      "371 units split across the tiers as 50 + 50 + 271.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 271 × 17 = 4607 cents.",
+      "350 + 550 + 4607 = 5507 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R10826": {
+    "arm": "test",
+    "expected": 4453,
+    "steps": [
+      "309 units split across the tiers as 50 + 50 + 209.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 209 × 17 = 3553 cents.",
+      "350 + 550 + 3553 = 4453 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R64851": {
+    "arm": "clean",
+    "expected": 1160,
+    "steps": [
+      "124 minutes less up to 15 free leaves 109 billable minutes.",
+      "7 whole periods and 4 extra minutes count as 8 started periods.",
+      "8 × 145 = 1160 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R56750": {
+    "arm": "clean",
+    "expected": 390,
+    "steps": [
+      "58 minutes less up to 15 free leaves 43 billable minutes.",
+      "2 whole periods and 13 extra minutes count as 3 started periods.",
+      "3 × 130 = 390 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R15176": {
+    "arm": "clean",
+    "expected": 685,
+    "steps": [
+      "85 minutes less up to 15 free leaves 70 billable minutes.",
+      "4 whole periods and 10 extra minutes count as 5 started periods.",
+      "5 × 137 = 685 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R39144": {
+    "arm": "clean",
+    "expected": 3042,
+    "steps": [
+      "226 units split across the tiers as 50 + 50 + 126.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 126 × 17 = 2142 cents.",
+      "350 + 550 + 2142 = 3042 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R25161": {
+    "arm": "clean",
+    "expected": 2512,
+    "steps": [
+      "Prices from highest to lowest in cents · 735, 653, 525, 490, 484, 446, 150",
+      "Every third item is free. Deduct 525 + 446 = 971 cents.",
+      "3483 − 971 = 2512 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R71177": {
+    "arm": "shared",
+    "expected": 1806,
+    "steps": [
+      "Prices from highest to lowest in cents · 638, 502, 337, 310, 304, 126, 52",
+      "Every third item is free. Deduct 337 + 126 = 463 cents.",
+      "2269 − 463 = 1806 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R79745": {
+    "arm": "shared",
+    "expected": 4368,
+    "steps": [
+      "304 units split across the tiers as 50 + 50 + 204.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 204 × 17 = 3468 cents.",
+      "350 + 550 + 3468 = 4368 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R84744": {
+    "arm": "shared",
+    "expected": 504,
+    "steps": [
+      "Count days 6 through 10, including the return day.",
+      "Exclude weekends and day 6. Billable days · 8, 9, 10",
+      "3 × 168 = 504 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R50803": {
+    "arm": "shared",
+    "expected": 552,
+    "steps": [
+      "Count days 6 through 14, including the return day.",
+      "Exclude weekends and day 8. Billable days · 9, 10, 11, 12",
+      "4 × 138 = 552 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R80780": {
+    "arm": "program",
+    "expected": 1609,
+    "steps": [
+      "Prices from highest to lowest in cents · 731, 534, 482, 147, 117, 113, 80",
+      "Every third item is free. Deduct 482 + 113 = 595 cents.",
+      "2204 − 595 = 1609 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R41494": {
+    "arm": "clean",
+    "expected": 1130,
+    "steps": [
+      "161 minutes less up to 15 free leaves 146 billable minutes.",
+      "9 whole periods and 11 extra minutes count as 10 started periods.",
+      "10 × 113 = 1130 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R48246": {
+    "arm": "clean",
+    "expected": 3943,
+    "steps": [
+      "279 units split across the tiers as 50 + 50 + 179.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 179 × 17 = 3043 cents.",
+      "350 + 550 + 3043 = 3943 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R68220": {
+    "arm": "clean",
+    "expected": 2365,
+    "steps": [
+      "Prices from highest to lowest in cents · 682, 667, 507, 460, 388, 327, 168",
+      "Every third item is free. Deduct 507 + 327 = 834 cents.",
+      "3199 − 834 = 2365 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R15757": {
+    "arm": "clean",
+    "expected": 1116,
+    "steps": [
+      "Count days 2 through 10, including the return day.",
+      "Exclude weekends and day 2. Billable days · 3, 4, 5, 8, 9, 10",
+      "6 × 186 = 1116 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R42226": {
+    "arm": "shared",
+    "expected": 2906,
+    "steps": [
+      "218 units split across the tiers as 50 + 50 + 118.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 118 × 17 = 2006 cents.",
+      "350 + 550 + 2006 = 2906 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R66801": {
+    "arm": "shared",
+    "expected": 768,
+    "steps": [
+      "Count days 3 through 9, including the return day.",
+      "Exclude weekends and day 8. Billable days · 3, 4, 5, 9",
+      "4 × 192 = 768 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R76841": {
+    "arm": "clean",
+    "expected": 1763,
+    "steps": [
+      "Prices from highest to lowest in cents · 649, 625, 472, 294, 141, 95, 54",
+      "Every third item is free. Deduct 472 + 95 = 567 cents.",
+      "2330 − 567 = 1763 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R54110": {
+    "arm": "clean",
+    "expected": 4147,
+    "steps": [
+      "291 units split across the tiers as 50 + 50 + 191.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 191 × 17 = 3247 cents.",
+      "350 + 550 + 3247 = 4147 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R39048": {
+    "arm": "test",
+    "expected": 642,
+    "steps": [
+      "92 minutes less up to 15 free leaves 77 billable minutes.",
+      "5 whole periods and 2 extra minutes count as 6 started periods.",
+      "6 × 107 = 642 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R61542": {
+    "arm": "clean",
+    "expected": 4810,
+    "steps": [
+      "330 units split across the tiers as 50 + 50 + 230.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 230 × 17 = 3910 cents.",
+      "350 + 550 + 3910 = 4810 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R36900": {
+    "arm": "program",
+    "expected": 309,
+    "steps": [
+      "47 minutes less up to 15 free leaves 32 billable minutes.",
+      "2 whole periods and 2 extra minutes count as 3 started periods.",
+      "3 × 103 = 309 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R29894": {
+    "arm": "shared",
+    "expected": 3382,
+    "steps": [
+      "246 units split across the tiers as 50 + 50 + 146.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 146 × 17 = 2482 cents.",
+      "350 + 550 + 2482 = 3382 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R21474": {
+    "arm": "program",
+    "expected": 234,
+    "steps": [
+      "Count days 13 through 17, including the return day.",
+      "Exclude weekends and day 16. Billable days · 15, 17",
+      "2 × 117 = 234 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R65569": {
+    "arm": "test",
+    "expected": 5490,
+    "steps": [
+      "370 units split across the tiers as 50 + 50 + 270.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 270 × 17 = 4590 cents.",
+      "350 + 550 + 4590 = 5490 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R13819": {
+    "arm": "test",
+    "expected": 2747,
+    "steps": [
+      "Prices from highest to lowest in cents · 737, 723, 610, 487, 464, 364, 336",
+      "Every third item is free. Deduct 610 + 364 = 974 cents.",
+      "3721 − 974 = 2747 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R24674": {
+    "arm": "shared",
+    "expected": 1210,
+    "steps": [
+      "Count days 11 through 27, including the return day.",
+      "Exclude weekends and day 15. Billable days · 11, 12, 16, 17, 18, 19, 22, 23, 24, 25, 26",
+      "11 × 110 = 1210 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R95667": {
+    "arm": "clean",
+    "expected": 1170,
+    "steps": [
+      "145 minutes less up to 15 free leaves 130 billable minutes.",
+      "8 whole periods and 10 extra minutes count as 9 started periods.",
+      "9 × 130 = 1170 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R74855": {
+    "arm": "test",
+    "expected": 1179,
+    "steps": [
+      "Count days 2 through 15, including the return day.",
+      "Exclude weekends and day 5. Billable days · 2, 3, 4, 8, 9, 10, 11, 12, 15",
+      "9 × 131 = 1179 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R72765": {
+    "arm": "clean",
+    "expected": 127,
+    "steps": [
+      "20 minutes less up to 15 free leaves 5 billable minutes.",
+      "0 whole periods and 5 extra minutes count as 1 started periods.",
+      "1 × 127 = 127 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R75554": {
+    "arm": "clean",
+    "expected": 852,
+    "steps": [
+      "91 minutes less up to 15 free leaves 76 billable minutes.",
+      "5 whole periods and 1 extra minutes count as 6 started periods.",
+      "6 × 142 = 852 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R55588": {
+    "arm": "clean",
+    "expected": 1815,
+    "steps": [
+      "Prices from highest to lowest in cents · 748, 388, 295, 290, 239, 155, 150",
+      "Every third item is free. Deduct 295 + 155 = 450 cents.",
+      "2265 − 450 = 1815 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R75380": {
+    "arm": "clean",
+    "expected": 1014,
+    "steps": [
+      "Count days 5 through 15, including the return day.",
+      "Exclude weekends and day 8. Billable days · 5, 9, 10, 11, 12, 15",
+      "6 × 169 = 1014 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R64944": {
+    "arm": "clean",
+    "expected": 2872,
+    "steps": [
+      "216 units split across the tiers as 50 + 50 + 116.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 116 × 17 = 1972 cents.",
+      "350 + 550 + 1972 = 2872 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R24155": {
+    "arm": "program",
+    "expected": 2175,
+    "steps": [
+      "Prices from highest to lowest in cents · 680, 617, 517, 383, 337, 238, 158",
+      "Every third item is free. Deduct 517 + 238 = 755 cents.",
+      "2930 − 755 = 2175 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R90677": {
+    "arm": "program",
+    "expected": 5252,
+    "steps": [
+      "356 units split across the tiers as 50 + 50 + 256.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 256 × 17 = 4352 cents.",
+      "350 + 550 + 4352 = 5252 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R30705": {
+    "arm": "clean",
+    "expected": 1143,
+    "steps": [
+      "139 minutes less up to 15 free leaves 124 billable minutes.",
+      "8 whole periods and 4 extra minutes count as 9 started periods.",
+      "9 × 127 = 1143 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R48882": {
+    "arm": "program",
+    "expected": 1550,
+    "steps": [
+      "Count days 13 through 29, including the return day.",
+      "Exclude weekends and day 16. Billable days · 15, 17, 18, 19, 22, 23, 24, 25, 26, 29",
+      "10 × 155 = 1550 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R73995": {
+    "arm": "clean",
+    "expected": 2306,
+    "steps": [
+      "Prices from highest to lowest in cents · 725, 671, 482, 457, 396, 147, 57",
+      "Every third item is free. Deduct 482 + 147 = 629 cents.",
+      "2935 − 629 = 2306 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R55028": {
+    "arm": "clean",
+    "expected": 1872,
+    "steps": [
+      "Prices from highest to lowest in cents · 629, 617, 613, 404, 169, 116, 53",
+      "Every third item is free. Deduct 613 + 116 = 729 cents.",
+      "2601 − 729 = 1872 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R87365": {
+    "arm": "clean",
+    "expected": 582,
+    "steps": [
+      "Count days 11 through 15, including the return day.",
+      "Exclude weekends and day 14. Billable days · 11, 12, 15",
+      "3 × 194 = 582 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R46400": {
+    "arm": "clean",
+    "expected": 1575,
+    "steps": [
+      "Prices from highest to lowest in cents · 600, 452, 361, 288, 151, 92, 84",
+      "Every third item is free. Deduct 361 + 92 = 453 cents.",
+      "2028 − 453 = 1575 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R73419": {
+    "arm": "program",
+    "expected": 3348,
+    "steps": [
+      "244 units split across the tiers as 50 + 50 + 144.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 144 × 17 = 2448 cents.",
+      "350 + 550 + 2448 = 3348 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R50480": {
+    "arm": "program",
+    "expected": 3450,
+    "steps": [
+      "250 units split across the tiers as 50 + 50 + 150.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 150 × 17 = 2550 cents.",
+      "350 + 550 + 2550 = 3450 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R32863": {
+    "arm": "clean",
+    "expected": 1800,
+    "steps": [
+      "Prices from highest to lowest in cents · 634, 417, 411, 363, 273, 255, 113",
+      "Every third item is free. Deduct 411 + 255 = 666 cents.",
+      "2466 − 666 = 1800 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R24148": {
+    "arm": "clean",
+    "expected": 3433,
+    "steps": [
+      "249 units split across the tiers as 50 + 50 + 149.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 149 × 17 = 2533 cents.",
+      "350 + 550 + 2533 = 3433 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R66500": {
+    "arm": "clean",
+    "expected": 1611,
+    "steps": [
+      "Prices from highest to lowest in cents · 681, 377, 292, 260, 233, 162, 60",
+      "Every third item is free. Deduct 292 + 162 = 454 cents.",
+      "2065 − 454 = 1611 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R18491": {
+    "arm": "test",
+    "expected": 1812,
+    "steps": [
+      "Count days 11 through 27, including the return day.",
+      "Exclude weekends and day 21. Billable days · 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26",
+      "12 × 151 = 1812 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R38920": {
+    "arm": "test",
+    "expected": 456,
+    "steps": [
+      "Count days 2 through 6, including the return day.",
+      "Exclude weekends and day 5. Billable days · 2, 3, 4",
+      "3 × 152 = 456 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R87704": {
+    "arm": "shared",
+    "expected": 232,
+    "steps": [
+      "36 minutes less up to 15 free leaves 21 billable minutes.",
+      "1 whole periods and 6 extra minutes count as 2 started periods.",
+      "2 × 116 = 232 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R98569": {
+    "arm": "clean",
+    "expected": 372,
+    "steps": [
+      "Count days 2 through 5, including the return day.",
+      "Exclude weekends and day 2. Billable days · 3, 4, 5",
+      "3 × 124 = 372 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R99442": {
+    "arm": "clean",
+    "expected": 1820,
+    "steps": [
+      "Count days 2 through 18, including the return day.",
+      "Exclude weekends and day 13. Billable days · 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18",
+      "13 × 140 = 1820 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R41986": {
+    "arm": "program",
+    "expected": 5014,
+    "steps": [
+      "342 units split across the tiers as 50 + 50 + 242.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 242 × 17 = 4114 cents.",
+      "350 + 550 + 4114 = 5014 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R34484": {
+    "arm": "test",
+    "expected": 2206,
+    "steps": [
+      "Prices from highest to lowest in cents · 678, 535, 527, 492, 376, 178, 125",
+      "Every third item is free. Deduct 527 + 178 = 705 cents.",
+      "2911 − 705 = 2206 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R90063": {
+    "arm": "program",
+    "expected": 369,
+    "steps": [
+      "54 minutes less up to 15 free leaves 39 billable minutes.",
+      "2 whole periods and 9 extra minutes count as 3 started periods.",
+      "3 × 123 = 369 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R29134": {
+    "arm": "program",
+    "expected": 399,
+    "steps": [
+      "46 minutes less up to 15 free leaves 31 billable minutes.",
+      "2 whole periods and 1 extra minutes count as 3 started periods.",
+      "3 × 133 = 399 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R42972": {
+    "arm": "clean",
+    "expected": 1989,
+    "steps": [
+      "Prices from highest to lowest in cents · 709, 444, 416, 390, 323, 126, 123",
+      "Every third item is free. Deduct 416 + 126 = 542 cents.",
+      "2531 − 542 = 1989 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R16553": {
+    "arm": "test",
+    "expected": 1316,
+    "steps": [
+      "Count days 10 through 20, including the return day.",
+      "Exclude weekends and day 18. Billable days · 10, 11, 12, 15, 16, 17, 19",
+      "7 × 188 = 1316 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R72682": {
+    "arm": "shared",
+    "expected": 119,
+    "steps": [
+      "16 minutes less up to 15 free leaves 1 billable minutes.",
+      "0 whole periods and 1 extra minutes count as 1 started periods.",
+      "1 × 119 = 119 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R97346": {
+    "arm": "program",
+    "expected": 1766,
+    "steps": [
+      "Prices from highest to lowest in cents · 701, 494, 391, 270, 213, 146, 88",
+      "Every third item is free. Deduct 391 + 146 = 537 cents.",
+      "2303 − 537 = 1766 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R19660": {
+    "arm": "program",
+    "expected": 2060,
+    "steps": [
+      "Prices from highest to lowest in cents · 624, 610, 528, 411, 325, 220, 90",
+      "Every third item is free. Deduct 528 + 220 = 748 cents.",
+      "2808 − 748 = 2060 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R64464": {
+    "arm": "test",
+    "expected": 710,
+    "steps": [
+      "83 minutes less up to 15 free leaves 68 billable minutes.",
+      "4 whole periods and 8 extra minutes count as 5 started periods.",
+      "5 × 142 = 710 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R86000": {
+    "arm": "clean",
+    "expected": 2324,
+    "steps": [
+      "Prices from highest to lowest in cents · 610, 590, 551, 445, 443, 404, 236",
+      "Every third item is free. Deduct 551 + 404 = 955 cents.",
+      "3279 − 955 = 2324 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R48522": {
+    "arm": "test",
+    "expected": 435,
+    "steps": [
+      "48 minutes less up to 15 free leaves 33 billable minutes.",
+      "2 whole periods and 3 extra minutes count as 3 started periods.",
+      "3 × 145 = 435 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R33616": {
+    "arm": "test",
+    "expected": 1824,
+    "steps": [
+      "Prices from highest to lowest in cents · 625, 460, 416, 336, 315, 194, 88",
+      "Every third item is free. Deduct 416 + 194 = 610 cents.",
+      "2434 − 610 = 1824 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R75011": {
+    "arm": "clean",
+    "expected": 1225,
+    "steps": [
+      "Count days 2 through 10, including the return day.",
+      "Exclude weekends and day 6. Billable days · 2, 3, 4, 5, 8, 9, 10",
+      "7 × 175 = 1225 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R58276": {
+    "arm": "clean",
+    "expected": 1441,
+    "steps": [
+      "173 minutes less up to 15 free leaves 158 billable minutes.",
+      "10 whole periods and 8 extra minutes count as 11 started periods.",
+      "11 × 131 = 1441 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R55529": {
+    "arm": "clean",
+    "expected": 5303,
+    "steps": [
+      "359 units split across the tiers as 50 + 50 + 259.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 259 × 17 = 4403 cents.",
+      "350 + 550 + 4403 = 5303 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R22312": {
+    "arm": "clean",
+    "expected": 4130,
+    "steps": [
+      "290 units split across the tiers as 50 + 50 + 190.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 190 × 17 = 3230 cents.",
+      "350 + 550 + 3230 = 4130 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R67127": {
+    "arm": "shared",
+    "expected": 1648,
+    "steps": [
+      "Prices from highest to lowest in cents · 663, 455, 346, 250, 217, 146, 63",
+      "Every third item is free. Deduct 346 + 146 = 492 cents.",
+      "2140 − 492 = 1648 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R51006": {
+    "arm": "clean",
+    "expected": 865,
+    "steps": [
+      "Count days 2 through 8, including the return day.",
+      "Exclude weekends and day 7. Billable days · 2, 3, 4, 5, 8",
+      "5 × 173 = 865 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R67639": {
+    "arm": "clean",
+    "expected": 3569,
+    "steps": [
+      "257 units split across the tiers as 50 + 50 + 157.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 157 × 17 = 2669 cents.",
+      "350 + 550 + 2669 = 3569 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R93438": {
+    "arm": "test",
+    "expected": 852,
+    "steps": [
+      "96 minutes less up to 15 free leaves 81 billable minutes.",
+      "5 whole periods and 6 extra minutes count as 6 started periods.",
+      "6 × 142 = 852 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R11446": {
+    "arm": "shared",
+    "expected": 3824,
+    "steps": [
+      "272 units split across the tiers as 50 + 50 + 172.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 172 × 17 = 2924 cents.",
+      "350 + 550 + 2924 = 3824 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R90087": {
+    "arm": "program",
+    "expected": 1060,
+    "steps": [
+      "Count days 13 through 27, including the return day.",
+      "Exclude weekends and day 20. Billable days · 15, 16, 17, 18, 19, 22, 23, 24, 25, 26",
+      "10 × 106 = 1060 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R36592": {
+    "arm": "test",
+    "expected": 1985,
+    "steps": [
+      "Prices from highest to lowest in cents · 625, 611, 536, 285, 243, 228, 221",
+      "Every third item is free. Deduct 536 + 228 = 764 cents.",
+      "2749 − 764 = 1985 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R88838": {
+    "arm": "clean",
+    "expected": 5133,
+    "steps": [
+      "349 units split across the tiers as 50 + 50 + 249.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 249 × 17 = 4233 cents.",
+      "350 + 550 + 4233 = 5133 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R53500": {
+    "arm": "clean",
+    "expected": 420,
+    "steps": [
+      "Count days 12 through 17, including the return day.",
+      "Exclude weekends and day 16. Billable days · 12, 15, 17",
+      "3 × 140 = 420 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R53794": {
+    "arm": "program",
+    "expected": 1218,
+    "steps": [
+      "Count days 12 through 22, including the return day.",
+      "Exclude weekends and day 21. Billable days · 12, 15, 16, 17, 18, 19, 22",
+      "7 × 174 = 1218 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R16994": {
+    "arm": "test",
+    "expected": 4045,
+    "steps": [
+      "285 units split across the tiers as 50 + 50 + 185.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 185 × 17 = 3145 cents.",
+      "350 + 550 + 3145 = 4045 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R12778": {
+    "arm": "clean",
+    "expected": 540,
+    "steps": [
+      "Count days 3 through 9, including the return day.",
+      "Exclude weekends and day 7. Billable days · 3, 4, 5, 8, 9",
+      "5 × 108 = 540 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R67378": {
+    "arm": "program",
+    "expected": 3280,
+    "steps": [
+      "240 units split across the tiers as 50 + 50 + 140.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 140 × 17 = 2380 cents.",
+      "350 + 550 + 2380 = 3280 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R15985": {
+    "arm": "clean",
+    "expected": 2770,
+    "steps": [
+      "210 units split across the tiers as 50 + 50 + 110.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 110 × 17 = 1870 cents.",
+      "350 + 550 + 1870 = 2770 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R37130": {
+    "arm": "shared",
+    "expected": 812,
+    "steps": [
+      "106 minutes less up to 15 free leaves 91 billable minutes.",
+      "6 whole periods and 1 extra minutes count as 7 started periods.",
+      "7 × 116 = 812 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R41536": {
+    "arm": "shared",
+    "expected": 2166,
+    "steps": [
+      "Prices from highest to lowest in cents · 603, 593, 523, 482, 296, 236, 192",
+      "Every third item is free. Deduct 523 + 236 = 759 cents.",
+      "2925 − 759 = 2166 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R88478": {
+    "arm": "clean",
+    "expected": 2940,
+    "steps": [
+      "220 units split across the tiers as 50 + 50 + 120.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 120 × 17 = 2040 cents.",
+      "350 + 550 + 2040 = 2940 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R46920": {
+    "arm": "clean",
+    "expected": 1710,
+    "steps": [
+      "Count days 2 through 16, including the return day.",
+      "Exclude weekends and day 15. Billable days · 2, 3, 4, 5, 8, 9, 10, 11, 12, 16",
+      "10 × 171 = 1710 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R64576": {
+    "arm": "clean",
+    "expected": 1620,
+    "steps": [
+      "Count days 2 through 15, including the return day.",
+      "Exclude weekends and day 11. Billable days · 2, 3, 4, 5, 8, 9, 10, 12, 15",
+      "9 × 180 = 1620 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R44258": {
+    "arm": "clean",
+    "expected": 214,
+    "steps": [
+      "40 minutes less up to 15 free leaves 25 billable minutes.",
+      "1 whole periods and 10 extra minutes count as 2 started periods.",
+      "2 × 107 = 214 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R70052": {
+    "arm": "clean",
+    "expected": 952,
+    "steps": [
+      "Count days 2 through 12, including the return day.",
+      "Exclude weekends and day 3. Billable days · 2, 4, 5, 8, 9, 10, 11, 12",
+      "8 × 119 = 952 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R39240": {
+    "arm": "shared",
+    "expected": 580,
+    "steps": [
+      "Count days 2 through 8, including the return day.",
+      "Exclude weekends and day 4. Billable days · 2, 3, 5, 8",
+      "4 × 145 = 580 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R85732": {
+    "arm": "test",
+    "expected": 4895,
+    "steps": [
+      "335 units split across the tiers as 50 + 50 + 235.",
+      "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 235 × 17 = 3995 cents.",
+      "350 + 550 + 3995 = 4895 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R38354": {
+    "arm": "test",
+    "expected": 1982,
+    "steps": [
+      "Prices from highest to lowest in cents · 515, 480, 479, 477, 309, 217, 201",
+      "Every third item is free. Deduct 479 + 217 = 696 cents.",
+      "2678 − 696 = 1982 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R92313": {
+    "arm": "clean",
+    "expected": 1873,
+    "steps": [
+      "Prices from highest to lowest in cents · 746, 735, 647, 179, 142, 122, 71",
+      "Every third item is free. Deduct 647 + 122 = 769 cents.",
+      "2642 − 769 = 1873 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R13268": {
+    "arm": "clean",
+    "expected": 1320,
+    "steps": [
+      "Count days 3 through 18, including the return day.",
+      "Exclude weekends and day 6. Billable days · 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18",
+      "12 × 110 = 1320 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R80527": {
+    "arm": "clean",
+    "expected": 2419,
+    "steps": [
+      "Prices from highest to lowest in cents · 664, 645, 524, 507, 496, 293, 107",
+      "Every third item is free. Deduct 524 + 293 = 817 cents.",
+      "3236 − 817 = 2419 cents."
+    ],
+    "answer": "PASS"
+  },
+  "R81173": {
+    "arm": "program",
+    "expected": 508,
+    "steps": [
+      "61 minutes less up to 15 free leaves 46 billable minutes.",
+      "3 whole periods and 1 extra minutes count as 4 started periods.",
+      "4 × 127 = 508 cents."
+    ],
+    "answer": "HOLD"
+  },
+  "R74064": {
+    "arm": "program",
+    "expected": 1891,
+    "steps": [
+      "Prices from highest to lowest in cents · 647, 569, 547, 315, 250, 211, 110",
+      "Every third item is free. Deduct 547 + 211 = 758 cents.",
+      "2649 − 758 = 1891 cents."
+    ],
+    "answer": "HOLD"
+  }
+}

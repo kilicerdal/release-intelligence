@@ -1,0 +1,2 @@
+def matches(title, query):
+    return title.casefold() == query.casefold()

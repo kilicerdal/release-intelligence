@@ -1,0 +1,135 @@
+const { chromium } = require("playwright");
+const { readFileSync, writeFileSync, mkdirSync } = require("node:fs");
+const { pathToFileURL } = require("node:url");
+const { resolve } = require("node:path");
+const assert = require("node:assert/strict");
+(async () => {
+  mkdirSync(".local", { recursive: true });
+  const file = pathToFileURL(resolve("demo/interactive/index.html")).href;
+  const b = await chromium.launch();
+  try {
+    const log = [];
+    const page = await b.newPage({ reducedMotion: "reduce" });
+    const requests = [],
+      errors = [];
+    page.on("request", (r) => {
+      if (/^https?:/.test(r.url())) requests.push(r.url());
+    });
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route(/^https?:/, (r) => r.abort());
+    await page.goto(file);
+    await page.addScriptTag({
+      content: readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"),
+    });
+    for (const width of [320, 390, 1360]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const theme of ["light", "dark"]) {
+        if ((await page.locator("html").getAttribute("data-theme")) !== theme)
+          await page.locator(".st-static button").click();
+        assert.equal(
+          await page.locator("html").getAttribute("data-theme"),
+          theme,
+        );
+        for (const dest of [
+          "incident",
+          "canary",
+          "blind",
+          "proofs",
+          "systems",
+          "dossier",
+          "decision",
+          "impact",
+          "simulator",
+          "challenge",
+          "architecture",
+          "report",
+          "executive",
+          "developer",
+          "qa",
+          "guide",
+        ]) {
+          const state = dest === "guide" ? "decision" : dest;
+          await page.evaluate((v) => (location.hash = v), state);
+          if (
+            [
+              "incident",
+              "canary",
+              "blind",
+              "proofs",
+              "systems",
+              "dossier",
+            ].includes(state)
+          )
+            await page.locator('main[data-incident="' + state + '"]').waitFor();
+          else
+            await page.waitForFunction(
+              (k) =>
+                document
+                  .querySelector(".st-content")
+                  ?.getAttribute("aria-label") === k,
+              {
+                decision: "Your call",
+                impact: "Impact graph",
+                simulator: "Simulator",
+                challenge: "You vs. AI",
+                architecture: "Architecture",
+                report: "Report",
+                executive: "Executive",
+                developer: "Developer",
+                qa: "QA engineer",
+              }[state],
+            );
+          if (dest === "guide")
+            await page.getByRole("button", { name: "Guided review" }).click();
+          await page.evaluate(() => document.fonts.ready);
+          if (dest === "guide") await page.locator("dialog[open]").waitFor();
+          const row = await page.evaluate(async () => {
+            const result = await window.axe.run({
+              runOnly: {
+                type: "tag",
+                values: [
+                  "wcag2a",
+                  "wcag2aa",
+                  "wcag21a",
+                  "wcag21aa",
+                  "wcag22aa",
+                ],
+              },
+            });
+            return {
+              overflow: document.documentElement.scrollWidth - innerWidth,
+              violations: result.violations.map((v) => [
+                v.id,
+                v.nodes.map((n) => n.target),
+              ]),
+              incomplete: result.incomplete.map((i) => i.id),
+            };
+          });
+          log.push({ theme, width, dest, ...row });
+          if (dest === "guide") await page.keyboard.press("Escape");
+        }
+      }
+    }
+    writeFileSync(
+      ".local/portable-audit.json",
+      JSON.stringify({ log, requests, errors }, null, 2),
+    );
+    console.log(log.length, "offline checks");
+    assert.deepEqual(
+      log.filter(
+        (r) =>
+          r.overflow ||
+          r.violations.length ||
+          r.incomplete.some((v) => v !== "color-contrast"),
+      ),
+      [],
+    );
+    assert.deepEqual(requests, []);
+    assert.deepEqual(errors, []);
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

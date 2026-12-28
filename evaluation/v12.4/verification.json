@@ -1,0 +1,91 @@
+{
+  "full": {
+    "dashboard": 404,
+    "passed": 2118,
+    "portable": 108,
+    "projects": {
+      "api": 8,
+      "chromium": 160,
+      "firefox": 160,
+      "webkit": 160
+    },
+    "stages": [
+      "accessibility",
+      "adjudication",
+      "adversarial",
+      "advice",
+      "arena",
+      "benchmarks",
+      "blind",
+      "blind-first",
+      "build",
+      "challenge",
+      "contract-study",
+      "contrast",
+      "counsel",
+      "dependencies",
+      "doctor",
+      "engineering",
+      "field",
+      "format",
+      "history",
+      "history-browser",
+      "independent",
+      "intake",
+      "intake-live",
+      "interop-live",
+      "java",
+      "java-mutations",
+      "ledger",
+      "ledger-live",
+      "library",
+      "lint",
+      "mcp",
+      "playwright",
+      "portable",
+      "portable-contrast",
+      "postgres",
+      "prettier",
+      "production-smoke",
+      "public-review",
+      "pytest",
+      "python-mutations",
+      "recovery",
+      "redis",
+      "research",
+      "research-sweep",
+      "restore",
+      "reviewer-study",
+      "rollout",
+      "routes",
+      "scale",
+      "seed",
+      "showcase",
+      "signals",
+      "stop-postgres",
+      "studio",
+      "suites",
+      "suites-live",
+      "systems",
+      "systems-live",
+      "trials",
+      "typescript"
+    ],
+    "suites": {
+      "java": {
+        "inventory_sha256": "07ef5a21b07f24aaf7b468c39613ceae0171dd4c4ac1394c50f9f060f4bdd747",
+        "passed": 14
+      },
+      "playwright": {
+        "inventory_sha256": "54a4073c95230aab48fd7d7a0d0b1d5a7db00ae3d4321554350410b1cfac26be",
+        "passed": 488
+      },
+      "pytest": {
+        "inventory_sha256": "891f7547e2af7df66049bc24ed868ba67e60fd1f0440750c0dfb8cd22a613b3d",
+        "passed": 1616
+      }
+    }
+  },
+  "scope": "Local full verification. Separate ZIP summaries bind these results to the final archive.",
+  "version": "Release-Intelligence-v12.4.0-rc.1"
+}

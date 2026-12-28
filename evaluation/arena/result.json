@@ -1,0 +1,561 @@
+{
+  "seal": "d6c89dbaf5d04ca136ba3067a27aa9228ce61da3ecc4d620727eedb2f813a806",
+  "started_utc": "2026-12-27T04:30:37.696280+00:00",
+  "cases": [
+    {
+      "id": 1,
+      "revision": "4cb84860dfe096b49393848e",
+      "lines": [
+        "inclusive_boundary_operator = lt",
+        "second_loss_reserve = reuse"
+      ],
+      "risk": [
+        "exact",
+        "repeat"
+      ],
+      "failures": {
+        "exact": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [
+            "statuses",
+            "balance",
+            "debits",
+            "state"
+          ],
+          "credited": true
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [
+            "statuses",
+            "balance",
+            "debits",
+            "state"
+          ],
+          "credited": true
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [
+            "statuses",
+            "balance",
+            "debits",
+            "state"
+          ],
+          "credited": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "revision": "95e178aeb688d3e4271b2572",
+      "lines": [
+        "inclusive_boundary_operator = le",
+        "second_loss_reserve = reuse"
+      ],
+      "risk": [
+        "exact",
+        "repeat"
+      ],
+      "failures": {},
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "revision": "2c9c3dc6111134d4e0b9e42b",
+      "lines": [
+        "second_loss_reserve = reuse",
+        "overdraft_limit_grace = 0"
+      ],
+      "risk": [
+        "funds",
+        "repeat"
+      ],
+      "failures": {},
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "funds",
+          "line": 2,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 2,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "repeat",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "revision": "518d7138927aa70e1bf15c04",
+      "lines": [
+        "inclusive_boundary_operator = le",
+        "settled_replay_balance = retain"
+      ],
+      "risk": [
+        "exact",
+        "replay"
+      ],
+      "failures": {},
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "revision": "f9aa8b6a9b1e41a492337935",
+      "lines": [
+        "reconcile_order = before_balance",
+        "second_loss_reserve = reuse"
+      ],
+      "risk": [
+        "high",
+        "exact"
+      ],
+      "failures": {},
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "high",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "revision": "199eb11be5101694714f43eb",
+      "lines": [
+        "timeout_key_scope = transfer",
+        "overdraft_limit_grace = 0"
+      ],
+      "risk": [
+        "timeout",
+        "funds"
+      ],
+      "failures": {},
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "timeout",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 2,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "revision": "2b8e05f5fa7ed1f45862f72a",
+      "lines": [
+        "overdraft_limit_grace = 99",
+        "reconcile_order = before_balance"
+      ],
+      "risk": [
+        "high",
+        "funds"
+      ],
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "high",
+          "line": 2,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 3,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "revision": "62adece6a8821a6b901dd7f7",
+      "lines": [
+        "settled_replay_balance = subtract",
+        "inclusive_boundary_operator = le"
+      ],
+      "risk": [
+        "exact",
+        "replay"
+      ],
+      "failures": {
+        "replay": [
+          "balance"
+        ]
+      },
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "revision": "2afa826512fc1c2f2b35d59e",
+      "lines": [
+        "overdraft_limit_grace = 0",
+        "reconcile_order = before_balance"
+      ],
+      "risk": [
+        "high",
+        "funds"
+      ],
+      "failures": {},
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "high",
+          "line": 2,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "revision": "e8defaf0de72124351732185",
+      "lines": [
+        "overdraft_limit_grace = 0",
+        "second_loss_reserve = repost"
+      ],
+      "risk": [
+        "funds",
+        "repeat"
+      ],
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "funds",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "revision": "8166f42d0f42d22a7eacd3d2",
+      "lines": [
+        "reconcile_order = after_balance",
+        "second_loss_reserve = reuse"
+      ],
+      "risk": [
+        "high",
+        "exact"
+      ],
+      "failures": {
+        "high": [
+          "statuses",
+          "state"
+        ]
+      },
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "high",
+          "line": 1,
+          "failed_fields": [
+            "statuses",
+            "state"
+          ],
+          "credited": true
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Accepted",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "revision": "5ec4076299aabe864b1bfc0a",
+      "lines": [
+        "overdraft_limit_grace = 0",
+        "timeout_key_scope = delivery"
+      ],
+      "risk": [
+        "timeout",
+        "funds"
+      ],
+      "failures": {
+        "timeout": [
+          "balance",
+          "debits"
+        ],
+        "high": [
+          "balance",
+          "debits"
+        ],
+        "repeat": [
+          "balance",
+          "debits"
+        ]
+      },
+      "grades": [
+        {
+          "method": "rules",
+          "state": "Accepted",
+          "selection": "timeout",
+          "line": 2,
+          "failed_fields": [
+            "balance",
+            "debits"
+          ],
+          "credited": true
+        },
+        {
+          "method": "qwen2.5-coder:3b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        },
+        {
+          "method": "qwen3.5:27b",
+          "state": "Weak citation",
+          "selection": "exact",
+          "line": 1,
+          "failed_fields": [],
+          "credited": false
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "full": {
+      "trials": 84,
+      "detected": 6,
+      "samples_ms": [
+        376.224,
+        390.941,
+        369.47,
+        379.702,
+        356.167
+      ],
+      "median_ms": 376.224
+    },
+    "risk": {
+      "trials": 24,
+      "detected": 6,
+      "samples_ms": [
+        106.77,
+        111.939,
+        115.12,
+        110.285,
+        109.6
+      ],
+      "median_ms": 110.285
+    }
+  }
+}

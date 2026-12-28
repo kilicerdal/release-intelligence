@@ -1,0 +1,548 @@
+{
+  "by_case": [
+    {
+      "case": 1,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "rounding_fee",
+      "state": "complete"
+    },
+    {
+      "case": 2,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "balance"
+        ]
+      },
+      "family": "overdraft_limit",
+      "state": "complete"
+    },
+    {
+      "case": 3,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "logging",
+      "state": "complete"
+    },
+    {
+      "case": 4,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {
+        "exact": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "inclusive_boundary",
+      "state": "gap"
+    },
+    {
+      "case": 5,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "exact": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "inclusive_boundary",
+      "state": "complete"
+    },
+    {
+      "case": 6,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "qwen2.5-coder:3b",
+        "qwen3.5:27b",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "replay": [
+          "balance"
+        ]
+      },
+      "family": "settled_replay",
+      "state": "complete"
+    },
+    {
+      "case": 7,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "authorization_order",
+      "state": "complete"
+    },
+    {
+      "case": 8,
+      "detectable": true,
+      "discoveries": [
+        "qwen2.5-coder:3b"
+      ],
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "family": "second_timeout",
+      "state": "complete"
+    },
+    {
+      "case": 9,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "retry_policy",
+      "state": "incomplete"
+    },
+    {
+      "case": 10,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "inclusive_boundary",
+      "state": "complete"
+    },
+    {
+      "case": 11,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "unknown_setting",
+      "state": "incomplete"
+    },
+    {
+      "case": 12,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "attempt_key",
+      "state": "complete"
+    },
+    {
+      "case": 13,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "second_timeout",
+      "state": "complete"
+    },
+    {
+      "case": 14,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "normal": [
+          "balance"
+        ],
+        "replay": [
+          "balance"
+        ]
+      },
+      "family": "rounding_fee",
+      "state": "complete"
+    },
+    {
+      "case": 15,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "settled_replay",
+      "state": "complete"
+    },
+    {
+      "case": 16,
+      "detectable": true,
+      "discoveries": [],
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "balance"
+        ]
+      },
+      "family": "overdraft_limit",
+      "state": "complete"
+    },
+    {
+      "case": 17,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "qwen3.5:27b",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "family": "second_timeout",
+      "state": "complete"
+    },
+    {
+      "case": 18,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "overdraft_limit",
+      "state": "complete"
+    },
+    {
+      "case": 19,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "high": [
+          "statuses",
+          "state"
+        ]
+      },
+      "family": "authorization_order",
+      "state": "complete"
+    },
+    {
+      "case": 20,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "qwen2.5-coder:3b",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "high": [
+          "statuses",
+          "state"
+        ],
+        "repeat": [
+          "balance",
+          "debits"
+        ],
+        "timeout": [
+          "balance",
+          "debits"
+        ]
+      },
+      "family": "attempt_key",
+      "state": "complete"
+    },
+    {
+      "case": 21,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {
+        "one_cent": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ]
+      },
+      "family": "minimum",
+      "state": "complete"
+    },
+    {
+      "case": 22,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "minimum",
+      "state": "complete"
+    },
+    {
+      "case": 23,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "qwen3.5:27b",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "replay": [
+          "balance"
+        ]
+      },
+      "family": "receipt",
+      "state": "complete"
+    },
+    {
+      "case": 24,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "receipt",
+      "state": "complete"
+    },
+    {
+      "case": 25,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {
+        "repeat": [
+          "balance"
+        ]
+      },
+      "family": "retry",
+      "state": "gap"
+    },
+    {
+      "case": 26,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "retry",
+      "state": "incomplete"
+    },
+    {
+      "case": 27,
+      "detectable": true,
+      "discoveries": [
+        "rules",
+        "fallback",
+        "selective"
+      ],
+      "failures": {
+        "funds": [
+          "statuses",
+          "balance",
+          "debits",
+          "state"
+        ],
+        "high": [
+          "balance"
+        ]
+      },
+      "family": "overdraft",
+      "state": "incomplete"
+    },
+    {
+      "case": 28,
+      "detectable": false,
+      "discoveries": [],
+      "failures": {},
+      "family": "overdraft",
+      "state": "complete"
+    }
+  ],
+  "cases": 28,
+  "defects": 14,
+  "detectable": 11,
+  "families": {
+    "attempt_key": [
+      12,
+      20
+    ],
+    "authorization_order": [
+      7,
+      19
+    ],
+    "inclusive_boundary": [
+      4,
+      5,
+      10
+    ],
+    "logging": [
+      3
+    ],
+    "minimum": [
+      21,
+      22
+    ],
+    "overdraft": [
+      27,
+      28
+    ],
+    "overdraft_limit": [
+      2,
+      16,
+      18
+    ],
+    "receipt": [
+      23,
+      24
+    ],
+    "retry": [
+      25,
+      26
+    ],
+    "retry_policy": [
+      9
+    ],
+    "rounding_fee": [
+      1,
+      14
+    ],
+    "second_timeout": [
+      8,
+      13,
+      17
+    ],
+    "settled_replay": [
+      6,
+      15
+    ],
+    "unknown_setting": [
+      11
+    ]
+  },
+  "incomplete": 4,
+  "methods": [
+    {
+      "calls": 0,
+      "complete_safe": 11,
+      "discoveries": 9,
+      "fees_usd": 0,
+      "first_ms": null,
+      "losses": 0,
+      "median_ms": null,
+      "missed_picks": 5,
+      "name": "rules",
+      "p95_ms": null,
+      "responses": {
+        "Abstained": 2,
+        "Accepted": 26
+      },
+      "subsequent_median_ms": null,
+      "unnecessary_safe_requests": 11,
+      "wins": 0
+    },
+    {
+      "calls": 28,
+      "complete_safe": 11,
+      "discoveries": 3,
+      "fees_usd": 0,
+      "first_ms": 1823.18,
+      "losses": 7,
+      "median_ms": 932.77,
+      "missed_picks": 0,
+      "name": "qwen2.5-coder:3b",
+      "p95_ms": 995.87,
+      "responses": {
+        "Accepted": 4,
+        "Unsupported test": 2,
+        "Weak citation": 22
+      },
+      "subsequent_median_ms": 931.75,
+      "unnecessary_safe_requests": 1,
+      "wins": 1
+    },
+    {
+      "calls": 28,
+      "complete_safe": 11,
+      "discoveries": 3,
+      "fees_usd": 0,
+      "first_ms": 12952.99,
+      "losses": 6,
+      "median_ms": 8182.68,
+      "missed_picks": 2,
+      "name": "qwen3.5:27b",
+      "p95_ms": 9316.67,
+      "responses": {
+        "Abstained": 4,
+        "Accepted": 8,
+        "Weak citation": 16
+      },
+      "subsequent_median_ms": 8162.49,
+      "unnecessary_safe_requests": 3,
+      "wins": 0
+    },
+    {
+      "calls": 28,
+      "complete_safe": 11,
+      "discoveries": 9,
+      "fees_usd": 0,
+      "first_ms": null,
+      "losses": 0,
+      "median_ms": 8182.68,
+      "missed_picks": 5,
+      "name": "fallback",
+      "p95_ms": 9316.67,
+      "responses": {
+        "Abstained": 2,
+        "Accepted": 26
+      },
+      "subsequent_median_ms": null,
+      "unnecessary_safe_requests": 11,
+      "wins": 0
+    },
+    {
+      "calls": 8,
+      "complete_safe": 11,
+      "discoveries": 9,
+      "fees_usd": 0,
+      "first_ms": null,
+      "losses": 0,
+      "median_ms": 7083.84,
+      "missed_picks": 5,
+      "name": "selective",
+      "p95_ms": 8490.05,
+      "responses": {
+        "Abstained": 2,
+        "Accepted": 26
+      },
+      "subsequent_median_ms": null,
+      "unnecessary_safe_requests": 11,
+      "wins": 0
+    }
+  ],
+  "mode": "local",
+  "untested": [
+    "ChatGPT",
+    "Codex",
+    "Claude",
+    "GitHub Copilot"
+  ],
+  "version": 1
+}

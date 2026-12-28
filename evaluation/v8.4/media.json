@@ -1,0 +1,30 @@
+{
+  "showcase/Release-Intelligence-60s.mp4": {
+    "bytes": 1690951,
+    "sha256": "66de75d9fb76e24db48ffc5e547258309e5d7c9737988fe35821cf0d8f64169e"
+  },
+  "showcase/Release-Intelligence-v2.mp4": {
+    "bytes": 4674906,
+    "sha256": "d10973c208bbc1e48ed5c125666e2266022484ade75f531ab8854332ecdd069d"
+  },
+  "showcase/Release-Intelligence-v4.1.mp4": {
+    "bytes": 9155405,
+    "sha256": "d13be37547692e08ff56742fcdc26ed8a92f3ec30024d2b46bd6f2266341a772"
+  },
+  "showcase/Release-Intelligence-v4.mp4": {
+    "bytes": 8942511,
+    "sha256": "2d1ee8a8bd3a0c679691039ad36b590c342ea79dcc7510cd449070855dc9c1ab"
+  },
+  "showcase/Release-Intelligence-v5-rc2.mp4": {
+    "bytes": 8297138,
+    "sha256": "5744ddbee42456c5e4102d4ce6c37aef39e3e08cee85d2227f5b87cda94b1382"
+  },
+  "showcase/Release-Intelligence-v5.mp4": {
+    "bytes": 8249474,
+    "sha256": "b552719e399fc05e7f6a5dc448e11b5ef33abf4bd5f3b8ab3801fa94fb866376"
+  },
+  "showcase/Release-Intelligence.mp4": {
+    "bytes": 6964610,
+    "sha256": "289b51c866d93e76ce3ed32aacdc401f47fd7f88955fa4c8d98cc619c9c0d4ec"
+  }
+}

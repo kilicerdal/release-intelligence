@@ -1,0 +1,3333 @@
+{
+  "recorded": "2026-12-27T04:29:14+00:00",
+  "postgres": 170011,
+  "theatre": {
+    "builds": [
+      {
+        "name": "Candidate",
+        "passed": 6
+      },
+      {
+        "name": "Owner check",
+        "passed": 7
+      },
+      {
+        "name": "Hold ID check",
+        "passed": 9
+      }
+    ],
+    "cases": [
+      {
+        "id": "BOX-01",
+        "title": "Delayed expiry",
+        "rule": "Jo’s delayed expiry must leave Kai’s newer hold intact.",
+        "expected": {
+          "customer": "Kai",
+          "hold": "H2",
+          "deadline": null,
+          "sold": true
+        },
+        "runs": [
+          {
+            "passed": false,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "No matching hold",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-02",
+        "title": "Same customer",
+        "rule": "A customer can hold the seat again with a new hold ID.",
+        "expected": {
+          "customer": "Jo",
+          "hold": "H2",
+          "deadline": null,
+          "sold": true
+        },
+        "runs": [
+          {
+            "passed": false,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H2",
+                "outcome": "No matching hold",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": false,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H2",
+                "outcome": "No matching hold",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H2",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-03",
+        "title": "Early expiry",
+        "rule": "An early event must preserve the full five-minute window.",
+        "expected": {
+          "customer": "Jo",
+          "hold": "H1",
+          "deadline": null,
+          "sold": true
+        },
+        "runs": [
+          {
+            "passed": false,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "No matching hold",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": false,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "No matching hold",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-04",
+        "title": "At the deadline",
+        "rule": "Confirmation at exactly 300 seconds is too late.",
+        "expected": {
+          "customer": null,
+          "hold": null,
+          "deadline": null,
+          "sold": false
+        },
+        "runs": [
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Expired",
+                "expected": "Expired",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Expired",
+                "expected": "Expired",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Expired",
+                "expected": "Expired",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-05",
+        "title": "Competing buyers",
+        "rule": "Only the current holder may confirm an active reservation.",
+        "expected": {
+          "customer": "Jo",
+          "hold": "H1",
+          "deadline": null,
+          "sold": true
+        },
+        "runs": [
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 100,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Unavailable",
+                "expected": "Unavailable",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 150,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "No matching hold",
+                "expected": "No matching hold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 250,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 100,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Unavailable",
+                "expected": "Unavailable",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 150,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "No matching hold",
+                "expected": "No matching hold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 250,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 100,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Unavailable",
+                "expected": "Unavailable",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 150,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "No matching hold",
+                "expected": "No matching hold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 250,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-06",
+        "title": "Lost confirmation",
+        "rule": "A duplicate confirmation returns the original ticket.",
+        "expected": {
+          "customer": "Jo",
+          "hold": "H1",
+          "deadline": null,
+          "sold": true
+        },
+        "runs": [
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 301,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Same ticket",
+                "expected": "Same ticket",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Already sold",
+                "expected": "Already sold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 301,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Same ticket",
+                "expected": "Same ticket",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Already sold",
+                "expected": "Already sold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 299,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 301,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Same ticket",
+                "expected": "Same ticket",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Already sold",
+                "expected": "Already sold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-07",
+        "title": "Repeated expiry",
+        "rule": "An expired, unclaimed seat is released once.",
+        "expected": {
+          "customer": null,
+          "hold": null,
+          "deadline": null,
+          "sold": false
+        },
+        "runs": [
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Released",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 313,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Released",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 313,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 312,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Released",
+                "expected": "Released",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              },
+              {
+                "second": 313,
+                "action": "Expire",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Ignored",
+                "expected": "Ignored",
+                "seat": {
+                  "customer": null,
+                  "hold": null,
+                  "deadline": null,
+                  "sold": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-08",
+        "title": "Old checkout",
+        "rule": "A checkout from an older hold cannot steal the seat.",
+        "expected": {
+          "customer": "Kai",
+          "hold": "H2",
+          "deadline": null,
+          "sold": true
+        },
+        "runs": [
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 305,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "No matching hold",
+                "expected": "No matching hold",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 320,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H3",
+                "outcome": "Already sold",
+                "expected": "Already sold",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 305,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "No matching hold",
+                "expected": "No matching hold",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 320,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H3",
+                "outcome": "Already sold",
+                "expected": "Already sold",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 300,
+                "action": "Reserve",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 305,
+                "action": "Confirm",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "No matching hold",
+                "expected": "No matching hold",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": 600,
+                  "sold": false
+                }
+              },
+              {
+                "second": 315,
+                "action": "Confirm",
+                "customer": "Kai",
+                "hold": "H2",
+                "outcome": "Ticket issued",
+                "expected": "Ticket issued",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              },
+              {
+                "second": 320,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H3",
+                "outcome": "Already sold",
+                "expected": "Already sold",
+                "seat": {
+                  "customer": "Kai",
+                  "hold": "H2",
+                  "deadline": null,
+                  "sold": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BOX-09",
+        "title": "Repeated reserve",
+        "rule": "A retry preserves the original five-minute deadline.",
+        "expected": {
+          "customer": "Jo",
+          "hold": "H1",
+          "deadline": 300,
+          "sold": false
+        },
+        "runs": [
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 252,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Same hold",
+                "expected": "Same hold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 252,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Same hold",
+                "expected": "Same hold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "trace": [
+              {
+                "second": 0,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Reserved",
+                "expected": "Reserved",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              },
+              {
+                "second": 252,
+                "action": "Reserve",
+                "customer": "Jo",
+                "hold": "H1",
+                "outcome": "Same hold",
+                "expected": "Same hold",
+                "seat": {
+                  "customer": "Jo",
+                  "hold": "H1",
+                  "deadline": 300,
+                  "sold": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drills": [
+    {
+      "title": "Database restart",
+      "description": "Restart PostgreSQL during confirmation. Only the committed hold should survive.",
+      "steps": [
+        "Stock locked",
+        "Restart before commit",
+        "Hold recovered",
+        "Retry issued one ticket"
+      ],
+      "measure": "1 ticket",
+      "evidence": {
+        "lost_connection": true,
+        "before": {
+          "seat": {
+            "hold": "H1",
+            "sold": false,
+            "customer": "Jo",
+            "deadline": 300
+          },
+          "revision": 1,
+          "ticket": null,
+          "events": 1
+        },
+        "recovered": {
+          "seat": {
+            "hold": "H1",
+            "sold": false,
+            "customer": "Jo",
+            "deadline": 300
+          },
+          "revision": 1,
+          "ticket": null,
+          "events": 1
+        },
+        "after": {
+          "seat": {
+            "hold": "H1",
+            "sold": true,
+            "customer": "Jo",
+            "deadline": null
+          },
+          "revision": 2,
+          "ticket": "H1",
+          "events": 2
+        }
+      }
+    },
+    {
+      "title": "Worker exit",
+      "description": "Stop the checkout worker immediately after its commit, before the customer receives a reply.",
+      "steps": [
+        "Ticket committed",
+        "Worker exited with code 73",
+        "Confirmation retried",
+        "Original ticket returned"
+      ],
+      "measure": "1 receipt",
+      "evidence": {
+        "exit": 73,
+        "replay": "Same ticket",
+        "committed": {
+          "seat": {
+            "hold": "H1",
+            "sold": true,
+            "customer": "Jo",
+            "deadline": null
+          },
+          "revision": 2,
+          "ticket": "H1",
+          "events": 2
+        }
+      }
+    },
+    {
+      "title": "Eight buyers",
+      "description": "Release eight independent connections together. Each tries to reserve the last seat.",
+      "steps": [
+        "Eight sessions ready",
+        "One seat requested",
+        "Seven requests rejected",
+        "Winner confirmed"
+      ],
+      "measure": "1 of 8",
+      "evidence": {
+        "results": [
+          "Unavailable",
+          "Unavailable",
+          "Unavailable",
+          "Unavailable",
+          "Unavailable",
+          "Unavailable",
+          "Reserved",
+          "Unavailable"
+        ],
+        "final": {
+          "seat": {
+            "hold": "R6",
+            "sold": true,
+            "customer": "Guest 6",
+            "deadline": null
+          },
+          "revision": 2,
+          "ticket": "R6",
+          "events": 2
+        }
+      }
+    },
+    {
+      "title": "Delayed delivery",
+      "description": "Project versions 3, 1, 3 and 2 in that order, pausing 20 ms between deliveries.",
+      "steps": [
+        "Sale arrived first",
+        "Old hold delayed",
+        "Sale delivered again",
+        "Board stayed sold"
+      ],
+      "measure": "0 reversals",
+      "evidence": {
+        "timeline": [
+          {
+            "delivered": 3,
+            "accepted": true,
+            "displayed": 3
+          },
+          {
+            "delivered": 1,
+            "accepted": false,
+            "displayed": 3
+          },
+          {
+            "delivered": 3,
+            "accepted": false,
+            "displayed": 3
+          },
+          {
+            "delivered": 2,
+            "accepted": false,
+            "displayed": 3
+          }
+        ],
+        "outcomes": [
+          "Reserved",
+          "Reserved",
+          "Ignored",
+          "Ticket issued"
+        ]
+      }
+    }
+  ],
+  "protocol": {
+    "version": 1,
+    "attempts": 160,
+    "connections": 4,
+    "delay_ms": 10,
+    "slowdown_pct": 30,
+    "latency_delta_us": 1500,
+    "p95_ratio": 1.25
+  },
+  "performance": [
+    {
+      "name": "Opening night",
+      "description": "Each buyer requests a different seat.",
+      "baseline": {
+        "elapsed_us": 25925,
+        "samples_us": [
+          689,
+          751,
+          576,
+          987,
+          925,
+          401,
+          914,
+          449,
+          676,
+          368,
+          390,
+          725,
+          459,
+          784,
+          738,
+          545,
+          650,
+          780,
+          561,
+          776,
+          929,
+          635,
+          569,
+          552,
+          565,
+          384,
+          942,
+          810,
+          534,
+          575,
+          562,
+          762,
+          506,
+          451,
+          417,
+          502,
+          335,
+          409,
+          501,
+          701,
+          655,
+          594,
+          392,
+          1112,
+          1154,
+          456,
+          548,
+          584,
+          578,
+          415,
+          661,
+          459,
+          632,
+          1288,
+          591,
+          522,
+          634,
+          875,
+          653,
+          740,
+          876,
+          604,
+          352,
+          378,
+          400,
+          571,
+          818,
+          851,
+          1046,
+          619,
+          557,
+          449,
+          614,
+          408,
+          517,
+          594,
+          615,
+          482,
+          346,
+          589,
+          820,
+          653,
+          580,
+          973,
+          811,
+          666,
+          586,
+          675,
+          570,
+          656,
+          489,
+          560,
+          379,
+          628,
+          823,
+          550,
+          1151,
+          664,
+          1277,
+          713,
+          587,
+          371,
+          753,
+          462,
+          433,
+          573,
+          880,
+          565,
+          826,
+          521,
+          535,
+          576,
+          444,
+          445,
+          516,
+          753,
+          613,
+          458,
+          848,
+          358,
+          619,
+          538,
+          561,
+          480,
+          1493,
+          358,
+          871,
+          659,
+          473,
+          548,
+          509,
+          382,
+          703,
+          576,
+          807,
+          499,
+          418,
+          1143,
+          799,
+          771,
+          952,
+          593,
+          372,
+          610,
+          627,
+          531,
+          707,
+          910,
+          751,
+          630,
+          575,
+          601,
+          451,
+          611,
+          486,
+          444,
+          484,
+          415,
+          573,
+          782
+        ],
+        "counts": {
+          "Reserved": 160
+        },
+        "p50": 586,
+        "p95": 987,
+        "p99": 1288,
+        "rate": 6171.65
+      },
+      "repeat": {
+        "elapsed_us": 26037,
+        "samples_us": [
+          1327,
+          520,
+          514,
+          498,
+          561,
+          448,
+          490,
+          826,
+          470,
+          406,
+          407,
+          498,
+          510,
+          754,
+          975,
+          1294,
+          771,
+          834,
+          694,
+          714,
+          521,
+          599,
+          726,
+          539,
+          834,
+          741,
+          793,
+          458,
+          456,
+          495,
+          636,
+          700,
+          564,
+          520,
+          378,
+          634,
+          470,
+          368,
+          624,
+          635,
+          1000,
+          570,
+          806,
+          429,
+          850,
+          604,
+          649,
+          526,
+          524,
+          624,
+          593,
+          614,
+          739,
+          910,
+          1006,
+          807,
+          703,
+          1095,
+          972,
+          727,
+          986,
+          570,
+          610,
+          943,
+          603,
+          464,
+          443,
+          704,
+          698,
+          462,
+          531,
+          486,
+          435,
+          679,
+          369,
+          737,
+          598,
+          443,
+          213,
+          145,
+          811,
+          624,
+          746,
+          635,
+          793,
+          603,
+          473,
+          617,
+          396,
+          524,
+          587,
+          582,
+          548,
+          687,
+          612,
+          698,
+          698,
+          756,
+          580,
+          571,
+          887,
+          731,
+          578,
+          531,
+          634,
+          827,
+          843,
+          732,
+          552,
+          578,
+          806,
+          936,
+          508,
+          754,
+          682,
+          423,
+          681,
+          436,
+          500,
+          435,
+          968,
+          931,
+          550,
+          512,
+          635,
+          584,
+          553,
+          631,
+          470,
+          626,
+          307,
+          780,
+          558,
+          543,
+          584,
+          654,
+          640,
+          1114,
+          812,
+          560,
+          573,
+          698,
+          428,
+          561,
+          556,
+          698,
+          811,
+          605,
+          590,
+          499,
+          521,
+          438,
+          749,
+          862,
+          468,
+          265,
+          394,
+          588,
+          658,
+          462
+        ],
+        "counts": {
+          "Reserved": 160
+        },
+        "p50": 603,
+        "p95": 972,
+        "p99": 1294,
+        "rate": 6145.1
+      },
+      "delayed": {
+        "elapsed_us": 499253,
+        "samples_us": [
+          13375,
+          11050,
+          11863,
+          12506,
+          11620,
+          13014,
+          13228,
+          12967,
+          10832,
+          13190,
+          11239,
+          10829,
+          12814,
+          13143,
+          13685,
+          13394,
+          11649,
+          13355,
+          11370,
+          13428,
+          11056,
+          13047,
+          13046,
+          12791,
+          12488,
+          12557,
+          12917,
+          12104,
+          12195,
+          11893,
+          11726,
+          11293,
+          13055,
+          12955,
+          11058,
+          11018,
+          13135,
+          11767,
+          12798,
+          12230,
+          13353,
+          13385,
+          12873,
+          11452,
+          12541,
+          10596,
+          12418,
+          13196,
+          13029,
+          10771,
+          10999,
+          11170,
+          12653,
+          13201,
+          13799,
+          13368,
+          11560,
+          13315,
+          11346,
+          13310,
+          11230,
+          13180,
+          12733,
+          12836,
+          11301,
+          13084,
+          12308,
+          13020,
+          12680,
+          12840,
+          12083,
+          10997,
+          12051,
+          10968,
+          13064,
+          12835,
+          11301,
+          11031,
+          13026,
+          12863,
+          13329,
+          11121,
+          13055,
+          12702,
+          13327,
+          12725,
+          11451,
+          11933,
+          10865,
+          13054,
+          10989,
+          11206,
+          12809,
+          13117,
+          13734,
+          13432,
+          12748,
+          12126,
+          12830,
+          11875,
+          11881,
+          13116,
+          12143,
+          11959,
+          12155,
+          12960,
+          12595,
+          12428,
+          13394,
+          12805,
+          11676,
+          13073,
+          12617,
+          12929,
+          11463,
+          12261,
+          12831,
+          13106,
+          11578,
+          13030,
+          13297,
+          13392,
+          12881,
+          12959,
+          11080,
+          12405,
+          11652,
+          12104,
+          13011,
+          12239,
+          12841,
+          12934,
+          12777,
+          10473,
+          11156,
+          13294,
+          11996,
+          13248,
+          11372,
+          13210,
+          11925,
+          13013,
+          12878,
+          12727,
+          12713,
+          12020,
+          11295,
+          12699,
+          13415,
+          12816,
+          11789,
+          13054,
+          12684,
+          12859,
+          11214,
+          12736,
+          12603,
+          13030,
+          12327,
+          12906
+        ],
+        "counts": {
+          "Reserved": 160
+        },
+        "p50": 12713,
+        "p95": 13392,
+        "p99": 13734,
+        "rate": 320.48
+      },
+      "repeat_delta": {
+        "p95_delta_us": -15,
+        "throughput_delta_pct": -0.4,
+        "regression": false
+      },
+      "delayed_delta": {
+        "p95_delta_us": 12405,
+        "throughput_delta_pct": -94.8,
+        "regression": true
+      }
+    },
+    {
+      "name": "Competing requests",
+      "description": "Four customers compete for each of 40 seats.",
+      "baseline": {
+        "elapsed_us": 19686,
+        "samples_us": [
+          560,
+          532,
+          462,
+          575,
+          664,
+          574,
+          686,
+          334,
+          619,
+          478,
+          345,
+          379,
+          517,
+          433,
+          335,
+          439,
+          693,
+          439,
+          320,
+          412,
+          258,
+          607,
+          601,
+          629,
+          573,
+          529,
+          280,
+          468,
+          294,
+          427,
+          532,
+          936,
+          553,
+          345,
+          331,
+          493,
+          267,
+          518,
+          548,
+          543,
+          766,
+          453,
+          573,
+          590,
+          691,
+          522,
+          618,
+          565,
+          365,
+          526,
+          347,
+          429,
+          436,
+          440,
+          388,
+          431,
+          587,
+          535,
+          288,
+          464,
+          536,
+          640,
+          394,
+          414,
+          675,
+          480,
+          268,
+          437,
+          399,
+          330,
+          527,
+          678,
+          404,
+          519,
+          480,
+          380,
+          301,
+          363,
+          538,
+          312,
+          889,
+          526,
+          444,
+          769,
+          829,
+          536,
+          574,
+          455,
+          513,
+          393,
+          420,
+          556,
+          295,
+          398,
+          624,
+          458,
+          291,
+          328,
+          616,
+          469,
+          471,
+          484,
+          419,
+          496,
+          412,
+          511,
+          373,
+          376,
+          452,
+          440,
+          384,
+          855,
+          584,
+          490,
+          302,
+          461,
+          370,
+          390,
+          288,
+          325,
+          454,
+          535,
+          435,
+          800,
+          989,
+          513,
+          680,
+          496,
+          523,
+          393,
+          384,
+          381,
+          541,
+          369,
+          420,
+          730,
+          432,
+          606,
+          310,
+          732,
+          825,
+          403,
+          327,
+          282,
+          357,
+          439,
+          380,
+          359,
+          342,
+          562,
+          556,
+          702,
+          314,
+          385,
+          439,
+          396,
+          401,
+          346,
+          304,
+          663
+        ],
+        "counts": {
+          "Unavailable": 120,
+          "Reserved": 40
+        },
+        "p50": 455,
+        "p95": 766,
+        "p99": 936,
+        "rate": 8127.6
+      },
+      "repeat": {
+        "elapsed_us": 16647,
+        "samples_us": [
+          619,
+          431,
+          325,
+          450,
+          446,
+          387,
+          328,
+          578,
+          271,
+          445,
+          425,
+          378,
+          379,
+          466,
+          257,
+          377,
+          376,
+          350,
+          423,
+          243,
+          341,
+          334,
+          436,
+          305,
+          281,
+          361,
+          365,
+          310,
+          730,
+          184,
+          410,
+          379,
+          299,
+          587,
+          409,
+          989,
+          395,
+          532,
+          467,
+          279,
+          352,
+          296,
+          436,
+          331,
+          750,
+          330,
+          374,
+          478,
+          439,
+          384,
+          283,
+          374,
+          361,
+          526,
+          381,
+          297,
+          286,
+          386,
+          488,
+          240,
+          297,
+          385,
+          372,
+          400,
+          335,
+          339,
+          191,
+          531,
+          475,
+          541,
+          425,
+          385,
+          428,
+          602,
+          433,
+          509,
+          525,
+          543,
+          412,
+          313,
+          775,
+          458,
+          419,
+          352,
+          465,
+          423,
+          530,
+          462,
+          241,
+          278,
+          378,
+          428,
+          297,
+          467,
+          327,
+          363,
+          429,
+          385,
+          387,
+          470,
+          333,
+          263,
+          299,
+          448,
+          202,
+          582,
+          267,
+          300,
+          252,
+          488,
+          453,
+          394,
+          323,
+          875,
+          467,
+          548,
+          484,
+          506,
+          389,
+          300,
+          525,
+          317,
+          500,
+          443,
+          673,
+          298,
+          549,
+          381,
+          393,
+          431,
+          504,
+          450,
+          268,
+          379,
+          267,
+          192,
+          337,
+          397,
+          355,
+          500,
+          397,
+          286,
+          243,
+          447,
+          264,
+          405,
+          326,
+          426,
+          215,
+          315,
+          366,
+          378,
+          365,
+          536,
+          251,
+          718,
+          649,
+          546,
+          529,
+          309
+        ],
+        "counts": {
+          "Unavailable": 120,
+          "Reserved": 40
+        },
+        "p50": 386,
+        "p95": 619,
+        "p99": 875,
+        "rate": 9611.34
+      },
+      "delayed": {
+        "elapsed_us": 502261,
+        "samples_us": [
+          12819,
+          12698,
+          12437,
+          12539,
+          12691,
+          12685,
+          10308,
+          12589,
+          12773,
+          12485,
+          13507,
+          13370,
+          13383,
+          12682,
+          12076,
+          12682,
+          12254,
+          12883,
+          12131,
+          12450,
+          12093,
+          12676,
+          12811,
+          11036,
+          13267,
+          12780,
+          12791,
+          13039,
+          12089,
+          12459,
+          13203,
+          12419,
+          11571,
+          12181,
+          12860,
+          12722,
+          13542,
+          12279,
+          12233,
+          11473,
+          11570,
+          11686,
+          11352,
+          11906,
+          13138,
+          13049,
+          12998,
+          11923,
+          12979,
+          13514,
+          13259,
+          13611,
+          13435,
+          12670,
+          12048,
+          11484,
+          13199,
+          12852,
+          11750,
+          13190,
+          12094,
+          12652,
+          12788,
+          12801,
+          12067,
+          12903,
+          12100,
+          13029,
+          12522,
+          11283,
+          13461,
+          12695,
+          12162,
+          11788,
+          13247,
+          12600,
+          12988,
+          12200,
+          12212,
+          12809,
+          12693,
+          12724,
+          12668,
+          12473,
+          12383,
+          12807,
+          12729,
+          12717,
+          12837,
+          11371,
+          12489,
+          12829,
+          13384,
+          10857,
+          12703,
+          12857,
+          12457,
+          13027,
+          12183,
+          13570,
+          11561,
+          12690,
+          13237,
+          12295,
+          12645,
+          12887,
+          11720,
+          12801,
+          12328,
+          12157,
+          12411,
+          13232,
+          11231,
+          12436,
+          13999,
+          11859,
+          13275,
+          12781,
+          12017,
+          11308,
+          11472,
+          11027,
+          12739,
+          12151,
+          12391,
+          12790,
+          13266,
+          12816,
+          12761,
+          12480,
+          13330,
+          13351,
+          13365,
+          11146,
+          11465,
+          11712,
+          13107,
+          11097,
+          13224,
+          11828,
+          12968,
+          12951,
+          13160,
+          13203,
+          13920,
+          11247,
+          13523,
+          13323,
+          11176,
+          13278,
+          13200,
+          12644,
+          11665,
+          11408,
+          13722,
+          12801,
+          12560,
+          12823,
+          12728,
+          11368
+        ],
+        "counts": {
+          "Unavailable": 120,
+          "Reserved": 40
+        },
+        "p50": 12685,
+        "p95": 13507,
+        "p99": 13920,
+        "rate": 318.56
+      },
+      "repeat_delta": {
+        "p95_delta_us": -147,
+        "throughput_delta_pct": 18.3,
+        "regression": false
+      },
+      "delayed_delta": {
+        "p95_delta_us": 12741,
+        "throughput_delta_pct": -96.1,
+        "regression": true
+      }
+    },
+    {
+      "name": "Duplicate requests",
+      "description": "Each of 40 holds arrives four times.",
+      "baseline": {
+        "elapsed_us": 20082,
+        "samples_us": [
+          1033,
+          705,
+          732,
+          588,
+          977,
+          600,
+          581,
+          343,
+          389,
+          343,
+          583,
+          457,
+          402,
+          321,
+          351,
+          591,
+          460,
+          401,
+          613,
+          547,
+          414,
+          550,
+          341,
+          377,
+          470,
+          391,
+          372,
+          398,
+          657,
+          563,
+          195,
+          332,
+          328,
+          632,
+          404,
+          261,
+          476,
+          692,
+          361,
+          231,
+          893,
+          648,
+          875,
+          813,
+          570,
+          571,
+          694,
+          375,
+          319,
+          506,
+          416,
+          333,
+          553,
+          486,
+          573,
+          412,
+          481,
+          541,
+          634,
+          443,
+          612,
+          394,
+          680,
+          345,
+          372,
+          405,
+          185,
+          309,
+          142,
+          699,
+          233,
+          397,
+          422,
+          332,
+          416,
+          313,
+          435,
+          557,
+          478,
+          845,
+          1275,
+          881,
+          403,
+          834,
+          828,
+          514,
+          488,
+          441,
+          400,
+          409,
+          248,
+          434,
+          491,
+          521,
+          382,
+          221,
+          454,
+          424,
+          734,
+          276,
+          667,
+          393,
+          432,
+          463,
+          336,
+          381,
+          388,
+          441,
+          527,
+          481,
+          447,
+          300,
+          388,
+          514,
+          313,
+          313,
+          411,
+          646,
+          602,
+          751,
+          694,
+          548,
+          684,
+          825,
+          781,
+          588,
+          667,
+          577,
+          365,
+          399,
+          469,
+          315,
+          534,
+          395,
+          437,
+          502,
+          367,
+          453,
+          404,
+          577,
+          632,
+          386,
+          454,
+          409,
+          435,
+          388,
+          436,
+          392,
+          389,
+          321,
+          583,
+          429,
+          359,
+          384,
+          270,
+          510,
+          288,
+          491,
+          570,
+          651
+        ],
+        "counts": {
+          "Same hold": 120,
+          "Reserved": 40
+        },
+        "p50": 441,
+        "p95": 828,
+        "p99": 1033,
+        "rate": 7967.33
+      },
+      "repeat": {
+        "elapsed_us": 17492,
+        "samples_us": [
+          603,
+          381,
+          735,
+          578,
+          515,
+          427,
+          504,
+          277,
+          499,
+          474,
+          716,
+          435,
+          442,
+          300,
+          723,
+          316,
+          387,
+          648,
+          424,
+          476,
+          536,
+          371,
+          382,
+          439,
+          346,
+          262,
+          282,
+          348,
+          341,
+          491,
+          483,
+          300,
+          366,
+          233,
+          391,
+          380,
+          141,
+          348,
+          512,
+          265,
+          1094,
+          674,
+          426,
+          512,
+          546,
+          336,
+          178,
+          356,
+          465,
+          413,
+          503,
+          456,
+          474,
+          224,
+          608,
+          380,
+          339,
+          681,
+          405,
+          382,
+          640,
+          412,
+          302,
+          355,
+          461,
+          445,
+          231,
+          336,
+          363,
+          337,
+          615,
+          308,
+          369,
+          188,
+          326,
+          291,
+          375,
+          407,
+          446,
+          289,
+          768,
+          551,
+          677,
+          552,
+          557,
+          432,
+          572,
+          330,
+          499,
+          448,
+          414,
+          431,
+          515,
+          326,
+          622,
+          466,
+          268,
+          207,
+          362,
+          559,
+          712,
+          365,
+          337,
+          391,
+          530,
+          377,
+          328,
+          322,
+          317,
+          258,
+          231,
+          342,
+          485,
+          441,
+          348,
+          306,
+          492,
+          405,
+          592,
+          205,
+          1027,
+          630,
+          340,
+          453,
+          521,
+          445,
+          536,
+          359,
+          491,
+          528,
+          714,
+          401,
+          674,
+          164,
+          170,
+          410,
+          246,
+          415,
+          220,
+          352,
+          869,
+          507,
+          250,
+          398,
+          311,
+          508,
+          322,
+          304,
+          371,
+          431,
+          225,
+          361,
+          398,
+          429,
+          341,
+          416,
+          510,
+          331,
+          562,
+          316
+        ],
+        "counts": {
+          "Reserved": 40,
+          "Same hold": 120
+        },
+        "p50": 405,
+        "p95": 712,
+        "p99": 1027,
+        "rate": 9147.04
+      },
+      "delayed": {
+        "elapsed_us": 496278,
+        "samples_us": [
+          12814,
+          12697,
+          10754,
+          12672,
+          12786,
+          12434,
+          12798,
+          13045,
+          11199,
+          12845,
+          12937,
+          12869,
+          12447,
+          11945,
+          12647,
+          12842,
+          12315,
+          12936,
+          12200,
+          12804,
+          12870,
+          12774,
+          11028,
+          10685,
+          11140,
+          12817,
+          12766,
+          12357,
+          12361,
+          12658,
+          12523,
+          13029,
+          12689,
+          11868,
+          11407,
+          11222,
+          13033,
+          13309,
+          12837,
+          10658,
+          11494,
+          10789,
+          11704,
+          11288,
+          13080,
+          12323,
+          11887,
+          12560,
+          13200,
+          12828,
+          12784,
+          12169,
+          13108,
+          11083,
+          13132,
+          12794,
+          12733,
+          11443,
+          13039,
+          11705,
+          13122,
+          12157,
+          12626,
+          12967,
+          12618,
+          12868,
+          11811,
+          13256,
+          12464,
+          12671,
+          12573,
+          12864,
+          11052,
+          13126,
+          12716,
+          11016,
+          12125,
+          13264,
+          13192,
+          11393,
+          12156,
+          10980,
+          12725,
+          12826,
+          12690,
+          12973,
+          12800,
+          12932,
+          11248,
+          12874,
+          10385,
+          12719,
+          12009,
+          12843,
+          12775,
+          11168,
+          12790,
+          11443,
+          13053,
+          11658,
+          13152,
+          11528,
+          12999,
+          13080,
+          12953,
+          12692,
+          12840,
+          12381,
+          12529,
+          12648,
+          11990,
+          13425,
+          11072,
+          13206,
+          12601,
+          12732,
+          10825,
+          12979,
+          12605,
+          12786,
+          12914,
+          10322,
+          10916,
+          11011,
+          13139,
+          11471,
+          12930,
+          12374,
+          13148,
+          12707,
+          12062,
+          13019,
+          13133,
+          12849,
+          12825,
+          11161,
+          10636,
+          13567,
+          13075,
+          12122,
+          13014,
+          12195,
+          12033,
+          13317,
+          12422,
+          12891,
+          12186,
+          13301,
+          11239,
+          12953,
+          13003,
+          13452,
+          12626,
+          11434,
+          11457,
+          11226,
+          12973,
+          13244,
+          13188,
+          11719
+        ],
+        "counts": {
+          "Same hold": 120,
+          "Reserved": 40
+        },
+        "p50": 12690,
+        "p95": 13244,
+        "p99": 13452,
+        "rate": 322.4
+      },
+      "repeat_delta": {
+        "p95_delta_us": -116,
+        "throughput_delta_pct": 14.8,
+        "regression": false
+      },
+      "delayed_delta": {
+        "p95_delta_us": 12416,
+        "throughput_delta_pct": -96.0,
+        "regression": true
+      }
+    }
+  ]
+}

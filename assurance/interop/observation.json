@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "id": 19,
+      "title": "Java binary compatibility",
+      "passed": true,
+      "observation": "The boxed overload broke an already compiled consumer with NoSuchMethodError.",
+      "control": "Restoring the primitive overload let the identical binary read both receipts."
+    },
+    {
+      "id": 20,
+      "title": "Payment identity",
+      "passed": true,
+      "observation": "Chromium collapsed two adjacent 64-bit IDs into one JavaScript number.",
+      "control": "Both IDs survived as strings from Java through Python, PostgreSQL and Chromium."
+    },
+    {
+      "id": 21,
+      "title": "Generated refund checks",
+      "passed": true,
+      "observation": "jqwik and Hypothesis each exercised 2,000 principal, spend and amount triples.",
+      "control": "Valid and invalid outcomes were checked against an independent sum comparison."
+    },
+    {
+      "id": 22,
+      "title": "Split refunds",
+      "passed": true,
+      "observation": "Two positive installments were reversed and then compared with a single refund.",
+      "control": "Each runtime checked 1,000 combinations in both orders."
+    },
+    {
+      "id": 23,
+      "title": "Receipt reconciliation",
+      "passed": true,
+      "observation": "Two $100 totals concealed swapped $60 and $40 allocations.",
+      "control": "The row comparison located both an upstream swap and a display-only swap. Clean rows matched."
+    },
+    {
+      "id": 24,
+      "title": "Commit before acknowledgement",
+      "passed": true,
+      "observation": "The worker stopped after committing $25. Three redeliveries produced four entries.",
+      "control": "An atomic receipt and statement write kept one $25 entry through the same replay."
+    }
+  ],
+  "sdk": {
+    "v1": [
+      "9007199254740992",
+      "9007199254740993"
+    ],
+    "v2": "NoSuchMethodError",
+    "repair": [
+      "9007199254740992",
+      "9007199254740993"
+    ]
+  },
+  "receipts": {
+    "rendered": {
+      "clean": [
+        [
+          "9007199254740992",
+          "A",
+          "$60.00"
+        ],
+        [
+          "9007199254740993",
+          "B",
+          "$40.00"
+        ]
+      ],
+      "numeric": [
+        [
+          "9007199254740992",
+          "A",
+          "$60.00"
+        ],
+        [
+          "9007199254740992",
+          "B",
+          "$40.00"
+        ]
+      ],
+      "swapped": [
+        [
+          "9007199254740992",
+          "A",
+          "$40.00"
+        ],
+        [
+          "9007199254740993",
+          "B",
+          "$60.00"
+        ]
+      ],
+      "upstream": [
+        [
+          "9007199254740992",
+          "A",
+          "$40.00"
+        ],
+        [
+          "9007199254740993",
+          "B",
+          "$60.00"
+        ]
+      ]
+    },
+    "findings": {
+      "clean": [],
+      "numeric": [
+        "API → display"
+      ],
+      "swapped": [
+        "API → display"
+      ],
+      "upstream": [
+        "database → API"
+      ]
+    }
+  },
+  "hypothesis": {
+    "conservation": 2000,
+    "split": 1000,
+    "bothOutcomes": true
+  },
+  "javaSource": "2e0d32c0ab843ee5d8a274d746147317c9e3577cfc1ebd6f15cea98476b442d6",
+  "junit": "8d3d05746b223644c85fc7985b4ec069de5439980a4244f56383df70b3b737bc",
+  "delivery": {
+    "unprotected": {
+      "entries": 4,
+      "cents": 10000,
+      "acks": 1
+    },
+    "protected": {
+      "entries": 1,
+      "cents": 2500,
+      "acks": 1
+    }
+  }
+}

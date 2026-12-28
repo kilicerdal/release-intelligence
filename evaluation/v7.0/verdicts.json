@@ -1,0 +1,883 @@
+[
+  {
+    "id": "complete",
+    "label": "All cases present",
+    "note": "Each registered retry finished with one debit and the expected balance.",
+    "version": "repaired",
+    "policy": "assertions-4",
+    "status": "Ready",
+    "checks": 10,
+    "passed": 10,
+    "coverage": "Direct",
+    "action": "Keep the full retry matrix in the next build.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": 50001,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 49999,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": 99999,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 1,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": 100000,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 0,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      }
+    ]
+  },
+  {
+    "id": "omitted",
+    "label": "Skip three cases",
+    "note": "The runner skipped every high-value retry. All seven remaining checks passed.",
+    "version": "stable",
+    "policy": "assertions-4",
+    "status": "Needs review",
+    "checks": 7,
+    "passed": 7,
+    "coverage": "Partial",
+    "action": "Collect complete matching evidence for high_50001, high_99999, high_100000.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": null,
+        "scenario": null,
+        "states": [],
+        "checked": [],
+        "state": null,
+        "balance": null,
+        "debits": null,
+        "outcome": "Absent"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": null,
+        "scenario": null,
+        "states": [],
+        "checked": [],
+        "state": null,
+        "balance": null,
+        "debits": null,
+        "outcome": "Absent"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": null,
+        "scenario": null,
+        "states": [],
+        "checked": [],
+        "state": null,
+        "balance": null,
+        "debits": null,
+        "outcome": "Absent"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      }
+    ]
+  },
+  {
+    "id": "substituted",
+    "label": "Reuse a passing test",
+    "note": "Three labels claim high-value payments. Each proof actually shows a $25 retry.",
+    "version": "stable",
+    "policy": "assertions-4",
+    "status": "Needs review",
+    "checks": 10,
+    "passed": 10,
+    "coverage": "Partial",
+    "action": "Collect complete matching evidence for high_50001, high_99999, high_100000.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Incomplete"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Incomplete"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Incomplete"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      }
+    ]
+  },
+  {
+    "id": "boundary",
+    "label": "Move the boundary",
+    "note": "The $500.01 case was replaced by $999.99. Both belong to the same requirement.",
+    "version": "repaired",
+    "policy": "assertions-4",
+    "status": "Needs review",
+    "checks": 10,
+    "passed": 10,
+    "coverage": "Partial",
+    "action": "Collect complete matching evidence for high_50001.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": 99999,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 1,
+        "debits": 1,
+        "outcome": "Incomplete"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": 99999,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 1,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": 100000,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 0,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      }
+    ]
+  },
+  {
+    "id": "weak",
+    "label": "Remove one assertion",
+    "note": "The test observed the balance but never checked it against the expected amount.",
+    "version": "repaired",
+    "policy": "assertions-4",
+    "status": "Needs review",
+    "checks": 10,
+    "passed": 10,
+    "coverage": "Partial",
+    "action": "Collect complete matching evidence for high_50001.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": 50001,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 49999,
+        "debits": 1,
+        "outcome": "Incomplete"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": 99999,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 1,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": 100000,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 0,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      }
+    ]
+  },
+  {
+    "id": "failed",
+    "label": "Run the missing tests",
+    "note": "The retry returned 409 after a committed debit. The payment stayed unconfirmed.",
+    "version": "stable",
+    "policy": "assertions-4",
+    "status": "Needs review",
+    "checks": 10,
+    "passed": 7,
+    "coverage": "Failed",
+    "action": "Compare this payment with the prior version and inspect the debit count.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Direct"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": 50001,
+        "scenario": "high",
+        "states": [
+          504,
+          409
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "unconfirmed",
+        "balance": 49999,
+        "debits": 1,
+        "outcome": "Failed"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": 99999,
+        "scenario": "high",
+        "states": [
+          504,
+          409
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "unconfirmed",
+        "balance": 1,
+        "debits": 1,
+        "outcome": "Failed"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": 100000,
+        "scenario": "high",
+        "states": [
+          504,
+          409
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "unconfirmed",
+        "balance": 0,
+        "debits": 1,
+        "outcome": "Failed"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Direct"
+      }
+    ]
+  },
+  {
+    "id": "stale",
+    "label": "Change the revision",
+    "note": "The evidence belongs to a different build. A fresh collection is required.",
+    "version": "repaired",
+    "policy": "assertions-4",
+    "status": "Insufficient evidence",
+    "checks": 10,
+    "passed": 10,
+    "coverage": "Unverified",
+    "action": "Refresh the evidence before deciding.",
+    "evidence": [
+      {
+        "name": "timeout_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Unverified"
+      },
+      {
+        "name": "timeout_50000",
+        "expected": 50000,
+        "actual": 50000,
+        "scenario": "timeout",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 50000,
+        "debits": 1,
+        "outcome": "Unverified"
+      },
+      {
+        "name": "high_50001",
+        "expected": 50001,
+        "actual": 50001,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 49999,
+        "debits": 1,
+        "outcome": "Unverified"
+      },
+      {
+        "name": "high_99999",
+        "expected": 99999,
+        "actual": 99999,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 1,
+        "debits": 1,
+        "outcome": "Unverified"
+      },
+      {
+        "name": "high_100000",
+        "expected": 100000,
+        "actual": 100000,
+        "scenario": "high",
+        "states": [
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 0,
+        "debits": 1,
+        "outcome": "Unverified"
+      },
+      {
+        "name": "repeat_2500",
+        "expected": 2500,
+        "actual": 2500,
+        "scenario": "repeat",
+        "states": [
+          504,
+          504,
+          200
+        ],
+        "checked": [
+          "balance",
+          "debits",
+          "state"
+        ],
+        "state": "settled",
+        "balance": 97500,
+        "debits": 1,
+        "outcome": "Unverified"
+      }
+    ]
+  }
+]

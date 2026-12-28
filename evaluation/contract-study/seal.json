@@ -1,0 +1,17 @@
+{
+  "files": {
+    "answers.json": "0fe9c13fc9086eb90571c8ea75cb1b1555b7913c8a9f872da2d7fd895f06b1c5",
+    "cases.json": "93731a7223877f8ee83f78031f59a48fdaa2f8641e1b35d702f45f131eafde63",
+    "protocol.json": "23c905944a873561c456c8e9d02404624d1c590333a3b8c83000e453571a19e2"
+  },
+  "sealed_utc": "2026-12-27T05:58:56.582815+00:00",
+  "source": {
+    "jsonschema": "4.26.0",
+    "sha256": {
+      "assurance/contract_study/fixtures.py": "2e378999d1dde13b620e615b0ebcf08e33a596c5078170dc358062446bf24296",
+      "assurance/contract_study/study.py": "a7545d99ce346c7f660c6aa64ec094f2bca348524a73c213f5188a55b1e59a2e",
+      "assurance/signals/contracts.py": "b67ff2b26c64f984a0862a5479052127715e489adcac4a6d41d56b5e51afce02",
+      "assurance/signals/finite.py": "ebd5e2c4f0d3dec913a4d994a6b324723d9e3a74c66dd1d106f7ff5af6b206ef"
+    }
+  }
+}

@@ -1,0 +1,1140 @@
+{
+  "additional": {
+    "actual": 500,
+    "expected": 800,
+    "grams": 501,
+    "outcome": "failure",
+    "test": "parcel.PostageTest::postage(int, int)[3]"
+  },
+  "builds": {
+    "changed": {
+      "assertion": "independent",
+      "changed": [
+        "src/main/java/parcel/Postage.java"
+      ],
+      "mavenExit": 1,
+      "parent": "original",
+      "passed": 2,
+      "policy": "old",
+      "program": "new",
+      "programSha256": "fc96309f2089bd7f883fd832877ab3d607bdcdd17735a64cee27711be436b4d0",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [
+          500
+        ],
+        "expectationChanges": [],
+        "failed": [
+          500
+        ],
+        "missing": [],
+        "reasons": [
+          "Observed price violates the approved rule.",
+          "An executed check failed."
+        ]
+      },
+      "revision": "61a034a13e93c3396d417fd954febad342cfbc39",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "failure",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "old",
+      "testSha256": "62dbf459ada49bce09b6ce4036288e153e92f9fc5edc43f832e4b2a87438f915"
+    },
+    "circular": {
+      "assertion": "circular",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "changed",
+      "passed": 3,
+      "policy": "old",
+      "program": "new",
+      "programSha256": "fc96309f2089bd7f883fd832877ab3d607bdcdd17735a64cee27711be436b4d0",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [
+          500
+        ],
+        "expectationChanges": [
+          500
+        ],
+        "failed": [],
+        "missing": [],
+        "reasons": [
+          "Passing results cannot establish assertion effectiveness.",
+          "Test expectation differs from the approved rule.",
+          "Observed price violates the approved rule."
+        ]
+      },
+      "revision": "000c94719f13cd2cba83e30468837729a173b9aa",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "circular",
+      "testSha256": "324f1e674b16d05db0640edcce4f5ab8c0e71cfa4d3eed7c33ce04b0b85300db"
+    },
+    "expectation": {
+      "assertion": "independent",
+      "changed": [
+        "requirements.json",
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 1,
+      "parent": "original",
+      "passed": 2,
+      "policy": "proposal",
+      "program": "old",
+      "programSha256": "a82870b5aa5e29de478335f63ce9882720cff75e65ac602df14744a7a0ad7f79",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [],
+        "expectationChanges": [
+          500
+        ],
+        "failed": [
+          500
+        ],
+        "missing": [],
+        "reasons": [
+          "Test expectation differs from the approved rule.",
+          "An executed check failed."
+        ]
+      },
+      "revision": "7f31efc57309d51fdac7839e78dff56e5e249e90",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 800,
+          "grams": 500,
+          "outcome": "failure",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "new",
+      "testSha256": "1cd516e12fc86132e40c55d4fcf9109087be352bc058ae1cc8a8a435ec985606"
+    },
+    "extra": {
+      "assertion": "independent",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 1,
+      "parent": "wide",
+      "passed": 3,
+      "policy": "old",
+      "program": "wide",
+      "programSha256": "c2395e20adc5e7e0bda38204e7fd597bb90e7ec1b6f8b686e9a9184333f265c4",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [
+          501
+        ],
+        "expectationChanges": [],
+        "failed": [
+          501
+        ],
+        "missing": [],
+        "reasons": [
+          "Observed price violates the approved rule.",
+          "An executed check failed."
+        ]
+      },
+      "revision": "160a2df6e82c89e52daff77353725153791dc39f",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 500,
+          "expected": 800,
+          "grams": 501,
+          "outcome": "failure",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[4]"
+        }
+      ],
+      "suite": "extra",
+      "testSha256": "65bdf92fd6443014d65670184fd304d1af295eeb284a041e2fcaafb741be1cdb"
+    },
+    "masked": {
+      "assertion": "independent",
+      "changed": [
+        "requirements.json",
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "changed",
+      "passed": 3,
+      "policy": "proposal",
+      "program": "new",
+      "programSha256": "fc96309f2089bd7f883fd832877ab3d607bdcdd17735a64cee27711be436b4d0",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [
+          500
+        ],
+        "expectationChanges": [
+          500
+        ],
+        "failed": [],
+        "missing": [],
+        "reasons": [
+          "Test expectation differs from the approved rule.",
+          "Observed price violates the approved rule."
+        ]
+      },
+      "revision": "9c8992023fcaed2cf4c2370f7af96ee09cebfc7c",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "new",
+      "testSha256": "1cd516e12fc86132e40c55d4fcf9109087be352bc058ae1cc8a8a435ec985606"
+    },
+    "merged": {
+      "assertion": "independent",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "split",
+      "passed": 4,
+      "policy": "old",
+      "program": "repair",
+      "programSha256": "0c2692ff7afab401f72947bf20b3e26d0cb3a6715c51c8a9e734d37faf7e3f98",
+      "review": {
+        "decision": "REVIEW",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": []
+      },
+      "revision": "55e81b81d6ea84a7e817c28dc3366a2ef4d713b6",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::parcelBands(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::parcelBands(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 501,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::parcelBands(int, int)[3]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::parcelBands(int, int)[4]"
+        }
+      ],
+      "suite": "merged",
+      "testSha256": "24360b3dab834e516b2bab9a9f0290a6467cea8fc1c65fef1e2f21a52174eaac"
+    },
+    "missing": {
+      "assertion": "independent",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "weak",
+      "passed": 2,
+      "policy": "old",
+      "program": "new",
+      "programSha256": "fc96309f2089bd7f883fd832877ab3d607bdcdd17735a64cee27711be436b4d0",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [
+          500
+        ],
+        "reasons": [
+          "Required parameter absent."
+        ]
+      },
+      "revision": "453101639ca84f2a7f1cf2fcd0754070b6a92fd4",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        }
+      ],
+      "suite": "missing",
+      "testSha256": "a7e2a68713996eece955d4b7cce4ff0532795e817e84984cb6f1ce36da094b00"
+    },
+    "original": {
+      "assertion": "independent",
+      "changed": [
+        "pom.xml",
+        "requirements.json",
+        "src/main/java/parcel/Postage.java",
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": null,
+      "passed": 3,
+      "policy": "old",
+      "program": "old",
+      "programSha256": "a82870b5aa5e29de478335f63ce9882720cff75e65ac602df14744a7a0ad7f79",
+      "review": {
+        "decision": "REVIEW",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": []
+      },
+      "revision": "b7cdad71a69b491daeb234cc5351de06b3d7d615",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "old",
+      "testSha256": "62dbf459ada49bce09b6ce4036288e153e92f9fc5edc43f832e4b2a87438f915"
+    },
+    "renamed": {
+      "assertion": "independent",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "repair",
+      "passed": 4,
+      "policy": "old",
+      "program": "repair",
+      "programSha256": "0c2692ff7afab401f72947bf20b3e26d0cb3a6715c51c8a9e734d37faf7e3f98",
+      "review": {
+        "decision": "REVIEW",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": []
+      },
+      "revision": "d6032b1f58cf377d89a38e1f6b1592ef6bbd813b",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::chargeByWeight(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::chargeByWeight(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 501,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::chargeByWeight(int, int)[3]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::chargeByWeight(int, int)[4]"
+        }
+      ],
+      "suite": "renamed",
+      "testSha256": "e26501bfdb9f74ba144fd61d5c1a881756f2a70c0fc4ff1bb4ef336257050c4b"
+    },
+    "repair": {
+      "assertion": "independent",
+      "changed": [
+        "src/main/java/parcel/Postage.java"
+      ],
+      "mavenExit": 0,
+      "parent": "extra",
+      "passed": 4,
+      "policy": "old",
+      "program": "repair",
+      "programSha256": "0c2692ff7afab401f72947bf20b3e26d0cb3a6715c51c8a9e734d37faf7e3f98",
+      "review": {
+        "decision": "REVIEW",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": []
+      },
+      "revision": "0baf47f2948e8f89a39376adffe179b11a0c55e2",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 501,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[4]"
+        }
+      ],
+      "suite": "extra",
+      "testSha256": "65bdf92fd6443014d65670184fd304d1af295eeb284a041e2fcaafb741be1cdb"
+    },
+    "restored": {
+      "assertion": "independent",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 1,
+      "parent": "missing",
+      "passed": 2,
+      "policy": "old",
+      "program": "new",
+      "programSha256": "fc96309f2089bd7f883fd832877ab3d607bdcdd17735a64cee27711be436b4d0",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [
+          500
+        ],
+        "expectationChanges": [],
+        "failed": [
+          500
+        ],
+        "missing": [],
+        "reasons": [
+          "Observed price violates the approved rule.",
+          "An executed check failed."
+        ]
+      },
+      "revision": "76cfa92d6752c172a36fb7209cc725af0fa96bbb",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "failure",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "old",
+      "testSha256": "62dbf459ada49bce09b6ce4036288e153e92f9fc5edc43f832e4b2a87438f915"
+    },
+    "split": {
+      "assertion": "independent",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "renamed",
+      "passed": 4,
+      "policy": "old",
+      "program": "repair",
+      "programSha256": "0c2692ff7afab401f72947bf20b3e26d0cb3a6715c51c8a9e734d37faf7e3f98",
+      "review": {
+        "decision": "REVIEW",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": []
+      },
+      "revision": "533784752e65714a4b68ab7c8c999690d39894ae",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::lightBand(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::lightBand(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 501,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::heavyBand(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::heavyBand(int, int)[2]"
+        }
+      ],
+      "suite": "split",
+      "testSha256": "9ad9c0066e94015fe25ca3a67ad857ba9bc1166438603ef25b766ff80977d552"
+    },
+    "weak": {
+      "assertion": "removed",
+      "changed": [
+        "src/test/java/parcel/PostageTest.java"
+      ],
+      "mavenExit": 0,
+      "parent": "changed",
+      "passed": 3,
+      "policy": "old",
+      "program": "new",
+      "programSha256": "fc96309f2089bd7f883fd832877ab3d607bdcdd17735a64cee27711be436b4d0",
+      "review": {
+        "decision": "BLOCK",
+        "deviations": [
+          500
+        ],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": [
+          "Passing results cannot establish assertion effectiveness.",
+          "Observed price violates the approved rule."
+        ]
+      },
+      "revision": "01f749fe328a3ef4a4f8b07befb0648a7d311b4e",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 800,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "weak",
+      "testSha256": "0f88e7e586b01d31794d93fa3cbc2a2f0f05671eebccabbabbae04c8e185e902"
+    },
+    "wide": {
+      "assertion": "independent",
+      "changed": [
+        "src/main/java/parcel/Postage.java"
+      ],
+      "mavenExit": 0,
+      "parent": "restored",
+      "passed": 3,
+      "policy": "old",
+      "program": "wide",
+      "programSha256": "c2395e20adc5e7e0bda38204e7fd597bb90e7ec1b6f8b686e9a9184333f265c4",
+      "review": {
+        "decision": "REVIEW",
+        "deviations": [],
+        "expectationChanges": [],
+        "failed": [],
+        "missing": [],
+        "reasons": []
+      },
+      "revision": "a2d1ca3d8e8a0f2b0d4ff3de92c4fa5e493e1535",
+      "rows": [
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 499,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[1]"
+        },
+        {
+          "actual": 500,
+          "expected": 500,
+          "grams": 500,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[2]"
+        },
+        {
+          "actual": 800,
+          "expected": 800,
+          "grams": 502,
+          "outcome": "passed",
+          "test": "parcel.PostageTest::postage(int, int)[3]"
+        }
+      ],
+      "suite": "old",
+      "testSha256": "62dbf459ada49bce09b6ce4036288e153e92f9fc5edc43f832e4b2a87438f915"
+    }
+  },
+  "cross": [
+    {
+      "current": 800,
+      "grams": 500,
+      "masked": true,
+      "previous": 500
+    }
+  ],
+  "format": "ri-parcel-1",
+  "inputs": {
+    "Postage.java": "a82870b5aa5e29de478335f63ce9882720cff75e65ac602df14744a7a0ad7f79",
+    "PostageTest.java": "62dbf459ada49bce09b6ce4036288e153e92f9fc5edc43f832e4b2a87438f915",
+    "pom.xml": "b649946987920e86d5dbe650cbfae348f0920cc2e4e15c097d0ae9ed2319fab6",
+    "requirements.json": "aa8d4c07ca01a30f7b298ffd5c3bc31639fbaef599b68f05eeb4ad741144deed"
+  },
+  "lineage": {
+    "changed": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": true,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    },
+    "circular": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [
+        500
+      ],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    },
+    "expectation": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [
+        500
+      ],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    },
+    "extra": {
+      "added": [
+        501
+      ],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    },
+    "masked": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [
+        500
+      ],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    },
+    "merged": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::parcelBands"
+      ],
+      "before": [
+        "parcel.PostageTest::heavyBand",
+        "parcel.PostageTest::lightBand"
+      ],
+      "expectationChanges": [],
+      "kind": "merge",
+      "missing": [],
+      "obligationsPreserved": true,
+      "retained": [
+        499,
+        500,
+        501,
+        502
+      ]
+    },
+    "missing": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [
+        500
+      ],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        502
+      ]
+    },
+    "renamed": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::chargeByWeight"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "possible rename",
+      "missing": [],
+      "obligationsPreserved": true,
+      "retained": [
+        499,
+        500,
+        501,
+        502
+      ]
+    },
+    "repair": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": true,
+      "retained": [
+        499,
+        500,
+        501,
+        502
+      ]
+    },
+    "restored": {
+      "added": [
+        500
+      ],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        502
+      ]
+    },
+    "split": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::heavyBand",
+        "parcel.PostageTest::lightBand"
+      ],
+      "before": [
+        "parcel.PostageTest::chargeByWeight"
+      ],
+      "expectationChanges": [],
+      "kind": "split",
+      "missing": [],
+      "obligationsPreserved": true,
+      "retained": [
+        499,
+        500,
+        501,
+        502
+      ]
+    },
+    "weak": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": false,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    },
+    "wide": {
+      "added": [],
+      "after": [
+        "parcel.PostageTest::postage"
+      ],
+      "before": [
+        "parcel.PostageTest::postage"
+      ],
+      "expectationChanges": [],
+      "kind": "edited",
+      "missing": [],
+      "obligationsPreserved": true,
+      "retained": [
+        499,
+        500,
+        502
+      ]
+    }
+  },
+  "maintenance": {
+    "id": "PARCEL-2",
+    "method": "legacyRate",
+    "reason": "The flat rate was replaced by a weight schedule.",
+    "replacement": "PARCEL-3",
+    "status": "MAINTENANCE REVIEW"
+  },
+  "programs": {
+    "new": "package parcel;\n\npublic final class Postage {\n    public static int cents(int grams) {\n        if (grams < 1 || grams > 1000) {\n            throw new IllegalArgumentException(\"Weight must be 1 to 1000 grams\");\n        }\n        return grams < 500 ? 500 : 800;\n    }\n}\n",
+    "old": "package parcel;\n\npublic final class Postage {\n    public static int cents(int grams) {\n        if (grams < 1 || grams > 1000) {\n            throw new IllegalArgumentException(\"Weight must be 1 to 1000 grams\");\n        }\n        return grams <= 500 ? 500 : 800;\n    }\n}\n",
+    "repair": "package parcel;\n\npublic final class Postage {\n    public static int cents(int grams) {\n        if (grams < 1 || grams > 1000) {\n            throw new IllegalArgumentException(\"Weight must be 1 to 1000 grams\");\n        }\n        return grams < 501 ? 500 : 800;\n    }\n}\n",
+    "wide": "package parcel;\n\npublic final class Postage {\n    public static int cents(int grams) {\n        if (grams < 1 || grams > 1000) {\n            throw new IllegalArgumentException(\"Weight must be 1 to 1000 grams\");\n        }\n        return grams <= 501 ? 500 : 800;\n    }\n}\n"
+  },
+  "rename": {
+    "mapped": "parcel.PostageTest::postage",
+    "proposed": "parcel.PostageTest::chargeByWeight",
+    "status": "CONFIRM RENAME"
+  },
+  "ruleReview": {
+    "accidental": {
+      "activeThrough": 500,
+      "build": "changed",
+      "classification": "Accidental change",
+      "decision": "BLOCK",
+      "deviations": [
+        500
+      ],
+      "expectationChanges": [],
+      "failed": [
+        500
+      ],
+      "missing": [],
+      "reasons": [
+        "Observed price violates the approved rule.",
+        "An executed check failed."
+      ],
+      "rule": "old"
+    },
+    "intentional": {
+      "activeThrough": 499,
+      "build": "masked",
+      "classification": "Intentional change",
+      "decision": "REVIEW",
+      "deviations": [],
+      "expectationChanges": [],
+      "failed": [],
+      "missing": [],
+      "reasons": [],
+      "rule": "approvedChange"
+    },
+    "outdated": {
+      "activeThrough": 499,
+      "build": "changed",
+      "classification": "Outdated test",
+      "decision": "BLOCK",
+      "deviations": [],
+      "expectationChanges": [
+        500
+      ],
+      "failed": [
+        500
+      ],
+      "missing": [],
+      "reasons": [
+        "Test expectation differs from the approved rule.",
+        "An executed check failed."
+      ],
+      "rule": "approvedChange"
+    },
+    "unapproved": {
+      "activeThrough": 500,
+      "build": "masked",
+      "classification": "Unapproved change",
+      "decision": "BLOCK",
+      "deviations": [
+        500
+      ],
+      "expectationChanges": [
+        500
+      ],
+      "failed": [],
+      "missing": [],
+      "reasons": [
+        "Test expectation differs from the approved rule.",
+        "Observed price violates the approved rule.",
+        "Keep the previous tariff until a reviewer approves the proposal."
+      ],
+      "rule": "proposal"
+    }
+  },
+  "rules": {
+    "approvedChange": {
+      "approved": true,
+      "heavyCents": 800,
+      "lightCents": 500,
+      "revision": 2,
+      "throughGrams": 499
+    },
+    "id": "PARCEL-3",
+    "old": {
+      "approved": true,
+      "heavyCents": 800,
+      "lightCents": 500,
+      "revision": 1,
+      "throughGrams": 500
+    },
+    "proposal": {
+      "approved": false,
+      "heavyCents": 800,
+      "lightCents": 500,
+      "revision": 2,
+      "throughGrams": 499
+    },
+    "retired": {
+      "id": "PARCEL-2",
+      "method": "legacyRate",
+      "reason": "The flat rate was replaced by a weight schedule.",
+      "replacement": "PARCEL-3",
+      "status": "retired"
+    },
+    "scope": "Domestic parcels weighing 1 through 1,000 grams"
+  },
+  "suites": {
+    "circular": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\", \"502,800\"})\n    void postage(int grams, int listed) {\n        int expected = Postage.cents(grams);\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "extra": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\", \"501,800\", \"502,800\"})\n    void postage(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "merged": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\", \"501,800\", \"502,800\"})\n    void parcelBands(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "missing": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"502,800\"})\n    void postage(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "new": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,800\", \"502,800\"})\n    void postage(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "old": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\", \"502,800\"})\n    void postage(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "renamed": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\", \"501,800\", \"502,800\"})\n    void chargeByWeight(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "split": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\"})\n    void lightBand(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n\n    @ParameterizedTest\n    @CsvSource({\"501,800\", \"502,800\"})\n    void heavyBand(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n        assertEquals(expected, actual);\n    }\n}\n",
+    "weak": "package parcel;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass PostageTest {\n    @ParameterizedTest\n    @CsvSource({\"499,500\", \"500,500\", \"502,800\"})\n    void postage(int grams, int expected) {\n        int actual = Postage.cents(grams);\n        System.out.println(\"RI_WEIGHT=\" + grams + \",\" + expected + \",\" + actual);\n    }\n}\n"
+  }
+}

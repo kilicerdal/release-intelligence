@@ -1,0 +1,17 @@
+{
+  "registered": "2026-12-27T05:01:38.161401+00:00",
+  "trial": "rainline-5A",
+  "contract_sha256": "57445d220d37a6dbe102fed7a441bafe542f4b1ac2e96b7ca55af259bd954e0d",
+  "packet_sha256": "eb3e90ee163a85a01e79ad14a42e69aecf46f35ac7dcc7d5bb5075b790cff1cf",
+  "scoring": "One point per candidate for selecting any failing probe or SAFE when none fails. No partial credit. Wrong trial, malformed response, wrong length or unsupported options give zero for the whole batch. No retries.",
+  "models": [
+    "qwen2.5-coder:3b",
+    "qwen3.5:27b"
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 192
+  },
+  "mode": "One identical prompt per participant. Local calls via Ollama generate with thinking off for 27B. No retries. Imports separately attributed."
+}

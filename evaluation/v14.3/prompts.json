@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "R72980",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 117,
+      "rate": 103
+    },
+    "program": 721,
+    "test": 721,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=117, rate=103. Program returned 721 cents. Test expects 721 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R46715",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 10,
+      "returned": 27,
+      "closed": 14,
+      "rate": 147
+    },
+    "program": 1911,
+    "test": 1764,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=10, returned=27, closed=14, rate=147. Program returned 1911 cents. Test expects 1764 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R71311",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 323
+    },
+    "program": 4691,
+    "test": 4691,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=323. Program returned 4691 cents. Test expects 4691 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R75857",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 62,
+      "rate": 140
+    },
+    "program": 560,
+    "test": 560,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=62, rate=140. Program returned 560 cents. Test expects 560 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R20612",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 27,
+      "rate": 103
+    },
+    "program": 0,
+    "test": 0,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=27, rate=103. Program returned 0 cents. Test expects 0 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R34570",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 208
+    },
+    "program": 2736,
+    "test": 2732,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=208. Program returned 2736 cents. Test expects 2732 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R60169",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        313,
+        639,
+        668,
+        306,
+        260,
+        429,
+        529
+      ]
+    },
+    "program": 2309,
+    "test": 2309,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[313, 639, 668, 306, 260, 429, 529]. Program returned 2309 cents. Test expects 2309 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R29911",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        133,
+        370,
+        63,
+        128,
+        268,
+        177,
+        451
+      ]
+    },
+    "program": 1399,
+    "test": 1399,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[133, 370, 63, 128, 268, 177, 451]. Program returned 1399 cents. Test expects 1399 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R85374",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 9,
+      "returned": 16,
+      "closed": 14,
+      "rate": 132
+    },
+    "program": 660,
+    "test": 660,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=9, returned=16, closed=14, rate=132. Program returned 660 cents. Test expects 660 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R12142",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 12,
+      "returned": 25,
+      "closed": 20,
+      "rate": 110
+    },
+    "program": 990,
+    "test": 990,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=12, returned=25, closed=20, rate=110. Program returned 990 cents. Test expects 990 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R32770",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 130,
+      "rate": 127
+    },
+    "program": 889,
+    "test": 889,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=130, rate=127. Program returned 889 cents. Test expects 889 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R66426",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 328
+    },
+    "program": 4772,
+    "test": 4772,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=328. Program returned 4772 cents. Test expects 4772 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R72334",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 21,
+      "rate": 141
+    },
+    "program": 141,
+    "test": 0,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=21, rate=141. Program returned 141 cents. Test expects 0 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R93704",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        305,
+        63,
+        77,
+        680,
+        711,
+        306,
+        183
+      ]
+    },
+    "program": 2185,
+    "test": 2185,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[305, 63, 77, 680, 711, 306, 183]. Program returned 2185 cents. Test expects 2185 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R91423",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 284
+    },
+    "program": 4028,
+    "test": 4028,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=284. Program returned 4028 cents. Test expects 4028 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R42961",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 8,
+      "returned": 22,
+      "closed": 17,
+      "rate": 120
+    },
+    "program": 1080,
+    "test": 1200,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=8, returned=22, closed=17, rate=120. Program returned 1080 cents. Test expects 1200 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R67421",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 63,
+      "rate": 137
+    },
+    "program": 548,
+    "test": 548,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=63, rate=137. Program returned 548 cents. Test expects 548 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R17418",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 139,
+      "rate": 140
+    },
+    "program": 1260,
+    "test": 1260,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=139, rate=140. Program returned 1260 cents. Test expects 1260 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R32055",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 132,
+      "rate": 106
+    },
+    "program": 742,
+    "test": 848,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=132, rate=106. Program returned 742 cents. Test expects 848 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R75288",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 119,
+      "rate": 117
+    },
+    "program": 819,
+    "test": 819,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=119, rate=117. Program returned 819 cents. Test expects 819 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R60145",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        745,
+        473,
+        474,
+        685,
+        395,
+        407,
+        508
+      ]
+    },
+    "program": 2772,
+    "test": 2772,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[745, 473, 474, 685, 395, 407, 508]. Program returned 2772 cents. Test expects 2772 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R32898",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 371
+    },
+    "program": 5507,
+    "test": 5507,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=371. Program returned 5507 cents. Test expects 5507 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R10826",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 309
+    },
+    "program": 4453,
+    "test": 4449,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=309. Program returned 4453 cents. Test expects 4449 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R64851",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 124,
+      "rate": 145
+    },
+    "program": 1160,
+    "test": 1160,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=124, rate=145. Program returned 1160 cents. Test expects 1160 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R56750",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 58,
+      "rate": 130
+    },
+    "program": 390,
+    "test": 390,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=58, rate=130. Program returned 390 cents. Test expects 390 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R15176",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 85,
+      "rate": 137
+    },
+    "program": 685,
+    "test": 685,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=85, rate=137. Program returned 685 cents. Test expects 685 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R39144",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 226
+    },
+    "program": 3042,
+    "test": 3042,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=226. Program returned 3042 cents. Test expects 3042 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R25161",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        484,
+        490,
+        446,
+        150,
+        525,
+        735,
+        653
+      ]
+    },
+    "program": 2512,
+    "test": 2512,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[484, 490, 446, 150, 525, 735, 653]. Program returned 2512 cents. Test expects 2512 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R71177",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        502,
+        310,
+        638,
+        337,
+        126,
+        52,
+        304
+      ]
+    },
+    "program": 2091,
+    "test": 2091,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[502, 310, 638, 337, 126, 52, 304]. Program returned 2091 cents. Test expects 2091 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R79745",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 304
+    },
+    "program": 4364,
+    "test": 4364,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=304. Program returned 4364 cents. Test expects 4364 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R84744",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 5,
+      "returned": 10,
+      "closed": 6,
+      "rate": 168
+    },
+    "program": 672,
+    "test": 672,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=5, returned=10, closed=6, rate=168. Program returned 672 cents. Test expects 672 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R50803",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 5,
+      "returned": 14,
+      "closed": 8,
+      "rate": 138
+    },
+    "program": 690,
+    "test": 690,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=5, returned=14, closed=8, rate=138. Program returned 690 cents. Test expects 690 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R80780",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        147,
+        534,
+        117,
+        80,
+        482,
+        731,
+        113
+      ]
+    },
+    "program": 2011,
+    "test": 1609,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[147, 534, 117, 80, 482, 731, 113]. Program returned 2011 cents. Test expects 1609 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R41494",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 161,
+      "rate": 113
+    },
+    "program": 1130,
+    "test": 1130,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=161, rate=113. Program returned 1130 cents. Test expects 1130 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R48246",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 279
+    },
+    "program": 3943,
+    "test": 3943,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=279. Program returned 3943 cents. Test expects 3943 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R68220",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        460,
+        388,
+        168,
+        682,
+        327,
+        667,
+        507
+      ]
+    },
+    "program": 2365,
+    "test": 2365,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[460, 388, 168, 682, 327, 667, 507]. Program returned 2365 cents. Test expects 2365 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R15757",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 10,
+      "closed": 2,
+      "rate": 186
+    },
+    "program": 1116,
+    "test": 1116,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=10, closed=2, rate=186. Program returned 1116 cents. Test expects 1116 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R42226",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 218
+    },
+    "program": 2902,
+    "test": 2902,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=218. Program returned 2902 cents. Test expects 2902 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R66801",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 2,
+      "returned": 9,
+      "closed": 8,
+      "rate": 192
+    },
+    "program": 960,
+    "test": 960,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=2, returned=9, closed=8, rate=192. Program returned 960 cents. Test expects 960 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R76841",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        472,
+        54,
+        649,
+        141,
+        294,
+        95,
+        625
+      ]
+    },
+    "program": 1763,
+    "test": 1763,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[472, 54, 649, 141, 294, 95, 625]. Program returned 1763 cents. Test expects 1763 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R54110",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 291
+    },
+    "program": 4147,
+    "test": 4147,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=291. Program returned 4147 cents. Test expects 4147 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R39048",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 92,
+      "rate": 107
+    },
+    "program": 642,
+    "test": 535,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=92, rate=107. Program returned 642 cents. Test expects 535 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R61542",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 330
+    },
+    "program": 4810,
+    "test": 4810,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=330. Program returned 4810 cents. Test expects 4810 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R36900",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 47,
+      "rate": 103
+    },
+    "program": 206,
+    "test": 309,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=47, rate=103. Program returned 206 cents. Test expects 309 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R29894",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 246
+    },
+    "program": 3378,
+    "test": 3378,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=246. Program returned 3378 cents. Test expects 3378 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R21474",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 12,
+      "returned": 17,
+      "closed": 16,
+      "rate": 117
+    },
+    "program": 351,
+    "test": 234,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=12, returned=17, closed=16, rate=117. Program returned 351 cents. Test expects 234 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R65569",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 370
+    },
+    "program": 5490,
+    "test": 5486,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=370. Program returned 5490 cents. Test expects 5486 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R13819",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        737,
+        610,
+        487,
+        723,
+        336,
+        464,
+        364
+      ]
+    },
+    "program": 2747,
+    "test": 3021,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[737, 610, 487, 723, 336, 464, 364]. Program returned 2747 cents. Test expects 3021 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R24674",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 10,
+      "returned": 27,
+      "closed": 15,
+      "rate": 110
+    },
+    "program": 1320,
+    "test": 1320,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=10, returned=27, closed=15, rate=110. Program returned 1320 cents. Test expects 1320 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R95667",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 145,
+      "rate": 130
+    },
+    "program": 1170,
+    "test": 1170,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=145, rate=130. Program returned 1170 cents. Test expects 1170 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R74855",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 15,
+      "closed": 5,
+      "rate": 131
+    },
+    "program": 1179,
+    "test": 1310,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=15, closed=5, rate=131. Program returned 1179 cents. Test expects 1310 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R72765",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 20,
+      "rate": 127
+    },
+    "program": 127,
+    "test": 127,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=20, rate=127. Program returned 127 cents. Test expects 127 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R75554",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 91,
+      "rate": 142
+    },
+    "program": 852,
+    "test": 852,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=91, rate=142. Program returned 852 cents. Test expects 852 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R55588",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        388,
+        295,
+        748,
+        239,
+        290,
+        150,
+        155
+      ]
+    },
+    "program": 1815,
+    "test": 1815,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[388, 295, 748, 239, 290, 150, 155]. Program returned 1815 cents. Test expects 1815 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R75380",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 4,
+      "returned": 15,
+      "closed": 8,
+      "rate": 169
+    },
+    "program": 1014,
+    "test": 1014,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=4, returned=15, closed=8, rate=169. Program returned 1014 cents. Test expects 1014 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R64944",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 216
+    },
+    "program": 2872,
+    "test": 2872,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=216. Program returned 2872 cents. Test expects 2872 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R24155",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        617,
+        158,
+        517,
+        680,
+        337,
+        238,
+        383
+      ]
+    },
+    "program": 2534,
+    "test": 2175,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[617, 158, 517, 680, 337, 238, 383]. Program returned 2534 cents. Test expects 2175 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R90677",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 356
+    },
+    "program": 5248,
+    "test": 5252,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=356. Program returned 5248 cents. Test expects 5252 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R30705",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 139,
+      "rate": 127
+    },
+    "program": 1143,
+    "test": 1143,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=139, rate=127. Program returned 1143 cents. Test expects 1143 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R48882",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 12,
+      "returned": 29,
+      "closed": 16,
+      "rate": 155
+    },
+    "program": 1705,
+    "test": 1550,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=12, returned=29, closed=16, rate=155. Program returned 1705 cents. Test expects 1550 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R73995",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        147,
+        725,
+        482,
+        396,
+        457,
+        57,
+        671
+      ]
+    },
+    "program": 2306,
+    "test": 2306,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[147, 725, 482, 396, 457, 57, 671]. Program returned 2306 cents. Test expects 2306 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R55028",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        116,
+        613,
+        629,
+        404,
+        617,
+        53,
+        169
+      ]
+    },
+    "program": 1872,
+    "test": 1872,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[116, 613, 629, 404, 617, 53, 169]. Program returned 1872 cents. Test expects 1872 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R87365",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 10,
+      "returned": 15,
+      "closed": 14,
+      "rate": 194
+    },
+    "program": 582,
+    "test": 582,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=10, returned=15, closed=14, rate=194. Program returned 582 cents. Test expects 582 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R46400",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        151,
+        452,
+        288,
+        84,
+        361,
+        92,
+        600
+      ]
+    },
+    "program": 1575,
+    "test": 1575,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[151, 452, 288, 84, 361, 92, 600]. Program returned 1575 cents. Test expects 1575 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R73419",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 244
+    },
+    "program": 3344,
+    "test": 3348,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=244. Program returned 3344 cents. Test expects 3348 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R50480",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 250
+    },
+    "program": 3446,
+    "test": 3450,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=250. Program returned 3446 cents. Test expects 3450 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R32863",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        273,
+        363,
+        634,
+        411,
+        417,
+        113,
+        255
+      ]
+    },
+    "program": 1800,
+    "test": 1800,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[273, 363, 634, 411, 417, 113, 255]. Program returned 1800 cents. Test expects 1800 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R24148",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 249
+    },
+    "program": 3433,
+    "test": 3433,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=249. Program returned 3433 cents. Test expects 3433 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R66500",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        162,
+        260,
+        233,
+        377,
+        60,
+        681,
+        292
+      ]
+    },
+    "program": 1611,
+    "test": 1611,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[162, 260, 233, 377, 60, 681, 292]. Program returned 1611 cents. Test expects 1611 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R18491",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 10,
+      "returned": 27,
+      "closed": 21,
+      "rate": 151
+    },
+    "program": 1812,
+    "test": 1963,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=10, returned=27, closed=21, rate=151. Program returned 1812 cents. Test expects 1963 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R38920",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 6,
+      "closed": 5,
+      "rate": 152
+    },
+    "program": 456,
+    "test": 608,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=6, closed=5, rate=152. Program returned 456 cents. Test expects 608 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R87704",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 36,
+      "rate": 116
+    },
+    "program": 116,
+    "test": 116,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=36, rate=116. Program returned 116 cents. Test expects 116 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R98569",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 5,
+      "closed": 2,
+      "rate": 124
+    },
+    "program": 372,
+    "test": 372,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=5, closed=2, rate=124. Program returned 372 cents. Test expects 372 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R99442",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 18,
+      "closed": 13,
+      "rate": 140
+    },
+    "program": 1820,
+    "test": 1820,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=18, closed=13, rate=140. Program returned 1820 cents. Test expects 1820 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R41986",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 342
+    },
+    "program": 5010,
+    "test": 5014,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=342. Program returned 5010 cents. Test expects 5014 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R34484",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        125,
+        678,
+        527,
+        535,
+        492,
+        376,
+        178
+      ]
+    },
+    "program": 2206,
+    "test": 2608,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[125, 678, 527, 535, 492, 376, 178]. Program returned 2206 cents. Test expects 2608 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R90063",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 54,
+      "rate": 123
+    },
+    "program": 246,
+    "test": 369,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=54, rate=123. Program returned 246 cents. Test expects 369 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R29134",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 46,
+      "rate": 133
+    },
+    "program": 266,
+    "test": 399,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=46, rate=133. Program returned 266 cents. Test expects 399 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R42972",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        416,
+        709,
+        390,
+        123,
+        126,
+        444,
+        323
+      ]
+    },
+    "program": 1989,
+    "test": 1989,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[416, 709, 390, 123, 126, 444, 323]. Program returned 1989 cents. Test expects 1989 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R16553",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 9,
+      "returned": 20,
+      "closed": 18,
+      "rate": 188
+    },
+    "program": 1316,
+    "test": 1504,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=9, returned=20, closed=18, rate=188. Program returned 1316 cents. Test expects 1504 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R72682",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 16,
+      "rate": 119
+    },
+    "program": 0,
+    "test": 0,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=16, rate=119. Program returned 0 cents. Test expects 0 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R97346",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        494,
+        701,
+        391,
+        88,
+        213,
+        146,
+        270
+      ]
+    },
+    "program": 2069,
+    "test": 1766,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[494, 701, 391, 88, 213, 146, 270]. Program returned 2069 cents. Test expects 1766 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R19660",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        90,
+        325,
+        624,
+        411,
+        220,
+        528,
+        610
+      ]
+    },
+    "program": 2498,
+    "test": 2060,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[90, 325, 624, 411, 220, 528, 610]. Program returned 2498 cents. Test expects 2060 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R64464",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 83,
+      "rate": 142
+    },
+    "program": 710,
+    "test": 568,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=83, rate=142. Program returned 710 cents. Test expects 568 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R86000",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        551,
+        445,
+        236,
+        404,
+        610,
+        443,
+        590
+      ]
+    },
+    "program": 2324,
+    "test": 2324,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[551, 445, 236, 404, 610, 443, 590]. Program returned 2324 cents. Test expects 2324 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R48522",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 48,
+      "rate": 145
+    },
+    "program": 435,
+    "test": 290,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=48, rate=145. Program returned 435 cents. Test expects 290 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R33616",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        625,
+        460,
+        336,
+        194,
+        416,
+        315,
+        88
+      ]
+    },
+    "program": 1824,
+    "test": 2152,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[625, 460, 336, 194, 416, 315, 88]. Program returned 1824 cents. Test expects 2152 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R75011",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 10,
+      "closed": 6,
+      "rate": 175
+    },
+    "program": 1225,
+    "test": 1225,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=10, closed=6, rate=175. Program returned 1225 cents. Test expects 1225 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R58276",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 173,
+      "rate": 131
+    },
+    "program": 1441,
+    "test": 1441,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=173, rate=131. Program returned 1441 cents. Test expects 1441 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R55529",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 359
+    },
+    "program": 5303,
+    "test": 5303,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=359. Program returned 5303 cents. Test expects 5303 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R22312",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 290
+    },
+    "program": 4130,
+    "test": 4130,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=290. Program returned 4130 cents. Test expects 4130 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R67127",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        63,
+        346,
+        146,
+        217,
+        455,
+        250,
+        663
+      ]
+    },
+    "program": 1931,
+    "test": 1931,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[63, 346, 146, 217, 455, 250, 663]. Program returned 1931 cents. Test expects 1931 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R51006",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 8,
+      "closed": 7,
+      "rate": 173
+    },
+    "program": 865,
+    "test": 865,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=8, closed=7, rate=173. Program returned 865 cents. Test expects 865 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R67639",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 257
+    },
+    "program": 3569,
+    "test": 3569,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=257. Program returned 3569 cents. Test expects 3569 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R93438",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 96,
+      "rate": 142
+    },
+    "program": 852,
+    "test": 710,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=96, rate=142. Program returned 852 cents. Test expects 710 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R11446",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 272
+    },
+    "program": 3820,
+    "test": 3820,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=272. Program returned 3820 cents. Test expects 3820 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R90087",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 12,
+      "returned": 27,
+      "closed": 20,
+      "rate": 106
+    },
+    "program": 1166,
+    "test": 1060,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=12, returned=27, closed=20, rate=106. Program returned 1166 cents. Test expects 1060 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R36592",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        536,
+        285,
+        611,
+        221,
+        625,
+        228,
+        243
+      ]
+    },
+    "program": 1985,
+    "test": 2300,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[536, 285, 611, 221, 625, 228, 243]. Program returned 1985 cents. Test expects 2300 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R88838",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 349
+    },
+    "program": 5133,
+    "test": 5133,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=349. Program returned 5133 cents. Test expects 5133 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R53500",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 11,
+      "returned": 17,
+      "closed": 16,
+      "rate": 140
+    },
+    "program": 420,
+    "test": 420,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=11, returned=17, closed=16, rate=140. Program returned 420 cents. Test expects 420 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R53794",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 11,
+      "returned": 22,
+      "closed": 21,
+      "rate": 174
+    },
+    "program": 1392,
+    "test": 1218,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=11, returned=22, closed=21, rate=174. Program returned 1392 cents. Test expects 1218 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R16994",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 285
+    },
+    "program": 4045,
+    "test": 4041,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=285. Program returned 4045 cents. Test expects 4041 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R12778",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 2,
+      "returned": 9,
+      "closed": 7,
+      "rate": 108
+    },
+    "program": 540,
+    "test": 540,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=2, returned=9, closed=7, rate=108. Program returned 540 cents. Test expects 540 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R67378",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 240
+    },
+    "program": 3276,
+    "test": 3280,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=240. Program returned 3276 cents. Test expects 3280 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R15985",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 210
+    },
+    "program": 2770,
+    "test": 2770,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=210. Program returned 2770 cents. Test expects 2770 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R37130",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 106,
+      "rate": 116
+    },
+    "program": 696,
+    "test": 696,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=106, rate=116. Program returned 696 cents. Test expects 696 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R41536",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        236,
+        482,
+        296,
+        603,
+        192,
+        523,
+        593
+      ]
+    },
+    "program": 2497,
+    "test": 2497,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[236, 482, 296, 603, 192, 523, 593]. Program returned 2497 cents. Test expects 2497 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R88478",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 220
+    },
+    "program": 2940,
+    "test": 2940,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=220. Program returned 2940 cents. Test expects 2940 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R46920",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 16,
+      "closed": 15,
+      "rate": 171
+    },
+    "program": 1710,
+    "test": 1710,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=16, closed=15, rate=171. Program returned 1710 cents. Test expects 1710 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R64576",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 15,
+      "closed": 11,
+      "rate": 180
+    },
+    "program": 1620,
+    "test": 1620,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=15, closed=11, rate=180. Program returned 1620 cents. Test expects 1620 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R44258",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 40,
+      "rate": 107
+    },
+    "program": 214,
+    "test": 214,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=40, rate=107. Program returned 214 cents. Test expects 214 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R70052",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 12,
+      "closed": 3,
+      "rate": 119
+    },
+    "program": 952,
+    "test": 952,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=12, closed=3, rate=119. Program returned 952 cents. Test expects 952 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R39240",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 1,
+      "returned": 8,
+      "closed": 4,
+      "rate": 145
+    },
+    "program": 725,
+    "test": 725,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=1, returned=8, closed=4, rate=145. Program returned 725 cents. Test expects 725 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R85732",
+    "family": "Utilities",
+    "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+    "inputs": {
+      "units": 335
+    },
+    "program": 4895,
+    "test": 4891,
+    "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=335. Program returned 4895 cents. Test expects 4891 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R38354",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        480,
+        309,
+        479,
+        201,
+        217,
+        515,
+        477
+      ]
+    },
+    "program": 1982,
+    "test": 2260,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[480, 309, 479, 201, 217, 515, 477]. Program returned 1982 cents. Test expects 2260 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R92313",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        746,
+        647,
+        71,
+        122,
+        179,
+        142,
+        735
+      ]
+    },
+    "program": 1873,
+    "test": 1873,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[746, 647, 71, 122, 179, 142, 735]. Program returned 1873 cents. Test expects 1873 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R13268",
+    "family": "Late fees",
+    "rule": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.",
+    "inputs": {
+      "due": 2,
+      "returned": 18,
+      "closed": 6,
+      "rate": 110
+    },
+    "program": 1320,
+    "test": 1320,
+    "prompt": "Day 1 is Monday, day 7 is Sunday and weekdays repeat every 7 days. Charge the daily rate on weekdays strictly after the due day through and including the return day. Exclude weekends and the one closure day.\nInputs: due=2, returned=18, closed=6, rate=110. Program returned 1320 cents. Test expects 1320 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R80527",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        107,
+        664,
+        524,
+        293,
+        507,
+        645,
+        496
+      ]
+    },
+    "program": 2419,
+    "test": 2419,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[107, 664, 524, 293, 507, 645, 496]. Program returned 2419 cents. Test expects 2419 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R81173",
+    "family": "Parking",
+    "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+    "inputs": {
+      "minutes": 61,
+      "rate": 127
+    },
+    "program": 381,
+    "test": 508,
+    "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=61, rate=127. Program returned 381 cents. Test expects 508 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  },
+  {
+    "id": "R74064",
+    "family": "Promotion",
+    "rule": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.",
+    "inputs": {
+      "prices": [
+        250,
+        315,
+        547,
+        110,
+        569,
+        211,
+        647
+      ]
+    },
+    "program": 2328,
+    "test": 1891,
+    "prompt": "Sort prices highest first. In that order, every third item is free. Pay for the others at full price.\nInputs: prices=[250, 315, 547, 110, 569, 211, 647]. Program returned 2328 cents. Test expects 1891 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation."
+  }
+]

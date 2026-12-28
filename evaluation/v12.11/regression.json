@@ -1,0 +1,290 @@
+{
+  "dates": [
+    {
+      "baseline": false,
+      "candidate": true,
+      "date": "2028-06-14",
+      "kind": "Ordinary day",
+      "repair": false
+    },
+    {
+      "baseline": false,
+      "candidate": true,
+      "date": "2028-04-30",
+      "kind": "Month end",
+      "repair": false
+    },
+    {
+      "baseline": false,
+      "candidate": true,
+      "date": "2028-12-31",
+      "kind": "Year end",
+      "repair": false
+    },
+    {
+      "baseline": false,
+      "candidate": true,
+      "date": "2028-02-29",
+      "kind": "Leap day",
+      "repair": false
+    }
+  ],
+  "due": "2028-02-29",
+  "format": "ri-regression-2",
+  "generated": "    @Test void dueDayIsInclusive() {\n        LocalDate onTime = LocalDate.of(2028, 2, 29);\n        Loan tested = new Loan(onTime);\n        boolean actual = tested.overdue(onTime);\n        System.out.println(\"RI_OBSERVED=\" + actual);\n        assertFalse(actual, \"LOAN-14 accepts the due date\");\n    }\n",
+  "generatedSha256": "fe7c755515b8305cbeeee6d95f4e755ce42243db66eebb3eec6259e8396cc7eb",
+  "inputs": {
+    "CalendarProbe.java": "a95d4b06ebd7626a1d9281e6af4a6359871bc9f2c7bca9b553238743387d9698",
+    "LoanTest.java": "e624e8dd13dd261c2a62412b40fc0c1cf795cca71d614f3559b76f859d9bd67b",
+    "baseline/Loan.java": "2bd35f9dfa64c454fdc820d1f2ce955d16fa9cf3353defde7a1088b651119ba5",
+    "candidate/Loan.java": "41597c10294b0915cea129a472aaf3c135d5915b31bd9e595f0023335744c4cd",
+    "contract.json": "1b57e1fb209223d689a5b3cc628d3699b4c2f2a6f682a91f93c7a810c07c0ba1",
+    "policy.json": "e0a8b915a0447222206fa89a272177f8e12aa6c720f83c617ec9824d87b8f5e5",
+    "pom.xml": "c6e92dae163475f1f021f3387dd0df46488269d5504fe8eb6d74f624201eec80",
+    "repair/Loan.java": "b8f13ff67116dfa096af6731ad8f56061c001f5d483f33f1d5dc73278e00e8a9"
+  },
+  "line": 7,
+  "path": "src/main/java/library/Loan.java",
+  "requirement": "LOAN-14",
+  "rule": "Members may return a book through its due date",
+  "runs": [
+    {
+      "assertion": null,
+      "boundary": "missing",
+      "decision": "BASELINE",
+      "failed": 0,
+      "gateExit": null,
+      "id": "baseline",
+      "mavenExit": 0,
+      "passed": 2,
+      "revision": "0503b7f9cadb03362d1b5fd434a5c323819c2597",
+      "statement": "return today.compareTo(dueDate) > 0;",
+      "testSourceSha256": "e624e8dd13dd261c2a62412b40fc0c1cf795cca71d614f3559b76f859d9bd67b",
+      "tests": {
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    },
+    {
+      "assertion": null,
+      "boundary": "missing",
+      "decision": "BLOCK",
+      "diagnostic": {
+        "blockers": [
+          "LOAN-14 has missing evidence"
+        ],
+        "decision": "BLOCK",
+        "evidence": "Imported JUnit, execution identity unverified",
+        "exitCode": 1,
+        "findings": [
+          {
+            "line": 7,
+            "message": "Members may return a book through its due date · 1 missing test",
+            "path": "src/main/java/library/Loan.java",
+            "requirement": "LOAN-14",
+            "severity": "error",
+            "tests": [
+              "library.LoanTest::dueDayIsInclusive"
+            ]
+          }
+        ],
+        "mapDigest": "7402bac8a21b330b4d6b5de49578c36c09a8885be5eb918004f81a26eed9768f",
+        "reportDigest": "196835a1795e7791a657f33839bf7ada8cd5fe9473cfb5b606413bb5d6c1d826",
+        "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45"
+      },
+      "failed": 0,
+      "gateExit": 1,
+      "id": "candidate",
+      "mavenExit": 0,
+      "packet": {
+        "changed": [
+          "src/main/java/library/Loan.java"
+        ],
+        "policy": {
+          "dependencies": [],
+          "repo": "example/library",
+          "requirements": [
+            {
+              "key": "LOAN-14",
+              "paths": [
+                "src/main/java/library/Loan.java"
+              ],
+              "severity": "Critical",
+              "tests": [
+                "library.LoanTest::earlyReturn",
+                "library.LoanTest::dueDayIsInclusive",
+                "library.LoanTest::firstLateDay"
+              ],
+              "title": "Members may return a book through its due date"
+            }
+          ],
+          "workflow": ".github/workflows/loans.yml"
+        },
+        "report": "<testsuite name=\"library\" tests=\"2\"><testcase classname=\"library.LoanTest\" name=\"earlyReturn\" /><testcase classname=\"library.LoanTest\" name=\"firstLateDay\" /></testsuite>",
+        "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45"
+      },
+      "passed": 2,
+      "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45",
+      "statement": "return !today.isBefore(dueDate);",
+      "testSourceSha256": "e624e8dd13dd261c2a62412b40fc0c1cf795cca71d614f3559b76f859d9bd67b",
+      "tests": {
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    },
+    {
+      "assertion": {
+        "actual": false,
+        "expected": false,
+        "test": "library.LoanTest::dueDayIsInclusive"
+      },
+      "boundary": "passed",
+      "decision": "CONTROL",
+      "failed": 0,
+      "gateExit": null,
+      "id": "control",
+      "mavenExit": 0,
+      "passed": 3,
+      "revision": "0503b7f9cadb03362d1b5fd434a5c323819c2597",
+      "statement": "return today.compareTo(dueDate) > 0;",
+      "testSourceSha256": "11099e77e1fcdf210c16c4922f53cfc1bccb886ae0ce36e09abd0d23470bbea2",
+      "tests": {
+        "library.LoanTest::dueDayIsInclusive": "passed",
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    },
+    {
+      "assertion": {
+        "actual": true,
+        "expected": false,
+        "test": "library.LoanTest::dueDayIsInclusive"
+      },
+      "boundary": "failure",
+      "decision": "BLOCK",
+      "diagnostic": {
+        "blockers": [
+          "LOAN-14 has failure evidence"
+        ],
+        "decision": "BLOCK",
+        "evidence": "Imported JUnit, execution identity unverified",
+        "exitCode": 1,
+        "findings": [
+          {
+            "line": 7,
+            "message": "Members may return a book through its due date · 1 failed assertion",
+            "path": "src/main/java/library/Loan.java",
+            "requirement": "LOAN-14",
+            "severity": "error",
+            "tests": [
+              "library.LoanTest::dueDayIsInclusive"
+            ]
+          }
+        ],
+        "mapDigest": "7402bac8a21b330b4d6b5de49578c36c09a8885be5eb918004f81a26eed9768f",
+        "reportDigest": "b596ab09d9e28ab7f78dc7edfec97f36e6e6e1d33f92ca98378f3e933ee2944b",
+        "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45"
+      },
+      "failed": 1,
+      "gateExit": 1,
+      "id": "regression",
+      "mavenExit": 1,
+      "packet": {
+        "changed": [
+          "src/main/java/library/Loan.java"
+        ],
+        "policy": {
+          "dependencies": [],
+          "repo": "example/library",
+          "requirements": [
+            {
+              "key": "LOAN-14",
+              "paths": [
+                "src/main/java/library/Loan.java"
+              ],
+              "severity": "Critical",
+              "tests": [
+                "library.LoanTest::earlyReturn",
+                "library.LoanTest::dueDayIsInclusive",
+                "library.LoanTest::firstLateDay"
+              ],
+              "title": "Members may return a book through its due date"
+            }
+          ],
+          "workflow": ".github/workflows/loans.yml"
+        },
+        "report": "<testsuite name=\"library\" tests=\"3\"><testcase classname=\"library.LoanTest\" name=\"dueDayIsInclusive\"><failure expected=\"false\" actual=\"true\" /></testcase><testcase classname=\"library.LoanTest\" name=\"earlyReturn\" /><testcase classname=\"library.LoanTest\" name=\"firstLateDay\" /></testsuite>",
+        "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45"
+      },
+      "passed": 2,
+      "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45",
+      "statement": "return !today.isBefore(dueDate);",
+      "testSourceSha256": "11099e77e1fcdf210c16c4922f53cfc1bccb886ae0ce36e09abd0d23470bbea2",
+      "tests": {
+        "library.LoanTest::dueDayIsInclusive": "failure",
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    },
+    {
+      "assertion": {
+        "actual": false,
+        "expected": false,
+        "test": "library.LoanTest::dueDayIsInclusive"
+      },
+      "boundary": "passed",
+      "decision": "MAPPED CHECKS PASSED",
+      "diagnostic": {
+        "blockers": [],
+        "decision": "MAPPED CHECKS PASSED",
+        "evidence": "Imported JUnit, execution identity unverified",
+        "exitCode": 3,
+        "findings": [],
+        "mapDigest": "7402bac8a21b330b4d6b5de49578c36c09a8885be5eb918004f81a26eed9768f",
+        "reportDigest": "5133734fd813f6403d1dc221e2c8035a3d73d03b1200722ac5bf5f2d2b880f0e",
+        "revision": "0f083f24cf2ab3ca583e2ab141c17c0b0e1a54d3"
+      },
+      "failed": 0,
+      "gateExit": 3,
+      "id": "repair",
+      "mavenExit": 0,
+      "packet": {
+        "changed": [
+          "src/main/java/library/Loan.java"
+        ],
+        "policy": {
+          "dependencies": [],
+          "repo": "example/library",
+          "requirements": [
+            {
+              "key": "LOAN-14",
+              "paths": [
+                "src/main/java/library/Loan.java"
+              ],
+              "severity": "Critical",
+              "tests": [
+                "library.LoanTest::earlyReturn",
+                "library.LoanTest::dueDayIsInclusive",
+                "library.LoanTest::firstLateDay"
+              ],
+              "title": "Members may return a book through its due date"
+            }
+          ],
+          "workflow": ".github/workflows/loans.yml"
+        },
+        "report": "<testsuite name=\"library\" tests=\"3\"><testcase classname=\"library.LoanTest\" name=\"dueDayIsInclusive\" /><testcase classname=\"library.LoanTest\" name=\"earlyReturn\" /><testcase classname=\"library.LoanTest\" name=\"firstLateDay\" /></testsuite>",
+        "revision": "0f083f24cf2ab3ca583e2ab141c17c0b0e1a54d3"
+      },
+      "passed": 3,
+      "revision": "0f083f24cf2ab3ca583e2ab141c17c0b0e1a54d3",
+      "statement": "return today.isAfter(dueDate);",
+      "testSourceSha256": "11099e77e1fcdf210c16c4922f53cfc1bccb886ae0ce36e09abd0d23470bbea2",
+      "tests": {
+        "library.LoanTest::dueDayIsInclusive": "passed",
+        "library.LoanTest::earlyReturn": "passed",
+        "library.LoanTest::firstLateDay": "passed"
+      }
+    }
+  ],
+  "test": "library.LoanTest::dueDayIsInclusive"
+}

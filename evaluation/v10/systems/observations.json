@@ -1,0 +1,1225 @@
+{
+  "migrations": [
+    {
+      "before": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "down": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "final": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "name": "Add an optional reference",
+      "upgraded": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment",
+            "reference": null
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment",
+            "reference": null
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null,
+            "reference": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order",
+            "reference": null
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          },
+          "reference": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "down": {
+        "data": {
+          "p1": {
+            "amountCents": 10000,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2500,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1300,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "final": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "name": "Remove fractional precision",
+      "upgraded": {
+        "data": {
+          "p1": {
+            "amountCents": 10000,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2500,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1300,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,0)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "down": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "final": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "name": "Change the default currency",
+      "upgraded": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "EUR",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'EUR'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "down": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "final": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "name": "Move one cent between customers",
+      "upgraded": {
+        "data": {
+          "p1": {
+            "amountCents": 10019,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2550,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "down": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": null
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": null
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": null
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "final": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD",
+            "memo": "First installment"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD",
+            "memo": "Final installment"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR",
+            "memo": null
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR",
+            "memo": "Shared order"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          },
+          "memo": {
+            "default": null,
+            "required": false,
+            "type": "text"
+          }
+        }
+      },
+      "name": "Drop payment notes",
+      "upgraded": {
+        "data": {
+          "p1": {
+            "amountCents": 10020,
+            "currency": "USD"
+          },
+          "p2": {
+            "amountCents": 2549,
+            "currency": "USD"
+          },
+          "p3": {
+            "amountCents": 1000,
+            "currency": "EUR"
+          },
+          "p4": {
+            "amountCents": 1250,
+            "currency": "EUR"
+          }
+        },
+        "insertCurrency": "USD",
+        "schema": {
+          "amount": {
+            "default": null,
+            "required": true,
+            "type": "numeric(12,2)"
+          },
+          "currency": {
+            "default": "'USD'::text",
+            "required": true,
+            "type": "text"
+          },
+          "id": {
+            "default": null,
+            "required": true,
+            "type": "text"
+          }
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 0,
+        "pending": 0,
+        "receiverCents": 0,
+        "senderCents": 10000
+      },
+      "converged": true,
+      "interruption": "Debit worker exits before commit",
+      "name": "write-open",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Debit worker exits after commit",
+      "name": "write-saved",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "TCP request ends halfway through delivery",
+      "name": "cut-request",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Credit worker exits before commit",
+      "name": "credit-open",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 0,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 0,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Credit worker exits after commit",
+      "name": "credit-saved",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "TCP acknowledgment ends halfway through delivery",
+      "name": "cut-reply",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Relay exits before marking delivery complete",
+      "name": "checkpoint-open",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 1,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    },
+    {
+      "after": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "before": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "converged": true,
+      "interruption": "Relay exits after marking delivery complete",
+      "name": "checkpoint-saved",
+      "redelivery": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      },
+      "restart": {
+        "credits": 1,
+        "debits": 1,
+        "pending": 0,
+        "receiverCents": 2500,
+        "senderCents": 7500
+      }
+    }
+  ]
+}

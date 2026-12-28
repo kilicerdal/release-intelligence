@@ -1,0 +1,362 @@
+{
+  "release": "8.0.0-rc.1",
+  "scope": "Local synthetic exercises and package tests. Installed inputs and temporary services. No hosted release.",
+  "started_utc": "20261227T140514739507Z",
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.19
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 1.59
+    },
+    "studio": {
+      "exit": 0,
+      "seconds": 0.21
+    },
+    "arena": {
+      "exit": 0,
+      "seconds": 0.82
+    },
+    "signals": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "independent": {
+      "exit": 0,
+      "seconds": 0.2
+    },
+    "contract-study": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "adversarial": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "benchmarks": {
+      "exit": 0,
+      "seconds": 0.6
+    },
+    "trials": {
+      "exit": 0,
+      "seconds": 0.04
+    },
+    "public-review": {
+      "exit": 0,
+      "seconds": 0.25
+    },
+    "intake": {
+      "exit": 0,
+      "seconds": 0.45
+    },
+    "ledger": {
+      "exit": 0,
+      "seconds": 0.05
+    },
+    "research": {
+      "exit": 0,
+      "seconds": 0.22
+    },
+    "showcase": {
+      "exit": 0,
+      "seconds": 0.38
+    },
+    "rollout": {
+      "exit": 0,
+      "seconds": 0.71
+    },
+    "advice": {
+      "exit": 0,
+      "seconds": 0.22
+    },
+    "reviewer-study": {
+      "exit": 0,
+      "seconds": 0.42
+    },
+    "research-sweep": {
+      "exit": 0,
+      "seconds": 1.36
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.15
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.24
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 9.96
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.67
+    },
+    "production-smoke": {
+      "revision": "503697d12eafaaef4975afbfd05d1a7c8ca7b692828fa5498536e6e3c707d289",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 8.96,
+      "evidence_sha256": "abd11d21557e8cfe10e4ea3bad7d1c891cf99518399b9f226a6edbb40a94d995"
+    },
+    "ledger-live": {
+      "exit": 0,
+      "seconds": 3.98
+    },
+    "interop-live": {
+      "exit": 0,
+      "seconds": 5.59
+    },
+    "intake-live": {
+      "exit": 0,
+      "seconds": 0.29
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 21.2,
+      "counts": {
+        "tests": 961,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 3.15,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 94.61,
+      "counts": {
+        "tests": 359,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "projects": {
+        "chromium": 117,
+        "firefox": 117,
+        "webkit": 117,
+        "api": 8
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 37.75
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 10.94
+    },
+    "portable": {
+      "exit": 0,
+      "seconds": 3.54
+    },
+    "portable-contrast": {
+      "exit": 0,
+      "seconds": 2.3
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 1.85
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 4.98
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 1.11
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.4
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.59
+    },
+    "engineering": {
+      "exit": 0,
+      "seconds": 4.07
+    },
+    "scale": {
+      "exit": 0,
+      "seconds": 10.79
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.89
+    }
+  },
+  "totals": {
+    "tests": 1334,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "additional_evidence": {
+    "dashboard_axe": 304,
+    "offline_axe": 96,
+    "offline_requests": 0,
+    "docker": {
+      "scope": "Disposable local Compose smoke on development snapshot",
+      "cold_and_restart_passed": true,
+      "replay_controls": 18,
+      "retained_first_analysis": true,
+      "candidate": {
+        "files": 669,
+        "sha256": "f4e7520b788141a030f53071225ae4b4ee0067adb351064b0abc6be96978df7c"
+      }
+    },
+    "installed_cases": {
+      "referencing": 110,
+      "certifi": 3,
+      "jsonschema": 41
+    },
+    "human_participants": 0,
+    "hosted_verification": false,
+    "ai": {
+      "source": "Local Qwen",
+      "first_replies": 76
+    },
+    "gradient-checks": {
+      "samples": 370,
+      "minimum": 5.148
+    },
+    "portable-contrast": {
+      "samples": 96,
+      "minimum": 5.604
+    },
+    "sha256": {
+      "app/incident/Experiments.tsx": "3fe7cc1624264543207064b5c6630e8ffe21d9ce6544adb21c13c41a9242dd64",
+      "app/incident/Incident.tsx": "f0e054a59a66144104c65fb054fbab70498fbeda2f2a2b05daab2e6cdaafcc64",
+      "app/incident/Workspaces.tsx": "385b975da5739057e834408ad3e41146a60700e140766112d8c1b7a5aabb0a2a",
+      "app/incident/incident.css": "4c9ac6a4a07f81562b507764a37785dd39a91f8f36ad614f7bb7c5122a4e7655",
+      "app/incident/model.ts": "b393a5f776a31844f93cc02aab232f04c22afe13d22bc0f4c4e5da72c0e6da24",
+      "app/incident/page.tsx": "a473831940eb411cd866c23997f76fa783de506643e132785b4848b2e0b270d3",
+      "app/judgment/Judgment.tsx": "d1fa259870aa362a4b42211d8d602d3a1847681b9052c191db47bbad1010ba4a",
+      "app/judgment/judgment.module.css": "9a31d541362759b1d64922e930aeceabcd80373933c8a150384a2676a873c468",
+      "app/judgment/page.tsx": "ca7900a51bbb49642d33007cfaeeee3a71bd26dcb6b157b221f4199ffebecc42",
+      "app/judgment/types.ts": "487ded5425945919be5d835f1c6361f07fef2c92da109f89a63d54f7d44a8dd8",
+      "app/workspace-tools.tsx": "42384e5b0b74b077fdaddf86f8d2549865618b591de493a27c534d2a97dc1c01",
+      "assurance/advice/__init__.py": "58d13eea6ef6a68f8eb7641549e3e1dd57553e02bb109bd18e36e3a117d58a7d",
+      "assurance/advice/__main__.py": "76092eb6c1aec85d9e3f8861471dce56e2e901177d576b5b3e537e7ef3f689bd",
+      "assurance/advice/api.py": "883de84684cd6da843a307467422dd839d1e834aa730b1fd6d8cd1018e425e9c",
+      "assurance/advice/audit.py": "93650a494dad17924c130e10507f669d03701a83ee1894ff836aca2fbb6ab03e",
+      "assurance/advice/data/local-1.json": "12309c179a48184b6dfa399e683aaf1aaa83bec0996b63b06dbc198126b429f3",
+      "assurance/advice/data/local-2.json": "0afa5196fdc7a088788857818c32250cb24b218a7949a51aca0062cfbadfe7ba",
+      "assurance/advice/data/registration.json": "e3f87113241d07744fbb48c1fce8d08d03f368002107d2b8f304ec8bce4b9a90",
+      "assurance/advice/data/seal.json": "7b0eb2c01465f78acca22c97bd0dbe1813f5e916bd1e086630d90b4dd69c01de",
+      "assurance/advice/protocol.py": "e6551f45c6de27980585ba1749ac0c37010d52dd3279aa1b8c8fd3022535471b",
+      "assurance/advice/results.py": "fda103e69e9761c4a5958a86e05fec8d24e0cb4ccd8888c0400a099d2ce2754d",
+      "assurance/advice/review.py": "ae672b0bcb4fccd90b44b0f19f729b5cdfa9dfb17ad340a141ce43203e09325c",
+      "assurance/forensics/LICENSE": "e14296e8658a61e52133165d0915197ac584097aea8c5eae5dfc82caba5c23be",
+      "assurance/forensics/__init__.py": "036a69709e355be79621a3d803792e51f71eecba46dddba054b3b9a847df2451",
+      "assurance/forensics/__main__.py": "7202f465c243167e3de76263e32a802f00fbc749d5bcd705dbab161b94e11df1",
+      "assurance/forensics/archive.py": "fb28e0e2507df9b75889aadaff78e77f6c466883a40b0d8e16aad5f3bc08f546",
+      "assurance/forensics/common.py": "195f4154e61cd5a49a815d1756d050640df63772db356317affe3e33f73aadcd",
+      "assurance/forensics/payments.py": "a93ab202421cca3186545433ecc88b24282e4140bfcb9b366d1b6dd2f78613a4",
+      "assurance/forensics/quality.py": "8546431cf5ba5a17e93583e8bfd81b8d90d619c210153ddd6e68ad8a74c6baff",
+      "assurance/forensics/replay.py": "2bf17d7aa7b434f4df6ea4610067ecfaf024ad7fcb76725e6af327dc23c90aa1",
+      "assurance/forensics/reproduction.py": "b8a433d9a98dcfb5c4d0c465e2771c63992aebef03c74be49e1dfe2efe1394b2",
+      "assurance/interop/__init__.py": "f0639d5774c9e7a43fae9f47f47aade3ae0bb7c7c8a99342b209c4d8b678d414",
+      "assurance/interop/__main__.py": "ba1165960a55b6f74ac4160749176f6870ea8e7c695bea2fa758df0c1fd4d56b",
+      "assurance/interop/build.py": "8b7c82805b70b2aa0538787cd4f4dde857ef19092acdec34aa995d115426a197",
+      "assurance/interop/events.py": "2107d2d9ea3422255ae7551f036fd191815e34cba646e6472ceb69e44e376bcf",
+      "assurance/interop/observation.json": "2c2bd9c2924e2976403a7a0a34d8c2b8f72ac7e06855602b86ee55084fbff1b1",
+      "assurance/interop/study.py": "4c24aa27354e050468b4d8c290c98708e3baf0ca09641b7adc2911407e4d4029",
+      "assurance/rollout/__init__.py": "aa61edc59dad5b592498c880888dc8c9157ed547181ff56bee9c62536da2fecc",
+      "assurance/rollout/__main__.py": "16a3d385da85c14fab4561a437dc2d3b3114c447e8b9ef3a4e43480103d7ef72",
+      "assurance/rollout/api.py": "2319d718e7d56b641ec5acf8777a29e6520b18220a87ebbec67dd000b48ef303",
+      "assurance/rollout/cli.py": "51a406f233c98b8878fdf50cda48ddf0272126567a400f4b14b03f66bded8f94",
+      "assurance/rollout/packages.py": "4ba346be16a7581a5554a494992f8ee94a29254e55c922d6a7d7d3ac92073ac6",
+      "assurance/rollout/selection.py": "14a9cba3e78cc99cab6ab5c6e10fe249ee67669c2e3c1c546c2febe56453be83",
+      "demo/interactive/index.html": "bafa63939a0f7fdda6f753e10f80143c662dd041c2c467f812c1d09b038e8e1d",
+      "demo/studio-entry.tsx": "9d940fafe6550bf1abf7b61bd0403866e8d57127b1c5f51da2bed5225429b22e",
+      "e2e/incident.spec.ts": "da789cae8794d02fb12fbbb89c91234bd3d9b217c46310c8fc5ebdf1fd2de53b",
+      "e2e/judgment.spec.ts": "bb7689c67865176bf84e3fbed2b44aaaf7b3808a617abdd53c7db980f2783c06",
+      "e2e/studio.spec.ts": "8ff2ab5362d210ccb285ae1b7ac04748d389bf04a34e69eafe956d80474d40a1",
+      "evaluation/v8.0/certifi.json": "4b3c80fb0d448a121940f922ba143133021bb9c8b0dc4ad9739d22439a6b0380",
+      "evaluation/v8.0/forensics.json": "e60ee6e56ca21426d0a7c7f0432c022ef53b8d186dbad0fc7d4f2a104d03b370",
+      "evaluation/v8.0/probes.json": "099119ca7cbf6ac44f41d536b4317257b19f3e5ea5a5364d37a4e0a9cd5eb97e",
+      "evaluation/v8.0/referencing.json": "4342a318cc46c29b0b47ab90e4f3d2df4f6f2cb2ebad433ed12e98ac3f052d43",
+      "evaluation/v8.0/rollout.json": "fddc66e828fefc58d5d2637b6d804aa8c15c32389227c38704c1d90e7dfa6700",
+      "integrations/intellij/ReleaseIntelligence.xml": "27dcd6170e6611d704b9f0a2d4235c504570fa97ef6552e390e41bc3db050b34",
+      "integrations/intellij/configure.py": "96a946a5d2a88cf754d771c344f23fa67017498c373f9b9a1cbdffaab5b0ad8c",
+      "integrations/java/build.gradle": "94cba5194c6b8e016840a4b5cdde1bfbf232fb0ee347c23c70d4609385216ea6",
+      "integrations/java/pom.xml": "24f2289786b24467a2fd7ced3d92398fd273b6d1c149ac09ab9a71a09a6a9649",
+      "integrations/java/settings.gradle": "0f1dea108f6b46289e0937027084dbb330cb648dcadd1ff0e1bd58afab2b1cea",
+      "integrations/java/src/main/java/ri/Refund.java": "a8846a4910390461b79ac9ef7e680e816af0e1cf79772084b984889062f72bf1",
+      "integrations/java/src/test/java/ri/BoundaryTest.java": "f83cd9f805af67c482b6e5de76d423dfd316d47287e140a9849a937adcce26f1",
+      "integrations/java/src/test/java/ri/RefundTest.java": "a3040051a67d8845730f3077b85e87147e12606a3a8b959af59299982481c5d6",
+      "integrations/receipts.cjs": "e76230703b4fe7c592a44ad90bc83c3f6e0e4fa678ad3c9504d3eb09852438fc",
+      "integrations/sdk/Client.java": "a30320e6af691056e2db831f2722cdc7b5bb52dc4189e5a77280c49a6137a93d",
+      "integrations/sdk/repair/Payment.java": "d27d5f956d19676ed49f19213f9ff89638cc75a349b2528e1d5e6089d3c6bd3a",
+      "integrations/sdk/v1/Payment.java": "089ab3a4b47eebf49206f6ce7866bbd0701954cf52af525e5d228d0fcd581ce4",
+      "integrations/sdk/v2/Payment.java": "b19e0ffb8baa7c6c757a3cd3f8441b4618231dad40164a095550d8522479baaa",
+      "integrations/vscode/extension.cjs": "4517d378eadc44f02396b545dfab102c18a127c1aa8e5e4c27b5acc70588c23b",
+      "integrations/vscode/package.json": "917cc2d354087f47a4153b2b85d67b5b15ad315ce7ac93d35ce12a642926bd15",
+      "integrations/vscode/probe.cjs": "32df48af9a98f5158b8b040d3f333c85a6f5fadb0979158aaf43ac7f21844710",
+      "integrations/vscode/report.cjs": "d9b6eb8a03815481ce44cbea399251f2464023827991ae7ea65d6181e333b78c",
+      "integrations/vscode/smoke.cjs": "c1d6355d7a17005a1ab47d61d084a4fd6175a842f2a940621d7ab32e9a95a9c3",
+      "package-lock.json": "b58c28f23e5b9cdc77638fb48ecd62fab8e45fa3660b69c2ac1f65f658ff7266",
+      "requirements.txt": "f188b01d908a6565cdcab5ce6da2a38953ea6cabfc2286ccf6f40c799e2bad29",
+      "ri": "a319cd2b94a1321697abb3713c0d4aea186a4cc465ffde531cce7a05b23c3ad3",
+      "scripts/accessibility.cjs": "96a3bc69b855250315a3142f79db30c63edf320f5b1ba49e4778ee50511c6696",
+      "scripts/contrast.cjs": "ee9bc1a4848292a9d8610c72d7cd57619a756b4526a4d02277df5526cfb58fb9",
+      "scripts/incident-film.cjs": "f40f47ece278d3779595ee3c95ae272952d45596267564202b5a67c791f18dca",
+      "scripts/portable.cjs": "6e1b74708286e20cf3e8e6e489cc5e2fc86207ece08ad63d7a9a3bc6d5aa4a4b",
+      "scripts/studio.cjs": "90c5307b5e1f1de4c00e0b52ed113a4819e9c8549be4207952b064781aff649b",
+      "scripts/verify.py": "bb08db63c6ed9444890c99f00ecc6cc8db53ab55a2d6a8c53c05bf9297b51485",
+      "server.py": "7e10acdb3b77bf3d634e2a6c3d83bdb5e96d4dec855a99a20856a05af512b50f",
+      "showcase/Release-Intelligence-v8.md": "0d018bdc7c8915fdce8ec539b635377dcf533fbba33974b3bd14a9a6ac5b275e",
+      "showcase/Release-Intelligence-v8.mp4": "0c16f077e789bfef71b5ea78caccf62a8065903c710cf4882931b1d59b293a5c",
+      "showcase/incident-v80.png": "b71a578589fb8938a24254860ac84fff3cc905a4d35e0631d5914b534cceb9b0",
+      "showcase/refund-v80.png": "cf5bb738fc4589d922c030a0a51f54bc8e9314c61c6a1cd111fb500bfa961a4f",
+      "showcase/rollout-v80.png": "41c7ed0d8ea96d694316025cb92851f500f5351430b4464558bfc3913ff24c9a",
+      "tests/test_advice.py": "a7a895eb180582852e609e33ba2110560cd59813642e6dcff077efdd0647b8cd",
+      "tests/test_advice_study.py": "c99f4054373d26fb8c66f560897d9dc3baea2337a89784b09b1bd9207e58e0d7",
+      "tests/test_forensics.py": "c020d7e2ad6b93eac553040dcfc981b39924c0fb8ec3fc56409a3fa21afbfa33",
+      "tests/test_forensics_payments.py": "3a5744963f81841613575dceec12b5f285d15d1abce574a96cd8137cb711a70a",
+      "tests/test_interop.py": "62733914295807caa636780e5ea872dc87a2233522bb5661fd48730ff122d33d",
+      "tests/test_refund_1.py": "6070e6469dd6aa44fdf58bc5765e5f536ba40641f513ab2d0d47486852d5efec",
+      "tests/test_rollout.py": "8556b34ea9b7346d10fdca8bfa7856739412032797a04e34f4f8b4b54ab1c7d5",
+      "tests/test_rollout_review.py": "9cf514e7b0e95f6eee216a6d8fb5c3055603726346bc9c2f9c1ef9cdd34618cb"
+    },
+    "original_run_inputs": {
+      "app/incident/incident.css": "c3e97ac3b9e7b43357ee71cc664cd1bca919ee41ce25dc52e51c40d99757ff7b",
+      "demo/interactive/index.html": "6261788d1465e8f9610553a374efe6aa57d5bad83b4a4e85af8bc52d5d75f667",
+      "e2e/incident.spec.ts": "b1669ce93bff70c433d32552d6599fc45f2e07bed5d24713267b7026429de4db",
+      "scripts/accessibility.cjs": "ae2ce8f58dfd15834342324ee49996242d3bfdd90a676f3856fcee2ac9171f7c",
+      "app/incident/Workspaces.tsx": "e5e9298187bbe47be48c6e619af66905bcc18b53c6d5edda94d2c1e91887c2a9"
+    },
+    "scope": "The recorded timings predate three presentation fixes and related browser assertions. original_run_inputs preserves the five previous fingerprints. sha256 binds the packaged inputs for a separate full rerun."
+  }
+}

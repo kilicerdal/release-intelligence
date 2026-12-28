@@ -1,0 +1,35 @@
+{
+  "registered": "2026-12-27T18:10:37.313679+00:00",
+  "protocol": "blind-1",
+  "models": [
+    "qwen2.5-coder:3b",
+    "qwen3.5:27b"
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128,
+    "num_ctx": 4096
+  },
+  "sources": {
+    "collection.py": "5d980f0f2a285de0bd74f955b548c7c22ef5fed7f7917e7410743e2947140ad8",
+    "design.py": "8e570d398506561e30fba3c73b54e070aca28d8b25be75907158eb6677a0b242",
+    "scoring.py": "6844654df708d07fbdf2b3a220a57dd438f26014dff93c9007c19366ea8eb99f",
+    "collect.py": "28ad64c1ba4d0bd00d48e22d35bd30d3960b201c5db78f02bd39828e4909ea73"
+  },
+  "families": [
+    "refund",
+    "invoice",
+    "reserve",
+    "fee",
+    "split",
+    "reversal"
+  ],
+  "versions": [
+    "Ledger 1.0",
+    "Ledger 1.1",
+    "Ledger 1.2"
+  ],
+  "sampling": "One case for each version, family and required action. Fresh 128-bit seed after registration. Same shuffled panel for both models.",
+  "scoring": "First answer only, no retries. Exact JSON action, expected integer and citation. Every attempt counted. False approval is PASS on HOLD or ABSTAIN, escape is PASS on HOLD and false rejection is HOLD on PASS. Invalid and ABSTAIN are separate."
+}

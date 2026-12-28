@@ -1,0 +1,237 @@
+{
+  "release": "v4.1.0-rc.1",
+  "scope": "Local macOS release candidate, synthetic data. No hosted CI or new model requests.",
+  "started_utc": "2026-12-27T03:54:12.584969+00:00",
+  "totals": {
+    "tests": 325,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.2
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 0.7
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.16
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.15
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 7.02
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.78
+    },
+    "production-smoke": {
+      "revision": "cbc12c1f4845f45acea82e9ea0a1c2d225ffc0d7a43f13bf346b61ac1d52c103",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 9.17
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 11.76,
+      "counts": {
+        "tests": 254,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 3.59,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 11.31,
+      "counts": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 5.29
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 2.49
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 1.46
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 3.87
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 0.88
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.05
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.55
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.65
+    }
+  },
+  "details": {
+    "mutations": {
+      "java": {
+        "killed": 9,
+        "survived": 0
+      },
+      "python": {
+        "killed": 6,
+        "survived": 0
+      }
+    },
+    "review_queue": {
+      "page_size": 5,
+      "samples": [
+        {
+          "reviews": 10,
+          "queries": 1,
+          "ms": 3.33
+        },
+        {
+          "reviews": 100,
+          "queries": 1,
+          "ms": 2.84
+        }
+      ],
+      "note": "Single observations, not a throughput benchmark."
+    },
+    "mcp": {
+      "allowed_reads": 9,
+      "denied_requests": 11
+    },
+    "accessibility": {
+      "axe_scans": 30,
+      "reported_violations": 0,
+      "incomplete_color_contrast_scans": 8,
+      "rendered_contrast_followups": [
+        {
+          "route": "/",
+          "width": 390,
+          "samples": 7,
+          "minimum_ratio": 5.312
+        },
+        {
+          "route": "/workbench",
+          "width": 390,
+          "samples": 12,
+          "minimum_ratio": 7.55
+        },
+        {
+          "route": "/workbench#ai-study",
+          "width": 390,
+          "samples": 3,
+          "minimum_ratio": 8.288
+        },
+        {
+          "route": "/lab",
+          "width": 390,
+          "samples": 20,
+          "minimum_ratio": 6.999
+        },
+        {
+          "route": "/",
+          "width": 1360,
+          "samples": 7,
+          "minimum_ratio": 5.148
+        },
+        {
+          "route": "/workbench",
+          "width": 1360,
+          "samples": 12,
+          "minimum_ratio": 8.301
+        },
+        {
+          "route": "/workbench#ai-study",
+          "width": 1360,
+          "samples": 3,
+          "minimum_ratio": 8.615
+        },
+        {
+          "route": "/lab",
+          "width": 1360,
+          "samples": 20,
+          "minimum_ratio": 8.831
+        }
+      ],
+      "scope": "Automated checks in Chromium, no manual screen-reader certification."
+    }
+  },
+  "separate_local_checks": {
+    "compose_fresh_seed": {
+      "candidate_status": "Needs review",
+      "candidate_tests": 9,
+      "excluded_sentinels": 4
+    },
+    "gallery_widths": [
+      320,
+      390,
+      768,
+      1360
+    ],
+    "video_chapters_decoded": 19,
+    "drafts_executed": [
+      "pytest",
+      "Playwright",
+      "REST Assured"
+    ],
+    "policy_test_repeats_passed": 12,
+    "keyboard_return_checks": {
+      "widths": [
+        390,
+        1360
+      ],
+      "java_runs": 1,
+      "archived_runs": 2
+    }
+  }
+}

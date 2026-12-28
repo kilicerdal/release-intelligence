@@ -1,0 +1,1109 @@
+{
+  "comparison": [
+    {
+      "amount": 2500,
+      "versions": [
+        {
+          "actual": {
+            "balance": 95000,
+            "debits": 2,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "expected": {
+            "balance": 97500,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "failed": [
+            "balance",
+            "debits"
+          ],
+          "missing": [],
+          "outcome": "Failure"
+        },
+        {
+          "actual": {
+            "balance": 97500,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "expected": {
+            "balance": 97500,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "failed": [],
+          "missing": [],
+          "outcome": "Pass"
+        },
+        {
+          "actual": {
+            "balance": 97500,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "expected": {
+            "balance": 97500,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "failed": [],
+          "missing": [],
+          "outcome": "Pass"
+        }
+      ]
+    },
+    {
+      "amount": 50001,
+      "versions": [
+        {
+          "actual": {
+            "balance": 49999,
+            "debits": 1,
+            "identity": true,
+            "state": "unconfirmed",
+            "statuses": [
+              504,
+              409
+            ]
+          },
+          "expected": {
+            "balance": 49999,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "failed": [
+            "statuses",
+            "state"
+          ],
+          "missing": [],
+          "outcome": "Failure"
+        },
+        {
+          "actual": {
+            "balance": 49999,
+            "debits": 1,
+            "identity": true,
+            "state": "unconfirmed",
+            "statuses": [
+              504,
+              409
+            ]
+          },
+          "expected": {
+            "balance": 49999,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "failed": [
+            "statuses",
+            "state"
+          ],
+          "missing": [],
+          "outcome": "Failure"
+        },
+        {
+          "actual": {
+            "balance": 49999,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "expected": {
+            "balance": 49999,
+            "debits": 1,
+            "identity": true,
+            "state": "settled",
+            "statuses": [
+              504,
+              200
+            ]
+          },
+          "failed": [],
+          "missing": [],
+          "outcome": "Pass"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "case": 16,
+      "evidence": {
+        "artifact": "78aa8b9682655a7efa36f72bc8410b249fd43c40020511a47ceedba5d42c91fc",
+        "case": 16,
+        "input": {
+          "amount": 100001,
+          "checks": [
+            "statuses",
+            "balance",
+            "debits",
+            "state",
+            "identity"
+          ],
+          "opening": 100000,
+          "timeouts": [
+            true,
+            false
+          ]
+        },
+        "reproduced": true,
+        "runs": [
+          {
+            "actual": {
+              "balance": 200001,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          },
+          {
+            "actual": {
+              "balance": 200001,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ]
+      },
+      "revision": "4eb0964cac430ab91436a357d4309b05ec89e160670a7d35e1fe89f34853ab58",
+      "study": {
+        "decision": "Review",
+        "diagnostics": [
+          {
+            "actual": {
+              "balance": 200001,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409,
+                409
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ],
+        "missing": false,
+        "reads": [
+          {
+            "artifact": "Numbered change",
+            "value": {
+              "1": "+ overdraft_limit = allow",
+              "2": "+ attempt_key = stable"
+            }
+          },
+          {
+            "artifact": "Test inventory",
+            "value": [
+              "timeout",
+              "high",
+              "exact",
+              "funds",
+              "replay",
+              "normal",
+              "repeat"
+            ]
+          }
+        ],
+        "reason": "Inspect the captured assertions",
+        "request": "funds"
+      }
+    },
+    {
+      "case": 8,
+      "evidence": {
+        "artifact": "cf9a96761a5d3b5c71eea447ca0afbb4f3f22df49d35804e7fb64ecbfa65d1b9",
+        "case": 8,
+        "input": {
+          "amount": 2500,
+          "checks": [
+            "statuses",
+            "balance",
+            "debits",
+            "state",
+            "identity"
+          ],
+          "opening": 100000,
+          "timeouts": [
+            true,
+            true,
+            false
+          ]
+        },
+        "reproduced": true,
+        "runs": [
+          {
+            "actual": {
+              "balance": 95000,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 97500,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "failed": [
+              "balance"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          {
+            "actual": {
+              "balance": 97500,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 97500,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          },
+          {
+            "actual": {
+              "balance": 95000,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 97500,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "failed": [
+              "balance"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ]
+      },
+      "revision": "f72e8ab99faa1fec2abd78fae51bc3fea295f3100b5a2d18de14cafe50742f0b",
+      "study": {
+        "decision": "Review",
+        "diagnostics": [
+          {
+            "actual": {
+              "balance": 95000,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "expected": {
+              "balance": 97500,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                504,
+                504,
+                200
+              ]
+            },
+            "failed": [
+              "balance"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ],
+        "missing": false,
+        "reads": [
+          {
+            "artifact": "Numbered change",
+            "value": {
+              "1": "+ second_timeout = charge_again",
+              "2": "+ settled_replay = return"
+            }
+          },
+          {
+            "artifact": "Test inventory",
+            "value": [
+              "timeout",
+              "high",
+              "exact",
+              "funds",
+              "replay",
+              "normal",
+              "repeat"
+            ]
+          }
+        ],
+        "reason": "Inspect the captured assertions",
+        "request": "repeat"
+      }
+    },
+    {
+      "case": 4,
+      "evidence": {
+        "artifact": "bb1851dc2be4f69759d8976226934a100e58197cb925a33931efaac1f2036a23",
+        "case": 4,
+        "input": {
+          "amount": 100000,
+          "checks": [
+            "statuses",
+            "balance",
+            "debits",
+            "state",
+            "identity"
+          ],
+          "opening": 100000,
+          "timeouts": [
+            false
+          ]
+        },
+        "reproduced": true,
+        "runs": [
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          {
+            "actual": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          },
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ]
+      },
+      "revision": "7c1b91c002d9e93a188bac056ea786812a1d281c658109732d352cb7d5bffa3e",
+      "study": {
+        "decision": "Abstain",
+        "diagnostics": [
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ],
+        "missing": true,
+        "reads": [
+          {
+            "artifact": "Numbered change",
+            "value": {
+              "1": "+ inclusive_boundary = exclusive",
+              "2": "+ logging = trace"
+            }
+          },
+          {
+            "artifact": "Test inventory",
+            "value": [
+              "normal",
+              "replay"
+            ]
+          }
+        ],
+        "reason": "Request a new exact-balance regression",
+        "request": "exact"
+      }
+    },
+    {
+      "case": 5,
+      "evidence": {
+        "artifact": "ef25c85d913b6e37d01745245369c0eb8bc73f9f7bcb84e4317d54b284f36eb9",
+        "case": 5,
+        "input": {
+          "amount": 100000,
+          "checks": [
+            "statuses",
+            "balance",
+            "debits",
+            "state",
+            "identity"
+          ],
+          "opening": 100000,
+          "timeouts": [
+            false
+          ]
+        },
+        "reproduced": true,
+        "runs": [
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          },
+          {
+            "actual": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [],
+            "missing": [],
+            "outcome": "Pass"
+          },
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ]
+      },
+      "revision": "bd266250f7ea9427c2f72ef41fad80873d2292997c5426e13bfdf57145a66318",
+      "study": {
+        "decision": "Review",
+        "diagnostics": [
+          {
+            "actual": {
+              "balance": 100000,
+              "debits": 0,
+              "identity": true,
+              "state": "pending",
+              "statuses": [
+                409
+              ]
+            },
+            "expected": {
+              "balance": 0,
+              "debits": 1,
+              "identity": true,
+              "state": "settled",
+              "statuses": [
+                200
+              ]
+            },
+            "failed": [
+              "statuses",
+              "balance",
+              "debits",
+              "state"
+            ],
+            "missing": [],
+            "outcome": "Failure"
+          }
+        ],
+        "missing": false,
+        "reads": [
+          {
+            "artifact": "Numbered change",
+            "value": {
+              "1": "+ logging = quiet",
+              "2": "+ inclusive_boundary = exclusive"
+            }
+          },
+          {
+            "artifact": "Test inventory",
+            "value": [
+              "timeout",
+              "high",
+              "exact",
+              "funds",
+              "replay",
+              "normal",
+              "repeat"
+            ]
+          }
+        ],
+        "reason": "Inspect the captured assertions",
+        "request": "exact"
+      }
+    }
+  ],
+  "rollout": {
+    "action": "Hold candidate and review rollback",
+    "automated": false,
+    "events": [
+      {
+        "actual": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200
+          ]
+        },
+        "expected": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 4.93,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "reconciled",
+        "scenario": "normal",
+        "simulated": true,
+        "trace": "c4d64e8ae59b",
+        "unconfirmed": false,
+        "version": "control"
+      },
+      {
+        "actual": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        "expected": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 5.57,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "reconciled",
+        "scenario": "replay",
+        "simulated": true,
+        "trace": "4647bf94ff61",
+        "unconfirmed": false,
+        "version": "control"
+      },
+      {
+        "actual": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            504,
+            200
+          ]
+        },
+        "expected": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            504,
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 6.4,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "reconciled",
+        "scenario": "repeat",
+        "simulated": true,
+        "trace": "aeef3d32df8c",
+        "unconfirmed": false,
+        "version": "control"
+      },
+      {
+        "actual": {
+          "balance": 49999,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            200
+          ]
+        },
+        "expected": {
+          "balance": 49999,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 5.47,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "reconciled",
+        "scenario": "high",
+        "simulated": true,
+        "trace": "60db8ab6089a",
+        "unconfirmed": false,
+        "version": "control"
+      },
+      {
+        "actual": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200
+          ]
+        },
+        "expected": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 5.95,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "f72e8ab99faa1fec2abd78fae51bc3fea295f3100b5a2d18de14cafe50742f0b",
+        "scenario": "normal",
+        "simulated": true,
+        "trace": "a00c971e76f4",
+        "unconfirmed": false,
+        "version": "candidate"
+      },
+      {
+        "actual": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        "expected": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 5.76,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "f72e8ab99faa1fec2abd78fae51bc3fea295f3100b5a2d18de14cafe50742f0b",
+        "scenario": "replay",
+        "simulated": true,
+        "trace": "752fbd598d59",
+        "unconfirmed": false,
+        "version": "candidate"
+      },
+      {
+        "actual": {
+          "balance": 95000,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            504,
+            200
+          ]
+        },
+        "expected": {
+          "balance": 97500,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            504,
+            200
+          ]
+        },
+        "failed": [
+          "balance"
+        ],
+        "latency_ms": 6.79,
+        "missing": [],
+        "outcome": "Failure",
+        "receipt": 200,
+        "revision": "f72e8ab99faa1fec2abd78fae51bc3fea295f3100b5a2d18de14cafe50742f0b",
+        "scenario": "repeat",
+        "simulated": true,
+        "trace": "e527de0a68d8",
+        "unconfirmed": false,
+        "version": "candidate"
+      },
+      {
+        "actual": {
+          "balance": 49999,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            200
+          ]
+        },
+        "expected": {
+          "balance": 49999,
+          "debits": 1,
+          "identity": true,
+          "state": "settled",
+          "statuses": [
+            504,
+            200
+          ]
+        },
+        "failed": [],
+        "latency_ms": 5.73,
+        "missing": [],
+        "outcome": "Pass",
+        "receipt": 200,
+        "revision": "f72e8ab99faa1fec2abd78fae51bc3fea295f3100b5a2d18de14cafe50742f0b",
+        "scenario": "high",
+        "simulated": true,
+        "trace": "f04f7dd612ac",
+        "unconfirmed": false,
+        "version": "candidate"
+      }
+    ],
+    "missed": [
+      "repeat"
+    ],
+    "prediction": "replay",
+    "simulated": true
+  }
+}

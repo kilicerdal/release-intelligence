@@ -1,0 +1,100 @@
+"""Check the retained Northstar candidate before the CI artifact upload."""
+
+import json
+import os
+import re
+from datetime import UTC, datetime
+
+from analysis_engine import ROOT
+from artifacts import BROWSER_FILES, LIMIT, REQUIRED, sha, unpack, validate
+
+
+class EvidenceError(ValueError):
+    """Fixed messages suitable for a public workflow log."""
+
+
+def read_regular(path, limit):
+    if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= limit:
+        raise EvidenceError("Missing, empty, linked or oversized candidate input.")
+    with path.open("rb") as stream:
+        body = stream.read(limit + 1)
+    if not 0 < len(body) <= limit:
+        raise EvidenceError("Unexpected candidate input length.")
+    return body
+
+
+def verified_bytes(local, env):
+    # A fresh hosted checkout runs verify.sh ci exactly once. Reject mixed results
+    # instead of selecting a directory by modification time.
+    results = local / "verification"
+    if local.is_symlink() or results.is_symlink() or not results.is_dir():
+        raise EvidenceError("Expected a local verification directory.")
+    runs = list(results.iterdir())
+    if len(runs) != 1 or runs[0].is_symlink() or not runs[0].is_dir():
+        raise EvidenceError("Expected exactly one verification run.")
+    run = runs[0]
+    summary = json.loads(read_regular(run / "summary.json", 1024 * 1024))
+    checks = summary["checks"]
+    if (
+        summary["mode"] != "ci"
+        or summary["passed"] is not True
+        or any(step["exit"] != 0 for step in checks.values())
+    ):
+        raise EvidenceError("Expected a passing CI verification.")
+
+    blob = read_regular(run / "evidence.zip", LIMIT)
+    if sha(blob) != checks["seed"]["evidence_sha256"]:
+        raise EvidenceError("Retained archive differs from the original collection.")
+    files = unpack(blob, REQUIRED | BROWSER_FILES)
+    info = json.loads(files["run.json"])
+    head = env["EVIDENCE_HEAD"]
+    attempt = env["GITHUB_RUN_ATTEMPT"]
+    workflow = env["GITHUB_RUN_ID"]
+    if (
+        not re.fullmatch("[a-f0-9]{40}", head)
+        or not re.fullmatch("[1-9][0-9]*", workflow)
+        or not re.fullmatch("[1-9][0-9]*", attempt)
+        or env["EVIDENCE_TESTED"] != head
+        or info["head"] != head
+        or info["tested"] != head
+        or info["run"] != workflow
+        or info["attempt"] != attempt
+        or info["revision"] != checks["production-smoke"]["revision"]
+        or info["probe"] is not False
+    ):
+        raise EvidenceError("Candidate does not match this checkout, run or attempt.")
+
+    earliest = datetime.fromtimestamp(int(env["EVIDENCE_AFTER"]), UTC)
+    started = datetime.fromisoformat(info["started"])
+    ended = datetime.fromisoformat(info["ended"])
+    if not earliest <= started <= ended <= datetime.now(UTC):
+        raise EvidenceError("Collection falls outside this verification window.")
+
+    # Use the same parser as the importer. Complete evidence can still expose
+    # a coverage gap, so a release-policy verdict is deliberately out of scope.
+    data = validate(files)
+    if not data["complete"] or any(t["status"] != "passed" for t in data["tests"]):
+        raise EvidenceError("Candidate evidence has missing or unsuccessful checks.")
+    return blob
+
+
+def stage(local, env):
+    blob = verified_bytes(local, env)
+    # Never overwrite a leftover artifact or follow a pre-existing symlink.
+    with (local / "evidence.zip").open("xb") as stream:
+        stream.write(blob)
+    return sha(blob)
+
+
+def main():
+    try:
+        checksum = stage(ROOT / ".local", os.environ)
+    except EvidenceError as exc:
+        raise SystemExit(str(exc)) from None
+    except Exception:  # noqa: BLE001 - redact parser errors at the CI log boundary
+        raise SystemExit("Invalid candidate evidence or CI workspace.") from None
+    print(f"Verified candidate evidence · SHA-256 {checksum}")
+
+
+if __name__ == "__main__":
+    main()

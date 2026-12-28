@@ -1,0 +1,191 @@
+{
+  "repo": "kilicerdal/eai-engineering",
+  "cases": [
+    {
+      "id": "STORY-1",
+      "title": "Missing project disclosure",
+      "requirement": "All four project disclosures contain a problem, decision, evidence and limitation.",
+      "path": "src/lib/signature-experience.ts",
+      "checks": [
+        {
+          "role": "before",
+          "commit": "6bd869c0de74a29bb5985a36ab194b32ff29a177",
+          "expected": "BLOCK",
+          "excerpts": [
+            {
+              "path": "src/lib/signature-experience.ts",
+              "source": "story-a1204fe080.ts.txt",
+              "first": 11,
+              "last": 15,
+              "sourceSHA256": "a1204fe080bdb1c1f0e9420865d14c45e26dcf290c8546c44c73399d0092ff62",
+              "fileSHA256": "30a7ea6119dcd179aec855a601ef63e9cb28a9a582c8c42a717839b3e11b6d44"
+            },
+            {
+              "path": "tests/browser/signature-package.spec.ts",
+              "source": "disclosure-93189c7ea4.ts.txt",
+              "first": 11,
+              "last": 12,
+              "sourceSHA256": "93189c7ea48789c0b825edc7529438bb504fdf05b34e75c78f70cbe7ee41250b",
+              "fileSHA256": "2c601c4f263b76dc192400990712ac1bca70c3dc34d57b388bb941c40bde8a3b"
+            }
+          ]
+        },
+        {
+          "role": "repair",
+          "commit": "270a0f8a6d61f4f567f5df989a07597771a40281",
+          "expected": "PASS",
+          "excerpts": [
+            {
+              "path": "src/lib/signature-experience.ts",
+              "source": "story-0fb4739772.ts.txt",
+              "first": 11,
+              "last": 16,
+              "sourceSHA256": "0fb4739772dad1c80cf3d0a5d5ff4aba188c25164dd045884da66dc09f0e444f",
+              "fileSHA256": "c15f2757822a32527d9241b6ccc223b5f8599e741f44c8fe633aa175e6c23446"
+            },
+            {
+              "path": "tests/browser/signature-package.spec.ts",
+              "source": "disclosure-568e10a7bb.ts.txt",
+              "first": 11,
+              "last": 12,
+              "sourceSHA256": "568e10a7bb6fc25509428994e89c428b98ef4809ba68ad2c2d6d47512c015bca",
+              "fileSHA256": "3a84e9e8d7cc31f505f7a44357438e4977543771cd271d4ff7b21ce1d3afde72"
+            }
+          ]
+        },
+        {
+          "role": "control",
+          "commit": "4fde40923d4d642b4e623559e370ad553d38eb78",
+          "expected": "PASS",
+          "excerpts": [
+            {
+              "path": "src/lib/signature-experience.ts",
+              "source": "story-0fb4739772.ts.txt",
+              "first": 11,
+              "last": 16,
+              "sourceSHA256": "0fb4739772dad1c80cf3d0a5d5ff4aba188c25164dd045884da66dc09f0e444f",
+              "fileSHA256": "c15f2757822a32527d9241b6ccc223b5f8599e741f44c8fe633aa175e6c23446"
+            },
+            {
+              "path": "tests/browser/signature-package.spec.ts",
+              "source": "disclosure-568e10a7bb.ts.txt",
+              "first": 11,
+              "last": 12,
+              "sourceSHA256": "568e10a7bb6fc25509428994e89c428b98ef4809ba68ad2c2d6d47512c015bca",
+              "fileSHA256": "3a84e9e8d7cc31f505f7a44357438e4977543771cd271d4ff7b21ce1d3afde72"
+            }
+          ],
+          "controlParent": "fc4c4a969add4d61926861b7d3b849e8a94fde92"
+        }
+      ]
+    },
+    {
+      "id": "NAV-2",
+      "title": "Navigation checked too early",
+      "requirement": "On a desktop with delayed navigation, reach the home link without attempting a hidden phone menu.",
+      "path": "tests/browser/foundation-quality-v14.spec.ts",
+      "checks": [
+        {
+          "role": "before",
+          "commit": "291bc3414fceaf78e1944f6e39a080f8dd53b1a8",
+          "expected": "BLOCK",
+          "excerpts": [
+            {
+              "path": "tests/browser/foundation-quality-v14.spec.ts",
+              "source": "navigation-9ced3cf128.ts.txt",
+              "first": 2,
+              "last": 2,
+              "sourceSHA256": "9ced3cf12826ab1f7bcb9c75260ce52270125787a9e6afab8a9a911de747bfea",
+              "fileSHA256": "747fdf47a63aff6114ba98ca3763ce1e715f519e509795e9f0984156004555f5"
+            }
+          ]
+        },
+        {
+          "role": "repair",
+          "commit": "fc4c4a969add4d61926861b7d3b849e8a94fde92",
+          "expected": "PASS",
+          "excerpts": [
+            {
+              "path": "tests/browser/foundation-quality-v14.spec.ts",
+              "source": "navigation-28922fbc83.ts.txt",
+              "first": 2,
+              "last": 15,
+              "sourceSHA256": "28922fbc8324600b80081733a8486beb1325f1086f105c4b325028d7fd81ffe2",
+              "fileSHA256": "b03af6445129a6addcf648263dd5bfa16f51061beb5febe0f085db00e73630a8"
+            }
+          ]
+        },
+        {
+          "role": "control",
+          "commit": "430f930c846be7fdd72bb4d777a0b1a39a7dae4c",
+          "expected": "PASS",
+          "excerpts": [
+            {
+              "path": "tests/browser/foundation-quality-v14.spec.ts",
+              "source": "navigation-28922fbc83.ts.txt",
+              "first": 2,
+              "last": 15,
+              "sourceSHA256": "28922fbc8324600b80081733a8486beb1325f1086f105c4b325028d7fd81ffe2",
+              "fileSHA256": "b03af6445129a6addcf648263dd5bfa16f51061beb5febe0f085db00e73630a8"
+            }
+          ],
+          "controlParent": "c5f0618963a92cc96b643056dc858107dba95f4f"
+        }
+      ]
+    },
+    {
+      "id": "LINK-3",
+      "title": "Ambiguous result link",
+      "requirement": "Select the checkout result inside the case actions when another link shares the same destination.",
+      "path": "tests/browser/engineering-studio.spec.ts",
+      "checks": [
+        {
+          "role": "before",
+          "commit": "ced5cfb66a0f52804ed8e78e431a13f9d3fe5646",
+          "expected": "BLOCK",
+          "excerpts": [
+            {
+              "path": "tests/browser/engineering-studio.spec.ts",
+              "source": "evidence-581a67f07b.ts.txt",
+              "first": 258,
+              "last": 268,
+              "sourceSHA256": "581a67f07bcd5caccaadd66beb951d04249891c0f26f2a23a2b0d36a7b80dce2",
+              "fileSHA256": "2c81e6481a1210a5dcbb24832fc841b1679fd21456db8510e3f435ff9116023b"
+            }
+          ]
+        },
+        {
+          "role": "repair",
+          "commit": "7c684c2197f4314018176857e2599d54db820ec4",
+          "expected": "PASS",
+          "excerpts": [
+            {
+              "path": "tests/browser/engineering-studio.spec.ts",
+              "source": "evidence-736a9ba3ee.ts.txt",
+              "first": 258,
+              "last": 271,
+              "sourceSHA256": "736a9ba3eea896d241174c0f820a015f466b7396b2e23f9bd3e4365e239a73a8",
+              "fileSHA256": "95f673a4456d30d4e0455dc4138c4305e5f287539c7361506e564f30a120b697"
+            }
+          ]
+        },
+        {
+          "role": "control",
+          "commit": "5f6faa0927db65f995a65b433f0254e978fa2b29",
+          "expected": "PASS",
+          "excerpts": [
+            {
+              "path": "tests/browser/engineering-studio.spec.ts",
+              "source": "evidence-736a9ba3ee.ts.txt",
+              "first": 258,
+              "last": 271,
+              "sourceSHA256": "736a9ba3eea896d241174c0f820a015f466b7396b2e23f9bd3e4365e239a73a8",
+              "fileSHA256": "9dadc000867842708abf1f67d59b1a129d239ecee478c1a413602585ce14fff3"
+            }
+          ],
+          "controlParent": "fb91f88374b65d297a3430481073ffeca8cb435f"
+        }
+      ]
+    }
+  ]
+}

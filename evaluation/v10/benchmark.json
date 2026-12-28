@@ -1,0 +1,444 @@
+{
+  "scope": "Bounded synthetic scenarios, 20 input groups and 4 variants per domain",
+  "runs": 800,
+  "domains": [
+    {
+      "domain": "payments",
+      "title": "Refunds",
+      "requirement": "PAYMENT-482",
+      "rule": "All refunds share one payment limit.",
+      "setup": "Both workers see the opening balance before either one writes.",
+      "assertion": "Compare the ordered credit list after both requests.",
+      "fix": "Recheck remaining principal inside the write boundary.",
+      "cases": 80,
+      "detected": 40,
+      "controlPass": 40,
+      "repaired": 80,
+      "samples": [
+        {
+          "case": 0,
+          "input": {
+            "cap": 10000,
+            "requests": [
+              6000,
+              5000
+            ]
+          },
+          "expected": [
+            6000
+          ],
+          "candidate": [
+            6000,
+            5000
+          ],
+          "repair": [
+            6000
+          ],
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 1,
+          "input": {
+            "cap": 10000,
+            "requests": [
+              6000,
+              4000
+            ]
+          },
+          "expected": [
+            6000,
+            4000
+          ],
+          "candidate": [
+            6000,
+            4000
+          ],
+          "repair": [
+            6000,
+            4000
+          ],
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 2,
+          "input": {
+            "cap": 10000,
+            "requests": [
+              6000,
+              4001
+            ]
+          },
+          "expected": [
+            6000
+          ],
+          "candidate": [
+            6000,
+            4001
+          ],
+          "repair": [
+            6000
+          ],
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 3,
+          "input": {
+            "cap": 10000,
+            "requests": [
+              6000,
+              3999
+            ]
+          },
+          "expected": [
+            6000,
+            3999
+          ],
+          "candidate": [
+            6000,
+            3999
+          ],
+          "repair": [
+            6000,
+            3999
+          ],
+          "blocked": false,
+          "repaired": true
+        }
+      ]
+    },
+    {
+      "domain": "reservations",
+      "title": "Reservations",
+      "requirement": "SEAT-27",
+      "rule": "A delayed expiry may release only the original seat hold.",
+      "setup": "A customer may have acquired a newer hold on the same seat.",
+      "assertion": "Assert the surviving hold ID, including reacquisition by the same owner.",
+      "fix": "Match both the customer and the original hold ID.",
+      "cases": 80,
+      "detected": 20,
+      "controlPass": 60,
+      "repaired": 80,
+      "samples": [
+        {
+          "case": 0,
+          "input": {
+            "owner": "C0",
+            "hold": "H21",
+            "eventOwner": "C0",
+            "eventHold": "H0"
+          },
+          "expected": "H21",
+          "candidate": null,
+          "repair": "H21",
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 1,
+          "input": {
+            "owner": "C0",
+            "hold": "H21",
+            "eventOwner": "C0",
+            "eventHold": "H21"
+          },
+          "expected": null,
+          "candidate": null,
+          "repair": null,
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 2,
+          "input": {
+            "owner": "C0",
+            "hold": "H21",
+            "eventOwner": "prior",
+            "eventHold": "H0"
+          },
+          "expected": "H21",
+          "candidate": "H21",
+          "repair": "H21",
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 3,
+          "input": {
+            "owner": "C0",
+            "hold": "H21",
+            "eventOwner": "prior",
+            "eventHold": "H21"
+          },
+          "expected": "H21",
+          "candidate": "H21",
+          "repair": "H21",
+          "blocked": false,
+          "repaired": true
+        }
+      ]
+    },
+    {
+      "domain": "claims",
+      "title": "Claims intake",
+      "requirement": "CLAIM-12",
+      "rule": "A resubmitted claim may contain two lines with the same price.",
+      "setup": "A fictional claim is delivered twice. All identifiers are synthetic.",
+      "assertion": "Compare each credited line ID exactly once across both deliveries.",
+      "fix": "Deduplicate by claim and line ID, never by price.",
+      "cases": 80,
+      "detected": 20,
+      "controlPass": 60,
+      "repaired": 80,
+      "samples": [
+        {
+          "case": 0,
+          "input": {
+            "delivery": [
+              [
+                "F0",
+                "L1",
+                3500
+              ],
+              [
+                "F0",
+                "L2",
+                3500
+              ]
+            ]
+          },
+          "expected": [
+            "L1",
+            "L2"
+          ],
+          "candidate": [
+            "L1"
+          ],
+          "repair": [
+            "L1",
+            "L2"
+          ],
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 1,
+          "input": {
+            "delivery": [
+              [
+                "F0",
+                "L1",
+                3500
+              ],
+              [
+                "F0",
+                "L2",
+                3501
+              ]
+            ]
+          },
+          "expected": [
+            "L1",
+            "L2"
+          ],
+          "candidate": [
+            "L1",
+            "L2"
+          ],
+          "repair": [
+            "L1",
+            "L2"
+          ],
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 2,
+          "input": {
+            "delivery": [
+              [
+                "F0",
+                "L1",
+                3500
+              ],
+              [
+                "F0",
+                "L2",
+                3502
+              ]
+            ]
+          },
+          "expected": [
+            "L1",
+            "L2"
+          ],
+          "candidate": [
+            "L1",
+            "L2"
+          ],
+          "repair": [
+            "L1",
+            "L2"
+          ],
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 3,
+          "input": {
+            "delivery": [
+              [
+                "F0",
+                "L1",
+                3500
+              ],
+              [
+                "F0",
+                "L2",
+                3503
+              ]
+            ]
+          },
+          "expected": [
+            "L1",
+            "L2"
+          ],
+          "candidate": [
+            "L1",
+            "L2"
+          ],
+          "repair": [
+            "L1",
+            "L2"
+          ],
+          "blocked": false,
+          "repaired": true
+        }
+      ]
+    },
+    {
+      "domain": "library",
+      "title": "Library loans",
+      "requirement": "LOAN-14",
+      "rule": "A book is overdue only after the end of its due date.",
+      "setup": "A member returns a book near its due date, including leap day.",
+      "assertion": "Compare the overdue flag against the first late day.",
+      "fix": "Use a strict comparison against the local due date.",
+      "cases": 80,
+      "detected": 20,
+      "controlPass": 60,
+      "repaired": 80,
+      "samples": [
+        {
+          "case": 0,
+          "input": {
+            "due": "2028-02-29",
+            "returned": "2028-02-29"
+          },
+          "expected": false,
+          "candidate": true,
+          "repair": false,
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 1,
+          "input": {
+            "due": "2028-02-29",
+            "returned": "2028-03-01"
+          },
+          "expected": true,
+          "candidate": true,
+          "repair": true,
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 2,
+          "input": {
+            "due": "2028-02-29",
+            "returned": "2028-02-28"
+          },
+          "expected": false,
+          "candidate": false,
+          "repair": false,
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 3,
+          "input": {
+            "due": "2028-02-29",
+            "returned": "2028-03-07"
+          },
+          "expected": true,
+          "candidate": true,
+          "repair": true,
+          "blocked": false,
+          "repaired": true
+        }
+      ]
+    },
+    {
+      "domain": "fulfillment",
+      "title": "Parcel fees",
+      "requirement": "SHIP-39",
+      "rule": "Each started half kilogram costs one delivery unit.",
+      "setup": "A parcel can exceed a weight tier by a single gram.",
+      "assertion": "Check the billed units against explicit weight bands.",
+      "fix": "Round the weight upward before assigning units.",
+      "cases": 80,
+      "detected": 40,
+      "controlPass": 40,
+      "repaired": 80,
+      "samples": [
+        {
+          "case": 0,
+          "input": {
+            "grams": 501
+          },
+          "expected": 2,
+          "candidate": 1,
+          "repair": 2,
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 1,
+          "input": {
+            "grams": 749
+          },
+          "expected": 2,
+          "candidate": 1,
+          "repair": 2,
+          "blocked": true,
+          "repaired": true
+        },
+        {
+          "case": 2,
+          "input": {
+            "grams": 750
+          },
+          "expected": 2,
+          "candidate": 2,
+          "repair": 2,
+          "blocked": false,
+          "repaired": true
+        },
+        {
+          "case": 3,
+          "input": {
+            "grams": 1000
+          },
+          "expected": 2,
+          "candidate": 2,
+          "repair": 2,
+          "blocked": false,
+          "repaired": true
+        }
+      ]
+    }
+  ]
+}

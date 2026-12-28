@@ -1,0 +1,35 @@
+plugins { id 'java' }
+
+repositories { mavenCentral() }
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testImplementation 'net.jqwik:jqwik:1.9.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+}
+
+if (project.hasProperty('riBuild')) {
+    layout.buildDirectory.set(file(project.property('riBuild')))
+}
+def repo = file('../..')
+def resultDir = layout.buildDirectory.dir('test-results/test')
+def evidence = layout.buildDirectory.dir('ri')
+tasks.named('test') {
+    useJUnitPlatform()
+    // Never reuse a previous run's evidence for a fresh review.
+    outputs.upToDateWhen { false }
+    workingDir layout.buildDirectory.get().asFile
+    doFirst {
+        providers.exec {
+            workingDir repo
+            commandLine new File(repo, '.venv/bin/python'), '-m', 'assurance.interop',
+                'begin', evidence.get().asFile
+        }.result.get().assertNormalExitValue()
+    }
+    doLast {
+        providers.exec {
+            workingDir repo
+            commandLine new File(repo, '.venv/bin/python'), '-m', 'assurance.interop',
+                'collect', resultDir.get().asFile, evidence.get().asFile
+        }.standardOutput.asText.get().eachLine { println it }
+    }
+}

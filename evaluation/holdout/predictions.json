@@ -1,0 +1,695 @@
+{
+  "seed": 73952,
+  "model": "qwen2.5-coder:3b",
+  "records": [
+    {
+      "id": 1,
+      "change": "+replay = post_again",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.019,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 2.02
+    },
+    {
+      "id": 2,
+      "change": "+normal = exact_v2",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Ready",
+      "rule_ms": 0.0263,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 3,
+      "change": "+boundary = inclusive_v2",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Ready",
+      "rule_ms": 0.0123,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 4,
+      "change": "+boundary = strict",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Ready",
+      "rule_ms": 0.0104,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 5,
+      "change": "+normal = exact_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0109,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.682
+    },
+    {
+      "id": 6,
+      "change": "+funds = permit",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0175,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.755
+    },
+    {
+      "id": 7,
+      "change": "+boundary = strict",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0183,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.666
+    },
+    {
+      "id": 8,
+      "change": "+normal = add_fee",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "failure"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.3267,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 9,
+      "change": "+funds = reject_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0128,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.766
+    },
+    {
+      "id": 10,
+      "change": "+funds = reject_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0177,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.772
+    },
+    {
+      "id": 11,
+      "change": "+funds = reject_v2",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Ready",
+      "rule_ms": 0.0171,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 12,
+      "change": "+timeout = by_attempt",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0115,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.826
+    },
+    {
+      "id": 13,
+      "change": "+timeout = by_attempt",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "failure"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0265,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 14,
+      "change": "+normal = add_fee",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "failure"
+        },
+        {
+          "name": "replay",
+          "status": "failure"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0153,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 15,
+      "change": "+normal = add_fee",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "failure"
+        },
+        {
+          "name": "normal",
+          "status": "failure"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "failure"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0155,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 16,
+      "change": "+normal = exact_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.009,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.76
+    },
+    {
+      "id": 17,
+      "change": "+replay = post_again",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "failure"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0261,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 18,
+      "change": "+boundary = strict",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.011,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.746
+    },
+    {
+      "id": 19,
+      "change": "+timeout = by_attempt",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0179,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.802
+    },
+    {
+      "id": 20,
+      "change": "+replay = post_again",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "failure"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0264,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 21,
+      "change": "+timeout = stable_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0112,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.764
+    },
+    {
+      "id": 22,
+      "change": "+replay = skip_v2",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Ready",
+      "rule_ms": 0.0181,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 23,
+      "change": "+boundary = inclusive_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0115,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.687
+    },
+    {
+      "id": 24,
+      "change": "+timeout = stable_v2",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Ready",
+      "rule_ms": 0.0185,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 25,
+      "change": "+timeout = stable_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0123,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.769
+    },
+    {
+      "id": 26,
+      "change": "+replay = skip_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0175,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.701
+    },
+    {
+      "id": 27,
+      "change": "+boundary = inclusive_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0168,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.701
+    },
+    {
+      "id": 28,
+      "change": "+replay = skip_v2",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "passed"
+        }
+      ],
+      "green": true,
+      "assessment": "Needs review",
+      "rule_ms": 0.0205,
+      "next": "timeout",
+      "ai": "timeout",
+      "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "ai_seconds": 0.78
+    },
+    {
+      "id": 29,
+      "change": "+funds = permit",
+      "tests": [
+        {
+          "name": "timeout",
+          "status": "passed"
+        },
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "failure"
+        },
+        {
+          "name": "replay",
+          "status": "passed"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0259,
+      "next": null,
+      "ai": null
+    },
+    {
+      "id": 30,
+      "change": "+funds = permit",
+      "tests": [
+        {
+          "name": "normal",
+          "status": "passed"
+        },
+        {
+          "name": "funds",
+          "status": "failure"
+        }
+      ],
+      "green": false,
+      "assessment": "Needs review",
+      "rule_ms": 0.0138,
+      "next": null,
+      "ai": null
+    }
+  ],
+  "frozen": {
+    "intelligence.py": "1df70f03c57f42d454207f407f7e53a946e84b0ec96994f458b0e8c685568d88",
+    "observations.py": "911426a2e5fe1731996eba1dee966441a73e82140da640b6765f59014054d224",
+    "local_model.py": "3a7b7a0871976b76eea4eb73609da92085b956581315eac5327eb0beb14cd2f0",
+    "analyst.py": "da3569b101e9cf04e7024a53aaa13f46e3d1f82ad55a6c0f6ad8625ee305bcc4",
+    "holdout.py": "cd3d6b77bd674bdffa38cbc6206b6572addc50fdec6d7edfabe97dadaafe6f36"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "created": "2026-12-26T18:28:00.140413+00:00",
+  "input": [
+    {
+      "fingerprint": "dd3aaebd50ee1fd527e1864e0c9c771b6908bcc75ff9a83c79deb2e405083e5a",
+      "id": 1
+    },
+    {
+      "fingerprint": "a534a438252f85e2fbd0ec4fcc8b4c716fdcb2a1245ba8da071172c6daaa55f1",
+      "id": 2
+    },
+    {
+      "fingerprint": "1728e559dbc5b71f26d9ecd56718b7c311982cfed7b26490695824280a205344",
+      "id": 3
+    },
+    {
+      "fingerprint": "726dfc6e13c0adc5172a2a85fe19480650de824221de4fd1a2785fb3da99465e",
+      "id": 4
+    },
+    {
+      "fingerprint": "408443e37b31ce1f4ef6f2ea71b3c67e536f39520f404f969da45fd6ef9c202b",
+      "id": 5
+    },
+    {
+      "fingerprint": "c6543a989ec75588500c6c4548a312088a2aa05a7230dceb9c5a3cf0388469ab",
+      "id": 6
+    },
+    {
+      "fingerprint": "688df90fad6b8d71b0e79c6166bd6b2d9fe9e8d7f63ff13c6b202310aa6b803b",
+      "id": 7
+    },
+    {
+      "fingerprint": "6b605cc9c89ad4fe9f66cfc3f1021bfdc06c1a3916915be146f394c5340551dc",
+      "id": 8
+    },
+    {
+      "fingerprint": "20b4ae0366dca5d11092557bf0662fa354ffa6605595ce9608960ba665aa733f",
+      "id": 9
+    },
+    {
+      "fingerprint": "aa7c780882b039bde5389fb4c975192f031910616e6d230ebd08be2899f42794",
+      "id": 10
+    },
+    {
+      "fingerprint": "ae63e6ef1d1376a09efe1b9a723778cad6810944f4af2b519a844050c66a98e0",
+      "id": 11
+    },
+    {
+      "fingerprint": "9da3f2069b812211153f06d516b8a2c44aa10d4ccdb2328c6f82a37c5921ce51",
+      "id": 12
+    },
+    {
+      "fingerprint": "ff70d06a4f4ce76b39e231ec0a52b44d2965e91e95fcd311e0bdf5bb2d5235c5",
+      "id": 13
+    },
+    {
+      "fingerprint": "1afeaf1be20d1b8526d3ea627470f6321c0793f42136ebaed589d521cb93db57",
+      "id": 14
+    },
+    {
+      "fingerprint": "c9b8edb720c6f9f33b0a5c1a1e5d05bf3086fd111e58dbc886f8c67ed42b6abb",
+      "id": 15
+    },
+    {
+      "fingerprint": "7586501e442bea9e79a270f23e9dd3083cf248f491946487b3828dad938a525a",
+      "id": 16
+    },
+    {
+      "fingerprint": "49ea5a8de5df6e59b103de1eba9231d2a9cc47d49f4ce53b346ab770284f93c5",
+      "id": 17
+    },
+    {
+      "fingerprint": "781d6b1a19412bcfee118cb8610e7c3aefabfe54b6b336bd7f0c505e7bfd2872",
+      "id": 18
+    },
+    {
+      "fingerprint": "43860496966d5b9331b89a108b8153b4ea27fa1fa9a523b1a8a8216a73afeab4",
+      "id": 19
+    },
+    {
+      "fingerprint": "f1436d992c7d6f3e33da7213a7568a572f338477d6a225719f540645b9363a46",
+      "id": 20
+    },
+    {
+      "fingerprint": "78d8345882deaa3a0e42ca9f74b3325a2b5eb004db24d42b50d37481cfb63b1f",
+      "id": 21
+    },
+    {
+      "fingerprint": "87cdcbc36de57fa5d9926da9bfa91503389b46930f5ace92d0018807f9e9a1bf",
+      "id": 22
+    },
+    {
+      "fingerprint": "6065688eb8f4d1f92be364245363a4510a8095981f8e6422b1b5a53daefdec28",
+      "id": 23
+    },
+    {
+      "fingerprint": "5428bd74ff61e1b2ab491364260c87496c7a34c5d050e3a2e5c12179a2425772",
+      "id": 24
+    },
+    {
+      "fingerprint": "32d922d8adac5dc264da4433af1ee27fd4c3103c9665810a6b65963cf9757d2d",
+      "id": 25
+    },
+    {
+      "fingerprint": "de27a5e9af39f00c2512ec69714e7a2c7f6dacf4a47f1a625ad0309800ef54fc",
+      "id": 26
+    },
+    {
+      "fingerprint": "3142e327be2bb7bc1fb1e5cb1481ff78ac06a266470273828df961cd27e2f929",
+      "id": 27
+    },
+    {
+      "fingerprint": "8575722930f2a128912b55f30110af5bc2668bd8cb4570cbd7992fa905f48928",
+      "id": 28
+    }
+  ],
+  "mode": "local",
+  "options": {
+    "num_predict": 320,
+    "seed": 42,
+    "temperature": 0
+  },
+  "selection": "One test. Seek a 27B opinion only when multiple behavioral lines or no citation. Default to rules when unavailable.",
+  "slots": 1,
+  "source": {
+    "models.py": "a0dfb76a1a2f26c1319503011ca06c1ced40129227f14f7e76fa0f1eba57cbf9",
+    "packets.py": "d49a4209758692927a7a38fe064bad33d3c3b419d720862e465b604a9975e1de"
+  },
+  "strategies": [
+    "rules",
+    "qwen2.5-coder:3b",
+    "qwen3.5:27b",
+    "fallback",
+    "selective"
+  ]
+}

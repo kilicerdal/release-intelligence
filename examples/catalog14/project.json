@@ -1,0 +1,107 @@
+{
+  "pairs": [
+    {
+      "base": "49ba5f1a581ea62c1afdc72c3a306248a2002b7e",
+      "files": [
+        {
+          "added": 1,
+          "patch": "diff --git catalog.py catalog.py\nindex a88f486..3a46a7a 100644\n--- catalog.py\n+++ catalog.py\n@@ -1,5 +1,2 @@\n-from unicodedata import normalize\n-\n-\n def matches(title, query):\n-    return normalize(\"NFC\", title).casefold() == normalize(\"NFC\", query).casefold()\n+    return title.casefold() == query.casefold()\n",
+          "path": "catalog.py",
+          "removed": 4
+        }
+      ],
+      "head": "b15b50e9783a45fdbd5705501f75ab73d27798d5"
+    },
+    {
+      "base": "49ba5f1a581ea62c1afdc72c3a306248a2002b7e",
+      "files": [
+        {
+          "added": 5,
+          "patch": "diff --git catalog.py catalog.py\nindex a88f486..1570227 100644\n--- catalog.py\n+++ catalog.py\n@@ -2,4 +2,8 @@ from unicodedata import normalize\n \n \n+def lookup_key(text):\n+    return normalize(\"NFD\", text.casefold())\n+\n+\n def matches(title, query):\n-    return normalize(\"NFC\", title).casefold() == normalize(\"NFC\", query).casefold()\n+    return lookup_key(title) == lookup_key(query)\n",
+          "path": "catalog.py",
+          "removed": 1
+        }
+      ],
+      "head": "3cc2797686703fc4a7950a3437941ac5824fa59e"
+    },
+    {
+      "base": "b15b50e9783a45fdbd5705501f75ab73d27798d5",
+      "files": [
+        {
+          "added": 4,
+          "patch": "diff --git catalog.py catalog.py\nindex 3a46a7a..a88f486 100644\n--- catalog.py\n+++ catalog.py\n@@ -1,2 +1,5 @@\n+from unicodedata import normalize\n+\n+\n def matches(title, query):\n-    return title.casefold() == query.casefold()\n+    return normalize(\"NFC\", title).casefold() == normalize(\"NFC\", query).casefold()\n",
+          "path": "catalog.py",
+          "removed": 1
+        }
+      ],
+      "head": "49ba5f1a581ea62c1afdc72c3a306248a2002b7e"
+    },
+    {
+      "base": "b15b50e9783a45fdbd5705501f75ab73d27798d5",
+      "files": [
+        {
+          "added": 8,
+          "patch": "diff --git catalog.py catalog.py\nindex 3a46a7a..1570227 100644\n--- catalog.py\n+++ catalog.py\n@@ -1,2 +1,9 @@\n+from unicodedata import normalize\n+\n+\n+def lookup_key(text):\n+    return normalize(\"NFD\", text.casefold())\n+\n+\n def matches(title, query):\n-    return title.casefold() == query.casefold()\n+    return lookup_key(title) == lookup_key(query)\n",
+          "path": "catalog.py",
+          "removed": 1
+        }
+      ],
+      "head": "3cc2797686703fc4a7950a3437941ac5824fa59e"
+    },
+    {
+      "base": "3cc2797686703fc4a7950a3437941ac5824fa59e",
+      "files": [
+        {
+          "added": 1,
+          "patch": "diff --git catalog.py catalog.py\nindex 1570227..a88f486 100644\n--- catalog.py\n+++ catalog.py\n@@ -2,8 +2,4 @@ from unicodedata import normalize\n \n \n-def lookup_key(text):\n-    return normalize(\"NFD\", text.casefold())\n-\n-\n def matches(title, query):\n-    return lookup_key(title) == lookup_key(query)\n+    return normalize(\"NFC\", title).casefold() == normalize(\"NFC\", query).casefold()\n",
+          "path": "catalog.py",
+          "removed": 5
+        }
+      ],
+      "head": "49ba5f1a581ea62c1afdc72c3a306248a2002b7e"
+    },
+    {
+      "base": "3cc2797686703fc4a7950a3437941ac5824fa59e",
+      "files": [
+        {
+          "added": 1,
+          "patch": "diff --git catalog.py catalog.py\nindex 1570227..3a46a7a 100644\n--- catalog.py\n+++ catalog.py\n@@ -1,9 +1,2 @@\n-from unicodedata import normalize\n-\n-\n-def lookup_key(text):\n-    return normalize(\"NFD\", text.casefold())\n-\n-\n def matches(title, query):\n-    return lookup_key(title) == lookup_key(query)\n+    return title.casefold() == query.casefold()\n",
+          "path": "catalog.py",
+          "removed": 8
+        }
+      ],
+      "head": "b15b50e9783a45fdbd5705501f75ab73d27798d5"
+    }
+  ],
+  "repo": "example/exhibition-catalog",
+  "revisions": [
+    {
+      "id": "49ba5f1a581ea62c1afdc72c3a306248a2002b7e",
+      "name": "before",
+      "tests": {
+        "test_catalog::test_accent_matters": "passed",
+        "test_catalog::test_combining_acute": "passed",
+        "test_catalog::test_simple_case": "passed"
+      }
+    },
+    {
+      "id": "b15b50e9783a45fdbd5705501f75ab73d27798d5",
+      "name": "candidate",
+      "tests": {
+        "test_catalog::test_accent_matters": "passed",
+        "test_catalog::test_combining_acute": "failure",
+        "test_catalog::test_simple_case": "passed"
+      }
+    },
+    {
+      "id": "3cc2797686703fc4a7950a3437941ac5824fa59e",
+      "name": "repair",
+      "tests": {
+        "test_catalog::test_accent_matters": "passed",
+        "test_catalog::test_combining_acute": "passed",
+        "test_catalog::test_simple_case": "passed"
+      }
+    }
+  ],
+  "schema": "ri-project-1"
+}

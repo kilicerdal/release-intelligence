@@ -1,0 +1,497 @@
+[
+  {
+    "name": "pytest/timeout/full",
+    "language": "pytest",
+    "operation": "timeout",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": [
+      "attempt_key"
+    ]
+  },
+  {
+    "name": "pytest/high/full",
+    "language": "pytest",
+    "operation": "high",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "authorization_order"
+    ],
+    "caught": [
+      "authorization_order"
+    ]
+  },
+  {
+    "name": "pytest/normal/full",
+    "language": "pytest",
+    "operation": "normal",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "rounding_fee"
+    ],
+    "caught": [
+      "rounding_fee"
+    ]
+  },
+  {
+    "name": "pytest/funds/full",
+    "language": "pytest",
+    "operation": "funds",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "overdraft_limit"
+    ],
+    "caught": [
+      "overdraft_limit"
+    ]
+  },
+  {
+    "name": "pytest/exact/full",
+    "language": "pytest",
+    "operation": "exact",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "inclusive_boundary"
+    ],
+    "caught": [
+      "inclusive_boundary"
+    ]
+  },
+  {
+    "name": "pytest/replay/full",
+    "language": "pytest",
+    "operation": "replay",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "settled_replay"
+    ],
+    "caught": [
+      "settled_replay"
+    ]
+  },
+  {
+    "name": "pytest/repeat/full",
+    "language": "pytest",
+    "operation": "repeat",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "second_timeout"
+    ],
+    "caught": [
+      "second_timeout"
+    ]
+  },
+  {
+    "name": "pytest/timeout/full_copy",
+    "language": "pytest",
+    "operation": "timeout",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": [
+      "attempt_key"
+    ]
+  },
+  {
+    "name": "pytest/timeout/status_only",
+    "language": "pytest",
+    "operation": "timeout",
+    "assertions": [
+      "statuses"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": []
+  },
+  {
+    "name": "Playwright/timeout/full",
+    "language": "Playwright",
+    "operation": "timeout",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": [
+      "attempt_key"
+    ]
+  },
+  {
+    "name": "Playwright/high/full",
+    "language": "Playwright",
+    "operation": "high",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "authorization_order"
+    ],
+    "caught": [
+      "authorization_order"
+    ]
+  },
+  {
+    "name": "Playwright/normal/full",
+    "language": "Playwright",
+    "operation": "normal",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "rounding_fee"
+    ],
+    "caught": [
+      "rounding_fee"
+    ]
+  },
+  {
+    "name": "Playwright/funds/full",
+    "language": "Playwright",
+    "operation": "funds",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "overdraft_limit"
+    ],
+    "caught": [
+      "overdraft_limit"
+    ]
+  },
+  {
+    "name": "Playwright/exact/full",
+    "language": "Playwright",
+    "operation": "exact",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "inclusive_boundary"
+    ],
+    "caught": [
+      "inclusive_boundary"
+    ]
+  },
+  {
+    "name": "Playwright/replay/full",
+    "language": "Playwright",
+    "operation": "replay",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "settled_replay"
+    ],
+    "caught": [
+      "settled_replay"
+    ]
+  },
+  {
+    "name": "Playwright/repeat/full",
+    "language": "Playwright",
+    "operation": "repeat",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "second_timeout"
+    ],
+    "caught": [
+      "second_timeout"
+    ]
+  },
+  {
+    "name": "Playwright/timeout/full_copy",
+    "language": "Playwright",
+    "operation": "timeout",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": [
+      "attempt_key"
+    ]
+  },
+  {
+    "name": "Playwright/timeout/status_only",
+    "language": "Playwright",
+    "operation": "timeout",
+    "assertions": [
+      "statuses"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": []
+  },
+  {
+    "name": "REST Assured/timeout/full",
+    "language": "REST Assured",
+    "operation": "timeout",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": [
+      "attempt_key"
+    ]
+  },
+  {
+    "name": "REST Assured/high/full",
+    "language": "REST Assured",
+    "operation": "high",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "authorization_order"
+    ],
+    "caught": [
+      "authorization_order"
+    ]
+  },
+  {
+    "name": "REST Assured/normal/full",
+    "language": "REST Assured",
+    "operation": "normal",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "rounding_fee"
+    ],
+    "caught": [
+      "rounding_fee"
+    ]
+  },
+  {
+    "name": "REST Assured/funds/full",
+    "language": "REST Assured",
+    "operation": "funds",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "overdraft_limit"
+    ],
+    "caught": [
+      "overdraft_limit"
+    ]
+  },
+  {
+    "name": "REST Assured/exact/full",
+    "language": "REST Assured",
+    "operation": "exact",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "inclusive_boundary"
+    ],
+    "caught": [
+      "inclusive_boundary"
+    ]
+  },
+  {
+    "name": "REST Assured/replay/full",
+    "language": "REST Assured",
+    "operation": "replay",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "settled_replay"
+    ],
+    "caught": [
+      "settled_replay"
+    ]
+  },
+  {
+    "name": "REST Assured/repeat/full",
+    "language": "REST Assured",
+    "operation": "repeat",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "second_timeout"
+    ],
+    "caught": [
+      "second_timeout"
+    ]
+  },
+  {
+    "name": "REST Assured/timeout/full_copy",
+    "language": "REST Assured",
+    "operation": "timeout",
+    "assertions": [
+      "statuses",
+      "balance",
+      "debits",
+      "state",
+      "identity"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": [
+      "attempt_key"
+    ]
+  },
+  {
+    "name": "REST Assured/timeout/status_only",
+    "language": "REST Assured",
+    "operation": "timeout",
+    "assertions": [
+      "statuses"
+    ],
+    "repaired": true,
+    "against": [
+      "attempt_key"
+    ],
+    "caught": []
+  }
+]

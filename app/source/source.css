@@ -1,0 +1,584 @@
+main.src-review {
+  margin: 30px auto 42px;
+  font-variant-numeric: tabular-nums;
+}
+.src-review * {
+  min-width: 0;
+}
+.src-review section {
+  margin: 0;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+  overflow: visible;
+}
+.src-review :is(h2, h3, p) {
+  display: block;
+}
+.src-review h1 {
+  margin: 3px 0 0;
+}
+.src-review h3 {
+  font-size: 19px;
+  font-weight: 670;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+.src-review :is(p, a) {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.src-review button {
+  color: var(--secondary);
+  background: var(--surface);
+  padding: 10px 14px;
+  min-height: 42px;
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  gap: 7px;
+  transition-property: background-color, border-color, color;
+}
+.src-review button:hover {
+  background: var(--hover);
+  color: var(--teal);
+  border-color: var(--control-edge);
+}
+.src-review button[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.srp-row,
+.srp-row a,
+.srp-meta,
+.srp-meta span,
+.srp-links,
+.srp-repo,
+.srp-review span,
+.srp-review b,
+.srp-tabs,
+.srp-top,
+.srp-sort,
+.srp-footer,
+.srp-labels,
+.srp-context,
+.srp-jobs button > span,
+.srp-steps li > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.srp-row,
+.srp-steps li > div {
+  justify-content: space-between;
+}
+.srp-row a,
+.srp-links a,
+.srp-meta span,
+.srp-repo,
+.srp-review span {
+  gap: 7px;
+}
+.src-review .srp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.8fr);
+  gap: 6%;
+  align-items: center;
+  background: #0f2c40;
+  margin-top: 22px;
+  padding: 33px 36px;
+  color: white;
+  border: 1px solid #20425b;
+}
+.srp-story {
+  display: grid;
+  gap: 18px;
+}
+.srp-repo {
+  color: #9beed9;
+  font-size: 14px;
+  font-weight: 630;
+  overflow-wrap: anywhere;
+}
+.srp-repo b {
+  font-weight: 500;
+  color: #cce6ed;
+}
+.srp-story h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.24;
+  margin: 0;
+}
+.srp-meta,
+.srp-links {
+  flex-wrap: wrap;
+  gap: 10px 19px;
+  color: #d4e5ef;
+  font-size: 13px;
+}
+.srp-meta span:first-child {
+  color: #9beed9;
+  font-weight: 650;
+}
+.srp-links {
+  border-top: 1px solid #39586a;
+  padding-top: 16px;
+}
+.srp-links a {
+  font-size: 13px;
+  color: #a1f3e0;
+}
+.srp-links a:focus-visible {
+  outline-color: #fff;
+}
+.srp-review {
+  padding: 22px;
+  border-radius: 14px;
+  background: #173e51;
+  border: 1px solid #436372;
+}
+.srp-review span {
+  color: #9beed9;
+  font-weight: 620;
+  font-size: 14px;
+}
+.srp-review b {
+  margin: 15px 0 7px;
+  border-top: 1px solid #436372;
+  padding-top: 15px;
+  color: #ffcb94;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.srp-review b svg {
+  width: 21px;
+  height: 21px;
+}
+.srp-review p {
+  font-size: 14px;
+  color: #e0eef6;
+}
+.src-review .srp-note {
+  margin: 14px 0 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.srp-tabs {
+  gap: 26px;
+  border-bottom: 1px solid var(--edge);
+  margin: 0 0 20px;
+}
+.srp-tabs a {
+  position: relative;
+  padding: 10px 0 14px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.srp-tabs a[aria-current] {
+  color: var(--teal);
+  text-decoration: none;
+}
+.srp-tabs a[aria-current]::after {
+  content: "";
+  height: 3px;
+  background: var(--teal);
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+}
+.src-review .srp-sheet {
+  padding: 24px 27px;
+}
+.srp-sheet :is(a, p) {
+  font-size: 13px;
+}
+.srp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 23px;
+}
+.srp-filelist {
+  display: grid;
+  gap: 7px;
+}
+.srp-filelist button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 15px;
+}
+.srp-filelist button > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.srp-delta {
+  color: var(--success);
+}
+.srp-delta span {
+  color: var(--muted);
+  margin-left: 3px;
+}
+.srp-track {
+  display: block;
+  height: 5px;
+  grid-column: 1/-1;
+  background: var(--track);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.srp-track i {
+  display: block;
+  background: var(--secondary);
+  height: 100%;
+  border-radius: 4px;
+}
+.srp-filelist button[aria-pressed="true"] i {
+  background: var(--teal);
+}
+.srp-focus {
+  background: var(--subtle);
+  border-radius: 12px;
+  padding: 23px;
+}
+.srp-focus code,
+.srp-record dd {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.srp-focus code {
+  display: block;
+  margin-top: 10px;
+}
+.srp-amount {
+  margin-top: 16px;
+  font-size: 30px;
+  font-weight: 680;
+  letter-spacing: -0.04em;
+}
+.srp-amount span {
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.srp-focus p {
+  margin: 7px 0 15px;
+}
+.srp-focus a {
+  width: fit-content;
+}
+.srp-sort select,
+.srp-search input {
+  border: 1px solid var(--control-edge);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  min-height: 42px;
+}
+.srp-sort select {
+  appearance: auto;
+  cursor: pointer;
+}
+.srp-jobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.srp-jobs button {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 15px;
+}
+.srp-jobs button span:first-child {
+  font-size: 16px;
+  gap: 7px;
+}
+.srp-jobs button span + span {
+  font-weight: 520;
+  color: var(--secondary);
+}
+.srp-search {
+  margin: 20px 0;
+  border-top: 1px solid var(--edge);
+  padding-top: 20px;
+}
+.srp-search h3 {
+  margin-top: 6px;
+}
+.srp-search label {
+  display: block;
+  position: relative;
+  margin: 0;
+}
+.srp-search svg {
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  color: var(--muted);
+}
+.srp-search input {
+  padding-left: 37px;
+}
+.srp-labels {
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.srp-steps {
+  max-height: 340px;
+  overflow: auto;
+  background: var(--subtle);
+  border-radius: 12px;
+  margin: 0;
+  padding: 8px 19px 8px 45px;
+  list-style: decimal;
+}
+.srp-steps li {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 9px 0 9px 5px;
+  border-bottom: 1px solid var(--edge);
+}
+.srp-steps li:last-child {
+  border-bottom: 0;
+}
+.srp-steps li > div {
+  align-items: flex-start;
+}
+.srp-steps li span {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.srp-steps li b {
+  color: var(--success);
+  font-weight: 640;
+  flex: none;
+}
+.srp-sheet .srp-fine {
+  margin-top: 13px;
+}
+.srp-none button {
+  margin-top: 10px;
+}
+.srp-record {
+  margin: 20px 0;
+}
+.srp-record > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.25fr) minmax(0, 1fr);
+  gap: 18px;
+  border-top: 1px solid var(--edge);
+  padding: 12px 0;
+}
+.srp-record dt {
+  font-weight: 610;
+  color: var(--muted);
+}
+.srp-record dd {
+  font-family: ui-monospace, monospace;
+}
+.srp-context {
+  align-items: start;
+  background: var(--warning-bg);
+  color: var(--warning);
+  padding: 18px 21px;
+  border-radius: 12px;
+}
+.srp-context p {
+  color: inherit;
+  margin: 4px 0 0;
+}
+.srp-context svg {
+  margin-top: 2px;
+}
+.srp-footer {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--edge);
+}
+.srp-footer a {
+  font-size: 13px;
+}
+@media (max-width: 910px) {
+  .src-review .srp-hero {
+    padding: 24px;
+    gap: 22px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .srp-review {
+    padding: 18px;
+  }
+  .srp-review b {
+    font-size: 19px;
+  }
+  .srp-grid {
+    gap: 15px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .srp-filelist button {
+    padding: 12px;
+    gap: 8px;
+  }
+  .srp-sheet .srp-row {
+    flex-wrap: wrap;
+  }
+  .srp-jobs button {
+    display: grid;
+    justify-content: stretch;
+    text-align: left;
+  }
+}
+@media (max-width: 735px) {
+  .src-review .srp-hero,
+  .srp-grid {
+    grid-template-columns: 1fr;
+  }
+  .srp-row {
+    flex-wrap: wrap;
+  }
+  .srp-sort {
+    gap: 8px;
+  }
+  .srp-sheet .srp-sort select,
+  .srp-sheet .srp-search input {
+    font-size: 16px;
+  }
+  .srp-top h1 {
+    font-size: 26px;
+  }
+  .srp-grid {
+    margin-top: 16px;
+  }
+  .srp-filelist button {
+    gap: 9px;
+  }
+  .srp-tabs {
+    gap: 20px;
+  }
+  .srp-jobs button {
+    padding: 10px 13px;
+  }
+  .srp-search label {
+    width: 100%;
+  }
+  .srp-steps {
+    padding-right: 14px;
+    padding-left: 34px;
+  }
+}
+@media (max-width: 520px) {
+  main.src-review {
+    margin-top: 21px;
+  }
+  .srp-story {
+    gap: 14px;
+  }
+  .src-review .srp-hero,
+  .src-review .srp-sheet {
+    padding: 18px;
+  }
+  .srp-links {
+    gap: 12px;
+  }
+  .srp-links a {
+    font-size: 12px;
+  }
+  .srp-repo {
+    font-size: 13px;
+  }
+  .srp-story h2 {
+    font-size: 23px;
+  }
+  .srp-tabs {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .srp-tabs svg {
+    display: none;
+  }
+  .srp-tabs a {
+    font-size: 13px;
+  }
+  .srp-sort {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .srp-sort :is(button, select) {
+    flex: 1 0 auto;
+  }
+  .srp-jobs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .srp-jobs button {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .srp-record > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .srp-record dt {
+    font-size: 13px;
+  }
+  .srp-focus,
+  .srp-context,
+  .srp-review {
+    padding: 15px;
+  }
+  .srp-filelist button > span:first-child {
+    display: block;
+  }
+  .srp-filelist svg {
+    display: none;
+  }
+  .srp-context svg {
+    display: none;
+  }
+  .srp-footer a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 375px) {
+  .srp-tabs {
+    gap: 6px;
+  }
+  .srp-tabs a {
+    font-size: 12px;
+  }
+  .srp-repo svg,
+  .srp-footer svg {
+    display: none;
+  }
+  .src-review .srp-hero,
+  .src-review .srp-sheet {
+    padding: 14px;
+  }
+  .srp-jobs button {
+    display: grid;
+  }
+  .srp-meta {
+    gap: 8px 11px;
+  }
+  .srp-meta span {
+    font-size: 12px;
+  }
+  .srp-review b {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .srp-sort :is(button, select) {
+    width: 100%;
+  }
+}

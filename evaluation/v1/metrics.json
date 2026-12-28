@@ -1,0 +1,56 @@
+{
+  "cases": 28,
+  "risks_caught": [
+    18,
+    18
+  ],
+  "insufficient_correct": [
+    5,
+    5
+  ],
+  "safe_correct": [
+    5,
+    5
+  ],
+  "classification": [
+    7,
+    9
+  ],
+  "rules_first_priority": [
+    8,
+    8
+  ],
+  "rule_ms_mean": 0.0233,
+  "models": {
+    "qwen2.5-coder:3b": {
+      "accepted_correct": 6,
+      "accepted": 6,
+      "attempted": 8,
+      "rejected": [
+        "RI-4185",
+        "RI-4592"
+      ],
+      "mean_seconds": 0.906,
+      "api_fees_usd": 0
+    },
+    "qwen2.5:3b": {
+      "accepted_correct": 2,
+      "accepted": 2,
+      "attempted": 8,
+      "rejected": [
+        "RI-1395",
+        "RI-8018",
+        "RI-4185",
+        "RI-4592",
+        "RI-3852",
+        "RI-1114"
+      ],
+      "mean_seconds": 0.941,
+      "api_fees_usd": 0
+    }
+  },
+  "disagreements": [
+    "RI-7369",
+    "RI-1132"
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "release": "v5.0.0-rc.2",
+  "scope": "Local full verification on macOS. Synthetic applications, saved GitHub metadata, public schema examples and archived AI replies. No hosted CI, live model requests or deployment during this suite.",
+  "started_utc": "2026-12-27T05:44:46.650503+00:00",
+  "totals": {
+    "tests": 836,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.03
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.22
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 1.29
+    },
+    "studio": {
+      "exit": 0,
+      "seconds": 0.21
+    },
+    "arena": {
+      "exit": 0,
+      "seconds": 0.9
+    },
+    "signals": {
+      "exit": 0,
+      "seconds": 0.25
+    },
+    "independent": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "benchmarks": {
+      "exit": 0,
+      "seconds": 0.72
+    },
+    "trials": {
+      "exit": 0,
+      "seconds": 0.05
+    },
+    "public-review": {
+      "exit": 0,
+      "seconds": 0.3
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.17
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 9.45
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.68
+    },
+    "production-smoke": {
+      "revision": "4391f5980608da8079ee9e255356e0f4eda6666b1e6545f3d69e888ebb09318e",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 9.9
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 21.51,
+      "counts": {
+        "tests": 550,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 4.58,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 91.11,
+      "counts": {
+        "tests": 272,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "projects": {
+        "chromium": 88,
+        "firefox": 88,
+        "webkit": 88,
+        "api": 8
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 25.05
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 7.83
+    },
+    "portable": {
+      "exit": 0,
+      "seconds": 2.34
+    },
+    "portable-contrast": {
+      "exit": 0,
+      "seconds": 1.93
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 1.68
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 3.86
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 0.92
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.12
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.47
+    },
+    "engineering": {
+      "exit": 0,
+      "seconds": 3.85
+    },
+    "scale": {
+      "exit": 0,
+      "seconds": 9.19
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.61
+    }
+  },
+  "additional_evidence": {
+    "python-mutations": "Python mutations · 6 killed, 0 survived",
+    "java-mutations": "Java mutations · 9 killed, 0 survived",
+    "mcp": "9 scoped reads and 11 denials verified on MCP stdio",
+    "redis": "Wake-up delivered and consumed.",
+    "engineering": "Engineering · 4 drills, 3 delay controls, 27 reservation traces, 0 timing alerts",
+    "scale": "5/6 baseline survivors, 0/6 expanded survivors, 9 PIT kills, 1728 queue reads (run)",
+    "recovery": "Recovery · crash, reordered events, migration, restore and 3 workloads passed",
+    "independent": "Reproduced baseline and corrected check on 186 examples. Both encodings detected 102/102 breaks, cleared 84/84 compatible changes, with 0 false alarms and 0 misses.",
+    "trials": "Rainline · 6 responses, 8 changes × 6 probes verified offline",
+    "signals": "Verified 6 synthetic commits, 270 attempts, 9 directional contract comparisons",
+    "benchmarks": "5/6 baseline survivors, 0/6 expanded survivors, 9 PIT kills, 1728 queue reads (verify)",
+    "restore": {
+      "analyses": 25,
+      "artifacts": 282,
+      "decisions": 12,
+      "recommendations": 0,
+      "jobs": 0,
+      "diagnostics": 3,
+      "review_targets": 0,
+      "review_cards": 24
+    },
+    "accessibility": {
+      "states": 44,
+      "scans": 176,
+      "issues": 0,
+      "followup_screens": 32,
+      "rendered_text_samples": 298,
+      "minimum_ratio": 5.148,
+      "portable_layouts": 60,
+      "portable_requests": 0,
+      "portable_incomplete_contrast": 6,
+      "portable_contrast_samples": 96,
+      "portable_minimum_ratio": 5.604
+    },
+    "strict_cli": {
+      "request-primary": {
+        "clear": 84,
+        "breaking": 102
+      },
+      "request-paired": {
+        "clear": 84,
+        "breaking": 102
+      },
+      "response-primary": {
+        "clear": 84,
+        "breaking": 102
+      },
+      "response-paired": {
+        "clear": 84,
+        "breaking": 102
+      }
+    },
+    "film": {
+      "fps": 24,
+      "frames_decoded": 2160,
+      "seconds": 90,
+      "width": 1920,
+      "height": 1080,
+      "audio": false
+    },
+    "sha256": {
+      "demo/interactive/index.html": "79db203a56b946c8516af03e7d09ae582098bb47494f2093810a73c9d38ac2da",
+      "showcase/Northstar-v5-rc2.pdf": "36066925b7e72314352a59ad2951ee2c6f9f9ca4aac514d76cae4698d179f1dd",
+      "showcase/Release-Intelligence-v5-rc2.mp4": "5744ddbee42456c5e4102d4ce6c37aef39e3e08cee85d2227f5b87cda94b1382",
+      "evaluation/public/pr41.json": "9a55806e11e84b972f0fb5de69af1dda8bee25075eda704d4799fbdb3bd53c88",
+      "evaluation/trials/report.json": "9c254e094b4940129ed3015ef4fa09bee0fd433619420d1d949e59cd760ad449",
+      "evaluation/independent/report.json": "4499029d05e4747e044ddd2b1d9a55aaaeb37714e55f7f514bce910366660221",
+      "evaluation/independent/current/report.json": "50a90d725e177b70af722b0a67246e9afd06f22e7c7a06faab66c3c40f9bf3d7",
+      "evaluation/independent/current/manifest.json": "d551f02fddb66e62f26111b05a464ed8de978ebc7bf4b2c324649d98b4fa32a0",
+      "evaluation/independent/current/predictions.json": "ece009cd288de5d21cee3cae301c8d31013306b0153eba6950556b875ba4c134",
+      "evaluation/independent/inputs.json": "5c1cb4e6a322b77d5b11cdd2e717882c60df1bbbd591bc211f21ad071e7bb116",
+      "evaluation/independent/labels.json": "11a5de85cd52ea9b30861fe9800acc87de25fd1a386b41aad0750151465444b6",
+      "showcase/contract-v5.png": "4cabc3bd1e306324393bfd857b17ae0081622a16bd3a418e17d5168777d399e9",
+      "evaluation/benchmarks/report.json": "f101b2158be7d53683ef2f2b4b2cf0476167dd7c7055bbc22db0ab4e1d3e6ebc",
+      "evaluation/signals/report.json": "7bb38ad2db47608c1927b9040e3593acc8d77478175e084c2a2d2763c80d75f9"
+    }
+  }
+}

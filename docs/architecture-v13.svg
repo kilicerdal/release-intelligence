@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 556" width="1120" height="556" role="img" aria-labelledby="title desc">
+  <title id="title">Four paths from evidence to a human release decision</title>
+  <desc id="desc">Git and JUnit are compared against requirements. An independent Python replay checks expected credits. Two PostgreSQL sessions test balances under contention. Recorded model replies are evaluated against independent arithmetic. The reviewer sees findings and decides. No service deploys code.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M0 0 6 3 0 6Z" fill="#819eaf"/></marker>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#eaf5fb}
+      .title{font-size:32px;font-weight:700;letter-spacing:-1px}
+      .cap{fill:#8de4d3;font-weight:700;letter-spacing:2px;font-size:13px}
+      .label{font-weight:650;font-size:19px}
+      .note{fill:#c3d8e4;font-size:16px}
+      .route{stroke:#819eaf;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .box{fill:#163649;stroke:#2f5265}
+    </style>
+  </defs>
+  <rect width="1120" height="556" rx="24" fill="#0b2433"/>
+  <text x="36" y="55" class="title">What does each check prove?</text>
+  <text x="1082" y="50" text-anchor="end" class="cap">RELEASE INTELLIGENCE  /  13.0</text>
+  <path d="M36 81H1084" stroke="#375463"/>
+  <g class="cap"><text x="36" y="115">EVIDENCE</text><text x="370" y="115">HOW WE CHECK IT</text><text x="759" y="115">WHAT THE REVIEWER SEES</text></g>
+  <g transform="translate(0 135)">
+    <rect class="box" x="36" width="284" height="74" rx="10"/>
+    <text x="54" y="30" class="label">Git and JUnit</text><text x="54" y="55" class="note">Java · ten Maven builds</text>
+    <path class="route" d="M329 37h29"/>
+    <rect class="box" x="370" width="338" height="74" rx="10"/>
+    <text x="388" y="30" class="label">Map requirements to tests</text><text x="388" y="55" class="note">Generate the missing assertion</text>
+    <path class="route" d="M717 37h29"/>
+    <text x="759" y="31" class="label">Two regressions caught</text><text x="759" y="56" class="note">Original, change and repair</text>
+  </g>
+  <g transform="translate(0 223)">
+    <rect class="box" x="36" width="284" height="74" rx="10"/>
+    <text x="54" y="30" class="label">Recorded refund case</text><text x="54" y="55" class="note">Order 240 · $100 limit</text>
+    <path class="route" d="M329 37h29"/>
+    <rect class="box" x="370" width="338" height="74" rx="10"/>
+    <text x="388" y="30" class="label">Replay three Python controls</text><text x="388" y="55" class="note">FastAPI · ordered credits</text>
+    <path class="route" d="M717 37h29"/>
+    <text x="759" y="31" class="label">A $10 overpayment</text><text x="759" y="56" class="note">A blanket refusal also loses $40</text>
+  </g>
+  <g transform="translate(0 311)">
+    <rect class="box" x="36" width="284" height="74" rx="10"/>
+    <text x="54" y="30" class="label">Two database writers</text><text x="54" y="55" class="note">PostgreSQL · both orders</text>
+    <path class="route" d="M329 37h29"/>
+    <rect class="box" x="370" width="338" height="74" rx="10"/>
+    <text x="388" y="30" class="label">Observe locks and balances</text><text x="388" y="55" class="note">Two policies · 12 live trials</text>
+    <path class="route" d="M717 37h29"/>
+    <text x="759" y="31" class="label">Both policies show a wait</text><text x="759" y="56" class="note">Only the guard rechecks funds</text>
+  </g>
+  <g transform="translate(0 399)">
+    <rect class="box" x="36" width="284" height="74" rx="10"/>
+    <text x="54" y="30" class="label">Saved model replies</text><text x="54" y="55" class="note">Local Qwen · synthetic bills</text>
+    <path class="route" d="M329 37h29"/>
+    <rect class="box" x="370" width="338" height="74" rx="10"/>
+    <text x="388" y="30" class="label">Recalculate from the rule</text><text x="388" y="55" class="note">Compare AI, rules and hybrid</text>
+    <path class="route" d="M717 37h29"/>
+    <text x="759" y="31" class="label">Advice with a measured cost</text><text x="759" y="56" class="note">Eight extra reviews in 24 cases</text>
+  </g>
+  <path d="M36 498H1084" stroke="#375463"/>
+  <text x="36" y="532" class="cap">NEXT.JS DASHBOARD  /  CLI</text>
+  <text x="1084" y="532" text-anchor="end" class="note">A person owns the decision. The application cannot deploy a release.</text>
+</svg>

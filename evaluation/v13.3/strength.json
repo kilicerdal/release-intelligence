@@ -1,0 +1,199 @@
+{
+  "cases": {
+    "LOAN-14": {
+      "observationsSha256": {
+        "baseline": "6ffebcbfe58af2f48f70f8624334ed0c85a78cc93eca6ba47def65a068b87811",
+        "candidate": "e7e1ee8cab0f907bdf1ce2cf5907cab6a44c2727ca6178acf8adaeafade7c1e3",
+        "repair": "6ffebcbfe58af2f48f70f8624334ed0c85a78cc93eca6ba47def65a068b87811"
+      },
+      "probeSha256": "dbb287cf2dd5bcd48a8119de7f0bf625c87a9ee8bbcbe6760da53c843c3b53ec",
+      "strong": {
+        "classification": "DETECTED",
+        "method": "    @Test void dueDayIsInclusive() {\n        LocalDate onTime = LocalDate.of(2028, 2, 29);\n        Loan tested = new Loan(onTime);\n        boolean actual = tested.overdue(onTime);\n        System.out.println(\"RI_OBSERVED=\" + actual);\n        assertFalse(actual, \"LOAN-14 accepts the due date\");\n    }\n",
+        "runs": [
+          {
+            "actual": false,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "baseline",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "0503b7f9cadb03362d1b5fd434a5c323819c2597"
+          },
+          {
+            "actual": true,
+            "boundary": "failure",
+            "failed": 1,
+            "id": "candidate",
+            "mavenExit": 1,
+            "passed": 2,
+            "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45"
+          },
+          {
+            "actual": false,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "repair",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "0f083f24cf2ab3ca583e2ab141c17c0b0e1a54d3"
+          }
+        ],
+        "testSourceSha256": "11099e77e1fcdf210c16c4922f53cfc1bccb886ae0ce36e09abd0d23470bbea2"
+      },
+      "sweep": {
+        "baseline": 0,
+        "candidate": 366,
+        "observations": 1098,
+        "repair": 0
+      },
+      "test": "library.LoanTest::dueDayIsInclusive",
+      "weak": {
+        "classification": "SURVIVED",
+        "method": "    @Test void dueDayIsInclusive() {\n        LocalDate onTime = LocalDate.of(2028, 2, 29);\n        Loan tested = new Loan(onTime);\n        boolean actual = tested.overdue(onTime);\n        System.out.println(\"RI_OBSERVED=\" + actual);\n    }\n",
+        "runs": [
+          {
+            "actual": false,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "baseline",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "0503b7f9cadb03362d1b5fd434a5c323819c2597"
+          },
+          {
+            "actual": true,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "candidate",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "649d1911e8d6c7be7bf9cf250f90c7e0f7bccd45"
+          },
+          {
+            "actual": false,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "repair",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "0f083f24cf2ab3ca583e2ab141c17c0b0e1a54d3"
+          }
+        ],
+        "testSourceSha256": "3628f644d6c3571a56df00476f0d836add478f3306d6998b9c31a5ba9e5665d3"
+      }
+    },
+    "REBATE-7": {
+      "observationsSha256": {
+        "baseline": "32e74c560065c532ea5cbf60ab3537f66be136781d6e1cb927eba2c04c649a64",
+        "candidate": "04b9a3f8703ee2cfd65208e75888b1fc808ec72031092c752021ece26d14d727",
+        "halfDown": "680eda0e66c2d2dcbf3c25e86a7d3e0e34f916187be49b31ef57590097ba50f0",
+        "repair": "32e74c560065c532ea5cbf60ab3537f66be136781d6e1cb927eba2c04c649a64"
+      },
+      "probeSha256": "81c270ec58165157c4364f639edb18aa7c5b54657f0a3d86b8fb6920571b17a8",
+      "strong": {
+        "classification": "DETECTED",
+        "method": "    @Test void roundHalfUp() {\n        int actual = Rebate.cents(105);\n        System.out.println(\"RI_OBSERVED=\" + actual);\n        assertEquals(11, actual, \"REBATE-7 rounds half a cent up\");\n    }\n",
+        "runs": [
+          {
+            "actual": 11,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "baseline",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "193322c94ba52787b2c8260fbc3a5b2897ee2495"
+          },
+          {
+            "actual": 10,
+            "boundary": "failure",
+            "failed": 1,
+            "id": "candidate",
+            "mavenExit": 1,
+            "passed": 2,
+            "revision": "4fa02f0e9618e775db16a90459ce993710e9377e"
+          },
+          {
+            "actual": 11,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "repair",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "61c499435afab6f1ebb7758478ac613bdb18d082"
+          }
+        ],
+        "testSourceSha256": "ddabcf5fc92b613898672bf69e1a32227ff87ee76c4951f39c2fb284776d2105"
+      },
+      "sweep": {
+        "baseline": 0,
+        "candidate": 500,
+        "halfDown": 1000,
+        "observations": 10001,
+        "repair": 0
+      },
+      "test": "rewards.RebateTest::roundHalfUp",
+      "weak": {
+        "classification": "SURVIVED",
+        "method": "    @Test void roundHalfUp() {\n        int actual = Rebate.cents(105);\n        System.out.println(\"RI_OBSERVED=\" + actual);\n    }\n",
+        "runs": [
+          {
+            "actual": 11,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "baseline",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "193322c94ba52787b2c8260fbc3a5b2897ee2495"
+          },
+          {
+            "actual": 10,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "candidate",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "4fa02f0e9618e775db16a90459ce993710e9377e"
+          },
+          {
+            "actual": 11,
+            "boundary": "passed",
+            "failed": 0,
+            "id": "repair",
+            "mavenExit": 0,
+            "passed": 3,
+            "revision": "61c499435afab6f1ebb7758478ac613bdb18d082"
+          }
+        ],
+        "testSourceSha256": "e214a76b070541be498163b5343da4284d1f3a7d78bf225bb23cc3b2c7b0e4c2"
+      }
+    }
+  },
+  "format": "ri-java-strength-1",
+  "rounding": [
+    {
+      "halfDown": 10,
+      "halfEven": 10,
+      "halfUp": 10,
+      "purchaseCents": 104
+    },
+    {
+      "halfDown": 10,
+      "halfEven": 10,
+      "halfUp": 11,
+      "purchaseCents": 105
+    },
+    {
+      "halfDown": 11,
+      "halfEven": 11,
+      "halfUp": 11,
+      "purchaseCents": 106
+    },
+    {
+      "halfDown": 11,
+      "halfEven": 12,
+      "halfUp": 12,
+      "purchaseCents": 115
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "registered": "2026-12-27T06:00:51.812873+00:00",
+  "model": "qwen3.5:27b",
+  "mode": "Prompt-only JSON",
+  "change": "Omit format. Keep all 12 prompts, options, order, answer key and strict scoring. No retries.",
+  "sha256": {
+    "registration.json": "70ae17ffb2a906a1e9e7ec2caeaa822dd9ae45e8623193ff5ac3b622203b16a6",
+    "started.json": "ee9f50229ddacecd5439ab912872c24dfdf151a9f3e38d31b39aef35546cc107",
+    "local-1.json": "48bd23119733acd7494e346c988e5477cfd51164580b6fc3739405c8b05eedb3",
+    "interruption.json": "167aa09ed4798111a8c8707e9e0fbdc59e8ed4d62311f25fb0d718f9656fc817"
+  },
+  "collector": "fe79950b3da10fad659c9181ef9a63116402088b6a90cd708a415f5cc82b5475"
+}

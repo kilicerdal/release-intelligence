@@ -1,0 +1,12 @@
+{
+  "LICENSE": "c28adbadd9114a30a302fef37c3d14f490645c1c",
+  "tests/draft2020-12/enum.json": "c8f35eacfcda2c4e50cf6f8ac25cf9e68b420b8a",
+  "tests/draft2020-12/maxItems.json": "f6a6b7c9af485e4e22e44b964f0f2010a304ada9",
+  "tests/draft2020-12/maxLength.json": "7462726d7608de83cd3d9b3533a17cd756d0be65",
+  "tests/draft2020-12/maximum.json": "b99a541ea2e73714be1b5f69108359909cbf112c",
+  "tests/draft2020-12/minItems.json": "9d6a8b6d2fc2eb465206ddacddd35f0ea2ca8c58",
+  "tests/draft2020-12/minLength.json": "5076c5a928f71ac0bab733130c1edc49a39561ac",
+  "tests/draft2020-12/minimum.json": "dc44052784c26a4abdbe32eec406de083e933da4",
+  "tests/draft2020-12/required.json": "b7cb99a63bbc0cfd88b34589e9b3a7c85a77b064",
+  "tests/draft2020-12/type.json": "2123c408d9a516739378c5b2d35ac92079083d3d"
+}

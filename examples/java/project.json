@@ -1,0 +1,16 @@
+{
+ "version":1,
+ "project":"java-payments",
+ "repo":"northstar/acceptance",
+ "number":42,
+ "title":"Verify settlement through REST Assured",
+ "branch":"qa/payment-retry",
+ "classname":"ri.SettlementTest",
+ "mapping":{
+   "payment(String, int)[1]":"timeout_2500",
+   "payment(String, int)[2]":"high_50001",
+   "payment(String, int)[3]":"high_100000",
+   "payment(String, int)[4]":"exact_100000"
+ },
+ "requirements":["SET-104","SET-105"]
+}

@@ -1,0 +1,66 @@
+import { createRoot } from "react-dom/client";
+import { Incident, sections } from "../app/incident/Incident";
+import { useState, useEffect } from "react";
+import { Moon, Sun, Layers3 } from "lucide-react";
+import { Studio } from "../app/studio/Studio";
+
+function Portable() {
+  function current() {
+    return (
+      !location.hash || sections.some(([id]) => "#" + id === location.hash)
+    );
+  }
+  const [modern, show] = useState(current);
+  useEffect(() => {
+    function sync() {
+      show(current());
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const [dark, choose] = useState(
+    document.documentElement.dataset.theme === "dark",
+  );
+  function toggle() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    choose(!dark);
+    try {
+      localStorage.setItem("ri:tour:theme", theme);
+    } catch {
+      /* Private file views may block storage. */
+    }
+  }
+  return (
+    <>
+      <header className="st-static">
+        <span>
+          <Layers3 />
+          Release Intelligence
+        </span>
+        <button onClick={toggle}>
+          {dark ? <Sun /> : <Moon />}
+          {dark ? "Light" : "Dark"} mode
+        </button>
+      </header>
+      {modern ? (
+        <Incident offline />
+      ) : (
+        <>
+          <div className="st-static">
+            <a href="#incident">← Return to the incident room</a>
+          </div>
+          <Studio offline />
+        </>
+      )}
+    </>
+  );
+}
+try {
+  if (localStorage.getItem("ri:tour:theme") === "dark")
+    document.documentElement.dataset.theme = "dark";
+} catch {
+  /* Default to light. */
+}
+createRoot(document.getElementById("root")!).render(<Portable />);

@@ -1,0 +1,34 @@
+{
+  "name": "release-intelligence",
+  "publisher": "release-intelligence-local",
+  "displayName": "Release Intelligence",
+  "description": "Review a local release decision with mapped requirements, failed checks and source locations.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "workspaceContains:.local/ri-review.json"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "releaseIntelligence.review",
+        "title": "Release Intelligence: Read Local Decision"
+      }
+    ]
+  }
+}

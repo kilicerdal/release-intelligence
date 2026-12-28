@@ -1,0 +1,8 @@
+[
+ ["SET-104","Retry after timeout","Critical","After a debit commits but confirmation times out, retrying the same payment must leave exactly one debit.","bank/settlement.py","Settle payment","POST /accounts/{id}/payments/{payment}/settle",[]],
+ ["SET-101","Successful settlement","High","A confirmed payment reduces the balance by the requested amount.","bank/settlement.py","Settle payment","POST /accounts/{id}/payments/{payment}/settle",["test_confirmed_debit","confirm settlement"]],
+ ["SET-102","Insufficient funds","High","Reject payments above the available balance without a debit.","bank/settlement.py","Settle payment","POST /accounts/{id}/payments/{payment}/settle",["test_insufficient_funds"]],
+ ["SET-103","Completed payment replay","High","Repeating a confirmed payment must not cause another debit.","bank/settlement.py","Settle payment","POST /accounts/{id}/payments/{payment}/settle",["test_completed_replay"]],
+ ["ACC-101","Account balance","High","Display the opening balance of $1,000.00.","bank/api.py","View account","GET /accounts/{id}",["test_opening_balance","view account"]],
+ ["PAY-101","Payment creation","High","Only positive amounts can be submitted. Pending payments leave the balance unchanged.","bank/api.py","Create payment","POST /accounts/{id}/payments",["test_pending_payment","test_invalid_amount","create payment"]]
+]

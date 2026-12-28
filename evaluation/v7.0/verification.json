@@ -1,0 +1,294 @@
+{
+  "release": "7.0.0-rc.1",
+  "scope": "Local integrated verification on macOS. The separate quick run includes the exhaustive plan sweep. No hosted verification or human participant outcomes.",
+  "started_utc": "20261227T064417812059Z",
+  "mode": "full",
+  "passed": true,
+  "checks": {
+    "lint": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "format": {
+      "exit": 0,
+      "seconds": 0.02
+    },
+    "dependencies": {
+      "exit": 0,
+      "seconds": 0.18
+    },
+    "prettier": {
+      "exit": 0,
+      "seconds": 1.5
+    },
+    "studio": {
+      "exit": 0,
+      "seconds": 0.2
+    },
+    "arena": {
+      "exit": 0,
+      "seconds": 0.77
+    },
+    "signals": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "independent": {
+      "exit": 0,
+      "seconds": 0.21
+    },
+    "contract-study": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "adversarial": {
+      "exit": 0,
+      "seconds": 0.23
+    },
+    "benchmarks": {
+      "exit": 0,
+      "seconds": 0.72
+    },
+    "trials": {
+      "exit": 0,
+      "seconds": 0.05
+    },
+    "public-review": {
+      "exit": 0,
+      "seconds": 0.28
+    },
+    "intake": {
+      "exit": 0,
+      "seconds": 0.48
+    },
+    "ledger": {
+      "exit": 0,
+      "seconds": 0.05
+    },
+    "research": {
+      "exit": 0,
+      "seconds": 0.25
+    },
+    "showcase": {
+      "exit": 0,
+      "seconds": 0.4
+    },
+    "reviewer-study": {
+      "exit": 0,
+      "seconds": 0.45
+    },
+    "routes": {
+      "exit": 0,
+      "seconds": 0.16
+    },
+    "typescript": {
+      "exit": 0,
+      "seconds": 0.26
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 9.36
+    },
+    "postgres": {
+      "exit": 0,
+      "seconds": 0.66
+    },
+    "production-smoke": {
+      "revision": "d2f4e3cb9cc4b73fc9dd1eb449a2759023105a6f49a2a62774719ac64bab659f",
+      "exit": 0
+    },
+    "seed": {
+      "exit": 0,
+      "seconds": 8.27,
+      "evidence_sha256": "76b5d2ec099fcf8b458082f03865d2ff9c0e74f6a71f49b566e3ac39ded90afa"
+    },
+    "ledger-live": {
+      "exit": 0,
+      "seconds": 4.05
+    },
+    "intake-live": {
+      "exit": 0,
+      "seconds": 0.3
+    },
+    "pytest": {
+      "exit": 0,
+      "seconds": 21.42,
+      "counts": {
+        "tests": 815,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "java": {
+      "exit": 0,
+      "seconds": 3.48,
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "playwright": {
+      "exit": 0,
+      "seconds": 84.36,
+      "counts": {
+        "tests": 332,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "projects": {
+        "chromium": 108,
+        "firefox": 108,
+        "webkit": 108,
+        "api": 8
+      }
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 32.47
+    },
+    "contrast": {
+      "exit": 0,
+      "seconds": 8.79
+    },
+    "portable": {
+      "exit": 0,
+      "seconds": 2.26
+    },
+    "portable-contrast": {
+      "exit": 0,
+      "seconds": 2.07
+    },
+    "restore": {
+      "exit": 0,
+      "seconds": 2.1
+    },
+    "stop-postgres": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "java-mutations": {
+      "exit": 0,
+      "seconds": 5.43
+    },
+    "python-mutations": {
+      "exit": 0,
+      "seconds": 1.28
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 1.45
+    },
+    "redis": {
+      "exit": 0,
+      "seconds": 1.64
+    },
+    "engineering": {
+      "exit": 0,
+      "seconds": 4.2
+    },
+    "scale": {
+      "exit": 0,
+      "seconds": 10.61
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 2.87
+    }
+  },
+  "totals": {
+    "tests": 1161,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "additional_evidence": {
+    "accessibility": {
+      "states": 276,
+      "violations": 0,
+      "needsFollowUp": [
+        "color-contrast"
+      ]
+    },
+    "gradient-checks": {
+      "samples": 370,
+      "minimum": 5.148
+    },
+    "portable-contrast": {
+      "samples": 96,
+      "minimum": 5.604
+    },
+    "portable-audit": {
+      "states": 60,
+      "requests": 0,
+      "errors": 0
+    },
+    "quick": {
+      "pytest": {
+        "tests": 408,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "plan_sweep": {
+        "exit": 0,
+        "seconds": 1.44
+      },
+      "plans": 8192
+    },
+    "sessions": {
+      "human_study_participants": 0,
+      "local_model_generations": 96,
+      "hosted_model_runs": 0,
+      "github_hosted": false
+    },
+    "checks": {
+      "python_mutations_killed": 6,
+      "java_mutations_killed": 9,
+      "postgres_ledger": "four processes, crash immediately before and after commit",
+      "mcpscope": {
+        "read": 9,
+        "denied": 11
+      },
+      "restore": true,
+      "queue_reads": 1728
+    },
+    "sha256": {
+      "evaluation/v7.0/verdicts.json": "5a96562b5455f97692e96978528bb9a9f480ac96a029b291baac16effcbfcd5f",
+      "assurance/registry.py": "61111b0c1d3dab7ccd86138768fe95c3ef657605f0344be5f738a56542c3898b",
+      "intelligence.py": "795431f637be6e3e53e08434f5d78185373c5ed7e43752251bcf59fd51c99cfd",
+      "assurance/replay.py": "bd270b8680cc4331ecd8b5ead9181a93b17d44f004aa97b79fb6a6a3cbfe314d",
+      "assurance/showcase.py": "1488733e97b73e5ed7507c1b4a62dff78dbe190e4a1f29fc4b46a00f43fca09e",
+      "assurance/showcase_api.py": "e8cf380fbe9a1aa1ce983b495e44d2ae02da64a8793a22afb3fdc5805f5a7fcb",
+      "assurance/reviewer_study.py": "07dbe724c7fafb64ac968db32cfade97a813db429ce138254b369f1ff79f8dae",
+      "schema.sql": "a1d94bd9dfa545ef5f70a1b5ebacda10d26a91aa11f12aa5b8127efb1173a387",
+      "app/studio/structure.ts": "55704565dd994fdb312557c1ccdc87d440a8a92f700cae3b3065dbdd1532cb53",
+      "app/studio/brief.ts": "5d7c851cffad24173e0359ec4e5ebd58612f6bf55cc5da78e68dbd9408c1d52c",
+      "demo/interactive/index.html": "dffe04f190f7101ac1f598ba7bbfa4e31f6f2b832e0cb927c6089977953bfcc7",
+      "showcase/Northstar-v7.pdf": "0eac2b3ecd8466c6ce7298c60915a250b7b0ec41e1ec5d49fe747d379844048c",
+      "docs/V7.md": "4295dcf30d34b0c4f851fe6e5ed718872ffb317ecd04e322c8aaec62a899658c",
+      "docs/REVIEWER_STUDY.md": "79dcbe60b35d911e35ed7a0e886829e6e3c019b2a64663c3f8f1805b129cd55e",
+      "docs/RESEARCH.md": "b60d695222a678f45210372969c584d8627e78fdd12a687b0a8b39eb4e7eac98",
+      "docs/INTAKE.md": "8a8db77651af8a2451fc96b69bf37863aa44f96252e140b7bad8cbfcec51f29e",
+      "docs/LEDGER.md": "d4c573585eab145a71cfa0e97fcc3cc7538466e446952eb3b02cab0b6108807d",
+      "showcase/research-v70.png": "2876a9bca6e7cb1dfaac139c9d4eaa51dfceb5202f1d4b85b4a73f79d22f5caf",
+      "showcase/ledger-v70.png": "b801ba0e2ee0f7d751ecfe5b53b456c88843643421eda36326585c8ea49de19f",
+      "showcase/showcase-v70.png": "e76c7e1bbffcec8c06ccab5bb5354c108021e9d6a13402fb0ef247cc2a28a31f",
+      "showcase/intake-v70.png": "d85c265cdfed5e04904e5210042bc6803e7074edad9e8dd4f8833ec57a1076cb",
+      "evaluation/intake/harbor.json": "7f6c345aa6b56eface2635292396109a5dfdbbb9d66983a57081c3fa6094f3b9",
+      "evaluation/intake/upstream.json": "bbeadc9fc96014cccba8b2689edd8b3d1bbc29b90afc8cdb5d47c1ae27885769",
+      "evaluation/research/local-1.json": "9e151c71a8f18cf24493cf2c5311b78450cf7562e7ccf6d03d042ae40fc3bad0",
+      "evaluation/research/local-2.json": "e64a572f16ef32e94242d6042af0e47aad12df6a59e38c2ac643e695e165a69f",
+      "evaluation/research/registration.json": "2856f1d5e5fe4aaa572b16b2b4c6723d01aaeef71ce3a9958cfea01408a896da",
+      "evaluation/research/report.json": "69dd0454422bf2ee8b70dbfc70a92716fd99bc57b51c4cdeb6d46ff0b372d8a7",
+      "evaluation/research/seal.json": "05ba43c213c02baa6a8128e237870623436d88d6d1246421080c029c3c8eb4f7",
+      "evaluation/research/start.json": "080d622807e3ce5549923b4f41fb8239b09f43204e64927a4c556baff2240afe",
+      "evaluation/ledger/book.csv": "3f124b39c5230778a99bcf3dd1ccb81ce8d227f143938d889f40e3783f962453",
+      "evaluation/ledger/report.json": "67222fd0b340e0b7422293a5562b34ae445f06b0fe8043e750f6e1f86828bbcb",
+      "evaluation/ledger/statement.csv": "5e002442eeeba811f030070edc37487dabc2fa02b71132908febdb0984334d83"
+    }
+  }
+}

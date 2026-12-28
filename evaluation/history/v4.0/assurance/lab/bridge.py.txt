@@ -1,0 +1,81 @@
+"""Offline MCP server for a read-only, synthetic assessment export. Run with requirements-mcp.txt."""
+
+import hashlib
+import json
+import os
+from datetime import UTC, datetime
+from pathlib import Path
+
+from mcp.server.fastmcp import FastMCP
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "evaluation/v4"
+server = FastMCP("Release Intelligence")
+# The trusted launcher sets one fixed principal and scope per process.
+PROJECT = os.getenv("RI_MCP_PROJECT", "")
+PRINCIPAL = os.getenv("RI_MCP_PRINCIPAL", "")
+
+
+def read(tool, project, ids):
+    granted = False
+    try:
+        if not PRINCIPAL or project != "northstar" or PROJECT != project:
+            raise PermissionError("Outside scope")
+        raw = (DATA / "bridge.json").read_bytes()
+        if (
+            hashlib.sha256(raw).hexdigest()
+            != json.loads((DATA / "manifest.json").read_bytes())["bridge.json"]
+        ):
+            raise ValueError("Snapshot changed")
+        project_data = json.loads(raw)[project]
+        if not all(str(i) in project_data for i in ids):
+            raise LookupError("Unknown snapshot")
+        granted = True
+        return [project_data[str(i)] for i in ids]
+    finally:
+        audit = ROOT / ".local/mcp/audit.jsonl"
+        audit.parent.mkdir(exist_ok=True, parents=True, mode=0o700)
+        with audit.open("a") as stream:
+            stream.write(
+                json.dumps(
+                    {
+                        "time": datetime.now(UTC).isoformat(),
+                        "actor": PRINCIPAL,
+                        "tool": tool,
+                        "project": PROJECT,
+                        "ids": ids if granted else [],
+                        "granted": granted,
+                    }
+                )
+                + "\n"
+            )
+
+
+@server.tool()
+def get_assessment(project: str, case: int) -> dict:
+    """Read a synthetic assessment and its evidence pointer."""
+    return read("get_assessment", project, [case])[0]
+
+
+@server.tool()
+def list_gaps(project: str, case: int) -> dict:
+    """Return the missing test and failed assertions for one case."""
+    row = read("list_gaps", project, [case])[0]
+    return {k: row[k] for k in ("revision", "gaps", "fields", "link")}
+
+
+@server.tool()
+def compare_revisions(project: str, before: int, after: int) -> dict:
+    """Compare the outstanding fields on two synthetic revisions."""
+    a, b = read("compare_revisions", project, [before, after])
+    return {
+        "before": a["revision"],
+        "after": b["revision"],
+        "added": sorted(set(b["fields"]) - set(a["fields"])),
+        "removed": sorted(set(a["fields"]) - set(b["fields"])),
+        "links": [a["link"], b["link"]],
+    }
+
+
+if __name__ == "__main__":
+    server.run(transport="stdio")

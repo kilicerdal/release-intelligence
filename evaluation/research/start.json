@@ -1,0 +1,9 @@
+{
+  "started": "2026-12-27T06:29:29.692532+00:00",
+  "models": {
+    "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "qwen3.5:27b": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef"
+  },
+  "runtime": "0.40.2",
+  "registration": "2856f1d5e5fe4aaa572b16b2b4c6723d01aaeef71ce3a9958cfea01408a896da"
+}

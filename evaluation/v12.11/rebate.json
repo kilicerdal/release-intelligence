@@ -1,0 +1,260 @@
+{
+  "dates": [],
+  "format": "ri-regression-2",
+  "generated": "    @Test void roundHalfUp() {\n        int actual = Rebate.cents(105);\n        System.out.println(\"RI_OBSERVED=\" + actual);\n        assertEquals(11, actual, \"REBATE-7 rounds half a cent up\");\n    }\n",
+  "generatedSha256": "8bc7067a288e4e3d089c87017ac726119398f84dd638262a060e5a08ab7a20d6",
+  "inputs": {
+    "RebateTest.java": "51e029c7e0552975a1fc7287339aeea68d0537c056bcd4587dcd9045d1be07ef",
+    "baseline/Rebate.java": "79e13f0d1f18c259c706b1fc9b68f95aee6a1db2a0882d7842b4952f0fbc815f",
+    "candidate/Rebate.java": "da3a183c3c6d319cfc9ec69083ae566a4a44c1f9a973179a7fbc7fd8822bf288",
+    "contract.json": "282b8815ee22cef80336aef58136bb7a52b0a128eeb51d9ebac8408b975437fe",
+    "policy.json": "483f3841fe9d6adfba2b2c4a34be79df55ff306ed929c137d2dee3349a45481c",
+    "pom.xml": "29602f23ad0f31b9f3f5d4aaf01ebe617e41f24e5ff9bf1ca3dfe6b8944b5f35",
+    "repair/Rebate.java": "6eba20828ebfa6c1a51147144c53a18cc199343c3bbcefcdb90e7791b03591a1"
+  },
+  "line": 8,
+  "path": "src/main/java/rewards/Rebate.java",
+  "purchaseCents": 105,
+  "requirement": "REBATE-7",
+  "rule": "Round a 10% rebate up at exactly half a cent",
+  "runs": [
+    {
+      "assertion": null,
+      "boundary": "missing",
+      "decision": "BASELINE",
+      "failed": 0,
+      "gateExit": null,
+      "id": "baseline",
+      "mavenExit": 0,
+      "passed": 2,
+      "revision": "193322c94ba52787b2c8260fbc3a5b2897ee2495",
+      "statement": "return (int) ((paid + 5L) / 10);",
+      "testSourceSha256": "51e029c7e0552975a1fc7287339aeea68d0537c056bcd4587dcd9045d1be07ef",
+      "tests": {
+        "rewards.RebateTest::aboveHalfCent": "passed",
+        "rewards.RebateTest::belowHalfCent": "passed"
+      }
+    },
+    {
+      "assertion": null,
+      "boundary": "missing",
+      "decision": "BLOCK",
+      "diagnostic": {
+        "blockers": [
+          "REBATE-7 has missing evidence"
+        ],
+        "decision": "BLOCK",
+        "evidence": "Imported JUnit, execution identity unverified",
+        "exitCode": 1,
+        "findings": [
+          {
+            "line": 8,
+            "message": "Round a 10% rebate up at exactly half a cent · 1 missing test",
+            "path": "src/main/java/rewards/Rebate.java",
+            "requirement": "REBATE-7",
+            "severity": "error",
+            "tests": [
+              "rewards.RebateTest::roundHalfUp"
+            ]
+          }
+        ],
+        "mapDigest": "34282a933e8eac548fcde89aa4e76dcf6c01e2ef876e54d53cbc0942e1705e4b",
+        "reportDigest": "cf45c15f9ca939e0e226119beebe50500d190627164092210b93ef8c892d19e1",
+        "revision": "4fa02f0e9618e775db16a90459ce993710e9377e"
+      },
+      "failed": 0,
+      "gateExit": 1,
+      "id": "candidate",
+      "mavenExit": 0,
+      "packet": {
+        "changed": [
+          "src/main/java/rewards/Rebate.java"
+        ],
+        "policy": {
+          "dependencies": [],
+          "repo": "example/rewards",
+          "requirements": [
+            {
+              "key": "REBATE-7",
+              "paths": [
+                "src/main/java/rewards/Rebate.java"
+              ],
+              "severity": "Critical",
+              "tests": [
+                "rewards.RebateTest::belowHalfCent",
+                "rewards.RebateTest::roundHalfUp",
+                "rewards.RebateTest::aboveHalfCent"
+              ],
+              "title": "Round a 10% rebate up at exactly half a cent"
+            }
+          ],
+          "workflow": ".github/workflows/rewards.yml"
+        },
+        "report": "<testsuite name=\"rewards\" tests=\"2\"><testcase classname=\"rewards.RebateTest\" name=\"aboveHalfCent\" /><testcase classname=\"rewards.RebateTest\" name=\"belowHalfCent\" /></testsuite>",
+        "revision": "4fa02f0e9618e775db16a90459ce993710e9377e"
+      },
+      "passed": 2,
+      "revision": "4fa02f0e9618e775db16a90459ce993710e9377e",
+      "statement": "return BigDecimal.valueOf(paid, 1).setScale(0, RoundingMode.HALF_EVEN).intValueExact();",
+      "testSourceSha256": "51e029c7e0552975a1fc7287339aeea68d0537c056bcd4587dcd9045d1be07ef",
+      "tests": {
+        "rewards.RebateTest::aboveHalfCent": "passed",
+        "rewards.RebateTest::belowHalfCent": "passed"
+      }
+    },
+    {
+      "assertion": {
+        "actual": 11,
+        "expected": 11,
+        "test": "rewards.RebateTest::roundHalfUp"
+      },
+      "boundary": "passed",
+      "decision": "CONTROL",
+      "failed": 0,
+      "gateExit": null,
+      "id": "control",
+      "mavenExit": 0,
+      "passed": 3,
+      "revision": "193322c94ba52787b2c8260fbc3a5b2897ee2495",
+      "statement": "return (int) ((paid + 5L) / 10);",
+      "testSourceSha256": "ddabcf5fc92b613898672bf69e1a32227ff87ee76c4951f39c2fb284776d2105",
+      "tests": {
+        "rewards.RebateTest::aboveHalfCent": "passed",
+        "rewards.RebateTest::belowHalfCent": "passed",
+        "rewards.RebateTest::roundHalfUp": "passed"
+      }
+    },
+    {
+      "assertion": {
+        "actual": 10,
+        "expected": 11,
+        "test": "rewards.RebateTest::roundHalfUp"
+      },
+      "boundary": "failure",
+      "decision": "BLOCK",
+      "diagnostic": {
+        "blockers": [
+          "REBATE-7 has failure evidence"
+        ],
+        "decision": "BLOCK",
+        "evidence": "Imported JUnit, execution identity unverified",
+        "exitCode": 1,
+        "findings": [
+          {
+            "line": 8,
+            "message": "Round a 10% rebate up at exactly half a cent · 1 failed assertion",
+            "path": "src/main/java/rewards/Rebate.java",
+            "requirement": "REBATE-7",
+            "severity": "error",
+            "tests": [
+              "rewards.RebateTest::roundHalfUp"
+            ]
+          }
+        ],
+        "mapDigest": "34282a933e8eac548fcde89aa4e76dcf6c01e2ef876e54d53cbc0942e1705e4b",
+        "reportDigest": "ed2293d538d10fe04975e638c41694946da61373649639aef589e05f316f3099",
+        "revision": "4fa02f0e9618e775db16a90459ce993710e9377e"
+      },
+      "failed": 1,
+      "gateExit": 1,
+      "id": "regression",
+      "mavenExit": 1,
+      "packet": {
+        "changed": [
+          "src/main/java/rewards/Rebate.java"
+        ],
+        "policy": {
+          "dependencies": [],
+          "repo": "example/rewards",
+          "requirements": [
+            {
+              "key": "REBATE-7",
+              "paths": [
+                "src/main/java/rewards/Rebate.java"
+              ],
+              "severity": "Critical",
+              "tests": [
+                "rewards.RebateTest::belowHalfCent",
+                "rewards.RebateTest::roundHalfUp",
+                "rewards.RebateTest::aboveHalfCent"
+              ],
+              "title": "Round a 10% rebate up at exactly half a cent"
+            }
+          ],
+          "workflow": ".github/workflows/rewards.yml"
+        },
+        "report": "<testsuite name=\"rewards\" tests=\"3\"><testcase classname=\"rewards.RebateTest\" name=\"aboveHalfCent\" /><testcase classname=\"rewards.RebateTest\" name=\"belowHalfCent\" /><testcase classname=\"rewards.RebateTest\" name=\"roundHalfUp\"><failure expected=\"11\" actual=\"10\" /></testcase></testsuite>",
+        "revision": "4fa02f0e9618e775db16a90459ce993710e9377e"
+      },
+      "passed": 2,
+      "revision": "4fa02f0e9618e775db16a90459ce993710e9377e",
+      "statement": "return BigDecimal.valueOf(paid, 1).setScale(0, RoundingMode.HALF_EVEN).intValueExact();",
+      "testSourceSha256": "ddabcf5fc92b613898672bf69e1a32227ff87ee76c4951f39c2fb284776d2105",
+      "tests": {
+        "rewards.RebateTest::aboveHalfCent": "passed",
+        "rewards.RebateTest::belowHalfCent": "passed",
+        "rewards.RebateTest::roundHalfUp": "failure"
+      }
+    },
+    {
+      "assertion": {
+        "actual": 11,
+        "expected": 11,
+        "test": "rewards.RebateTest::roundHalfUp"
+      },
+      "boundary": "passed",
+      "decision": "MAPPED CHECKS PASSED",
+      "diagnostic": {
+        "blockers": [],
+        "decision": "MAPPED CHECKS PASSED",
+        "evidence": "Imported JUnit, execution identity unverified",
+        "exitCode": 3,
+        "findings": [],
+        "mapDigest": "34282a933e8eac548fcde89aa4e76dcf6c01e2ef876e54d53cbc0942e1705e4b",
+        "reportDigest": "d365a3749ddc4c02da130e0dc4c74a77906089f24530784fa68db614ba286bb9",
+        "revision": "61c499435afab6f1ebb7758478ac613bdb18d082"
+      },
+      "failed": 0,
+      "gateExit": 3,
+      "id": "repair",
+      "mavenExit": 0,
+      "packet": {
+        "changed": [
+          "src/main/java/rewards/Rebate.java"
+        ],
+        "policy": {
+          "dependencies": [],
+          "repo": "example/rewards",
+          "requirements": [
+            {
+              "key": "REBATE-7",
+              "paths": [
+                "src/main/java/rewards/Rebate.java"
+              ],
+              "severity": "Critical",
+              "tests": [
+                "rewards.RebateTest::belowHalfCent",
+                "rewards.RebateTest::roundHalfUp",
+                "rewards.RebateTest::aboveHalfCent"
+              ],
+              "title": "Round a 10% rebate up at exactly half a cent"
+            }
+          ],
+          "workflow": ".github/workflows/rewards.yml"
+        },
+        "report": "<testsuite name=\"rewards\" tests=\"3\"><testcase classname=\"rewards.RebateTest\" name=\"aboveHalfCent\" /><testcase classname=\"rewards.RebateTest\" name=\"belowHalfCent\" /><testcase classname=\"rewards.RebateTest\" name=\"roundHalfUp\" /></testsuite>",
+        "revision": "61c499435afab6f1ebb7758478ac613bdb18d082"
+      },
+      "passed": 3,
+      "revision": "61c499435afab6f1ebb7758478ac613bdb18d082",
+      "statement": "return BigDecimal.valueOf(paid, 1).setScale(0, RoundingMode.HALF_UP).intValueExact();",
+      "testSourceSha256": "ddabcf5fc92b613898672bf69e1a32227ff87ee76c4951f39c2fb284776d2105",
+      "tests": {
+        "rewards.RebateTest::aboveHalfCent": "passed",
+        "rewards.RebateTest::belowHalfCent": "passed",
+        "rewards.RebateTest::roundHalfUp": "passed"
+      }
+    }
+  ],
+  "test": "rewards.RebateTest::roundHalfUp"
+}

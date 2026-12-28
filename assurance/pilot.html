@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Independent review · REVIEWER_ID</title>
+<style>
+body{background:#f4f7f9;font:16px/1.6 system-ui;color:#142d40;margin:0}
+main{max-width:650px;margin:6vh auto;padding:30px 6%;background:white;border-top:4px solid #07665e;border-radius:12px}
+h1{font-size:26px;line-height:1.3} b{color:#07665e} button,select,textarea{padding:10px;font:inherit;border-radius:8px;border:1px solid #8797a5;margin:6px 0 14px;display:block}
+button{background:#07665e;color:white;cursor:pointer} textarea{width:95%} p{white-space:pre-line} [hidden]{display:none}
+</style>
+<main><b id="step">Release Intelligence · Offline reviewer REVIEWER_ID</b>
+<h1 id="title" tabindex="-1">Review eight fictional Parcel changes</h1>
+<p id="text">Choose Ready only when the required behavior has direct passing evidence. Choose Needs review for a failed or missing check. Choose Insufficient evidence when artifacts are unusable. Record your first impression before any summary appears. You can revise your answer afterward.
+
+Use no names or private information. Time begins when you open each case. Complete the exercise in one sitting. Results stay on this device.</p>
+<button id="start">Begin</button>
+<form hidden><label>Assessment<select required><option value="">Choose one</option><option>Ready</option><option>Needs review</option><option>Insufficient evidence</option></select></label>
+<div hidden id="reason"><b id="hint"></b><label>Reason for your final choice<textarea minlength="5" maxlength="500"></textarea></label></div>
+<button>Save first impression</button></form></main>
+<script>
+const cases=PACKET_DATA,reviewer="REVIEWER_ID",answers=[];
+const $=s=>document.querySelector(s);
+let started,initial="";
+function show(){
+ const row=cases[answers.length];$("#start").hidden=true;$("form").hidden=false;
+ if(!row){
+ $("#title").textContent="Review complete";$("form").hidden=true;
+ $("#text").textContent="Download your answers for the study organizer. Nothing has been uploaded.";
+ $("#start").hidden=false;$("#start").textContent="Download responses";
+ $("#start").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({reviewer,answers})],{type:"application/json"}));a.download="response-"+reviewer+".json";a.click();};return}
+ $("#step").textContent=row.id+" · "+(answers.length+1)+" of "+cases.length;
+ $("#title").textContent=row.requirement;$("#title").focus();
+ $("#text").textContent="Expected check · "+row.expected+"\n"+row.availability+"\n\n"+row.tests.map(t=>t.status+" · "+t.name).join("\n");
+ $("#reason").hidden=true;$("textarea").required=false;$("form").reset();$("form button").textContent="Save first impression";initial="";started=performance.now();
+}
+$("#start").onclick=show;
+$("form").onsubmit=e=>{
+ e.preventDefault();const row=cases[answers.length],value=$("select").value;
+ if(!initial){initial=value;$("#reason").hidden=false;$("#hint").textContent=row.hint?"Release Intelligence · "+row.hint:"Review your initial choice";$("textarea").required=true;$("form button").textContent="Confirm and continue";$("select").focus();return}
+ if($("textarea").value.trim().length<5){$("textarea").focus();return}
+ answers.push({id:row.id,assisted:!!row.hint,initial,final:value,reason:$("textarea").value.trim(),seconds:(performance.now()-started)/1000});show();
+}
+</script>
+</html>

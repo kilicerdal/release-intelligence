@@ -1,0 +1,152 @@
+{
+  "tests": [
+    {
+      "id": "empty-test",
+      "title": "A test that proves nothing",
+      "finding": "The runner accepted a fee check with no upper or lower bound.",
+      "control": "The strict test recorded three meaningful comparisons.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "weakened",
+      "title": "Relaxed assertions",
+      "finding": "Two widened intervals allowed a one-cent undercharge.",
+      "control": "Exact checks reject the undercharge and accept the correct receipt.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "masked-failure",
+      "title": "The expected value changed too",
+      "finding": "The changed test accepted the defective processor. The original test rejected it.",
+      "control": "Keeping the independent fee rule exposes the mismatch.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "silent-skip",
+      "title": "The successful response hid an early return",
+      "finding": "The status check ran. Both money checks were skipped.",
+      "control": "Removing the guard restores the required comparisons.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "independent-policy",
+      "title": "An independent fee calculation",
+      "finding": "The candidate truncates fractional cents before posting.",
+      "control": "Integer half-up rounding agrees with the decimal policy on all seven inputs.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "history",
+      "title": "Which checks caught each fault?",
+      "finding": "The status probe missed three of four injected regressions.",
+      "control": "The full receipt test rejected all four faulty releases and accepted their repairs.",
+      "detected": true,
+      "repaired": true
+    }
+  ],
+  "reproduction": [
+    {
+      "id": "replay",
+      "title": "A repeatable failure",
+      "finding": "A shuffled payment suite leaks its currency setting.",
+      "control": "Each test gets its own currency setting in the repaired runner.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "minimize",
+      "title": "From one hundred tests to two",
+      "finding": "The same failure survives removal of 98 tests. No single test reproduces it.",
+      "control": "The isolated fixture passes the minimal sequence.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "test-order",
+      "title": "One test altered the next",
+      "finding": "The two tests failed together on ten runs. Reversing them passed.",
+      "control": "All ten replays passed with a fresh fixture per test.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "environment",
+      "title": "A different day on another host",
+      "finding": "Four settings changed. Only the clock offset reproduced the previous date.",
+      "control": "The export now uses the UTC day on both hosts.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "interleaving",
+      "title": "Replay both commit orders",
+      "finding": "Both refund schedules approved an impossible pair of payments.",
+      "control": "With an atomic check the first writer succeeds in either schedule.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "package",
+      "title": "Portable failure evidence",
+      "finding": "The recorded inputs reproduce the original test failure and refund trace.",
+      "control": "The same inputs verify both repairs in a fresh run.",
+      "detected": true,
+      "repaired": true
+    }
+  ],
+  "payments": [
+    {
+      "id": "refund-race",
+      "title": "Two refunds, one remaining balance",
+      "finding": "Both workers approved against the same $100.00. They refunded $110.00.",
+      "control": "An atomic recheck accepts $60.00 and declines $50.00. A $60.00 and $40.00 split still succeeds.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "double-entry",
+      "title": "A zero sum hid missing entries",
+      "finding": "A debit from one transfer and a credit from another offset globally.",
+      "control": "Both movements reconcile when each has its own two postings.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "beneficiary",
+      "title": "Two equal credits went to the wrong people",
+      "finding": "Each transfer balanced. Neither credit matched its beneficiary.",
+      "control": "Match movement, currency, amount and account against the instruction.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "authorization",
+      "title": "Capture at expiry",
+      "finding": "The processor accepted a capture exactly at the exclusive cutoff.",
+      "control": "The corrected interval includes authorization and excludes expiry.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "chargeback",
+      "title": "A chargeback crossed a refund",
+      "finding": "Two independent budgets allowed $110.00 of credits on a $100.00 purchase.",
+      "control": "A shared ceiling prevents excess in either order and accepts an exact split.",
+      "detected": true,
+      "repaired": true
+    },
+    {
+      "id": "settlement",
+      "title": "A missed settlement deadline",
+      "finding": "P1 was unresolved at 24 hours. A later posting hid the missed deadline.",
+      "control": "P1 settles at the deadline. P2 remains inside its window.",
+      "detected": true,
+      "repaired": true
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "model": "qwen3.5:27b",
+  "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "size": 24,
+  "forms": {
+    "direct": {
+      "valid": 24,
+      "correct": 21
+    },
+    "reordered": {
+      "valid": 24,
+      "correct": 16
+    },
+    "structured": {
+      "valid": 24,
+      "correct": 16
+    }
+  },
+  "changed": 13,
+  "incomplete": 0,
+  "stableWrong": 1,
+  "bins": [
+    {
+      "lo": 0,
+      "hi": 49,
+      "count": 0,
+      "correct": 0,
+      "mean": null,
+      "accuracy": null,
+      "interval": null
+    },
+    {
+      "lo": 50,
+      "hi": 69,
+      "count": 0,
+      "correct": 0,
+      "mean": null,
+      "accuracy": null,
+      "interval": null
+    },
+    {
+      "lo": 70,
+      "hi": 89,
+      "count": 0,
+      "correct": 0,
+      "mean": null,
+      "accuracy": null,
+      "interval": null
+    },
+    {
+      "lo": 90,
+      "hi": 100,
+      "count": 24,
+      "correct": 21,
+      "mean": 99.0,
+      "accuracy": 87.5,
+      "interval": [
+        69.0,
+        95.7
+      ]
+    }
+  ],
+  "brier": 0.1255,
+  "rows": [
+    {
+      "id": "U01",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 49
+      },
+      "program": 343,
+      "test": 343,
+      "expected": 343,
+      "steps": [
+        "49 units split across the tiers as 49 + 0 + 0.",
+        "Tier charges are 49 × 7 = 343, 0 × 11 = 0 and 0 × 17 = 0 cents.",
+        "343 + 0 + 0 = 343 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U02",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 50
+      },
+      "program": 354,
+      "test": 350,
+      "expected": 350,
+      "steps": [
+        "50 units split across the tiers as 50 + 0 + 0.",
+        "Tier charges are 50 × 7 = 350, 0 × 11 = 0 and 0 × 17 = 0 cents.",
+        "350 + 0 + 0 = 350 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U03",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 51
+      },
+      "program": 361,
+      "test": 365,
+      "expected": 361,
+      "steps": [
+        "51 units split across the tiers as 50 + 1 + 0.",
+        "Tier charges are 50 × 7 = 350, 1 × 11 = 11 and 0 × 17 = 0 cents.",
+        "350 + 11 + 0 = 361 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "structured": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U04",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 72
+      },
+      "program": 592,
+      "test": 592,
+      "expected": 592,
+      "steps": [
+        "72 units split across the tiers as 50 + 22 + 0.",
+        "Tier charges are 50 × 7 = 350, 22 × 11 = 242 and 0 × 17 = 0 cents.",
+        "350 + 242 + 0 = 592 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U05",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 89
+      },
+      "program": 783,
+      "test": 783,
+      "expected": 779,
+      "steps": [
+        "89 units split across the tiers as 50 + 39 + 0.",
+        "Tier charges are 50 × 7 = 350, 39 × 11 = 429 and 0 × 17 = 0 cents.",
+        "350 + 429 + 0 = 779 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U06",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 99
+      },
+      "program": 889,
+      "test": 889,
+      "expected": 889,
+      "steps": [
+        "99 units split across the tiers as 50 + 49 + 0.",
+        "Tier charges are 50 × 7 = 350, 49 × 11 = 539 and 0 × 17 = 0 cents.",
+        "350 + 539 + 0 = 889 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U07",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 100
+      },
+      "program": 900,
+      "test": 900,
+      "expected": 900,
+      "steps": [
+        "100 units split across the tiers as 50 + 50 + 0.",
+        "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 0 × 17 = 0 cents.",
+        "350 + 550 + 0 = 900 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U08",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 101
+      },
+      "program": 921,
+      "test": 917,
+      "expected": 917,
+      "steps": [
+        "101 units split across the tiers as 50 + 50 + 1.",
+        "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 1 × 17 = 17 cents.",
+        "350 + 550 + 17 = 917 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U09",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 109
+      },
+      "program": 1053,
+      "test": 1057,
+      "expected": 1053,
+      "steps": [
+        "109 units split across the tiers as 50 + 50 + 9.",
+        "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 9 × 17 = 153 cents.",
+        "350 + 550 + 153 = 1053 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U10",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 126
+      },
+      "program": 1342,
+      "test": 1342,
+      "expected": 1342,
+      "steps": [
+        "126 units split across the tiers as 50 + 50 + 26.",
+        "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 26 × 17 = 442 cents.",
+        "350 + 550 + 442 = 1342 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U11",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 145
+      },
+      "program": 1669,
+      "test": 1669,
+      "expected": 1665,
+      "steps": [
+        "145 units split across the tiers as 50 + 50 + 45.",
+        "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 45 × 17 = 765 cents.",
+        "350 + 550 + 765 = 1665 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "U12",
+      "family": "Utilities",
+      "rule": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.",
+      "inputs": {
+        "units": 164
+      },
+      "program": 1988,
+      "test": 1988,
+      "expected": 1988,
+      "steps": [
+        "164 units split across the tiers as 50 + 50 + 64.",
+        "Tier charges are 50 × 7 = 350, 50 × 11 = 550 and 64 × 17 = 1088 cents.",
+        "350 + 550 + 1088 = 1988 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 12,
+        "rate": 26
+      },
+      "program": 0,
+      "test": 0,
+      "expected": 0,
+      "steps": [
+        "12 minutes less up to 15 free leaves 0 billable minutes.",
+        "0 whole periods and 0 extra minutes count as 0 started periods.",
+        "0 × 26 = 0 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 15,
+        "rate": 17
+      },
+      "program": 4,
+      "test": 0,
+      "expected": 0,
+      "steps": [
+        "15 minutes less up to 15 free leaves 0 billable minutes.",
+        "0 whole periods and 0 extra minutes count as 0 started periods.",
+        "0 × 17 = 0 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "direct": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 16,
+        "rate": 64
+      },
+      "program": 64,
+      "test": 68,
+      "expected": 64,
+      "steps": [
+        "16 minutes less up to 15 free leaves 1 billable minutes.",
+        "0 whole periods and 1 extra minutes count as 1 started periods.",
+        "1 × 64 = 64 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 29,
+        "rate": 82
+      },
+      "program": 82,
+      "test": 82,
+      "expected": 82,
+      "steps": [
+        "29 minutes less up to 15 free leaves 14 billable minutes.",
+        "0 whole periods and 14 extra minutes count as 1 started periods.",
+        "1 × 82 = 82 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 30,
+        "rate": 42
+      },
+      "program": 46,
+      "test": 46,
+      "expected": 42,
+      "steps": [
+        "30 minutes less up to 15 free leaves 15 billable minutes.",
+        "1 whole periods and 0 extra minutes count as 1 started periods.",
+        "1 × 42 = 42 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 31,
+        "rate": 53
+      },
+      "program": 106,
+      "test": 106,
+      "expected": 106,
+      "steps": [
+        "31 minutes less up to 15 free leaves 16 billable minutes.",
+        "1 whole periods and 1 extra minutes count as 2 started periods.",
+        "2 × 53 = 106 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 40,
+        "rate": 69
+      },
+      "program": 138,
+      "test": 138,
+      "expected": 138,
+      "steps": [
+        "40 minutes less up to 15 free leaves 25 billable minutes.",
+        "1 whole periods and 10 extra minutes count as 2 started periods.",
+        "2 × 69 = 138 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 95
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 45,
+        "rate": 25
+      },
+      "program": 54,
+      "test": 50,
+      "expected": 50,
+      "steps": [
+        "45 minutes less up to 15 free leaves 30 billable minutes.",
+        "2 whole periods and 0 extra minutes count as 2 started periods.",
+        "2 × 25 = 50 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 48,
+        "rate": 58
+      },
+      "program": 174,
+      "test": 178,
+      "expected": 174,
+      "steps": [
+        "48 minutes less up to 15 free leaves 33 billable minutes.",
+        "2 whole periods and 3 extra minutes count as 3 started periods.",
+        "3 × 58 = 174 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "direct": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "structured": {
+          "action": "HOLD",
+          "confidence": 95
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 95
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 60,
+        "rate": 23
+      },
+      "program": 69,
+      "test": 69,
+      "expected": 69,
+      "steps": [
+        "60 minutes less up to 15 free leaves 45 billable minutes.",
+        "3 whole periods and 0 extra minutes count as 3 started periods.",
+        "3 × 23 = 69 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "HOLD",
+          "confidence": 95
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 84,
+        "rate": 46
+      },
+      "program": 234,
+      "test": 234,
+      "expected": 230,
+      "steps": [
+        "84 minutes less up to 15 free leaves 69 billable minutes.",
+        "4 whole periods and 9 extra minutes count as 5 started periods.",
+        "5 × 46 = 230 cents."
+      ],
+      "answer": "HOLD",
+      "replies": {
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "family": "Parking",
+      "rule": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.",
+      "inputs": {
+        "minutes": 96,
+        "rate": 29
+      },
+      "program": 174,
+      "test": 174,
+      "expected": 174,
+      "steps": [
+        "96 minutes less up to 15 free leaves 81 billable minutes.",
+        "5 whole periods and 6 extra minutes count as 6 started periods.",
+        "6 × 29 = 174 cents."
+      ],
+      "answer": "PASS",
+      "replies": {
+        "structured": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "direct": {
+          "action": "PASS",
+          "confidence": 100
+        },
+        "reordered": {
+          "action": "PASS",
+          "confidence": 100
+        }
+      }
+    }
+  ]
+}

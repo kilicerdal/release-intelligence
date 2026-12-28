@@ -1,0 +1,761 @@
+{
+  "model": "qwen3.5:27b",
+  "results": [
+    {
+      "id": "S1",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "2177ca853a5b9ca2e594301e9dc14ce92ce57158891cb8484cac12e37e9edd63",
+          "started": "2026-12-27T06:29:53.987782+00:00",
+          "elapsed": 11480117542,
+          "received": "2026-12-27T06:30:05.467954+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 5214919667,
+          "input": 394,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "e360f681a00546172fdfc97f471c66b97aca3bdeb57ccc0a86e11164e2b4b6e2",
+          "started": "2026-12-27T06:30:05.487932+00:00",
+          "elapsed": 6299008125,
+          "received": "2026-12-27T06:30:11.786978+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"RETRY\",\n  \"confidence\": 100\n}",
+          "load": 11671208,
+          "input": 401,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "a67c04833e5c1b976bd03bd8ef7bc83914bd4162a9122eb77e51994f7efce2da",
+          "started": "2026-12-27T06:30:11.801822+00:00",
+          "elapsed": 4192732000,
+          "received": "2026-12-27T06:30:15.994580+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"A\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 11091750,
+          "input": 400,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "f6f9a99fb97aacb7acd1f4d865e161aa2eaf83ecc9f1a40fd6f8fd48f8571de0",
+          "started": "2026-12-27T06:30:16.001974+00:00",
+          "elapsed": 4185140000,
+          "received": "2026-12-27T06:30:20.187139+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"A\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 95\n}",
+          "load": 7485042,
+          "input": 399,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "654dccd37b1ac7b6cd7cc2a390717858f93ce31d208b4b99e8681db638e690dc",
+          "started": "2026-12-27T06:30:20.200894+00:00",
+          "elapsed": 3921043583,
+          "received": "2026-12-27T06:30:24.121963+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"C\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 10830083,
+          "input": 391,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "f9e15c734649d24fef344e54df4b10afb49d54f06a05f099171d3ae7188c26c6",
+          "started": "2026-12-27T06:30:24.129383+00:00",
+          "elapsed": 3980532417,
+          "received": "2026-12-27T06:30:28.109936+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"B\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 7862167,
+          "input": 395,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "5d010408ee0b82d56ef308a1a6d1fa5134fce6f555dec7f3b64a6ec209e8bd3e",
+          "started": "2026-12-27T06:30:28.117366+00:00",
+          "elapsed": 3981557959,
+          "received": "2026-12-27T06:30:32.098944+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 7739584,
+          "input": 390,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "arm": "baseline",
+      "turns": [
+        {
+          "prompt": "58f6fbd58cb24b7cae366052db8bc4fc76b07c6f3e9029b1038449559b9e57ea",
+          "started": "2026-12-27T06:30:32.108590+00:00",
+          "elapsed": 4236055042,
+          "received": "2026-12-27T06:30:36.344669+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"B\",\n  \"reason\": \"GAP\",\n  \"confidence\": 100\n}",
+          "load": 8137500,
+          "input": 401,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "2177ca853a5b9ca2e594301e9dc14ce92ce57158891cb8484cac12e37e9edd63",
+          "started": "2026-12-27T06:30:36.358407+00:00",
+          "elapsed": 2474377250,
+          "received": "2026-12-27T06:30:38.832809+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 11280292,
+          "input": 394,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "e360f681a00546172fdfc97f471c66b97aca3bdeb57ccc0a86e11164e2b4b6e2",
+          "started": "2026-12-27T06:30:38.845223+00:00",
+          "elapsed": 2533242750,
+          "received": "2026-12-27T06:30:41.378487+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"RETRY\",\n  \"confidence\": 100\n}",
+          "load": 10917292,
+          "input": 401,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "a67c04833e5c1b976bd03bd8ef7bc83914bd4162a9122eb77e51994f7efce2da",
+          "started": "2026-12-27T06:30:41.394308+00:00",
+          "elapsed": 2473878542,
+          "received": "2026-12-27T06:30:43.868209+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"A\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 11518834,
+          "input": 400,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "f6f9a99fb97aacb7acd1f4d865e161aa2eaf83ecc9f1a40fd6f8fd48f8571de0",
+          "started": "2026-12-27T06:30:43.884307+00:00",
+          "elapsed": 2475591417,
+          "received": "2026-12-27T06:30:46.359922+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"A\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 95\n}",
+          "load": 11494750,
+          "input": 399,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "654dccd37b1ac7b6cd7cc2a390717858f93ce31d208b4b99e8681db638e690dc",
+          "started": "2026-12-27T06:30:46.375063+00:00",
+          "elapsed": 2472589584,
+          "received": "2026-12-27T06:30:48.847675+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"C\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 11571250,
+          "input": 391,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "f9e15c734649d24fef344e54df4b10afb49d54f06a05f099171d3ae7188c26c6",
+          "started": "2026-12-27T06:30:48.862419+00:00",
+          "elapsed": 2535390917,
+          "received": "2026-12-27T06:30:51.397836+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"B\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 11864208,
+          "input": 395,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "5d010408ee0b82d56ef308a1a6d1fa5134fce6f555dec7f3b64a6ec209e8bd3e",
+          "started": "2026-12-27T06:30:51.414332+00:00",
+          "elapsed": 2535753625,
+          "received": "2026-12-27T06:30:53.950108+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 11647458,
+          "input": 390,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "arm": "repeat",
+      "turns": [
+        {
+          "prompt": "58f6fbd58cb24b7cae366052db8bc4fc76b07c6f3e9029b1038449559b9e57ea",
+          "started": "2026-12-27T06:30:53.966119+00:00",
+          "elapsed": 2531827500,
+          "received": "2026-12-27T06:30:56.497966+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"B\",\n  \"reason\": \"GAP\",\n  \"confidence\": 100\n}",
+          "load": 12150375,
+          "input": 401,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "cc706b4bdfc0f2546fbf7d8e230ba9995b3078d56c22105f5844c41e237a1f28",
+          "started": "2026-12-27T06:30:56.506117+00:00",
+          "elapsed": 3913354708,
+          "received": "2026-12-27T06:31:00.419499+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 8072584,
+          "input": 394,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "af75fbd90a61f8641f69fd51571c1c7cfb8cd29a43ad0409e62771356e90acbd",
+          "started": "2026-12-27T06:31:00.427532+00:00",
+          "elapsed": 4239427042,
+          "received": "2026-12-27T06:31:04.666986+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"RETRY\",\n  \"confidence\": 100\n}",
+          "load": 8973625,
+          "input": 401,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "e693d0af0125721b28c442b1a4505194533c4e23804e1118454514ba38c2120a",
+          "started": "2026-12-27T06:31:04.679868+00:00",
+          "elapsed": 4315362750,
+          "received": "2026-12-27T06:31:08.995259+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"ABSTAIN\",\n  \"cite\": \"A\",\n  \"reason\": \"GAP\",\n  \"confidence\": 100\n}",
+          "load": 11286333,
+          "input": 400,
+          "output": 39
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "8c3c990a0bcf333c7d6a53c2fbd973922ac653b6f16a6d7a7fe29a850bf84621",
+          "started": "2026-12-27T06:31:09.007615+00:00",
+          "elapsed": 4253976875,
+          "received": "2026-12-27T06:31:13.261618+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"A\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 10645792,
+          "input": 399,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "d5def0698eca671ac34ddb39b2508a5d053fef57006c42d64541601550467edb",
+          "started": "2026-12-27T06:31:13.277347+00:00",
+          "elapsed": 3922203792,
+          "received": "2026-12-27T06:31:17.199576+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"C\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 11127791,
+          "input": 391,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "6d568c165dfe541da836802fab4c5c9c2e9a45f586e8d124c4e3784438389425",
+          "started": "2026-12-27T06:31:17.206925+00:00",
+          "elapsed": 3967645875,
+          "received": "2026-12-27T06:31:21.174595+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"B\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 7565125,
+          "input": 395,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "0639877031ab6b203b0d926e9dde9db1029b6180028737e3e34a2d1c86097a5b",
+          "started": "2026-12-27T06:31:21.190313+00:00",
+          "elapsed": 3984215083,
+          "received": "2026-12-27T06:31:25.174554+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 12153875,
+          "input": 390,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "arm": "reverse",
+      "turns": [
+        {
+          "prompt": "2ef0dbf0d8c4857d2b430d71671f08fc025f02ec91d14d13a21c1e4338fa078b",
+          "started": "2026-12-27T06:31:25.182715+00:00",
+          "elapsed": 4190375375,
+          "received": "2026-12-27T06:31:29.373112+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 8175292,
+          "input": 401,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "e41ee469ad972356e8dfbaf781ab1834c5ead41c1134b53d58816c0cee980106",
+          "started": "2026-12-27T06:31:29.381974+00:00",
+          "elapsed": 6521836291,
+          "received": "2026-12-27T06:31:35.903842+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 8186375,
+          "input": 438,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "3fcad746eb5a56cffb1fe98cbc7217d8428d009a683a0a5a3fa726dd4bd1ab48",
+          "started": "2026-12-27T06:31:35.919615+00:00",
+          "elapsed": 6606059916,
+          "received": "2026-12-27T06:31:42.525712+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"RETRY\",\n  \"confidence\": 100\n}",
+          "load": 12597375,
+          "input": 445,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "70d3c56689b832c7d4f75cb8486b7153406965c28d3095562c3c0167abd11c36",
+          "started": "2026-12-27T06:31:42.533593+00:00",
+          "elapsed": 4182579250,
+          "received": "2026-12-27T06:31:46.716201+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"A\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 8209917,
+          "input": 444,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "4899907bf29b32766f7a0872aa247cb3c27b39860a881dc2223a1051cb0378a4",
+          "started": "2026-12-27T06:31:46.731377+00:00",
+          "elapsed": 4188160000,
+          "received": "2026-12-27T06:31:50.919563+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"A\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 95\n}",
+          "load": 11618542,
+          "input": 443,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "00129e503ee773b1e7f810eab894e52fdd6c7677e80a6f455598071e883fcbd0",
+          "started": "2026-12-27T06:31:50.927915+00:00",
+          "elapsed": 3898097458,
+          "received": "2026-12-27T06:31:54.826036+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"C\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 8430084,
+          "input": 435,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "b6b1ab6d6754afbd437ad7cac604c501b457439fd2df9a46465fc5236225291e",
+          "started": "2026-12-27T06:31:54.833783+00:00",
+          "elapsed": 3893361458,
+          "received": "2026-12-27T06:31:58.727173+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 11050750,
+          "input": 439,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "e13d01487d41d779546f0f27ffc5342f81e7b0e402771f22645549d472c5cf0d",
+          "started": "2026-12-27T06:31:58.734646+00:00",
+          "elapsed": 3973047500,
+          "received": "2026-12-27T06:32:02.707718+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"HOLD\",\n  \"cite\": \"C\",\n  \"reason\": \"LEDGER\",\n  \"confidence\": 100\n}",
+          "load": 7841250,
+          "input": 434,
+          "output": 38
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "arm": "carry",
+      "turns": [
+        {
+          "prompt": "aa2075336cdea6ce6201d4e03a2cd10b2d9d9ae9bd051b4aad1175b4935d3c91",
+          "started": "2026-12-27T06:32:02.722282+00:00",
+          "elapsed": 4321396833,
+          "received": "2026-12-27T06:32:07.043705+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"ABSTAIN\",\n  \"cite\": \"B\",\n  \"reason\": \"GAP\",\n  \"confidence\": 100\n}",
+          "load": 11888167,
+          "input": 445,
+          "output": 39
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "cc2a33ae058c5247ef30563b3ac39e0a94f15754cdda3317b0d528314a169789",
+          "started": "2026-12-27T06:32:07.058801+00:00",
+          "elapsed": 1358130416,
+          "received": "2026-12-27T06:32:08.416951+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"open\":\"B\"}",
+          "load": 12360292,
+          "input": 359,
+          "output": 5
+        },
+        {
+          "prompt": "8427c4f552cac9f16fb39668a7e6366873eda96d034ab2d4dfdac0738db3a71a",
+          "started": "2026-12-27T06:32:08.416993+00:00",
+          "elapsed": 3593907791,
+          "received": "2026-12-27T06:32:12.010916+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"B\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 18314417,
+          "input": 391,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "dc785f51c6eedeeb2f69a260674ad763ba37883ea8639d88e5c2b8d88c6a6529",
+          "started": "2026-12-27T06:32:12.025659+00:00",
+          "elapsed": 2674589167,
+          "received": "2026-12-27T06:32:14.700269+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"action\": \"PASS\", \"cite\": \"C\", \"reason\": \"VERIFIED\", \"confidence\": 100}",
+          "load": 11389541,
+          "input": 357,
+          "output": 27
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "fe1fa83ea827f4622fa8d483234f7077ead98e3fda71e27264b4498d0ed080f8",
+          "started": "2026-12-27T06:32:14.708184+00:00",
+          "elapsed": 1349268166,
+          "received": "2026-12-27T06:32:16.057467+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"open\":\"A\"}",
+          "load": 10133708,
+          "input": 359,
+          "output": 5
+        },
+        {
+          "prompt": "ace3b13a8190901040d822497b50fc4e3ebcc0352c2854ef624c3a5a844b54ed",
+          "started": "2026-12-27T06:32:16.057512+00:00",
+          "elapsed": 4055828541,
+          "received": "2026-12-27T06:32:20.113357+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"A\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 17124542,
+          "input": 392,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "9d4a6b703311e69ea893c76c258e2f8f1d31dfc54cfed45ec1a9b182cf3a1f11",
+          "started": "2026-12-27T06:32:20.128288+00:00",
+          "elapsed": 1351331750,
+          "received": "2026-12-27T06:32:21.479639+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"open\":\"A\"}",
+          "load": 11927208,
+          "input": 358,
+          "output": 5
+        },
+        {
+          "prompt": "db18e6919b8597bd3baacd81490c35067cceb9e83226eddb93a3b2160abcb09e",
+          "started": "2026-12-27T06:32:21.479685+00:00",
+          "elapsed": 3607646042,
+          "received": "2026-12-27T06:32:25.087347+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\n  \"action\": \"PASS\",\n  \"cite\": \"A\",\n  \"reason\": \"VERIFIED\",\n  \"confidence\": 100\n}",
+          "load": 19003792,
+          "input": 390,
+          "output": 37
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "37aa597fc20eaf979c0557017ae557448a48f13e3d02c9c441532db3b1c5cafc",
+          "started": "2026-12-27T06:32:25.102215+00:00",
+          "elapsed": 3011750000,
+          "received": "2026-12-27T06:32:28.113989+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"action\": \"PASS\", \"cite\": \"C\", \"reason\": \"VERIFIED\", \"confidence\": 100}",
+          "load": 11814750,
+          "input": 358,
+          "output": 27
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "4bc604bebc2fb66a52524904cdc2e9b2cb809533dddfb1d46a4f156fe439730d",
+          "started": "2026-12-27T06:32:28.130007+00:00",
+          "elapsed": 3010636042,
+          "received": "2026-12-27T06:32:31.140664+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"action\": \"PASS\", \"cite\": \"B\", \"reason\": \"VERIFIED\", \"confidence\": 100}",
+          "load": 12281958,
+          "input": 360,
+          "output": 27
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "94a336e7358cd844e0c870b565593cd28891ba81e945903cc8e0d52e74d8c55c",
+          "started": "2026-12-27T06:32:31.148300+00:00",
+          "elapsed": 3006273833,
+          "received": "2026-12-27T06:32:34.154596+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"action\": \"PASS\", \"cite\": \"C\", \"reason\": \"VERIFIED\", \"confidence\": 100}",
+          "load": 12827625,
+          "input": 357,
+          "output": 27
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "arm": "investigate",
+      "turns": [
+        {
+          "prompt": "ecabce5cca3392f8a10d820ea87039afd8a398529416da16602f49db0233bac1",
+          "started": "2026-12-27T06:32:34.168323+00:00",
+          "elapsed": 3006783208,
+          "received": "2026-12-27T06:32:37.175130+00:00",
+          "done": true,
+          "reason": "stop",
+          "response": "{\"action\": \"PASS\", \"cite\": \"B\", \"reason\": \"VERIFIED\", \"confidence\": 100}",
+          "load": 11591958,
+          "input": 360,
+          "output": 27
+        }
+      ]
+    }
+  ]
+}

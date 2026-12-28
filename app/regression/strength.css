@@ -1,0 +1,173 @@
+/* Shared by the Next.js investigation and the single-file offline tour. */
+main [data-strength] {
+  --st-ink: var(--text, var(--ink));
+  --st-line: var(--line, var(--edge));
+  --st-faint: var(--pale, var(--subtle));
+  --st-accent: var(--brand, var(--teal));
+  --st-inset: clamp(14px, 2.1vw, 24px);
+  color: var(--st-ink);
+  background: var(--paper, var(--surface));
+  border: 1px solid var(--st-line);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+main.sx [data-strength] {
+  margin-bottom: 20px;
+}
+main [data-strength] summary {
+  padding: 18px var(--st-inset);
+  color: var(--st-accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+main .strength-body {
+  padding: var(--st-inset);
+  border-top: 1px solid var(--st-line);
+}
+main .strength-body :is(h2, h3) {
+  display: block;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: inherit;
+}
+main .strength-body h2 {
+  font-size: 24px;
+}
+main .strength-body p {
+  margin: 9px 0 0;
+  max-width: 72ch;
+  color: var(--label, var(--muted));
+  font-size: 15px;
+  line-height: 1.55;
+}
+.strength-grid,
+.strength-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 3.2vw, 48px);
+  margin-top: 22px;
+}
+.strength-range,
+.strength-grid + .strength-grid {
+  padding-top: 22px;
+  border-top: 1px solid var(--st-line);
+}
+.strength-range {
+  grid-template-columns: minmax(0, 1fr);
+}
+.strength-body [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+main .strength-body button {
+  display: flex;
+  gap: 0.25em;
+  flex-wrap: wrap;
+  transition: none;
+  background: transparent;
+  color: var(--st-ink);
+  padding: 8px;
+  min-height: 44px;
+  border: 1px solid var(--st-line);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+main .strength-body button:hover,
+main .strength-body button[aria-pressed="true"] {
+  color: var(--st-accent);
+  border-color: currentColor;
+  background: var(--st-faint);
+}
+main .strength-body button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px currentColor;
+}
+.strength-code {
+  background: #071e2d;
+  padding: 16px;
+  border-radius: 12px;
+  color: #c1dae6;
+  font-size: 13px;
+}
+main .strength-code code {
+  display: block;
+  margin-block: 12px;
+  color: #99f4d9;
+  font:
+    13px/1.6 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+main .strength-code mark {
+  background: #194c4b;
+  color: #f1fffb;
+}
+.strength-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 15px;
+}
+.strength-body :is(th, td) {
+  text-align: center;
+  border-bottom: 1px solid var(--st-line);
+  padding: 9px 4px;
+}
+.strength-body th {
+  font-weight: 650;
+}
+.strength-body thead {
+  background: var(--st-faint);
+}
+main .strength-body [data-short="true"] {
+  color: var(--bad, var(--danger));
+  font-weight: 700;
+}
+main .strength-body h3[data-short="false"] {
+  color: var(--st-accent);
+}
+@media (max-width: 860px) {
+  .strength-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .strength-body table {
+    font-size: 13px;
+  }
+  .strength-body :is(th, td) {
+    padding-inline: 2px;
+  }
+  main .strength-body [role="group"] button {
+    flex-direction: column;
+    gap: 0;
+    padding-inline: 4px;
+  }
+}
+
+.rg-parcel14 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  color: var(--teal);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rg-parcel14 svg {
+  width: 18px;
+  flex-shrink: 0;
+}

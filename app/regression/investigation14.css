@@ -1,0 +1,296 @@
+/* The same parcel exercise runs on the dashboard and in the single-file tour. */
+main [data-investigation="parcel"] {
+  --p14-ink: var(--text, var(--ink, #112b40));
+  --p14-muted: var(--label, var(--muted, #465e70));
+  --p14-paper: var(--paper, var(--surface, #fff));
+  --p14-fill: var(--pale, var(--subtle, #f1f6f8));
+  --p14-line: var(--line, var(--edge, #c4d5dd));
+  --p14-accent: var(--brand, var(--teal, #00645e));
+  --p14-warn: #993530;
+  color: var(--p14-ink);
+  background: var(--p14-paper);
+  border: 1px solid var(--p14-line);
+  padding: clamp(13px, 2.15vw, 30px);
+  border-radius: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  min-width: 0;
+}
+html[data-theme="dark"] main [data-investigation="parcel"] {
+  --p14-warn: #ffb3ac;
+}
+main [data-investigation="parcel"] * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+main [data-investigation="parcel"] :is(h2, h3) {
+  color: inherit;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-size: clamp(19px, 1.9vw, 23px);
+  font-weight: 690;
+}
+main [data-investigation="parcel"] h2 {
+  font-size: clamp(25px, 2.6vw, 34px);
+  margin-top: 5px;
+}
+main [data-investigation="parcel"] p {
+  font-size: 15px;
+  color: var(--p14-muted);
+  margin: 9px 0 0;
+  line-height: 1.57;
+  max-width: 73ch;
+}
+main [data-investigation="parcel"] .p14-tag {
+  color: var(--p14-accent);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+main [data-investigation="parcel"] button {
+  color: inherit;
+  background: var(--p14-paper);
+  border: 1px solid var(--p14-line);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  padding: 10px 13px;
+  min-height: 44px;
+  border-radius: 9px;
+  text-align: center;
+  white-space: normal;
+  max-width: 100%;
+  cursor: pointer;
+  justify-content: center;
+}
+main [data-investigation="parcel"] button:is(:hover, [aria-pressed="true"]) {
+  background: var(--p14-fill);
+  color: var(--p14-accent);
+  border-color: currentColor;
+}
+main [data-investigation="parcel"] button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px currentColor;
+}
+main [data-investigation="parcel"] button:focus-visible {
+  outline: 3px solid var(--p14-accent);
+  outline-offset: 3px;
+}
+main [data-investigation="parcel"] .p14-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+main [data-investigation="parcel"] .p14-picks button {
+  flex: 1 1 140px;
+}
+main [data-investigation="parcel"] > .p14-picks button[aria-pressed="true"] {
+  color: #d6fff7;
+  background: #10483f;
+  border-color: #10483f;
+  box-shadow: none;
+}
+main [data-investigation="parcel"] .p14-panel {
+  border-top: 1px solid var(--p14-line);
+  padding-top: 22px;
+}
+main [data-investigation="parcel"] .p14-pair {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 38px);
+}
+main [data-investigation="parcel"] .p14-panel > p + .p14-pair {
+  margin-top: 20px;
+}
+main [data-investigation="parcel"] .p14-focus {
+  padding: clamp(12px, 1.6vw, 22px);
+  background: var(--p14-fill);
+  border-radius: 12px;
+}
+main [data-investigation="parcel"] .p14-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--p14-muted);
+  font-size: 14px;
+}
+main [data-investigation="parcel"] .p14-tag + .p14-verdict {
+  margin-top: 9px;
+}
+main [data-investigation="parcel"] .p14-verdict strong {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--p14-accent);
+}
+main
+  [data-investigation="parcel"]
+  :is(
+    [data-fail="true"],
+    [data-verdict="BLOCK"] strong,
+    button[data-fail="true"]:hover,
+    button[data-fail="true"][aria-pressed="true"]
+  ) {
+  color: var(--p14-warn);
+}
+main [data-investigation="parcel"] table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.3;
+  margin: 0;
+}
+main [data-investigation="parcel"] :is(td, th) {
+  border-bottom: 1px solid var(--p14-line);
+  padding: 12px 5px;
+  text-align: center;
+}
+main [data-investigation="parcel"] .p14-matrix {
+  margin-top: 13px;
+  table-layout: fixed;
+}
+main [data-investigation="parcel"] .p14-matrix :is(td, th) {
+  border: none;
+  padding: 4px;
+}
+main [data-investigation="parcel"] .p14-matrix button {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 13px 4px;
+  font-weight: 500;
+}
+main [data-investigation="parcel"] .p14-matrix strong {
+  font-size: 17px;
+}
+main [data-investigation="parcel"] dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--p14-line);
+}
+main [data-investigation="parcel"] dl div {
+  flex: 1 1 84px;
+}
+main [data-investigation="parcel"] dt {
+  font-size: 14px;
+  color: var(--p14-muted);
+}
+main [data-investigation="parcel"] dd {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin: 0;
+}
+main [data-investigation="parcel"] :is(code, pre) {
+  font:
+    13px/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+main [data-investigation="parcel"] pre {
+  background: #0d293a;
+  color: #aff4e1;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 13px 0;
+}
+main [data-investigation="parcel"] .p14-receipt {
+  margin-top: 20px;
+}
+main [data-investigation="parcel"] .p14-receipt > button {
+  color: var(--p14-accent);
+}
+main [data-investigation="parcel"] .p14-rail {
+  display: grid;
+  gap: 5px;
+  padding-left: 16px;
+  margin-left: 6px;
+  border-left: 2px solid var(--p14-line);
+}
+main [data-investigation="parcel"] .p14-rail button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  position: relative;
+}
+main [data-investigation="parcel"] .p14-rail button::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--p14-accent);
+  background: var(--p14-paper);
+  left: -24px;
+}
+main
+  [data-investigation="parcel"]
+  .p14-rail
+  button[aria-pressed="true"]::before {
+  background: var(--p14-accent);
+}
+main [data-investigation="parcel"] .p14-retired {
+  border-top: 1px solid var(--p14-line);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+main [data-investigation="parcel"] .p14-focus p + button {
+  margin-top: 15px;
+}
+@media (max-width: 800px) {
+  main [data-investigation="parcel"] .p14-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main [data-investigation="parcel"] .p14-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border: none;
+    padding: 0;
+  }
+  main [data-investigation="parcel"] .p14-rail button::before {
+    display: none;
+  }
+  main [data-investigation="parcel"] .p14-rail button {
+    display: grid;
+    gap: 3px;
+    justify-content: normal;
+  }
+}
+@media (max-width: 540px) {
+  main [data-investigation="parcel"] .p14-picks button {
+    flex: 1 1 40%;
+    padding-inline: 6px;
+  }
+  main [data-investigation="parcel"] table {
+    font-size: 13px;
+  }
+  main [data-investigation="parcel"] :is(td, th) {
+    padding: 10px 2px;
+  }
+  main [data-investigation="parcel"] .p14-rail button {
+    padding: 8px;
+  }
+}
+main [data-investigation="parcel"] .p14-access {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

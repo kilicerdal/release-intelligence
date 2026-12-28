@@ -1,0 +1,744 @@
+{
+  "enum": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          1,
+          2,
+          3
+        ]
+      },
+      "values": [
+        1,
+        4
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          6,
+          "foo",
+          [],
+          true,
+          {
+            "foo": 12
+          }
+        ]
+      },
+      "values": [
+        [],
+        null,
+        {
+          "foo": false
+        },
+        {
+          "foo": 12
+        },
+        {
+          "foo": 12,
+          "boo": 42
+        }
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          6,
+          null
+        ]
+      },
+      "values": [
+        null,
+        6,
+        "test"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "foo": {
+            "enum": [
+              "foo"
+            ]
+          },
+          "bar": {
+            "enum": [
+              "bar"
+            ]
+          }
+        },
+        "required": [
+          "bar"
+        ]
+      },
+      "values": [
+        {
+          "foo": "foo",
+          "bar": "bar"
+        },
+        {
+          "foo": "foot",
+          "bar": "bar"
+        },
+        {
+          "foo": "foo",
+          "bar": "bart"
+        },
+        {
+          "bar": "bar"
+        },
+        {
+          "foo": "foo"
+        },
+        {}
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          "foo\nbar",
+          "foo\rbar"
+        ]
+      },
+      "values": [
+        "foo\nbar",
+        "foo\rbar",
+        "abc"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          false
+        ]
+      },
+      "values": [
+        false,
+        0,
+        0.0
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          [
+            false
+          ]
+        ]
+      },
+      "values": [
+        [
+          false
+        ],
+        [
+          0
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          true
+        ]
+      },
+      "values": [
+        true,
+        1,
+        1.0
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          [
+            true
+          ]
+        ]
+      },
+      "values": [
+        [
+          true
+        ],
+        [
+          1
+        ],
+        [
+          1.0
+        ]
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          0
+        ]
+      },
+      "values": [
+        false,
+        0,
+        0.0
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          [
+            0
+          ]
+        ]
+      },
+      "values": [
+        [
+          false
+        ],
+        [
+          0
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          1
+        ]
+      },
+      "values": [
+        true,
+        1,
+        1.0
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          [
+            1
+          ]
+        ]
+      },
+      "values": [
+        [
+          true
+        ],
+        [
+          1
+        ],
+        [
+          1.0
+        ]
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          "hello\u0000there"
+        ]
+      },
+      "values": [
+        "hello\u0000there",
+        "hellothere"
+      ]
+    }
+  ],
+  "maxItems": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "maxItems": 2
+      },
+      "values": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        "foobar"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "maxItems": 2.0
+      },
+      "values": [
+        [
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "maxLength": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "maxLength": 2
+      },
+      "values": [
+        "f",
+        "fo",
+        "foo",
+        100,
+        "\ud83d\udca9\ud83d\udca9"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "maxLength": 2.0
+      },
+      "values": [
+        "f",
+        "foo"
+      ]
+    }
+  ],
+  "maximum": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "maximum": 3.0
+      },
+      "values": [
+        2.6,
+        3.0,
+        3.5,
+        "x"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "maximum": 300
+      },
+      "values": [
+        299.97,
+        300,
+        300.0,
+        300.5
+      ]
+    }
+  ],
+  "minItems": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minItems": 1
+      },
+      "values": [
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        [],
+        ""
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minItems": 1.0
+      },
+      "values": [
+        [
+          1,
+          2
+        ],
+        []
+      ]
+    }
+  ],
+  "minLength": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minLength": 2
+      },
+      "values": [
+        "foo",
+        "fo",
+        "f",
+        1,
+        "\ud83d\udca9"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minLength": 2.0
+      },
+      "values": [
+        "foo",
+        "f"
+      ]
+    }
+  ],
+  "minimum": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minimum": 1.1
+      },
+      "values": [
+        2.6,
+        1.1,
+        0.6,
+        "x"
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minimum": -2
+      },
+      "values": [
+        -1,
+        0,
+        -2,
+        -2.0,
+        -2.0001,
+        -3,
+        "x"
+      ]
+    }
+  ],
+  "required": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "foo": {},
+          "bar": {}
+        },
+        "required": [
+          "foo"
+        ]
+      },
+      "values": [
+        {
+          "foo": 1
+        },
+        {
+          "bar": 1
+        },
+        [],
+        "",
+        12
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "foo": {}
+        }
+      },
+      "values": [
+        {}
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "foo": {}
+        },
+        "required": []
+      },
+      "values": [
+        {}
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "foo\nbar",
+          "foo\"bar",
+          "foo\\bar",
+          "foo\rbar",
+          "foo\tbar",
+          "foo\fbar"
+        ]
+      },
+      "values": [
+        {
+          "foo\nbar": 1,
+          "foo\"bar": 1,
+          "foo\\bar": 1,
+          "foo\rbar": 1,
+          "foo\tbar": 1,
+          "foo\fbar": 1
+        },
+        {
+          "foo\nbar": "1",
+          "foo\"bar": "1"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "__proto__",
+          "toString",
+          "constructor"
+        ]
+      },
+      "values": [
+        [],
+        12,
+        {},
+        {
+          "__proto__": "foo"
+        },
+        {
+          "toString": {
+            "length": 37
+          }
+        },
+        {
+          "constructor": {
+            "length": 37
+          }
+        },
+        {
+          "__proto__": 12,
+          "toString": {
+            "length": "foo"
+          },
+          "constructor": 37
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "integer"
+      },
+      "values": [
+        1,
+        1.0,
+        1.1,
+        "foo",
+        "1",
+        {},
+        [],
+        true,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "number"
+      },
+      "values": [
+        1,
+        1.0,
+        1.1,
+        "foo",
+        "1",
+        {},
+        [],
+        true,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "string"
+      },
+      "values": [
+        1,
+        1.1,
+        "foo",
+        "1",
+        "",
+        {},
+        [],
+        true,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "values": [
+        1,
+        1.1,
+        "foo",
+        {},
+        [],
+        true,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array"
+      },
+      "values": [
+        1,
+        1.1,
+        "foo",
+        {},
+        [],
+        true,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "boolean"
+      },
+      "values": [
+        1,
+        0,
+        1.1,
+        "foo",
+        "",
+        {},
+        [],
+        true,
+        false,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "null"
+      },
+      "values": [
+        1,
+        1.1,
+        0,
+        "foo",
+        "",
+        {},
+        [],
+        true,
+        false,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "values": [
+        1,
+        "foo",
+        1.1,
+        {},
+        [],
+        true,
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": [
+          "string"
+        ]
+      },
+      "values": [
+        "foo",
+        123
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": [
+          "array",
+          "object"
+        ]
+      },
+      "values": [
+        [
+          1,
+          2,
+          3
+        ],
+        {
+          "foo": 123
+        },
+        123,
+        "foo",
+        null
+      ]
+    },
+    {
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": [
+          "array",
+          "object",
+          "null"
+        ]
+      },
+      "values": [
+        [
+          1,
+          2,
+          3
+        ],
+        {
+          "foo": 123
+        },
+        null,
+        123,
+        "foo"
+      ]
+    }
+  ]
+}

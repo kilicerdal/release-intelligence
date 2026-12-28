@@ -1,0 +1,15 @@
+{
+  "model": "qwen3.5:27b",
+  "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "started": "2026-12-27T05:02:19.030265+00:00",
+  "received": "2026-12-27T05:02:35.673514+00:00",
+  "packet_sha256": "eb3e90ee163a85a01e79ad14a42e69aecf46f35ac7dcc7d5bb5075b790cff1cf",
+  "response": "{\n\"trial\": \"rainline-5A\",\n\"answers\": [\"SAFE\", \"B\", \"SAFE\", \"C\", \"E\", \"D\", \"C\", \"F\"]\n}",
+  "done": true,
+  "reason": "stop",
+  "elapsed_ns": 16627702833,
+  "input_tokens": 718,
+  "output_tokens": 42,
+  "load_ns": 6222312542,
+  "provider_charge_usd": 0
+}

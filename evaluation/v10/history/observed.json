@@ -1,0 +1,65 @@
+[
+  {
+    "id": "STORY-1",
+    "commit": "6bd869c0de74a29bb5985a36ab194b32ff29a177",
+    "status": "BLOCK",
+    "observation": "Agent disclosure missing. Three of four projects have all four fields.",
+    "original": "FAIL · expected three cards, rendered four"
+  },
+  {
+    "id": "STORY-1",
+    "commit": "270a0f8a6d61f4f567f5df989a07597771a40281",
+    "status": "PASS",
+    "observation": "All four projects have a problem, decision, evidence and limitation.",
+    "original": "PASS · four cards and four labels per card"
+  },
+  {
+    "id": "STORY-1",
+    "commit": "4fde40923d4d642b4e623559e370ad553d38eb78",
+    "status": "PASS",
+    "observation": "All four projects have a problem, decision, evidence and limitation.",
+    "original": "PASS · four cards and four labels per card"
+  },
+  {
+    "id": "NAV-2",
+    "commit": "291bc3414fceaf78e1944f6e39a080f8dd53b1a8",
+    "status": "BLOCK",
+    "observation": "The immediate check sent a desktop visitor to a hidden phone control.",
+    "original": "FAIL · hidden toggle timed out"
+  },
+  {
+    "id": "NAV-2",
+    "commit": "fc4c4a969add4d61926861b7d3b849e8a94fde92",
+    "status": "PASS",
+    "observation": "The desktop helper reached the home link after navigation attached.",
+    "original": "PASS · home link visible"
+  },
+  {
+    "id": "NAV-2",
+    "commit": "430f930c846be7fdd72bb4d777a0b1a39a7dae4c",
+    "status": "PASS",
+    "observation": "The desktop helper reached the home link after navigation attached.",
+    "original": "PASS · home link visible"
+  },
+  {
+    "id": "LINK-3",
+    "commit": "ced5cfb66a0f52804ed8e78e431a13f9d3fe5646",
+    "status": "BLOCK",
+    "observation": "The checkout link matched two destinations with the same href.",
+    "original": "FAIL · strict locator matched two elements"
+  },
+  {
+    "id": "LINK-3",
+    "commit": "7c684c2197f4314018176857e2599d54db820ec4",
+    "status": "PASS",
+    "observation": "Checkout and claim journeys selected only the intended result links.",
+    "original": "PASS · two scoped journeys"
+  },
+  {
+    "id": "LINK-3",
+    "commit": "5f6faa0927db65f995a65b433f0254e978fa2b29",
+    "status": "PASS",
+    "observation": "Checkout and claim journeys selected only the intended result links.",
+    "original": "PASS · two scoped journeys"
+  }
+]

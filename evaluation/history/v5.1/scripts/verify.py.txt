@@ -1,0 +1,494 @@
+"""Run verification from a clean source tree with its own services and data."""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import contextmanager, suppress
+from datetime import UTC, datetime
+from pathlib import Path
+from urllib.error import URLError
+from urllib.request import ProxyHandler, build_opener
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL = ROOT / ".local"
+PY = ".venv/bin/python"
+BIN = "node_modules/.bin/"
+SOURCES = {
+    ".github",
+    "app",
+    "assurance",
+    "bank",
+    "demo",
+    "docs",
+    "e2e",
+    "evaluation",
+    "examples",
+    "scripts",
+    "tests",
+}
+
+
+def stage(work):
+    """Copy inputs only. The demo, databases, build outputs and credentials stay behind."""
+
+    def ignore(folder, names):
+        return [
+            n
+            for n in names
+            if n.startswith(".")
+            or (Path(folder) / n).is_symlink()
+            or n in {"target", "__pycache__", "node_modules"}
+            or n.endswith((".key", ".pem", ".dump", ".pyc", ".log"))
+        ]
+
+    for name in SOURCES:
+        shutil.copytree(ROOT / name, work / name, ignore=ignore)
+    for pattern in (
+        "*.py",
+        "*.sh",
+        "*.mjs",
+        "*.sql",
+        "playwright.config.ts",
+        "playwright.browsers.config.ts",
+        "tsconfig.json",
+        "package*.json",
+        "requirements*.txt",
+    ):
+        for source in ROOT.glob(pattern):
+            if not source.name.startswith(".") and not source.is_symlink():
+                shutil.copyfile(source, work / source.name)
+    (work / ".local").mkdir()
+    for name in (".venv", "node_modules", ".local/tools", ".local/bridge"):
+        if (ROOT / name).exists():
+            (work / name).symlink_to(ROOT / name, target_is_directory=True)
+
+
+def ports():
+    with socket.socket() as api, socket.socket() as web:
+        api.bind(("127.0.0.1", 0))
+        web.bind(("127.0.0.1", 0))
+        return str(api.getsockname()[1]), str(web.getsockname()[1])
+
+
+def environment():
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(
+            ("PG", "RI_", "OTEL_", "PYTEST_", "LANGCHAIN_", "LANGSMITH_")
+        )
+        and key not in {"DATABASE_URL", "PYTHONPATH", "NODE_ENV"}
+    }
+    env.update(NEXT_TELEMETRY_DISABLED="1", RI_TEST_PRACTICE="1", TMPDIR="/tmp")
+    redis = LOCAL / "tools/redis-8.12.2/src"
+    if (redis / "redis-server").is_file():
+        env["PATH"] = str(redis) + os.pathsep + env["PATH"]
+    return env
+
+
+def counts(paths):
+    totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+    for path in paths:
+        root = ET.parse(path).getroot()
+        for suite in root.iter("testsuite"):
+            for key in totals:
+                totals[key] += int(suite.get(key, 0))
+    return totals
+
+
+def browser_matrix(report):
+    """Match file and test names across engines, even when totals are equal."""
+    browsers = ("chromium", "firefox", "webkit")
+    cases = {project: set() for project in (*browsers, "api")}
+    for suite in ET.parse(report).iter("testsuite"):
+        engine = suite.get("hostname")
+        if engine not in cases:
+            raise RuntimeError(f"Unexpected Playwright project: {engine}")
+        tests = suite.findall("testcase")
+        if len(tests) != int(suite.attrib["tests"]):
+            raise RuntimeError(f"Incomplete Playwright report for {engine}")
+        for test in tests:
+            key = (suite.attrib["name"], test.attrib["name"])
+            if key in cases[engine]:
+                raise RuntimeError(f"Duplicate Playwright case in {engine}: {key}")
+            cases[engine].add(key)
+    if not cases["chromium"] or any(cases[b] != cases["chromium"] for b in browsers):
+        raise RuntimeError("Playwright engines did not run the same set of tests")
+    if not cases["api"] or cases["api"] & cases["chromium"]:
+        raise RuntimeError("Missing or duplicated API-only tests in Playwright report")
+    return {project: len(tests) for project, tests in cases.items()}
+
+
+class Verification:
+    def __init__(self, work, output, mode):
+        self.work = work
+        self.output = output
+        self.mode = mode
+        self.env = environment()
+        self.results = {}
+        self.active = "setup"
+
+    def step(self, name, *cmd):
+        if name != "stop-postgres":
+            self.active = name
+        print(f"→ {name}", flush=True)
+        started = time.monotonic()
+        log = self.output / f"{name}.log"
+        with log.open("w") as stream:
+            proc = subprocess.run(
+                cmd,
+                check=False,
+                cwd=self.work,
+                env=self.env,
+                stdout=stream,
+                stderr=subprocess.STDOUT,
+            )
+        elapsed = round(time.monotonic() - started, 2)
+        self.results[name] = {"exit": proc.returncode, "seconds": elapsed}
+        if name in ("pytest", "playwright", "java"):
+            paths = (
+                list(self.work.glob(".local/runs/*/surefire-reports/TEST-*.xml"))
+                if name == "java"
+                else [self.output / f"{name}.xml"]
+            )
+            with suppress(ET.ParseError, OSError, ValueError):
+                self.results[name]["counts"] = counts(paths)
+        hosted = os.environ.get("GITHUB_ACTIONS") == "true"
+        lines = [] if hosted else log.read_text(errors="replace").strip().splitlines()
+        if proc.returncode:
+            self.active = name
+            if hosted:
+                raise RuntimeError(
+                    f"{name} failed. See the failure diagnostics artifact."
+                )
+            print("\n".join(lines[-60:]), flush=True)
+            raise RuntimeError(f"{name} failed. See {log}")
+        print(
+            f"  PASS · {elapsed}s · {lines[-1][:160] if lines else 'done'}", flush=True
+        )
+
+    def totals(self, name):
+        report = self.results[name].get("counts", {})
+        print(f"  {name} · {report}", flush=True)
+        if (
+            not report.get("tests")
+            or report["skipped"]
+            or report["failures"]
+            or report["errors"]
+        ):
+            raise RuntimeError(f"Missing, skipped or failing tests in {name}")
+
+    def checks(self):
+        sources = [
+            *sorted(p.name for p in self.work.glob("*.py")),
+            "bank",
+            "assurance",
+            "examples",
+            "scripts",
+            "tests",
+        ]
+        self.step("lint", ".venv/bin/ruff", "check", *sources)
+        self.step("format", ".venv/bin/ruff", "format", "--check", *sources)
+        self.step("dependencies", PY, "-m", "pip", "check")
+        self.step(
+            "prettier",
+            BIN + "prettier",
+            "--check",
+            "app",
+            "e2e",
+            "scripts/*.cjs",
+            "demo/studio-entry.tsx",
+            "next.config.mjs",
+            "playwright.config.ts",
+            "playwright.browsers.config.ts",
+        )
+        self.step("studio", "node", "scripts/studio.cjs", "--check")
+        self.step("arena", PY, "-m", "scripts.arena_study", "verify")
+        for label, module in [
+            ("signals", "assurance.signals"),
+            ("independent", "scripts.independent"),
+            ("contract-study", "assurance.contract_study"),
+            ("adversarial", "assurance.adversarial"),
+            ("benchmarks", "assurance.benchmarks"),
+            ("trials", "scripts.trials"),
+            ("public-review", "assurance.public_review"),
+        ]:
+            self.step(label, PY, "-m", module, "verify")
+        self.step("routes", BIN + "next", "typegen")
+        self.step(
+            "typescript",
+            BIN + "tsc",
+            "--noEmit",
+            "--incremental",
+            "false",
+            "--noUnusedLocals",
+            "--noUnusedParameters",
+        )
+
+    @contextmanager
+    def servers(self):
+        api, web = ports()
+        self.env.update(RI_API_PORT=api, RI_WEB_PORT=web)
+        self.step("build", "npm", "run", "build")
+        self.step("postgres", "sh", "db.sh")
+        try:
+            with (self.output / "web.log").open("w") as log:
+                server = subprocess.Popen(
+                    ["sh", "scripts/start.sh"],
+                    cwd=self.work,
+                    env=self.env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+                try:
+                    self.smoke(server, api, web)
+                    yield
+                    if server.poll() is not None:
+                        raise RuntimeError(
+                            "Production server stopped during verification"
+                        )
+                finally:
+                    if server.poll() is None:
+                        os.killpg(server.pid, signal.SIGTERM)
+                        server.wait(timeout=20)
+        finally:
+            self.step("stop-postgres", "sh", "db.sh", "stop")
+
+    def smoke(self, server, port, web):
+        self.active = "production-smoke"
+        http = build_opener(ProxyHandler({}))
+        for _ in range(100):
+            if server.poll() is not None:
+                break
+            try:
+                base = f"http://127.0.0.1:{web}"
+                with http.open(
+                    f"http://127.0.0.1:{port}/revision", timeout=2
+                ) as direct:
+                    loaded = json.load(direct)
+                with http.open(base + "/api/revision", timeout=2) as api:
+                    revision = json.load(api)
+                with http.open(base + "/lab", timeout=2) as page:
+                    if (
+                        revision == loaded
+                        and len(revision) == 64
+                        and b"Release Intelligence" in page.read()
+                    ):
+                        self.results["production-smoke"] = {
+                            "revision": revision,
+                            "exit": 0,
+                        }
+                        print("  PASS · production /lab and /api/revision", flush=True)
+                        return
+            except (URLError, TimeoutError):
+                pass
+            time.sleep(0.25)
+        raise RuntimeError(
+            f"Failed production smoke test. See {self.output / 'web.log'}"
+        )
+
+    def browsers(self):
+        if sys.platform == "darwin":
+            # Give Firefox a disposable macOS home. Precreate its standard
+            # folders before macOS can assign deletion-protected home ACLs.
+            home = self.work / ".local/firefox-home"
+            home.mkdir(mode=0o700)
+            for folder in (
+                "Desktop",
+                "Documents",
+                "Downloads",
+                "Movies",
+                "Music",
+                "Pictures",
+                "Public",
+                "Library/Application Support",
+                "Library/Caches",
+            ):
+                (home / folder).mkdir(mode=0o700, parents=True)
+            self.env["RI_FIREFOX_HOME"] = str(home)
+        report = self.output / "playwright.xml"
+        self.env["PLAYWRIGHT_JUNIT_OUTPUT_FILE"] = str(report)
+        self.env["PLAYWRIGHT_JUNIT_INCLUDE_PROJECT_IN_TEST_NAME"] = "0"
+        self.step(
+            "playwright",
+            BIN + "playwright",
+            "test",
+            "--config=playwright.browsers.config.ts",
+            "--reporter=list,junit",
+        )
+        self.totals("playwright")
+        projects = browser_matrix(report)
+        self.results["playwright"]["projects"] = projects
+        print(f"  Playwright projects · {projects}", flush=True)
+
+    def verify(self):
+        if self.mode == "browsers":
+            with self.servers():
+                self.step("seed", "sh", "scripts/demo.sh")
+                self.browsers()
+            return
+        if self.mode != "recovery":
+            self.checks()
+            report = self.output / "pytest.xml"
+            if self.mode == "quick":
+                self.step(
+                    "pytest",
+                    PY,
+                    "-m",
+                    "pytest",
+                    "tests/test_lab.py",
+                    "tests/test_study41.py",
+                    "tests/test_bank.py",
+                    "tests/test_studio.py",
+                    "tests/test_public_review.py",
+                    "tests/test_signals.py",
+                    "tests/test_contract_boundary.py",
+                    "tests/test_independent.py",
+                    "tests/test_contract_study.py",
+                    "tests/test_adversarial.py",
+                    "-q",
+                    f"--junitxml={report}",
+                )
+                self.totals("pytest")
+                print(
+                    "Quick mode omits database, production build, browser, Java, mutation, MCP, Redis and recovery checks."
+                )
+                return
+            with self.servers():
+                self.step("seed", "sh", "scripts/demo.sh")
+                self.results["seed"]["evidence_sha256"] = hashlib.sha256(
+                    (self.work / ".local/evidence.zip").read_bytes()
+                ).hexdigest()
+                self.step(
+                    "pytest",
+                    PY,
+                    "-m",
+                    "pytest",
+                    "-q",
+                    "-o",
+                    "junit_family=xunit1",
+                    f"--junitxml={report}",
+                )
+                self.totals("pytest")
+                self.step("java", "sh", "scripts/java.sh")
+                self.totals("java")
+                self.browsers()
+                self.step("accessibility", "node", "scripts/accessibility.cjs")
+                self.step("contrast", "node", "scripts/contrast.cjs")
+                self.step("portable", "node", "scripts/portable.cjs")
+                self.step(
+                    "portable-contrast", "node", "scripts/contrast.cjs", "--portable"
+                )
+                self.step("restore", PY, "recover.py")
+            self.step("java-mutations", "sh", "scripts/mutations.sh")
+            self.step(
+                "python-mutations",
+                PY,
+                "-m",
+                "assurance.gates",
+                "mutations",
+                self.output / "mutations.json",
+            )
+            self.step("mcp", ".local/bridge/bin/python", "scripts/check_bridge.py")
+            self.step("redis", "sh", "scripts/redis-smoke.sh")
+            self.step(
+                "engineering",
+                "sh",
+                "scripts/engineering.sh",
+                "--verify",
+                self.output / "engineering.json",
+            )
+            self.step(
+                "scale",
+                PY,
+                "-m",
+                "assurance.benchmarks",
+                "run",
+                "--out",
+                self.output / "benchmarks.json",
+            )
+        if self.mode in ("full", "recovery"):
+            self.step(
+                "recovery",
+                PY,
+                "-m",
+                "assurance.gates",
+                "recovery",
+                self.output / "recovery.json",
+            )
+
+    def retain(self):
+        for pattern in (
+            "api-server.log",
+            "accessibility.json",
+            "gradient-checks.json",
+            "portable-audit.json",
+            "portable-contrast.json",
+            "evidence.zip",
+            "pit.*/pit-reports/mutations.xml",
+            "mcp/audit.jsonl",
+        ):
+            for path in (self.work / ".local").glob(pattern):
+                shutil.copyfile(path, self.output / path.name)
+        if (self.work / "test-results").is_dir():
+            shutil.copytree(self.work / "test-results", self.output / "test-results")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "mode",
+        choices=("quick", "browsers", "full", "ci", "recovery"),
+        nargs="?",
+        default="quick",
+    )
+    mode = cli.parse_args().mode
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    output = LOCAL / "verification" / stamp
+    output.mkdir(mode=0o700, parents=True)
+    print(f"Release Intelligence · {mode} · {output}", flush=True)
+    run = None
+    passed = False
+    try:
+        with tempfile.TemporaryDirectory(prefix="ri-check-", dir="/tmp") as temp:
+            work = Path(temp).resolve()
+            stage(work)
+            run = Verification(work, output, mode)
+            try:
+                run.verify()
+                run.active = "cleanup"
+            finally:
+                run.retain()
+        # A failed cleanup must never leave a successful verification record.
+        passed = True
+    finally:
+        payload = {"mode": mode, "passed": passed, "checks": run.results if run else {}}
+        if not passed:
+            payload["failed_stage"] = run.active if run else "setup"
+        (output / "summary.json").write_text(json.dumps(payload, indent=2) + "\n")
+        print(
+            f"{'PASS' if passed else 'FAILED'} · {output / 'summary.json'}",
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    try:
+        main()
+    except Exception:
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            raise
+        raise SystemExit(
+            "Verification failed. See the failure diagnostics artifact."
+        ) from None

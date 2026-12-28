@@ -1,0 +1,18 @@
+<toolSet name="Release Intelligence">
+  <tool name="Read local decision"
+        description="Read the last release assessment and link findings back to code"
+        showInMainMenu="true" showInEditor="true" showInProject="true"
+        showInSearchPopup="true" disabled="false" useConsole="true"
+        showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="__NODE__"/>
+      <option name="PARAMETERS" value="&quot;__READER__&quot;"/>
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$"/>
+    </exec>
+    <filter>
+      <option name="NAME" value="Release finding"/>
+      <option name="DESCRIPTION" value="Open the reviewed source at its first changed line"/>
+      <option name="REGEXP" value="^$FILE_PATH$:$LINE$:.*"/>
+    </filter>
+  </tool>
+</toolSet>

@@ -1,0 +1,711 @@
+{
+  "candidate": {
+    "version": "candidate",
+    "waves": [
+      {
+        "percent": 1,
+        "exposed": 100,
+        "differences": 0,
+        "delta": 0,
+        "action": "Observe",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 100,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 0,
+            "divergent": 0
+          }
+        ]
+      },
+      {
+        "percent": 5,
+        "exposed": 500,
+        "differences": 1,
+        "delta": 1000,
+        "action": "Pause",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 499,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 1,
+            "divergent": 1
+          }
+        ]
+      },
+      {
+        "percent": 10,
+        "exposed": 1000,
+        "differences": 1,
+        "delta": 1000,
+        "action": "Pause",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 999,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 1,
+            "divergent": 1
+          }
+        ]
+      },
+      {
+        "percent": 25,
+        "exposed": 2500,
+        "differences": 3,
+        "delta": 3000,
+        "action": "Pause",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 2497,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 3,
+            "divergent": 3
+          }
+        ]
+      },
+      {
+        "percent": 50,
+        "exposed": 5000,
+        "differences": 5,
+        "delta": 5000,
+        "action": "Pause",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 4995,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 5,
+            "divergent": 5
+          }
+        ]
+      },
+      {
+        "percent": 100,
+        "exposed": 10000,
+        "differences": 10,
+        "delta": 10000,
+        "action": "Pause",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 9990,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 10,
+            "divergent": 10
+          }
+        ]
+      }
+    ],
+    "incidents": [
+      {
+        "id": 240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 1240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 2240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 3240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 4240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 5240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 6240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 7240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 8240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      },
+      {
+        "id": 9240,
+        "centDelta": 1000,
+        "baseline": [
+          200,
+          409
+        ],
+        "actual": [
+          200,
+          200
+        ],
+        "postings": [
+          6000,
+          5000
+        ]
+      }
+    ],
+    "firstDivergence": 240,
+    "firstAggregateAlarm": null,
+    "rollbackRemaining": 10000,
+    "corrections": [
+      [
+        "restore-240",
+        240,
+        1000
+      ],
+      [
+        "restore-1240",
+        1240,
+        1000
+      ],
+      [
+        "restore-2240",
+        2240,
+        1000
+      ],
+      [
+        "restore-3240",
+        3240,
+        1000
+      ],
+      [
+        "restore-4240",
+        4240,
+        1000
+      ],
+      [
+        "restore-5240",
+        5240,
+        1000
+      ],
+      [
+        "restore-6240",
+        6240,
+        1000
+      ],
+      [
+        "restore-7240",
+        7240,
+        1000
+      ],
+      [
+        "restore-8240",
+        8240,
+        1000
+      ],
+      [
+        "restore-9240",
+        9240,
+        1000
+      ]
+    ],
+    "afterRecovery": 0,
+    "repeatedPosts": 0
+  },
+  "repair": {
+    "version": "repair",
+    "waves": [
+      {
+        "percent": 1,
+        "exposed": 100,
+        "differences": 0,
+        "delta": 0,
+        "action": "Observe",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 100,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 0,
+            "divergent": 0
+          }
+        ]
+      },
+      {
+        "percent": 5,
+        "exposed": 500,
+        "differences": 0,
+        "delta": 0,
+        "action": "Continue",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 499,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 1,
+            "divergent": 0
+          }
+        ]
+      },
+      {
+        "percent": 10,
+        "exposed": 1000,
+        "differences": 0,
+        "delta": 0,
+        "action": "Continue",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 999,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 1,
+            "divergent": 0
+          }
+        ]
+      },
+      {
+        "percent": 25,
+        "exposed": 2500,
+        "differences": 0,
+        "delta": 0,
+        "action": "Continue",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 2497,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 3,
+            "divergent": 0
+          }
+        ]
+      },
+      {
+        "percent": 50,
+        "exposed": 5000,
+        "differences": 0,
+        "delta": 0,
+        "action": "Continue",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 4995,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 5,
+            "divergent": 0
+          }
+        ]
+      },
+      {
+        "percent": 100,
+        "exposed": 10000,
+        "differences": 0,
+        "delta": 0,
+        "action": "Continue",
+        "cohorts": [
+          {
+            "name": "Sequential refunds",
+            "exposed": 9990,
+            "divergent": 0
+          },
+          {
+            "name": "Concurrent partial refunds",
+            "exposed": 10,
+            "divergent": 0
+          }
+        ]
+      }
+    ],
+    "incidents": [],
+    "firstDivergence": null,
+    "firstAggregateAlarm": null,
+    "rollbackRemaining": 0,
+    "corrections": [],
+    "afterRecovery": 0,
+    "repeatedPosts": 0
+  },
+  "dependencies": [
+    {
+      "issue": "blocked",
+      "path": [
+        "checkout",
+        "payments",
+        "refunds",
+        "ledger"
+      ]
+    },
+    {
+      "issue": "blocked",
+      "path": [
+        "checkout",
+        "receipts",
+        "ledger"
+      ]
+    }
+  ],
+  "cycle": [
+    {
+      "issue": "cycle",
+      "path": [
+        "checkout",
+        "payments",
+        "refunds",
+        "ledger",
+        "payments"
+      ]
+    },
+    {
+      "issue": "cycle",
+      "path": [
+        "checkout",
+        "receipts",
+        "ledger",
+        "payments",
+        "refunds",
+        "ledger"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "id": 1,
+      "original": 10000,
+      "requests": [
+        6000,
+        5000
+      ],
+      "statuses": [
+        200,
+        200
+      ],
+      "posted": 11000,
+      "postings": [
+        6000,
+        5000
+      ],
+      "expected": [
+        200,
+        409
+      ],
+      "expectedPostings": [
+        6000
+      ],
+      "correct": false
+    },
+    {
+      "id": 2,
+      "original": 10000,
+      "requests": [
+        6000,
+        4000
+      ],
+      "statuses": [
+        200,
+        200
+      ],
+      "posted": 10000,
+      "postings": [
+        6000,
+        4000
+      ],
+      "expected": [
+        200,
+        200
+      ],
+      "expectedPostings": [
+        6000,
+        4000
+      ],
+      "correct": true
+    },
+    {
+      "id": 3,
+      "original": 10000,
+      "requests": [
+        6000,
+        4001
+      ],
+      "statuses": [
+        200,
+        409
+      ],
+      "posted": 6000,
+      "postings": [
+        6000
+      ],
+      "expected": [
+        200,
+        409
+      ],
+      "expectedPostings": [
+        6000
+      ],
+      "correct": true
+    },
+    {
+      "id": 4,
+      "original": 2500,
+      "requests": [
+        1251,
+        1250
+      ],
+      "statuses": [
+        200,
+        200
+      ],
+      "posted": 2501,
+      "postings": [
+        1251,
+        1250
+      ],
+      "expected": [
+        200,
+        409
+      ],
+      "expectedPostings": [
+        1251
+      ],
+      "correct": false
+    },
+    {
+      "id": 5,
+      "original": 9900,
+      "requests": [
+        5000,
+        4900
+      ],
+      "statuses": [
+        200,
+        200
+      ],
+      "posted": 9900,
+      "postings": [
+        5000,
+        4900
+      ],
+      "expected": [
+        200,
+        200
+      ],
+      "expectedPostings": [
+        5000,
+        4900
+      ],
+      "correct": true
+    },
+    {
+      "id": 6,
+      "original": 8000,
+      "requests": [
+        2000,
+        7000
+      ],
+      "statuses": [
+        200,
+        200
+      ],
+      "posted": 9000,
+      "postings": [
+        2000,
+        7000
+      ],
+      "expected": [
+        200,
+        409
+      ],
+      "expectedPostings": [
+        2000
+      ],
+      "correct": false
+    },
+    {
+      "id": 7,
+      "original": 3000,
+      "requests": [
+        1000,
+        1999
+      ],
+      "statuses": [
+        200,
+        200
+      ],
+      "posted": 2999,
+      "postings": [
+        1000,
+        1999
+      ],
+      "expected": [
+        200,
+        200
+      ],
+      "expectedPostings": [
+        1000,
+        1999
+      ],
+      "correct": true
+    },
+    {
+      "id": 8,
+      "original": 12000,
+      "requests": [
+        9000,
+        5000
+      ],
+      "statuses": [
+        200,
+        409
+      ],
+      "posted": 9000,
+      "postings": [
+        9000
+      ],
+      "expected": [
+        200,
+        409
+      ],
+      "expectedPostings": [
+        9000
+      ],
+      "correct": true
+    }
+  ]
+}

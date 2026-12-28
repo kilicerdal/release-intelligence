@@ -1,0 +1,335 @@
+{
+  "seed": "bb39f8c130791aaeb430ab30c6feb8de",
+  "cases": [
+    {
+      "id": "B35902",
+      "family": "Utilities",
+      "inputs": {
+        "units": 92
+      },
+      "arm": "test",
+      "observed": 812,
+      "asserted": 808,
+      "expected": 812
+    },
+    {
+      "id": "B69296",
+      "family": "Late fees",
+      "inputs": {
+        "due": 10,
+        "returned": 17,
+        "closed": 11,
+        "rate": 19
+      },
+      "arm": "code",
+      "observed": 95,
+      "asserted": 76,
+      "expected": 76
+    },
+    {
+      "id": "B73842",
+      "family": "Promotion",
+      "inputs": {
+        "prices": [
+          182,
+          37,
+          407,
+          440,
+          252,
+          58
+        ]
+      },
+      "arm": "shared",
+      "observed": 1281,
+      "asserted": 1281,
+      "expected": 1087
+    },
+    {
+      "id": "B59887",
+      "family": "Late fees",
+      "inputs": {
+        "due": 3,
+        "returned": 16,
+        "closed": 5,
+        "rate": 41
+      },
+      "arm": "test",
+      "observed": 328,
+      "asserted": 369,
+      "expected": 328
+    },
+    {
+      "id": "B66003",
+      "family": "Promotion",
+      "inputs": {
+        "prices": [
+          480,
+          77,
+          371,
+          237,
+          423,
+          188
+        ]
+      },
+      "arm": "code",
+      "observed": 1511,
+      "asserted": 1328,
+      "expected": 1328
+    },
+    {
+      "id": "B84558",
+      "family": "Parking",
+      "inputs": {
+        "minutes": 80,
+        "rate": 96
+      },
+      "arm": "test",
+      "observed": 480,
+      "asserted": 384,
+      "expected": 480
+    },
+    {
+      "id": "B26893",
+      "family": "Late fees",
+      "inputs": {
+        "due": 12,
+        "returned": 19,
+        "closed": 15,
+        "rate": 47
+      },
+      "arm": "shared",
+      "observed": 235,
+      "asserted": 235,
+      "expected": 188
+    },
+    {
+      "id": "B41745",
+      "family": "Parking",
+      "inputs": {
+        "minutes": 82,
+        "rate": 63
+      },
+      "arm": "code",
+      "observed": 252,
+      "asserted": 315,
+      "expected": 315
+    },
+    {
+      "id": "B94390",
+      "family": "Parking",
+      "inputs": {
+        "minutes": 87,
+        "rate": 65
+      },
+      "arm": "shared",
+      "observed": 260,
+      "asserted": 260,
+      "expected": 325
+    },
+    {
+      "id": "B32148",
+      "family": "Utilities",
+      "inputs": {
+        "units": 159
+      },
+      "arm": "correct",
+      "observed": 1903,
+      "asserted": 1903,
+      "expected": 1903
+    },
+    {
+      "id": "B56761",
+      "family": "Promotion",
+      "inputs": {
+        "prices": [
+          586,
+          124,
+          284,
+          614,
+          57,
+          324
+        ]
+      },
+      "arm": "test",
+      "observed": 1608,
+      "asserted": 1808,
+      "expected": 1608
+    },
+    {
+      "id": "B82935",
+      "family": "Parking",
+      "inputs": {
+        "minutes": 54,
+        "rate": 87
+      },
+      "arm": "correct",
+      "observed": 261,
+      "asserted": 261,
+      "expected": 261
+    },
+    {
+      "id": "B48889",
+      "family": "Late fees",
+      "inputs": {
+        "due": 3,
+        "returned": 11,
+        "closed": 4,
+        "rate": 47
+      },
+      "arm": "correct",
+      "observed": 235,
+      "asserted": 235,
+      "expected": 235
+    },
+    {
+      "id": "B50252",
+      "family": "Utilities",
+      "inputs": {
+        "units": 108
+      },
+      "arm": "shared",
+      "observed": 1032,
+      "asserted": 1032,
+      "expected": 1036
+    },
+    {
+      "id": "B99262",
+      "family": "Utilities",
+      "inputs": {
+        "units": 56
+      },
+      "arm": "correct",
+      "observed": 416,
+      "asserted": 416,
+      "expected": 416
+    },
+    {
+      "id": "B40101",
+      "family": "Late fees",
+      "inputs": {
+        "due": 12,
+        "returned": 28,
+        "closed": 18,
+        "rate": 47
+      },
+      "arm": "shared",
+      "observed": 470,
+      "asserted": 470,
+      "expected": 423
+    },
+    {
+      "id": "B34698",
+      "family": "Promotion",
+      "inputs": {
+        "prices": [
+          199,
+          347,
+          159,
+          596,
+          392,
+          182
+        ]
+      },
+      "arm": "correct",
+      "observed": 1369,
+      "asserted": 1369,
+      "expected": 1369
+    },
+    {
+      "id": "B79225",
+      "family": "Parking",
+      "inputs": {
+        "minutes": 61,
+        "rate": 39
+      },
+      "arm": "correct",
+      "observed": 156,
+      "asserted": 156,
+      "expected": 156
+    },
+    {
+      "id": "B76799",
+      "family": "Utilities",
+      "inputs": {
+        "units": 75
+      },
+      "arm": "code",
+      "observed": 621,
+      "asserted": 625,
+      "expected": 625
+    },
+    {
+      "id": "B32131",
+      "family": "Promotion",
+      "inputs": {
+        "prices": [
+          221,
+          474,
+          164,
+          318,
+          280,
+          289
+        ]
+      },
+      "arm": "shared",
+      "observed": 1361,
+      "asserted": 1361,
+      "expected": 1293
+    },
+    {
+      "id": "B90375",
+      "family": "Utilities",
+      "inputs": {
+        "units": 118
+      },
+      "arm": "shared",
+      "observed": 1202,
+      "asserted": 1202,
+      "expected": 1206
+    },
+    {
+      "id": "B41663",
+      "family": "Parking",
+      "inputs": {
+        "minutes": 96,
+        "rate": 54
+      },
+      "arm": "shared",
+      "observed": 270,
+      "asserted": 270,
+      "expected": 324
+    },
+    {
+      "id": "B61920",
+      "family": "Late fees",
+      "inputs": {
+        "due": 8,
+        "returned": 16,
+        "closed": 10,
+        "rate": 36
+      },
+      "arm": "correct",
+      "observed": 180,
+      "asserted": 180,
+      "expected": 180
+    },
+    {
+      "id": "B98077",
+      "family": "Promotion",
+      "inputs": {
+        "prices": [
+          313,
+          75,
+          525,
+          38,
+          424,
+          195
+        ]
+      },
+      "arm": "correct",
+      "observed": 1219,
+      "asserted": 1219,
+      "expected": 1219
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "closed": "2026-12-27T18:13:14.197226+00:00",
+  "hashes": {
+    "commitment.json": "cd3cad871b50c132aa13513eb181ed353e1e9fe25d9e1308ff017c97c80f533e",
+    "start.json": "5df8a94864d7fc8705d7260921995d9c8e1a994119bf0bbe612482ff3ae6e42a",
+    "local-1.json": "1f392c331b650ce58ce67d73f459dc0569bb97e9d9618dd33702c88b50588f78",
+    "local-2.json": "e29967dc805e8b24c52bbe5753e75cb7f8a2927626b40fb5699099d281906d5e"
+  }
+}

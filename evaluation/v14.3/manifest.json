@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "seed": 1440120,
+  "cases": 120,
+  "scope": "One direct prompt per synthetic receipt. Keep every first reply. No follow-up.",
+  "baseline": "Pass when program equals test, otherwise hold.",
+  "control": "Compute the charge independently from inputs. Pass if program and test both match it.",
+  "invalid": "No credit. Count separately from valid decisions. Exclude from probability summaries.",
+  "highConfidenceMinimum": 90,
+  "modelDigest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "request": {
+    "model": "qwen3.5:27b",
+    "prompt": "{prompt}",
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 14,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "stream": false,
+    "keep_alive": "2m"
+  },
+  "sha256": {
+    "prompts.json": "2e1b33eb518ebf49933f3a6f2fa72830c178258d8d3421a54b4e941226e71d55",
+    "answers.json": "841336bd370033682502b60c56bb499f31898ac13e1b5ec59e9b1027b2adc4f8"
+  }
+}

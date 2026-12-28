@@ -1,0 +1,14 @@
+test('test result links land on the interactive evidence for each download', async ({page}) => {
+  for (const [path, anchor] of [['order-once', 'business-outcomes'], ['claim-twice', 'delivery']]) {
+    await page.goto('/engineering');
+    const resultLink = page.locator(
+      `.studio-case-actions a[href="/engineering/${path}#${anchor}"]`,
+    );
+    await resultLink.click();
+    const evidence = page.locator('#' + anchor);
+    await expect(evidence).toBeInViewport();
+    const alternate = evidence.getByRole('button').nth(1);
+    await alternate.click();
+    await expect(alternate).toHaveAttribute('aria-pressed','true');
+  }
+});

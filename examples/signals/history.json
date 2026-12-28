@@ -1,0 +1,8 @@
+[
+  {"id":"R1","title":"Reconciled release","provider":"repaired","contract":"baseline","deadline":80,"note":"Reference contract and one posting per payment. The receipt reader waits up to 80 ms."},
+  {"id":"R2","title":"Key by attempt","provider":"original","contract":"baseline","deadline":80,"note":"The debit key now includes an attempt number. Some retries move money twice."},
+  {"id":"R3","title":"Require channel","provider":"original","contract":"required-channel","deadline":40,"note":"A proposed contract requires a channel, caps amounts at $500 and relaxes the receipt ID guarantee. The poll deadline falls to 40 ms."},
+  {"id":"R4","title":"Reuse debit key","provider":"stable","contract":"required-channel","deadline":40,"note":"Debits use the payment ID again. A funds check still runs before the existing posting is recognized."},
+  {"id":"R5","title":"Restore compatibility","provider":"stable","contract":"extended","deadline":80,"note":"Make channel optional, restore the previous amount range and receipt ID guarantee, and return to an 80 ms wait."},
+  {"id":"R6","title":"Reconcile first","provider":"repaired","contract":"extended","deadline":80,"note":"Look up the original debit before checking funds. Valid high-value retries can now finish."}
+]

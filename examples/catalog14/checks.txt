@@ -1,0 +1,15 @@
+"""Black-box examples from the catalog's title-matching contract."""
+
+from catalog import matches
+
+
+def test_simple_case():
+    assert matches("Café", "CAFÉ")
+
+
+def test_accent_matters():
+    assert not matches("Café", "Cafe")
+
+
+def test_combining_acute():
+    assert matches("Café", "Cafe\u0301")

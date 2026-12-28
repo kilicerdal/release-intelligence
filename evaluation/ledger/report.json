@@ -1,0 +1,948 @@
+{
+  "builds": [
+    {
+      "build": "Base",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": false
+    },
+    {
+      "build": "Base",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": true
+    },
+    {
+      "build": "Base",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": false
+    },
+    {
+      "build": "Base",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": true
+    },
+    {
+      "build": "PR 201",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": false
+    },
+    {
+      "build": "PR 201",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": true
+    },
+    {
+      "build": "PR 201",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          },
+          {
+            "attempt": 2,
+            "result": "replayed",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": false
+    },
+    {
+      "build": "PR 201",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          },
+          {
+            "attempt": 2,
+            "result": "replayed",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": true
+    },
+    {
+      "build": "PR 202",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": false
+    },
+    {
+      "build": "PR 202",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": true
+    },
+    {
+      "build": "PR 202",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": false
+    },
+    {
+      "build": "PR 202",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": true
+    },
+    {
+      "build": "Combined",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": false
+    },
+    {
+      "build": "Combined",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": true
+    },
+    {
+      "build": "Combined",
+      "observation": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          },
+          {
+            "attempt": 2,
+            "result": "replayed",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": false
+    },
+    {
+      "build": "Combined",
+      "observation": {
+        "balance": 95000,
+        "passed": false,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          },
+          {
+            "attempt": 2,
+            "result": "posted",
+            "token": "P17@2"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": true
+    }
+  ],
+  "calendar": [
+    {
+      "day": "2026-06-16",
+      "fixed": "2026-06-16",
+      "instant": "2026-06-16T20:59:59Z",
+      "local": "2026-06-16T16:59:59-04:00",
+      "name": "Before close"
+    },
+    {
+      "day": "2026-06-17",
+      "fixed": "2026-06-16",
+      "instant": "2026-06-16T21:00:00Z",
+      "local": "2026-06-16T17:00:00-04:00",
+      "name": "At close"
+    },
+    {
+      "day": "2026-06-17",
+      "fixed": "2026-06-17",
+      "instant": "2026-06-17T03:59:59Z",
+      "local": "2026-06-16T23:59:59-04:00",
+      "name": "Before midnight"
+    },
+    {
+      "day": "2026-06-17",
+      "fixed": "2026-06-17",
+      "instant": "2026-06-17T04:00:00Z",
+      "local": "2026-06-17T00:00:00-04:00",
+      "name": "Midnight"
+    },
+    {
+      "day": "2026-06-22",
+      "fixed": "2026-06-19",
+      "instant": "2026-06-19T21:00:00Z",
+      "local": "2026-06-19T17:00:00-04:00",
+      "name": "Friday close"
+    },
+    {
+      "day": "2026-07-06",
+      "fixed": "2026-07-02",
+      "instant": "2026-07-02T21:00:00Z",
+      "local": "2026-07-02T17:00:00-04:00",
+      "name": "Holiday weekend"
+    },
+    {
+      "day": "2026-03-09",
+      "fixed": "2026-03-09",
+      "instant": "2026-03-08T06:59:59Z",
+      "local": "2026-03-08T01:59:59-05:00",
+      "name": "Spring \u00b7 before jump"
+    },
+    {
+      "day": "2026-03-09",
+      "fixed": "2026-03-09",
+      "instant": "2026-03-08T07:00:00Z",
+      "local": "2026-03-08T03:00:00-04:00",
+      "name": "Spring \u00b7 after jump"
+    },
+    {
+      "day": "2026-03-10",
+      "fixed": "2026-03-09",
+      "instant": "2026-03-09T21:00:00Z",
+      "local": "2026-03-09T17:00:00-04:00",
+      "name": "Spring \u00b7 Monday close"
+    },
+    {
+      "day": "2026-11-02",
+      "fixed": "2026-11-02",
+      "instant": "2026-11-01T05:30:00Z",
+      "local": "2026-11-01T01:30:00-04:00",
+      "name": "Autumn \u00b7 first 01:30"
+    },
+    {
+      "day": "2026-11-02",
+      "fixed": "2026-11-02",
+      "instant": "2026-11-01T06:30:00Z",
+      "local": "2026-11-01T01:30:00-05:00",
+      "name": "Autumn \u00b7 second 01:30"
+    },
+    {
+      "day": "2026-11-02",
+      "fixed": "2026-11-02",
+      "instant": "2026-11-02T21:59:59Z",
+      "local": "2026-11-02T16:59:59-05:00",
+      "name": "Autumn \u00b7 before close"
+    },
+    {
+      "day": "2026-11-03",
+      "fixed": "2026-11-03",
+      "instant": "2026-11-02T22:00:00Z",
+      "local": "2026-11-02T17:00:00-05:00",
+      "name": "Autumn \u00b7 at close"
+    },
+    {
+      "day": "2027-01-04",
+      "fixed": "2027-01-04",
+      "instant": "2026-12-31T22:00:00Z",
+      "local": "2026-12-31T17:00:00-05:00",
+      "name": "Year end"
+    }
+  ],
+  "conversions": [
+    {
+      "expected": "150",
+      "input": "1.00",
+      "name": "Even tie",
+      "passed": false,
+      "rate": "150.5",
+      "receipt": "151",
+      "source": "USD",
+      "target": "JPY"
+    },
+    {
+      "expected": "152",
+      "input": "1.00",
+      "name": "Odd tie",
+      "passed": true,
+      "rate": "151.5",
+      "receipt": "152",
+      "source": "USD",
+      "target": "JPY"
+    },
+    {
+      "expected": "3.838",
+      "input": "12.50",
+      "name": "Three decimals",
+      "passed": false,
+      "rate": "0.307",
+      "receipt": "3.84",
+      "source": "USD",
+      "target": "KWD"
+    },
+    {
+      "expected": "151",
+      "input": "1.00",
+      "name": "Double rounding",
+      "passed": false,
+      "rate": "150.501",
+      "receipt": "150",
+      "source": "USD",
+      "target": "JPY"
+    },
+    {
+      "expected": "3750",
+      "input": "25.00",
+      "name": "Quote drift",
+      "passed": false,
+      "rate": "150",
+      "receipt": "3775",
+      "source": "USD",
+      "target": "JPY"
+    },
+    {
+      "expected": null,
+      "input": "100.5",
+      "name": "Fractional yen",
+      "passed": false,
+      "rate": "0.007",
+      "receipt": "0.70",
+      "source": "JPY",
+      "target": "USD"
+    },
+    {
+      "expected": null,
+      "input": "1.005",
+      "name": "Extra cent digit",
+      "passed": false,
+      "rate": "0.3",
+      "receipt": "0.302",
+      "source": "USD",
+      "target": "KWD"
+    },
+    {
+      "expected": "4.05",
+      "input": "1.250",
+      "name": "Fils to cents",
+      "passed": true,
+      "rate": "3.24",
+      "receipt": "4.05",
+      "source": "KWD",
+      "target": "USD"
+    }
+  ],
+  "database": {
+    "after": {
+      "balance": 97500,
+      "beforeRetry": {
+        "balance": 97500,
+        "tokens": [
+          "P17"
+        ]
+      },
+      "exit": 73,
+      "retry": "replayed",
+      "tokens": [
+        "P17"
+      ]
+    },
+    "before": {
+      "balance": 97500,
+      "beforeRetry": {
+        "balance": 100000,
+        "tokens": []
+      },
+      "exit": 72,
+      "retry": "posted",
+      "tokens": [
+        "P17"
+      ]
+    },
+    "controls": {
+      "balance": 0,
+      "results": [
+        "invalid",
+        "invalid",
+        "posted",
+        "conflict",
+        "replayed",
+        "declined"
+      ],
+      "tokens": [
+        "P17"
+      ]
+    },
+    "faulty": {
+      "balance": 90000,
+      "connections": 4,
+      "processes": 4,
+      "results": [
+        "posted",
+        "posted",
+        "posted",
+        "posted"
+      ],
+      "tokens": [
+        "P17@1",
+        "P17@2",
+        "P17@3",
+        "P17@4"
+      ],
+      "waiting": 4
+    },
+    "formats": [
+      {
+        "format": "dual",
+        "forward": true,
+        "record": {
+          "amount": {
+            "minor": 2500,
+            "scale": 2
+          },
+          "cents": 2500,
+          "currency": "USD",
+          "transfer": "P17"
+        },
+        "rollback": true
+      },
+      {
+        "format": "legacy",
+        "forward": true,
+        "record": {
+          "cents": 2500,
+          "currency": "USD",
+          "transfer": "P17"
+        },
+        "rollback": true
+      },
+      {
+        "format": "nested",
+        "forward": true,
+        "record": {
+          "amount": {
+            "minor": 2500,
+            "scale": 2
+          },
+          "currency": "USD",
+          "transfer": "P17"
+        },
+        "rollback": false
+      }
+    ],
+    "mixed": [
+      {
+        "balance": 97500,
+        "first": "v1",
+        "passed": true,
+        "retry": "replayed",
+        "second": "v1",
+        "tokens": [
+          "P17"
+        ]
+      },
+      {
+        "balance": 95000,
+        "first": "v1",
+        "passed": false,
+        "retry": "posted",
+        "second": "v2",
+        "tokens": [
+          "P17",
+          "P17@2"
+        ]
+      },
+      {
+        "balance": 95000,
+        "first": "v2",
+        "passed": false,
+        "retry": "posted",
+        "second": "v1",
+        "tokens": [
+          "P17",
+          "P17@1"
+        ]
+      },
+      {
+        "balance": 95000,
+        "first": "v2",
+        "passed": false,
+        "retry": "posted",
+        "second": "v2",
+        "tokens": [
+          "P17@1",
+          "P17@2"
+        ]
+      }
+    ],
+    "protected": {
+      "balance": 97500,
+      "connections": 4,
+      "processes": 4,
+      "results": [
+        "posted",
+        "replayed",
+        "replayed",
+        "replayed"
+      ],
+      "tokens": [
+        "P17"
+      ],
+      "waiting": 4
+    }
+  },
+  "flags": [
+    {
+      "build": "Base",
+      "clean": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "repair": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": false,
+      "timeout": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      }
+    },
+    {
+      "build": "PR 202",
+      "clean": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          }
+        ]
+      },
+      "repair": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": false,
+      "scoped": true,
+      "timeout": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          }
+        ]
+      }
+    },
+    {
+      "build": "PR 201",
+      "clean": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          }
+        ]
+      },
+      "repair": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          },
+          {
+            "attempt": 2,
+            "result": "replayed",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": false,
+      "timeout": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          },
+          {
+            "attempt": 2,
+            "result": "replayed",
+            "token": "P17"
+          }
+        ]
+      }
+    },
+    {
+      "build": "Combined",
+      "clean": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          }
+        ]
+      },
+      "repair": {
+        "balance": 97500,
+        "passed": true,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17"
+          },
+          {
+            "attempt": 2,
+            "result": "replayed",
+            "token": "P17"
+          }
+        ]
+      },
+      "retry": true,
+      "scoped": true,
+      "timeout": {
+        "balance": 95000,
+        "passed": false,
+        "trace": [
+          {
+            "attempt": 1,
+            "result": "posted",
+            "token": "P17@1"
+          },
+          {
+            "attempt": 2,
+            "result": "posted",
+            "token": "P17@2"
+          }
+        ]
+      }
+    }
+  ],
+  "incident": {
+    "closingMatch": true,
+    "culprit": "R732",
+    "date": "2026-06-16",
+    "declined": true,
+    "events": [
+      {
+        "actual": 100000,
+        "detail": "No outstanding holds.",
+        "gap": 0,
+        "name": "Opening balance",
+        "safe": 100000,
+        "time": "09:05:00"
+      },
+      {
+        "actual": 97500,
+        "detail": "P17@1 posted. The client did not receive confirmation.",
+        "gap": 0,
+        "name": "First debit",
+        "safe": 97500,
+        "time": "09:05:02"
+      },
+      {
+        "actual": 95000,
+        "detail": "P17@2 posted for the same transfer, P17.",
+        "gap": 2500,
+        "name": "Automatic retry",
+        "safe": 97500,
+        "time": "09:05:12"
+      },
+      {
+        "actual": 95000,
+        "detail": "Declined for insufficient funds. The control approves the same request.",
+        "gap": 2500,
+        "name": "Card authorization",
+        "safe": 97500,
+        "time": "09:06:34"
+      },
+      {
+        "actual": 97500,
+        "detail": "A compensating credit removes the extra debit.",
+        "gap": 0,
+        "name": "Reversal",
+        "safe": 97500,
+        "time": "09:11:12"
+      },
+      {
+        "actual": 97500,
+        "detail": "Both balances match the statement.",
+        "gap": 0,
+        "name": "Close",
+        "safe": 97500,
+        "time": "17:00:00"
+      }
+    ],
+    "hold": 96000,
+    "releases": [
+      {
+        "build": "R731",
+        "change": "PR 201 \u00b7 Retry after timeout",
+        "time": "08:42:00"
+      },
+      {
+        "build": "R732",
+        "change": "PR 202 \u00b7 New debit key",
+        "time": "09:04:00"
+      },
+      {
+        "build": "R733",
+        "change": "PR 203 \u00b7 Receipt layout",
+        "time": "09:06:00"
+      }
+    ],
+    "seconds": 360,
+    "start": "09:05:12",
+    "zone": "America/New_York"
+  },
+  "precision": {
+    "JPY": 0,
+    "KWD": 3,
+    "USD": 2
+  },
+  "schema": 1,
+  "sourceSha256": "89f5a5ffee915d2aee85108e0c75a4871947886cfc1253d0dd870c8e46027b90",
+  "statements": {
+    "break": {
+      "book": {
+        "JPY": 1600,
+        "KWD": 3125,
+        "USD": 5000
+      },
+      "day": "2026-06-16",
+      "extra": [
+        {
+          "count": 1,
+          "currency": "USD",
+          "minor": 2500,
+          "transfer": "P17"
+        }
+      ],
+      "matched": false,
+      "missing": [
+        {
+          "count": 1,
+          "currency": "USD",
+          "minor": 2500,
+          "transfer": "P18"
+        }
+      ],
+      "received": 4,
+      "rows": 4,
+      "statement": {
+        "JPY": 1600,
+        "KWD": 3125,
+        "USD": 5000
+      },
+      "totalsMatch": true
+    },
+    "next": {
+      "book": {
+        "USD": 2500
+      },
+      "day": "2026-06-17",
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "received": 1,
+      "rows": 1,
+      "statement": {
+        "USD": 2500
+      },
+      "totalsMatch": true
+    },
+    "reordered": {
+      "book": {
+        "JPY": 1600,
+        "KWD": 3125,
+        "USD": 5000
+      },
+      "day": "2026-06-16",
+      "extra": [],
+      "matched": true,
+      "missing": [],
+      "received": 4,
+      "rows": 4,
+      "statement": {
+        "JPY": 1600,
+        "KWD": 3125,
+        "USD": 5000
+      },
+      "totalsMatch": true
+    }
+  }
+}

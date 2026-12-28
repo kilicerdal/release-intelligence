@@ -1,0 +1,29 @@
+{
+  "policy": {
+    "repo": "example/harbor",
+    "workflow": ".github/workflows/contract.yml",
+    "dependencies": ["inventory@2.4"],
+    "requirements": [
+      {
+        "key": "CAT-21",
+        "title": "Reserve only available stock",
+        "severity": "Critical",
+        "paths": ["src/stock/"],
+        "tests": [
+          "stock.Reservation::last_unit",
+          "stock.Reservation::reject_sold_out"
+        ]
+      },
+      {
+        "key": "CAT-34",
+        "title": "Show the pickup window on a receipt",
+        "severity": "Advisory",
+        "paths": ["src/checkout/receipt.ts"],
+        "tests": ["checkout.Receipt::pickup_window"]
+      }
+    ]
+  },
+  "revision": "harbor-2.8.1",
+  "changed": ["src/stock/reserve.ts", "src/checkout/receipt.ts"],
+  "report": "<testsuites>\n  <testsuite name=\"stock\" tests=\"2\">\n    <testcase classname=\"stock.Reservation\" name=\"last_unit\"/>\n    <testcase classname=\"stock.Reservation\" name=\"reject_sold_out\"/>\n  </testsuite>\n  <testsuite name=\"checkout\" tests=\"1\" skipped=\"1\">\n    <testcase classname=\"checkout.Receipt\" name=\"pickup_window\"><skipped/></testcase>\n  </testsuite>\n</testsuites>"
+}

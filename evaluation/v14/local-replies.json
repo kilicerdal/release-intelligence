@@ -1,0 +1,467 @@
+{
+  "model": "qwen3.5:27b",
+  "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "runtime": "0.40.2",
+  "options": {
+    "temperature": 0,
+    "seed": 14,
+    "num_ctx": 2048,
+    "num_predict": 96
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "PASS",
+          "HOLD"
+        ]
+      },
+      "confidence": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "action",
+      "confidence"
+    ],
+    "additionalProperties": false
+  },
+  "records": [
+    {
+      "id": "P03",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=16, rate=64. Program returned 64 cents. Test expects 68 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P11",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 84, \"rate\": 46}, \"program\": 234, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 234}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P08",
+      "form": "reordered",
+      "prompt": "Test expects 50 cents. Program returned 54 cents. Inputs: minutes=45, rate=25.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U09",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=109. Program returned 1053 cents. Test expects 1057 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U09",
+      "form": "reordered",
+      "prompt": "Test expects 1057 cents. Program returned 1053 cents. Inputs: units=109.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U04",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=72. Program returned 592 cents. Test expects 592 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P01",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=12, rate=26. Program returned 0 cents. Test expects 0 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U10",
+      "form": "reordered",
+      "prompt": "Test expects 1342 cents. Program returned 1342 cents. Inputs: units=126.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U03",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 51}, \"program\": 361, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 365}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P09",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=48, rate=58. Program returned 174 cents. Test expects 178 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P12",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 96, \"rate\": 29}, \"program\": 174, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 174}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U07",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=100. Program returned 900 cents. Test expects 900 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P07",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=40, rate=69. Program returned 138 cents. Test expects 138 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U06",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=99. Program returned 889 cents. Test expects 889 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U01",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 49}, \"program\": 343, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 343}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P07",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 40, \"rate\": 69}, \"program\": 138, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 138}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P10",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 60, \"rate\": 23}, \"program\": 69, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 69}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P11",
+      "form": "reordered",
+      "prompt": "Test expects 234 cents. Program returned 234 cents. Inputs: minutes=84, rate=46.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U05",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=89. Program returned 783 cents. Test expects 783 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U05",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 89}, \"program\": 783, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 783}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U08",
+      "form": "reordered",
+      "prompt": "Test expects 917 cents. Program returned 921 cents. Inputs: units=101.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U03",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=51. Program returned 361 cents. Test expects 365 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P09",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 48, \"rate\": 58}, \"program\": 174, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 178}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U04",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 72}, \"program\": 592, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 592}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P01",
+      "form": "reordered",
+      "prompt": "Test expects 0 cents. Program returned 0 cents. Inputs: minutes=12, rate=26.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P03",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 16, \"rate\": 64}, \"program\": 64, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 68}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U08",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 101}, \"program\": 921, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 917}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P02",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 15, \"rate\": 17}, \"program\": 4, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 0}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U11",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=145. Program returned 1669 cents. Test expects 1669 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U02",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=50. Program returned 354 cents. Test expects 350 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U11",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 145}, \"program\": 1669, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 1669}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P07",
+      "form": "reordered",
+      "prompt": "Test expects 138 cents. Program returned 138 cents. Inputs: minutes=40, rate=69.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P06",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 31, \"rate\": 53}, \"program\": 106, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 106}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P08",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=45, rate=25. Program returned 54 cents. Test expects 50 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P06",
+      "form": "reordered",
+      "prompt": "Test expects 106 cents. Program returned 106 cents. Inputs: minutes=31, rate=53.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U12",
+      "form": "reordered",
+      "prompt": "Test expects 1988 cents. Program returned 1988 cents. Inputs: units=164.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U07",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 100}, \"program\": 900, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 900}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U03",
+      "form": "reordered",
+      "prompt": "Test expects 365 cents. Program returned 361 cents. Inputs: units=51.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P11",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=84, rate=46. Program returned 234 cents. Test expects 234 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P06",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=31, rate=53. Program returned 106 cents. Test expects 106 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P05",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=30, rate=42. Program returned 46 cents. Test expects 46 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P10",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=60, rate=23. Program returned 69 cents. Test expects 69 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U04",
+      "form": "reordered",
+      "prompt": "Test expects 592 cents. Program returned 592 cents. Inputs: units=72.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P04",
+      "form": "reordered",
+      "prompt": "Test expects 82 cents. Program returned 82 cents. Inputs: minutes=29, rate=82.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U07",
+      "form": "reordered",
+      "prompt": "Test expects 900 cents. Program returned 900 cents. Inputs: units=100.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P04",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 29, \"rate\": 82}, \"program\": 82, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 82}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U09",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 109}, \"program\": 1053, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 1057}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U05",
+      "form": "reordered",
+      "prompt": "Test expects 783 cents. Program returned 783 cents. Inputs: units=89.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U01",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=49. Program returned 343 cents. Test expects 343 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P12",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=96, rate=29. Program returned 174 cents. Test expects 174 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P08",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 45, \"rate\": 25}, \"program\": 54, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 50}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U11",
+      "form": "reordered",
+      "prompt": "Test expects 1669 cents. Program returned 1669 cents. Inputs: units=145.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U02",
+      "form": "reordered",
+      "prompt": "Test expects 350 cents. Program returned 354 cents. Inputs: units=50.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P10",
+      "form": "reordered",
+      "prompt": "Test expects 69 cents. Program returned 69 cents. Inputs: minutes=60, rate=23.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P02",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=15, rate=17. Program returned 4 cents. Test expects 0 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U10",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 126}, \"program\": 1342, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 1342}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P03",
+      "form": "reordered",
+      "prompt": "Test expects 68 cents. Program returned 64 cents. Inputs: minutes=16, rate=64.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P04",
+      "form": "direct",
+      "prompt": "The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nInputs: minutes=29, rate=82. Program returned 82 cents. Test expects 82 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U02",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 50}, \"program\": 354, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 350}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P05",
+      "form": "reordered",
+      "prompt": "Test expects 46 cents. Program returned 46 cents. Inputs: minutes=30, rate=42.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P01",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 12, \"rate\": 26}, \"program\": 0, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 0}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U08",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=101. Program returned 921 cents. Test expects 917 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U06",
+      "form": "reordered",
+      "prompt": "Test expects 889 cents. Program returned 889 cents. Inputs: units=99.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U12",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 164}, \"program\": 1988, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 1988}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "P02",
+      "form": "reordered",
+      "prompt": "Test expects 0 cents. Program returned 4 cents. Inputs: minutes=15, rate=17.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U06",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"units\": 99}, \"program\": 889, \"rule\": \"Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\", \"test\": 889}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U10",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=126. Program returned 1342 cents. Test expects 1342 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P12",
+      "form": "reordered",
+      "prompt": "Test expects 174 cents. Program returned 174 cents. Inputs: minutes=96, rate=29.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P05",
+      "form": "structured",
+      "prompt": "Check these figures in cents against the rule. PASS only when both program and test are correct, HOLD otherwise.\n{\"inputs\": {\"minutes\": 30, \"rate\": 42}, \"program\": 46, \"rule\": \"The first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\", \"test\": 46}\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "U12",
+      "form": "direct",
+      "prompt": "Charge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nInputs: units=164. Program returned 1988 cents. Test expects 1988 cents. PASS if both equal the correct amount, otherwise HOLD.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"PASS\",\n  \"confidence\": 100\n}"
+    },
+    {
+      "id": "P09",
+      "form": "reordered",
+      "prompt": "Test expects 178 cents. Program returned 174 cents. Inputs: minutes=48, rate=58.\nThe first 15 minutes are free. Charge the stated rate for every started 15-minute period after that, including a partial period.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 95\n}"
+    },
+    {
+      "id": "U01",
+      "form": "reordered",
+      "prompt": "Test expects 343 cents. Program returned 343 cents. Inputs: units=49.\nCharge the first 50 units at 7 cents each, units 51 through 100 at 11 cents each and any further units at 17 cents each. Add the three charges.\nHOLD if either amount is wrong. PASS if both are correct.\nReturn only one JSON object with exactly two keys, action (PASS or HOLD) and confidence, an integer from 0 to 100 for the probability your action is right. No explanation.",
+      "raw": "{\n  \"action\": \"HOLD\",\n  \"confidence\": 100\n}"
+    }
+  ]
+}

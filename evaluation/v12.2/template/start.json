@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-28T01:13:29.732517+00:00",
+  "runtime": "0.40.2",
+  "model": "qwen3.5:27b",
+  "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+  "commitment": "2655b9368ec3dd2374c43ffd73c056b2689b4908fff633b38346be7d08145e16"
+}

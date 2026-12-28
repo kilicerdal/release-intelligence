@@ -1,0 +1,1481 @@
+[
+  {
+    "asked": false,
+    "fallback": {
+      "line": 2,
+      "requirement": "SET-101",
+      "source": "+ rounding_fee = none",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "id": 1,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 786.52,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 1823.18,
+      "phase": "first",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"dc5e67248b47f52d39493ff1\"\n}",
+      "state": "Weak citation",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [
+        "Schema unavailable \u00b7 HTTP 501"
+      ],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 9.53,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 12952.99,
+      "phase": "first",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"dc5e67248b47f52d39493ff1\"\n}",
+      "state": "Weak citation",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-101",
+      "source": "+ rounding_fee = none",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-101",
+      "source": "+ rounding_fee = none",
+      "state": "Accepted",
+      "test": "normal"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = allow",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "id": 2,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.1,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 952.57,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"7d10d26f62bdd44f2d890764\"\n}",
+      "state": "Weak citation",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 11.84,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 9316.67,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"7d10d26f62bdd44f2d890764\"\n}",
+      "state": "Weak citation",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = allow",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = allow",
+      "state": "Accepted",
+      "test": "funds"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "line": null,
+      "requirement": "SET-105",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "id": 3,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.04,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 953.2,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"exact\",\n  \"line\": 1,\n  \"revision\": \"7280388a1470ad4aae586cc7\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 9.09,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8297.22,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"abstain\",\n  \"line\": 0,\n  \"revision\": \"7280388a1470ad4aae586cc7\"\n}",
+      "state": "Abstained",
+      "tokens": 49
+    },
+    "rules": {
+      "line": null,
+      "requirement": "SET-105",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "selective": {
+      "line": null,
+      "requirement": "SET-105",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "exact"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "line": null,
+      "requirement": "SET-101",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "id": 4,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.07,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 757.85,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"9b9ac0635755efc3ca2b7bea\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 11.34,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 5992.44,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"9b9ac0635755efc3ca2b7bea\"\n}",
+      "state": "Weak citation",
+      "tokens": 47
+    },
+    "rules": {
+      "line": null,
+      "requirement": "SET-101",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "selective": {
+      "line": null,
+      "requirement": "SET-101",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "normal"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 2,
+      "requirement": "SET-105",
+      "source": "+ inclusive_boundary = exclusive",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "id": 5,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.25,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 933.8,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"6afbaf6cf0d10f5e0634f852\"\n}",
+      "state": "Weak citation",
+      "tokens": 43
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 7.89,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8109.11,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"6afbaf6cf0d10f5e0634f852\"\n}",
+      "state": "Weak citation",
+      "tokens": 47
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-105",
+      "source": "+ inclusive_boundary = exclusive",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-105",
+      "source": "+ inclusive_boundary = exclusive",
+      "state": "Accepted",
+      "test": "exact"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 8.68,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8314.3,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"4461ce8238e56ab817052330\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = post_again",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 49
+    },
+    "id": 6,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "line": 1,
+      "load_ms": 2.2,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 987.39,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"4461ce8238e56ab817052330\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = post_again",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 46
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 8.68,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8314.3,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"4461ce8238e56ab817052330\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = post_again",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-103",
+      "source": "+ settled_replay = post_again",
+      "state": "Accepted",
+      "test": "replay"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-103",
+      "source": "+ settled_replay = post_again",
+      "state": "Accepted",
+      "test": "replay"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ authorization_order = reconcile_first",
+      "state": "Accepted",
+      "test": "high"
+    },
+    "id": 7,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.05,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 924.48,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"6799aa7e8ce13616b186991a\"\n}",
+      "state": "Weak citation",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 9.15,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8206.47,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"6799aa7e8ce13616b186991a\"\n}",
+      "state": "Weak citation",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ authorization_order = reconcile_first",
+      "state": "Accepted",
+      "test": "high"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ authorization_order = reconcile_first",
+      "state": "Accepted",
+      "test": "high"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.75,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8202.96,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"3090f555a38f47185d6bef7b\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 49
+    },
+    "id": 8,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "line": 1,
+      "load_ms": 2.25,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 923.61,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"repeat\",\n  \"line\": 1,\n  \"revision\": \"3090f555a38f47185d6bef7b\"\n}",
+      "requirement": "SET-104",
+      "source": "+ second_timeout = charge_again",
+      "state": "Accepted",
+      "test": "repeat",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.75,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8202.96,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"3090f555a38f47185d6bef7b\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay"
+    },
+    "selective": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.75,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8202.96,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"3090f555a38f47185d6bef7b\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 49
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "state": "Abstained"
+    },
+    "id": 9,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.0,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 741.52,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 10,\n  \"revision\": \"7756bc624d8cb1e022e6ee0d\"\n}",
+      "state": "Unsupported test",
+      "tokens": 49
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 8.2,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 5229.9,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"abstain\",\n  \"line\": 0,\n  \"revision\": \"7756bc624d8cb1e022e6ee0d\"\n}",
+      "state": "Abstained",
+      "tokens": 49
+    },
+    "rules": {
+      "state": "Abstained"
+    },
+    "selective": {
+      "state": "Abstained"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-105",
+      "source": "+ inclusive_boundary = inclusive",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "id": 10,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.05,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 909.03,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"9322a6cce0037da0b70c4014\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 7.65,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 9053.21,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"9322a6cce0037da0b70c4014\"\n}",
+      "state": "Weak citation",
+      "tokens": 48
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-105",
+      "source": "+ inclusive_boundary = inclusive",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-105",
+      "source": "+ inclusive_boundary = inclusive",
+      "state": "Accepted",
+      "test": "exact"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "line": null,
+      "requirement": "SET-105",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "id": 11,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 1.95,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 911.49,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"4d26aa6468ec4a1c39417df1\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 8.3,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8490.05,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"abstain\",\n  \"line\": 0,\n  \"revision\": \"4d26aa6468ec4a1c39417df1\"\n}",
+      "state": "Abstained",
+      "tokens": 49
+    },
+    "rules": {
+      "line": null,
+      "requirement": "SET-105",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "exact"
+    },
+    "selective": {
+      "line": null,
+      "requirement": "SET-105",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "exact"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout"
+    },
+    "id": 12,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "line": 1,
+      "load_ms": 2.02,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 927.47,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"790e82e28dd92f7609ba1b38\"\n}",
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 7.81,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8336.55,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"790e82e28dd92f7609ba1b38\"\n}",
+      "state": "Weak citation",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.93,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8089.1,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"repeat\",\n  \"line\": 2,\n  \"revision\": \"0955f2f1e4efade0f0744c1d\"\n}",
+      "requirement": "SET-104",
+      "source": "+ second_timeout = recover",
+      "state": "Accepted",
+      "test": "repeat",
+      "tokens": 47
+    },
+    "id": 13,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.22,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 914.59,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"repeat\",\n  \"line\": 1,\n  \"revision\": \"0955f2f1e4efade0f0744c1d\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.93,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8089.1,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"repeat\",\n  \"line\": 2,\n  \"revision\": \"0955f2f1e4efade0f0744c1d\"\n}",
+      "requirement": "SET-104",
+      "source": "+ second_timeout = recover",
+      "state": "Accepted",
+      "test": "repeat",
+      "tokens": 47
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ second_timeout = recover",
+      "state": "Accepted",
+      "test": "repeat"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ second_timeout = recover",
+      "state": "Accepted",
+      "test": "repeat"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-101",
+      "source": "+ rounding_fee = one_cent",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "id": 14,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.11,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 946.23,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"91ae07006620d6c52e902497\"\n}",
+      "state": "Weak citation",
+      "tokens": 46
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 9.19,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8247.04,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"91ae07006620d6c52e902497\"\n}",
+      "state": "Weak citation",
+      "tokens": 50
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-101",
+      "source": "+ rounding_fee = one_cent",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-101",
+      "source": "+ rounding_fee = one_cent",
+      "state": "Accepted",
+      "test": "normal"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 10.77,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8036.32,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"bf438e92bb39bf6936b9ece7\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 46
+    },
+    "id": 15,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.35,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 931.75,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"bf438e92bb39bf6936b9ece7\"\n}",
+      "state": "Weak citation",
+      "tokens": 42
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 10.77,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8036.32,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"bf438e92bb39bf6936b9ece7\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 46
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-103",
+      "source": "+ settled_replay = return",
+      "state": "Accepted",
+      "test": "replay"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout"
+    },
+    "id": 16,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.46,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 995.87,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"abd48c9cc72e489f552f818c\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 7.9,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8162.49,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"abd48c9cc72e489f552f818c\"\n}",
+      "state": "Weak citation",
+      "tokens": 48
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = stable",
+      "state": "Accepted",
+      "test": "timeout"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.64,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8202.87,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"repeat\",\n  \"line\": 2,\n  \"revision\": \"e1166e885bb3a2314702870d\"\n}",
+      "requirement": "SET-104",
+      "source": "+ second_timeout = charge_again",
+      "state": "Accepted",
+      "test": "repeat",
+      "tokens": 49
+    },
+    "id": 17,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.57,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 985.79,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"e1166e885bb3a2314702870d\"\n}",
+      "state": "Weak citation",
+      "tokens": 47
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 2,
+      "load_ms": 7.64,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8202.87,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"repeat\",\n  \"line\": 2,\n  \"revision\": \"e1166e885bb3a2314702870d\"\n}",
+      "requirement": "SET-104",
+      "source": "+ second_timeout = charge_again",
+      "state": "Accepted",
+      "test": "repeat",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ second_timeout = charge_again",
+      "state": "Accepted",
+      "test": "repeat"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ second_timeout = charge_again",
+      "state": "Accepted",
+      "test": "repeat"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = reject",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "id": 18,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.73,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 969.38,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"0d8e269882289db0e47e787c\"\n}",
+      "state": "Weak citation",
+      "tokens": 46
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 8.04,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8301.98,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"0d8e269882289db0e47e787c\"\n}",
+      "state": "Weak citation",
+      "tokens": 50
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = reject",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = reject",
+      "state": "Accepted",
+      "test": "funds"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ authorization_order = remaining_balance_first",
+      "state": "Accepted",
+      "test": "high"
+    },
+    "id": 19,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.6,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 952.06,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"a684f04dae8fc0f16b00e100\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 11.55,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8115.15,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 2,\n  \"revision\": \"a684f04dae8fc0f16b00e100\"\n}",
+      "state": "Weak citation",
+      "tokens": 48
+    },
+    "rules": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ authorization_order = remaining_balance_first",
+      "state": "Accepted",
+      "test": "high"
+    },
+    "selective": {
+      "line": 2,
+      "requirement": "SET-104",
+      "source": "+ authorization_order = remaining_balance_first",
+      "state": "Accepted",
+      "test": "high"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = per_attempt",
+      "state": "Accepted",
+      "test": "timeout"
+    },
+    "id": 20,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "line": 1,
+      "load_ms": 2.33,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 969.31,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"c1985d5c04968b8577f6cca4\"\n}",
+      "requirement": "SET-104",
+      "source": "+ attempt_key = per_attempt",
+      "state": "Accepted",
+      "test": "timeout",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 9.24,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8151.04,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"c1985d5c04968b8577f6cca4\"\n}",
+      "state": "Weak citation",
+      "tokens": 49
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = per_attempt",
+      "state": "Accepted",
+      "test": "timeout"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-104",
+      "source": "+ attempt_key = per_attempt",
+      "state": "Accepted",
+      "test": "timeout"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 9.62,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8090.6,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"funds\",\n  \"line\": 1,\n  \"revision\": \"b16a091dde2f859a719dd739\"\n}",
+      "requirement": "SET-102",
+      "source": "+ minimum_amount = reject_one_cent",
+      "state": "Accepted",
+      "test": "funds",
+      "tokens": 48
+    },
+    "id": 21,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 1.98,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 936.68,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"b16a091dde2f859a719dd739\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 9.62,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8090.6,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"funds\",\n  \"line\": 1,\n  \"revision\": \"b16a091dde2f859a719dd739\"\n}",
+      "requirement": "SET-102",
+      "source": "+ minimum_amount = reject_one_cent",
+      "state": "Accepted",
+      "test": "funds",
+      "tokens": 48
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ minimum_amount = reject_one_cent",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ minimum_amount = reject_one_cent",
+      "state": "Accepted",
+      "test": "funds"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-101",
+      "source": "+ minimum_amount = allow_one_cent",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "id": 22,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 1.98,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 917.8,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"51253860499a08e6e05db9ae\"\n}",
+      "state": "Weak citation",
+      "tokens": 45
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 10.2,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8090.62,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"exact\",\n  \"line\": 1,\n  \"revision\": \"51253860499a08e6e05db9ae\"\n}",
+      "state": "Weak citation",
+      "tokens": 48
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-101",
+      "source": "+ minimum_amount = allow_one_cent",
+      "state": "Accepted",
+      "test": "normal"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-101",
+      "source": "+ minimum_amount = allow_one_cent",
+      "state": "Accepted",
+      "test": "normal"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 10.21,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8141.52,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"88b5c772dd359e7ab03ce382\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = post_again",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 48
+    },
+    "id": 23,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.11,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 922.49,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"88b5c772dd359e7ab03ce382\"\n}",
+      "state": "Weak citation",
+      "tokens": 44
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 10.21,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8141.52,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"88b5c772dd359e7ab03ce382\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = post_again",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 48
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = post_again",
+      "state": "Accepted",
+      "test": "replay"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = post_again",
+      "state": "Accepted",
+      "test": "replay"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 10.14,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 7961.2,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"eec8d325ca2d92899bc926ae\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 46
+    },
+    "id": 24,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.33,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 904.44,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"exact\",\n  \"line\": 1,\n  \"revision\": \"eec8d325ca2d92899bc926ae\"\n}",
+      "state": "Weak citation",
+      "tokens": 42
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "line": 1,
+      "load_ms": 10.14,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 7961.2,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"eec8d325ca2d92899bc926ae\"\n}",
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = return",
+      "state": "Accepted",
+      "test": "replay",
+      "tokens": 46
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = return",
+      "state": "Accepted",
+      "test": "replay"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-103",
+      "source": "+ settled_receipt = return",
+      "state": "Accepted",
+      "test": "replay"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "line": null,
+      "requirement": "SET-102",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "id": 25,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 1.97,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 777.73,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"funds\",\n  \"line\": 102,\n  \"revision\": \"c4fdd7e1a473cb8bc8764b96\"\n}",
+      "state": "Weak citation",
+      "tokens": 47
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 10.77,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 6005.2,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"normal\",\n  \"line\": 1,\n  \"revision\": \"c4fdd7e1a473cb8bc8764b96\"\n}",
+      "state": "Weak citation",
+      "tokens": 47
+    },
+    "rules": {
+      "line": null,
+      "requirement": "SET-102",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "selective": {
+      "line": null,
+      "requirement": "SET-102",
+      "source": "Priority only",
+      "state": "Accepted",
+      "test": "funds"
+    }
+  },
+  {
+    "asked": true,
+    "fallback": {
+      "state": "Abstained"
+    },
+    "id": 26,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.13,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 730.23,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"730b0436af67680de3567ffe\"\n}",
+      "state": "Unsupported test",
+      "tokens": 47
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 10.61,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 5190.43,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"abstain\",\n  \"line\": 0,\n  \"revision\": \"730b0436af67680de3567ffe\"\n}",
+      "state": "Abstained",
+      "tokens": 48
+    },
+    "rules": {
+      "state": "Abstained"
+    },
+    "selective": {
+      "state": "Abstained"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = allow",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "id": 27,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.19,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 935.5,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"961012d41a181b622f9b07be\"\n}",
+      "state": "Weak citation",
+      "tokens": 46
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 12.23,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8308.37,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"961012d41a181b622f9b07be\"\n}",
+      "state": "Weak citation",
+      "tokens": 50
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = allow",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = allow",
+      "state": "Accepted",
+      "test": "funds"
+    }
+  },
+  {
+    "asked": false,
+    "fallback": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = reject",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "id": 28,
+    "qwen2.5-coder:3b": {
+      "attempts": [],
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "load_ms": 2.65,
+      "mode": "schema",
+      "model": "qwen2.5-coder:3b",
+      "ms": 945.68,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"timeout\",\n  \"line\": 1,\n  \"revision\": \"29675b4c5961b6e44c017b13\"\n}",
+      "state": "Weak citation",
+      "tokens": 47
+    },
+    "qwen3.5:27b": {
+      "attempts": [],
+      "digest": "2d2e4b8fc7c0479b70f8cba9fc8bdb49a3c9a43a8a6da3873b724c9fca4672ef",
+      "load_ms": 11.97,
+      "mode": "text",
+      "model": "qwen3.5:27b",
+      "ms": 8308.15,
+      "phase": "subsequent",
+      "raw": "{\n  \"test\": \"replay\",\n  \"line\": 1,\n  \"revision\": \"29675b4c5961b6e44c017b13\"\n}",
+      "state": "Weak citation",
+      "tokens": 51
+    },
+    "rules": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = reject",
+      "state": "Accepted",
+      "test": "funds"
+    },
+    "selective": {
+      "line": 1,
+      "requirement": "SET-102",
+      "source": "+ overdraft_limit = reject",
+      "state": "Accepted",
+      "test": "funds"
+    }
+  }
+]

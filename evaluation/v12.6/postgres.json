@@ -1,0 +1,329 @@
+{
+  "format": "ri-refund-race-2",
+  "limit": 10000,
+  "sessions": 2,
+  "isolation": "READ COMMITTED",
+  "trials": [
+    {
+      "policy": "candidate",
+      "waitObserved": true,
+      "secondUpdateMicros": 322,
+      "attempts": [
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 4000
+        },
+        {
+          "channel": "Portal",
+          "requested": 5000,
+          "opening": 10000,
+          "posted": 5000,
+          "balance": -1000
+        }
+      ],
+      "total": 11000,
+      "remaining": -1000,
+      "expected": [
+        6000
+      ]
+    },
+    {
+      "policy": "guarded",
+      "waitObserved": true,
+      "secondUpdateMicros": 186,
+      "attempts": [
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 4000
+        },
+        {
+          "channel": "Portal",
+          "requested": 5000,
+          "opening": 10000,
+          "posted": 0,
+          "balance": 4000
+        }
+      ],
+      "total": 6000,
+      "remaining": 4000,
+      "expected": [
+        6000
+      ]
+    },
+    {
+      "policy": "candidate",
+      "waitObserved": true,
+      "secondUpdateMicros": 136,
+      "attempts": [
+        {
+          "channel": "Portal",
+          "requested": 5000,
+          "opening": 10000,
+          "posted": 5000,
+          "balance": 5000
+        },
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": -1000
+        }
+      ],
+      "total": 11000,
+      "remaining": -1000,
+      "expected": [
+        5000
+      ]
+    },
+    {
+      "policy": "guarded",
+      "waitObserved": true,
+      "secondUpdateMicros": 131,
+      "attempts": [
+        {
+          "channel": "Portal",
+          "requested": 5000,
+          "opening": 10000,
+          "posted": 5000,
+          "balance": 5000
+        },
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 0,
+          "balance": 5000
+        }
+      ],
+      "total": 5000,
+      "remaining": 5000,
+      "expected": [
+        5000
+      ]
+    },
+    {
+      "policy": "candidate",
+      "waitObserved": true,
+      "secondUpdateMicros": 129,
+      "attempts": [
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 4000
+        },
+        {
+          "channel": "Portal",
+          "requested": 4000,
+          "opening": 10000,
+          "posted": 4000,
+          "balance": 0
+        }
+      ],
+      "total": 10000,
+      "remaining": 0,
+      "expected": [
+        6000,
+        4000
+      ]
+    },
+    {
+      "policy": "guarded",
+      "waitObserved": true,
+      "secondUpdateMicros": 146,
+      "attempts": [
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 4000
+        },
+        {
+          "channel": "Portal",
+          "requested": 4000,
+          "opening": 10000,
+          "posted": 4000,
+          "balance": 0
+        }
+      ],
+      "total": 10000,
+      "remaining": 0,
+      "expected": [
+        6000,
+        4000
+      ]
+    },
+    {
+      "policy": "candidate",
+      "waitObserved": true,
+      "secondUpdateMicros": 125,
+      "attempts": [
+        {
+          "channel": "Portal",
+          "requested": 4000,
+          "opening": 10000,
+          "posted": 4000,
+          "balance": 6000
+        },
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 0
+        }
+      ],
+      "total": 10000,
+      "remaining": 0,
+      "expected": [
+        4000,
+        6000
+      ]
+    },
+    {
+      "policy": "guarded",
+      "waitObserved": true,
+      "secondUpdateMicros": 1540,
+      "attempts": [
+        {
+          "channel": "Portal",
+          "requested": 4000,
+          "opening": 10000,
+          "posted": 4000,
+          "balance": 6000
+        },
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 0
+        }
+      ],
+      "total": 10000,
+      "remaining": 0,
+      "expected": [
+        4000,
+        6000
+      ]
+    },
+    {
+      "policy": "candidate",
+      "waitObserved": true,
+      "secondUpdateMicros": 1621,
+      "attempts": [
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 4000
+        },
+        {
+          "channel": "Portal",
+          "requested": 4001,
+          "opening": 10000,
+          "posted": 4001,
+          "balance": -1
+        }
+      ],
+      "total": 10001,
+      "remaining": -1,
+      "expected": [
+        6000
+      ]
+    },
+    {
+      "policy": "guarded",
+      "waitObserved": true,
+      "secondUpdateMicros": 1424,
+      "attempts": [
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": 4000
+        },
+        {
+          "channel": "Portal",
+          "requested": 4001,
+          "opening": 10000,
+          "posted": 0,
+          "balance": 4000
+        }
+      ],
+      "total": 6000,
+      "remaining": 4000,
+      "expected": [
+        6000
+      ]
+    },
+    {
+      "policy": "candidate",
+      "waitObserved": true,
+      "secondUpdateMicros": 1421,
+      "attempts": [
+        {
+          "channel": "Portal",
+          "requested": 4001,
+          "opening": 10000,
+          "posted": 4001,
+          "balance": 5999
+        },
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 6000,
+          "balance": -1
+        }
+      ],
+      "total": 10001,
+      "remaining": -1,
+      "expected": [
+        4001
+      ]
+    },
+    {
+      "policy": "guarded",
+      "waitObserved": true,
+      "secondUpdateMicros": 1596,
+      "attempts": [
+        {
+          "channel": "Portal",
+          "requested": 4001,
+          "opening": 10000,
+          "posted": 4001,
+          "balance": 5999
+        },
+        {
+          "channel": "Wallet",
+          "requested": 6000,
+          "opening": 10000,
+          "posted": 0,
+          "balance": 5999
+        }
+      ],
+      "total": 4001,
+      "remaining": 5999,
+      "expected": [
+        4001
+      ]
+    }
+  ],
+  "focus": {
+    "portalRequest": 4001,
+    "firstWriter": "Portal"
+  },
+  "checksum": "f29a03825e4ff78c77dc77756a81aaa778e8ca80c0684a6465a0902c826f41a8"
+}

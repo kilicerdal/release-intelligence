@@ -1,0 +1,18 @@
+{
+  "repo": "example/rewards",
+  "workflow": ".github/workflows/rewards.yml",
+  "dependencies": [],
+  "requirements": [
+    {
+      "key": "REBATE-7",
+      "title": "Round a 10% rebate up at exactly half a cent",
+      "severity": "Critical",
+      "paths": ["src/main/java/rewards/Rebate.java"],
+      "tests": [
+        "rewards.RebateTest::belowHalfCent",
+        "rewards.RebateTest::roundHalfUp",
+        "rewards.RebateTest::aboveHalfCent"
+      ]
+    }
+  ]
+}

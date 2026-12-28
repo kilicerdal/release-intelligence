@@ -1,0 +1,8 @@
+{
+  "id": "PARCEL-3",
+  "scope": "Domestic parcels weighing 1 through 1,000 grams",
+  "old": {"revision": 1, "throughGrams": 500, "lightCents": 500, "heavyCents": 800, "approved": true},
+  "proposal": {"revision": 2, "throughGrams": 499, "lightCents": 500, "heavyCents": 800, "approved": false},
+  "approvedChange": {"revision": 2, "throughGrams": 499, "lightCents": 500, "heavyCents": 800, "approved": true},
+  "retired": {"id": "PARCEL-2", "method": "legacyRate", "status": "retired", "replacement": "PARCEL-3", "reason": "The flat rate was replaced by a weight schedule."}
+}

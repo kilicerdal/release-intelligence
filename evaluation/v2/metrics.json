@@ -1,0 +1,31 @@
+{
+  "api_fees_usd": 0,
+  "critical": {
+    "ai": 0,
+    "fallback": 4,
+    "fixed": 1,
+    "priority": 1,
+    "random": 2,
+    "ranked": 4
+  },
+  "defective": 10,
+  "detectable": 9,
+  "discoveries": {
+    "ai": 1,
+    "fallback": 7,
+    "fixed": 1,
+    "priority": 1,
+    "random": 2,
+    "ranked": 7
+  },
+  "fallback_losses": 0,
+  "fallback_wins": 0,
+  "median_ms": 453.365,
+  "outputs": {
+    "Abstained": 1,
+    "Accepted": 3,
+    "Rejected": 16
+  },
+  "ties": 20,
+  "trials": 20
+}

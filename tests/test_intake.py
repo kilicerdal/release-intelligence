@@ -14,14 +14,19 @@ from artifacts import pack, sha
 from assurance.intake.evidence import Packet, assess, canonical, decode, inventory
 from assurance.intake.github import fetch
 from assurance.intake.journal import Decision, decision, project, render
-from assurance.intake.verify import packet
+from assurance.intake.verify import packet, verify
 from server import app
 
 NOW = datetime(2026, 1, 6, 12, 0, tzinfo=UTC)
 LOCAL = Identity()
 
 
-def test_unfamiliar_project_uses_the_same_map_engine():
+def test_unfamiliar_project_uses_the_same_map_engine(monkeypatch, tmp_path):
+    # The caller's default options and local pytest config must not filter the replay.
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PYTEST_ADDOPTS", "--collect-only")
+    (tmp_path / "pytest.ini").write_text("[pytest]\naddopts = --collect-only\n")
+    verify()
     data = assess(packet("upstream"))
     assert data["hard"] == data["risks"] == []
     assert len(data["rows"]) == 5 and len(data["tests"]) == 41

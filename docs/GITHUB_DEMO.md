@@ -1,6 +1,6 @@
 # Rehearse a pull request review
 
-**Local verification is available now. Hosted verification is pending.** The demonstration follows a single change to a fictional payment service. The importer reads an existing pull request and its matching workflow. It cannot open a PR, approve a change or deploy a release.
+This optional two-branch exercise is separate from [verification of the main branch](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml). The demonstration follows a single change to a fictional payment service. The importer reads an existing pull request and its matching workflow. It cannot open a PR, approve a change or deploy a release.
 
 [Importer](../github_import.py) · [Release evidence workflow](../.github/workflows/evidence.yml) · [Offline fixtures](../tests/test_github_demo.py) · [Evidence contract](EVIDENCE.md)
 

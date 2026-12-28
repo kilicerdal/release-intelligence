@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 from copy import deepcopy
+from hashlib import sha256
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -36,6 +37,7 @@ def test_plain_junit_locations_without_an_inherited_no_color(
 
 def test_offline_receipt_recomputes_every_control_without_launching_native_runners(
     monkeypatch,
+    tmp_path,
 ):
     def unavailable(*args, **kwargs):
         pytest.fail("offline command must not launch applications")
@@ -47,6 +49,32 @@ def test_offline_receipt_recomputes_every_control_without_launching_native_runne
     assert result["native"]["maintenanceExecutions"] == 12
     assert result["native"]["repaired"] == result["native"]["detected"] == 21
     assert [row["decision"] for row in result["shards"]] == ["COMPLETE"] + 8 * ["BLOCK"]
+
+    # The runner uses the live POM. The earlier study must still identify its own bytes.
+    for name in (report.POM, report.ARCHIVED_POM, report.ACTIVE_BUILD):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((report.ROOT / name).read_bytes())
+    assert (
+        report.pom_input(tmp_path) == report.read("observations")["inputs"][report.POM]
+    )
+    archived = tmp_path / report.ARCHIVED_POM
+    current = tmp_path / report.POM
+    manifest = tmp_path / report.ACTIVE_BUILD
+    original = archived.read_bytes()
+    archived.write_bytes(current.read_bytes())
+    with pytest.raises(ValueError, match="Original v10 Maven input"):
+        report.pom_input(tmp_path)
+    archived.write_bytes(original)
+    current.write_bytes(current.read_bytes().replace(b"5.13.4", b"5.13.5"))
+    with pytest.raises(ValueError, match="reviewed fingerprint"):
+        report.pom_input(tmp_path)
+    # Recomputing the live digest cannot silently approve a new library or test plan.
+    changed = json.loads(manifest.read_bytes())
+    changed["sha256"] = sha256(current.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="Only reviewed compiler"):
+        report.pom_input(tmp_path)
 
 
 @pytest.mark.parametrize("language", cases.LANGUAGES)

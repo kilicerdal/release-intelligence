@@ -16,6 +16,18 @@ from scripts.verification_contract import STAGES
 PROJECTS = {"chromium", "firefox", "webkit", "api"}
 MAX_CASES = 50
 MAX_BYTES = 16 * 1024**2
+REPLAY_ERRORS = {
+    b"ERROR: file or directory not found": "test files missing",
+    b"ImportError while importing test module": "test import",
+    b"ERROR collecting ": "test collection",
+    b"subprocess.TimeoutExpired:": "timeout",
+    b"subprocess.CalledProcessError:": "test process",
+    b"Unexpected upstream test module": "test identity",
+    b"Install the pinned upstream version": "package version",
+    b"inventory or outcomes changed": "test inventory",
+    b"differs from the reviewed case inventory": "test inventory",
+    b"ValueError:": "report validation",
+}
 
 
 def bounded_bytes(path):
@@ -129,6 +141,16 @@ def diagnostics(folder):
             }
     except (ValueError, OSError, RecursionError):
         return fallback
+    if stage in {"intake", "rollout"}:
+        # Report a fixed category only. Never export tracebacks or runner paths.
+        try:
+            log = bounded_bytes(folder / f"{stage}.log")
+        except (ValueError, OSError):
+            log = b""
+        for marker, category_name in REPLAY_ERRORS.items():
+            if marker in log:
+                report["category"] = category_name
+                break
     if stage in {"playwright", "pytest", "java"}:
         try:
             report.update(failed_cases(folder / f"{stage}.xml", stage == "playwright"))

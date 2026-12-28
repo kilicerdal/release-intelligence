@@ -1,6 +1,6 @@
 # Publication review · v15.0.0-rc.1
 
-**Local candidate only.** The [publication checklist](V150.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
+[The initial public commit](https://github.com/kilicerdal/release-intelligence/commit/d3739cec2ce9e933fb928155929a952d1212399c) matches the reviewed source archive. The [publication checklist](V150.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
 
 ## What enters the repository
 

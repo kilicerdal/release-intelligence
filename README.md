@@ -1,5 +1,7 @@
 # Release Intelligence
 
+[![Release evidence](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml/badge.svg?branch=main)](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml)
+
 **Would you ship a green build if it skipped the one purchase that matters?**
 
 [![Release Intelligence by Erdal Kilic. Purchases at $1.04 and $1.06 passed. The $1.05 purchase was never tested.](showcase/social-v14.png)](demo/interactive/index.html)
@@ -116,4 +118,4 @@ Use `sh verify.sh quick` for static checks and offline replays. With the [full p
 
 **Erdal Kilic · Independent SDET project · v15.0.0-rc.1**
 
-The workshop uses synthetic examples. A separate [public PR example](docs/PUBLIC_REVIEW.md) uses published metadata. This is a local review candidate. [Publication](docs/PUBLICATION.md) and hosted verification are pending.
+The workshop uses synthetic examples. A separate [public PR example](docs/PUBLIC_REVIEW.md) uses published metadata. [GitHub Actions](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) runs verification and recovery on each push to `main`. [Read the results](docs/VERIFICATION11.md#hosted-workflow) · [Publication review](docs/PUBLICATION.md)

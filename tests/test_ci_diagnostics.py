@@ -87,6 +87,11 @@ def test_long_report_is_bounded_and_malformed_data_has_no_fallback_text(tmp_path
     assert "private" not in json.dumps(result)
     (tmp_path / "playwright.xml").write_text("private unparseable")
     assert diagnostics(tmp_path)["report"] == "missing or invalid"
+    summary(tmp_path, "intake")
+    (tmp_path / "intake.log").write_text("ERROR collecting private/path\n")
+    replay = diagnostics(tmp_path)
+    assert replay["category"] == "test collection"
+    assert "private" not in json.dumps(replay)
     summary(tmp_path, "private")
     assert diagnostics(tmp_path)["stage"] == "unavailable"
     (tmp_path / "summary.json").write_text(

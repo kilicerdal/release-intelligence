@@ -58,7 +58,7 @@ async def check(scope):
                         result = await c.call_tool(
                             t.name, {"project": project, "case": source["case"]}
                         )
-                        assert not result.isError
+                        assert not result.is_error
                         verify_content(
                             t.name, json.loads(result.content[0].text), source
                         )
@@ -70,7 +70,7 @@ async def check(scope):
                     else {"case": 8}
                 )
                 result = await c.call_tool(t.name, args)
-                assert result.isError != ok
+                assert result.is_error != ok
                 if ok:
                     comparison = json.loads(result.content[0].text)
                     assert comparison["added"] == ["debits", "state", "statuses"]
@@ -80,10 +80,14 @@ async def check(scope):
                         for case in (8, 16)
                     ]
                 else:
+                    assert "Outside scope" in result.content[0].text
                     assert "observations.json" not in result.content[0].text
-        assert (
-            await c.call_tool("get_assessment", {"project": "northstar", "case": 999})
-        ).isError
+        missing = await c.call_tool(
+            "get_assessment", {"project": "northstar", "case": 999}
+        )
+        assert missing.is_error
+        reason = "Unknown snapshot" if scope == "northstar" else "Outside scope"
+        assert reason in missing.content[0].text
 
 
 if __name__ == "__main__":

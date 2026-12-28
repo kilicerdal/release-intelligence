@@ -1,11 +1,6 @@
 """Exercise the adapter against installed upstream tests and an isolated SQL journal."""
 
-import os
-import subprocess
-import sys
-from importlib.metadata import distribution, version
-from pathlib import Path
-from tempfile import TemporaryDirectory
+from importlib.metadata import distribution
 from uuid import UUID
 from xml.etree import ElementTree as ET
 
@@ -13,7 +8,7 @@ from fastapi import HTTPException
 
 from access import Identity
 from analysis_engine import ROOT, connect
-from assurance.intake.junit import MAX_XML, validated_root
+from assurance.intake.upstream import normalized_root, replay
 
 from .evidence import Packet, assess
 from .journal import Decision, amend, open_review, view
@@ -26,48 +21,19 @@ def packet(name):
 
 
 def normalize(path):
-    """Preserve each status and identity, dropping private or machine-specific metadata."""
-    with path.open("rb") as stream:
-        root = validated_root(stream.read(MAX_XML + 1))
-    for suite in root:
-        for k in ("hostname", "timestamp", "time"):
-            suite.attrib.pop(k, None)
-        for case in suite:
-            name = case.attrib["classname"]
-            case.set("classname", name[name.index("jsonschema.tests.") :])
-            case.attrib.pop("time", None)
+    root = normalized_root(path, "jsonschema")
     ET.indent(root)
     return ET.tostring(root, encoding="unicode")
 
 
 def verify():
     upstream = packet("upstream")
-    if version("jsonschema") != "4.26.0":
+    dist = distribution("jsonschema")
+    if dist.version != "4.26.0":
         raise RuntimeError("Install the pinned upstream version")
-    with TemporaryDirectory() as directory:
-        report = Path(directory) / "upstream.xml"
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "pytest",
-                "-q",
-                "-p",
-                "no:cacheprovider",
-                "--rootdir",
-                str(distribution("jsonschema").locate_file("").resolve()),
-                "--pyargs",
-                "jsonschema.tests.test_types",
-                "jsonschema.tests.test_utils",
-                f"--junitxml={report}",
-            ],
-            env={**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
-            cwd=directory,
-            check=True,
-            stdout=subprocess.PIPE,
-        )
-        replay = normalize(report)
-    result = assess(upstream.model_copy(update={"report": replay}))
+    with replay(dist, "jsonschema", "test_types", "test_utils") as report:
+        xml = normalize(report)
+    result = assess(upstream.model_copy(update={"report": xml}))
     if (
         result["hard"]
         or result["risks"]

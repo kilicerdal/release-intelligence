@@ -62,7 +62,27 @@ test("Queue preserves filters, review identity and return run", async ({
   const list = page.locator(".queueBox");
   await expect(list.getByRole("link", { name: /Northstar/i })).toBeVisible();
   await expect(list.getByText(/Practice · Reconcile/)).toHaveCount(0);
-  await search.fill("parcel");
+  // Parcel is also in the unfiltered list. Follow the debounced search through
+  // the real response before accepting a link for the selected release.
+  const [filtered] = await Promise.all([
+    page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        response.request().method() === "GET" &&
+        url.pathname === "/api/reviews" &&
+        url.searchParams.get("q") === "parcel"
+      );
+    }),
+    (async () => {
+      await search.pressSequentially("parcel");
+      await expect(search).toHaveValue("parcel");
+      await expect(page).toHaveURL(/[?&]q=parcel(?:&|$)/);
+    })(),
+  ]);
+  expect(filtered.status()).toBe(200);
+  const result = await filtered.json();
+  expect(result.total).toBe(1);
+  expect(result.items).toHaveLength(1);
   const parcel = list.getByRole("link", { name: /parcel/i });
   await expect(parcel).toHaveAttribute(
     "href",
@@ -70,6 +90,7 @@ test("Queue preserves filters, review identity and return run", async ({
   );
   await expect(list.getByRole("link")).toHaveCount(1);
   const selected = new URL((await parcel.getAttribute("href"))!, page.url());
+  expect(selected.searchParams.get("run")).toBe(String(result.items[0].id));
   await parcel.click();
   await expect(page).toHaveURL(selected.href);
   await expect(search).toHaveValue("parcel");

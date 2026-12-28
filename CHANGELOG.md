@@ -2,7 +2,24 @@
 
 These versions describe development milestones and review candidates. See [GitHub Actions](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) for verification of the public branch.
 
-## 15.0.0-rc.1 · Current review candidate
+## 15.0.0 · Prepared for review
+
+[Download guide](docs/RELEASE15.md) · [Launch](docs/LAUNCH15.md) · [Reproduction](docs/DELIVERY15.md) · [Final review](docs/REVIEW15.md)
+
+The eight labels below track internal development milestones. All downloads share the public version v15.0.0.
+
+| Work package | What changed |
+| --- | --- |
+| v15.1 | Added a one-minute tour, credited the author, improved the phone layout and linked decisions to source lines. |
+| v15.2 | Replayed eight dependency proposals and a browser regression. The [workflow](docs/WORKFLOWS15.md) tests proposed merges and provides a reusable JUnit action. |
+| v15.3 | Compared [recorded AI responses](docs/AI153.md) and added a concealed challenge with deterministic controls. |
+| v15.4 | Integrated the evidence and added checks for performance, release files and the deployed demo. |
+| v15.5 | Reproduced the [WebKit focus bug](docs/FOCUS15.md), retained failure diagnostics and checked overlapping gaps in archived proposals. |
+| v15.6 | Added an [engineering portfolio](docs/PORTFOLIO15.md), architecture diagram, WebKit brief and two-minute film with a transcript. |
+| v15.7 | Exercise saved decisions on the hosted demo, install the Action in isolated sample projects, test Compose restarts and check numerical claims against recorded evidence. |
+| v15.8 | Lead with the measured rebate impact, link directly to the exercises, compare single and repeated debits, and explain the scope of the assistant comparison. |
+
+## 15.0.0-rc.1 · Initial review candidate
 
 [Start here](docs/START_HERE.md) · [Sixteen acceptance checks](docs/V150.md) · [Recount the results](docs/VERIFICATION11.md)
 

@@ -13,7 +13,14 @@ import {
 } from "lucide-react";
 import { case14, dollars } from "./evidence14";
 import { useReviewDraft } from "./review-draft";
-import { bill as charge, observations, sequence, traceFor } from "./record15";
+import {
+  bill as charge,
+  observations,
+  repository,
+  sequence,
+  traceFor,
+} from "./record15";
+import { Attribution } from "./Attribution";
 
 const { weak, runs, strength, proof } = case14;
 const balance = sequence.final.remaining;
@@ -24,7 +31,7 @@ const items = [
     icon: GitBranch,
     title: "Would you ship this build?",
     prompt:
-      "A customer spends $1.05. The new 10% rebate rounds ties to the nearest even cent. The contract says to round half a cent up.",
+      "A $1.05 sale earns 10% back. Half a cent must round up. The change rounds ties to the nearest even cent.",
     context: "Maven · " + runs[1].passed + " passed · 0 failed",
     choices: ["Ship the change", "Hold for a tie case"],
     answer: 1,
@@ -146,7 +153,7 @@ function Exhibit({ index, progress }: { index: number; progress: number }) {
     return (
       <>
         <div className="rv-stamp">RebateTest.java</div>
-        <pre>{strength.weak.method.trim()}</pre>
+        <pre>{strength.weak.method.replace(/^ {4}/gm, "").trim()}</pre>
       </>
     );
   if (index === 2)
@@ -309,6 +316,7 @@ export function Challenge() {
       <section className="rv-finish">
         <div className="rv-ink">
           <small>Release Intelligence · Personal engineering report</small>
+          <Attribution />
           <h2 ref={heading} tabIndex={-1}>
             {points(answers)} of 5 decisions supported
           </h2>
@@ -328,6 +336,11 @@ export function Challenge() {
               onClick={() =>
                 download({
                   format: "ri-practice-1",
+                  tool: {
+                    name: "Release Intelligence",
+                    author: "Erdal Kilic",
+                    repository,
+                  },
                   scope: "Synthetic practice only",
                   first: points(first),
                   current: points(answers),
@@ -375,6 +388,7 @@ export function Challenge() {
   const Icon = active.icon;
   return (
     <>
+      <Attribution />
       <div className="rv-path" role="group" aria-label="Five review chapters">
         {items.map(({ name }, i) => (
           <span
@@ -386,7 +400,7 @@ export function Challenge() {
           </span>
         ))}
       </div>
-      <div className="rv-columns rv-chapter">
+      <div className="rv-columns rv-chapter" data-chapter={index}>
         <section className="rv-ink">
           <small>
             <Icon />

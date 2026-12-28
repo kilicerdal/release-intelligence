@@ -2,6 +2,10 @@
 
 **Would you release a change that passed both tests?** A retailer promised to round a half-cent rebate up. Try the decision before reading the result.
 
+The [engineering portfolio](PORTFOLIO15.md) connects the Java change, the [WebKit payment replay](FOCUS15.md) and the AI study.
+
+Start with the [60-second tour](https://kilicerdal.github.io/release-intelligence/#one-minute) or use the [offline copy](PORTABLE124.md) if Pages is serving an earlier build. For a deeper review, follow [what happened when the project checked itself](WORKFLOWS15.md) or [where AI reviewers disagreed](AI153.md).
+
 - **In your browser**, [take the five-minute challenge](https://kilicerdal.github.io/release-intelligence/#case-review) or [explore all cases](https://kilicerdal.github.io/release-intelligence/). The examples use recorded synthetic evidence.
 - **Offline**, open the [HTML file](../demo/interactive/index.html) on GitHub, choose **Download raw file** and open the saved copy.
 - **With the [local dashboard](../README.md#try-it-locally)**, open [the review](http://127.0.0.1:3000/challenge#case-review). Use the port printed by the launcher. The dashboard can also run live PostgreSQL checks.

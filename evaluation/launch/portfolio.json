@@ -1,0 +1,140 @@
+{
+  "summary": "All 8 proposals lacked a tested merge. Two also lacked hosted image checks.",
+  "public": [
+    {
+      "label": "SettlementLab",
+      "repo": "kilicerdal/settlementlab",
+      "number": 37,
+      "workflow": 51922401574,
+      "title": "V4.6.0: state-machine campaigns, combined recovery and mutation qualification",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "files": 15,
+      "jobs": 10,
+      "attempt": 1,
+      "observed": "2026-12-28",
+      "successful_jobs": 10,
+      "test_paths": [
+        "tests/integration/test_v46_combined_failures.py",
+        "tests/integration/test_v46_stateful.py"
+      ],
+      "association": "Matching branch and head",
+      "verdict": "Insufficient evidence",
+      "reason": "Workflow status and changed test paths do not identify the assertions executed against the tested tree."
+    },
+    {
+      "label": "Healthcare Quality Lab",
+      "repo": "kilicerdal/healthcare-quality-lab",
+      "number": 27,
+      "workflow": 51927097865,
+      "title": "Improve focused AI expectations and explicit request deadlines",
+      "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+      "files": 16,
+      "jobs": 5,
+      "attempt": 1,
+      "observed": "2026-12-28",
+      "successful_jobs": 1,
+      "test_paths": [
+        "tests/unit/test_focused_expectations.py"
+      ],
+      "association": "Matching branch and head",
+      "verdict": "Insufficient evidence",
+      "reason": "Workflow status and changed test paths do not identify the assertions executed against the tested tree."
+    },
+    {
+      "label": "Agent Reliability Lab",
+      "repo": "kilicerdal/agent-reliability-lab",
+      "number": 41,
+      "workflow": 51920239189,
+      "title": "Show all eight recovery scenarios in the evidence viewer",
+      "head": "285bcf53a2f693558281190aca29904ab531c485",
+      "files": 4,
+      "jobs": 2,
+      "attempt": 1,
+      "observed": "2026-12-27",
+      "successful_jobs": 2,
+      "test_paths": [
+        "dashboard/tests/showcase.spec.ts"
+      ],
+      "association": "Matching branch and head",
+      "verdict": "Insufficient evidence",
+      "reason": "Workflow status and changed test paths do not identify the assertions executed against the tested tree."
+    }
+  ],
+  "reviews": [
+    {
+      "number": 1,
+      "decision": "BLOCK",
+      "missing": [
+        "runtime::image"
+      ],
+      "policy": [
+        "IMAGE-1"
+      ]
+    },
+    {
+      "number": 2,
+      "decision": "REVIEW",
+      "missing": [],
+      "policy": [
+        "JAVA-1",
+        "DOC-1",
+        "CORE-1"
+      ]
+    },
+    {
+      "number": 3,
+      "decision": "BLOCK",
+      "missing": [
+        "runtime::image"
+      ],
+      "policy": [
+        "IMAGE-1"
+      ]
+    },
+    {
+      "number": 4,
+      "decision": "REVIEW",
+      "missing": [],
+      "policy": [
+        "JAVA-1",
+        "DOC-1",
+        "CORE-1"
+      ]
+    },
+    {
+      "number": 5,
+      "decision": "REVIEW",
+      "missing": [],
+      "policy": [
+        "CI-1"
+      ]
+    },
+    {
+      "number": 6,
+      "decision": "REVIEW",
+      "missing": [],
+      "policy": [
+        "WEB-1",
+        "DOC-1"
+      ]
+    },
+    {
+      "number": 7,
+      "decision": "REVIEW",
+      "missing": [],
+      "policy": [
+        "CI-1"
+      ]
+    },
+    {
+      "number": 8,
+      "decision": "REVIEW",
+      "missing": [],
+      "policy": [
+        "MCP-1",
+        "DOC-1",
+        "CORE-1"
+      ]
+    }
+  ]
+}

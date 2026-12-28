@@ -2,19 +2,23 @@
 
 [![Release evidence](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml/badge.svg?branch=main)](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml)
 
-**Would you ship a green build if it skipped the one purchase that matters?**
+**Two tests passed. Would you ship?**
 
-[![Release Intelligence by Erdal Kilic. Purchases at $1.04 and $1.06 passed. The $1.05 purchase was never tested.](showcase/social-v14.png)](https://kilicerdal.github.io/release-intelligence/)
+A Java rebate change passed at $1.04 and $1.06. The suite skipped $1.05. An independent check of every whole-cent price from $0 to $100 found a one-cent underpayment at **500 of 10,001 prices**. After the repair, the same check found **0 mismatches**.
 
-**[Take the five-minute challenge](https://kilicerdal.github.io/release-intelligence/#case-review)** · [Explore all cases](https://kilicerdal.github.io/release-intelligence/)
+**[Take the five-minute release challenge →](https://kilicerdal.github.io/release-intelligence/#case-review)**
 
-Make five release decisions, inspect the evidence and save or print your review. No account or installation required. To work offline, open the [single HTML file](demo/interactive/index.html), choose **Download raw file** and open the saved copy.
+Make five decisions, inspect the evidence and save your report. The customer scenarios are synthetic. No installation, sign-in or model account is required.
 
-[Watch the 30-second answer](showcase/Release-Intelligence-v13-intro.mp4) · [Two-minute demo](showcase/Release-Intelligence-v14.4.mp4) · [Transcript](showcase/Release-Intelligence-v14.4.md) · [One-page case study](showcase/Release-Intelligence-v14.4.pdf) · [Run locally](#try-it-locally) · [Interview guide](docs/INTERVIEW129.md) · [MIT](LICENSE)
+[![The green build skipped the half-cent tie. Open the release challenge.](showcase/social-v14.png)](https://kilicerdal.github.io/release-intelligence/#case-review)
 
-I built Release Intelligence to connect changes in Git to the customer promises they put at risk. It checks which required tests appear in a JUnit report. In the Java investigations, controlled replays show whether those tests catch a known defect.
+I’m Erdal Kilic. I built this independent SDET project to connect a Git change to the customer promise it could break. The tool checks whether required tests ran. A controlled replay shows whether those tests could actually catch the defect.
 
-**[Start here](docs/START_HERE.md)** to follow one decision from the dashboard to the Java source, the test report and the release gate.
+**Explore the v15.0.0 demo** · [60-second tour](https://kilicerdal.github.io/release-intelligence/#one-minute) · [Engineering portfolio](https://kilicerdal.github.io/release-intelligence/#portfolio) · [WebKit payment replay](https://kilicerdal.github.io/release-intelligence/#payment-focus)
+
+If the hosted demo is still on an earlier build, open the [single HTML file](demo/interactive/index.html) with **Download raw file** and launch it locally. The [guided walkthrough](docs/START_HERE.md) follows the first decision back to source.
+
+[Watch the two-minute demo](showcase/Release-Intelligence-v15.0.0.mp4) · [Transcript](showcase/Release-Intelligence-v15.0.0.md) · [Design decisions](docs/PORTFOLIO15.md) · [Run locally](#try-it-locally)
 
 ## A one-cent regression
 
@@ -43,9 +47,25 @@ The generator reads the [written rule](evaluation/v12.11/rebate/contract.json) t
 
 Remove the `assertEquals` line and the defective build passes. Restore it and the same revision fails. The repair passes this test and [all 10,001 whole-cent purchases from $0 to $100](docs/REGRESSION129.md#which-inputs-actually-fail).
 
-## How well did AI catch a shared mistake?
+## How the release decision works
 
-I gave local Qwen 3.5 27B **120 new synthetic receipts**. I kept the answers out of the prompts and scored every first reply. Accepting matching program and test amounts got 100 decisions right. Qwen got 102. It approved **18 of the 20 shared errors**, each with 100% stated confidence. A separate implementation of the written rules matched all 120 answers on this controlled set.
+![Git paths and policy identify required tests. The Python CLI checks JUnit results. A person reviews the supporting evidence.](showcase/release-architecture.svg)
+
+[Trace the architecture](docs/PORTFOLIO15.md) · [Run the reusable GitHub Action](docs/WORKFLOWS15.md#use-the-reusable-action)
+
+## What the project caught in its own code
+
+**A WebKit test exposed a lost edit.** I entered $333.33. The simulator kept $25.00 because the surrounding panel took keyboard focus. Replaying the same retry sequence with the focus order corrected changed the faulty build’s balance from $900.00 to $0.01. The safe build debited once and kept $666.67. [Reproduce the regression](docs/FOCUS15.md) or [read the one-page case study](showcase/Release-Intelligence-v15.0.0.pdf).
+
+**I also reviewed eight green dependency proposals.** All 8 proposals lacked a tested merge. Two also lacked hosted image checks. The archived evidence produced two blocks and six requests for review. [Replay the eight decisions](docs/WORKFLOWS15.md).
+
+## When would I trust an AI reviewer?
+
+**Six first replies to the same eight changes.** I compared ChatGPT Instant, GitHub Copilot Fusion, Claude Sonnet 5.6, Codex and two local Qwen models on a synthetic rainfall counter. On edit 7, four assistants correctly chose SAFE. Qwen 3.5 27B flagged a test that still passed. The parser rejected the Qwen 2.5 Coder 3B batch for formatting. Collection conditions varied, so these results describe one exercise and cannot rank the models.
+
+[Replay the disagreement](https://kilicerdal.github.io/release-intelligence/#ai-evaluation) · [Inspect the prompt and scoring rules](docs/TRIALS.md) · [Compare the recorded replies](docs/AI153.md)
+
+**A separate billing study.** I gave local Qwen 3.5 27B **120 synthetic receipts** and withheld the answers. Accepting matching program and test amounts got 100 decisions right. Qwen got 102. It approved **18 of the 20 shared errors**, each with 100% stated confidence. A separate implementation of the rules used to generate the bills matched all 120 answers. I use AI to propose tests and keep release decisions tied to evidence.
 
 [Inspect the study](docs/AI144.md) · [Recount the results](evaluation/v14.3/report.json) · [Review the first replies](evaluation/v14.3/first-replies.json)
 
@@ -62,7 +82,7 @@ The [interactive workshop](docs/WORKSHOP144.md) uses recorded results. The local
 
 ## Verification
 
-[GitHub verified the deployed version](https://github.com/kilicerdal/release-intelligence/actions/runs/52242377857) on Ubuntu. The [deployment](https://github.com/kilicerdal/release-intelligence/actions/runs/52311527171) serves the same HTML as the offline copy. The badge above tracks the latest run on `main`.
+[GitHub verified commit 70349e6](https://github.com/kilicerdal/release-intelligence/actions/runs/52317109823) on Ubuntu. The badge tracks the latest run on `main`. [Pages deployments](https://github.com/kilicerdal/release-intelligence/actions/workflows/pages.yml) are approved separately. The offline file in this checkout may be newer than the hosted tour.
 
 ### Local results
 
@@ -72,7 +92,7 @@ The [interactive workshop](docs/WORKSHOP144.md) uses recorded results. The local
 
 The total counts each browser execution in Chromium, Firefox and WebKit. API cases run separately. The 30 experimental Maven builds, input sweeps, model replies and overlapping quick suite stay outside that total.
 
-[Results](evaluation/v15.0/verification.json) · [Execution records](evaluation/v15.0/executions.json) · [Recount offline](docs/VERIFICATION11.md) · [16 acceptance checks](docs/V150.md) · [Accessibility review](docs/ACCESSIBILITY.md)
+[Results](evaluation/v15.0/verification.json) · [Execution records](evaluation/v15.0/executions.json) · [Recount offline](docs/VERIFICATION11.md) · [Release checklist](docs/V150.md) · [Accessibility review](docs/ACCESSIBILITY.md)
 
 ## Try it locally
 
@@ -122,6 +142,6 @@ Use `sh verify.sh quick` for static checks and offline replays. With the [full p
 
 [Architecture](docs/ENGINEERING129.md) · [Engineering guide](docs/README.md) · [Evidence catalog](evaluation/README.md) · [Release history](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-**Erdal Kilic · Independent SDET project · v15.0.0-rc.1**
+**Erdal Kilic · Independent SDET project · v15.0.0**
 
 The workshop uses synthetic examples. A separate [public PR example](docs/PUBLIC_REVIEW.md) uses published metadata. [GitHub Actions](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) runs verification and recovery on each push to `main`. [Read the results](docs/VERIFICATION11.md#hosted-workflow) · [Publication review](docs/PUBLICATION.md)

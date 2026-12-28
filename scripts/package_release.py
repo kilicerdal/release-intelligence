@@ -38,7 +38,7 @@ else:
     )
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "Release-Intelligence-v15.0.0-rc.1"
+RELEASE = "Release-Intelligence-v15.0.0"
 BLOCKED = {
     ".local",
     ".git",

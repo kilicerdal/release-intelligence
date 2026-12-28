@@ -7,10 +7,21 @@ test("The workspace directory keeps run context and restores keyboard focus", as
   const open = page.getByRole("button", { name: "Workspaces", exact: true });
   await open.click();
   const directory = page.getByRole("dialog", { name: "Workspaces" });
-  await expect(directory.getByRole("link")).toHaveCount(26);
+  await expect(directory.getByRole("link")).toHaveCount(31);
   await expect(
     directory.getByRole("link", { name: "Java regression" }),
   ).toHaveAttribute("href", "/regression?run=17");
+  for (const [label, route] of [
+    ["WebKit investigation", "/regression-story"],
+    ["Engineering portfolio", "/portfolio"],
+    ["Payment focus bug", "/regression-story/payment"],
+    ["Engineering evidence", "/proof"],
+    ["Model comparison", "/ai-evaluation"],
+  ]) {
+    await expect(
+      directory.getByRole("link", { name: label, exact: true }),
+    ).toHaveAttribute("href", route + "?run=17");
+  }
   await expect(directory.locator("[aria-current=page]")).toHaveText(
     "Start here",
   );
@@ -24,6 +35,23 @@ test("The workspace directory keeps run context and restores keyboard focus", as
   await input.fill("hiring manager");
   await input.press("Enter");
   await expect(page).toHaveURL("/start?run=17");
+  for (const [route, section] of [
+    ["/proof", "engineering"],
+    ["/portfolio", "portfolio"],
+    ["/regression-story/payment", "payment-focus"],
+    ["/regression-story", "regression-story"],
+    ["/ai-evaluation", "ai-evaluation"],
+  ]) {
+    await page.goto(route + "?run=17");
+    await expect(page.locator("main")).toHaveAttribute(
+      "data-exercise",
+      section,
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Workspaces", exact: true }),
+    ).toBeVisible();
+  }
 });
 
 test("Phone visitors can navigate all groups and close the directory", async ({
@@ -35,7 +63,7 @@ test("Phone visitors can navigate all groups and close the directory", async ({
   await menu.click();
   await page.getByRole("button", { name: "Workspaces", exact: true }).click();
   const box = page.getByRole("dialog", { name: "Workspaces" });
-  await expect(box.getByRole("link")).toHaveCount(26);
+  await expect(box.getByRole("link")).toHaveCount(31);
   expect(await box.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
     true,
   );

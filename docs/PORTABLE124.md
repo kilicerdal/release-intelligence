@@ -1,8 +1,16 @@
 # Make a release decision offline
 
-Save the [single HTML file](../demo/interactive/index.html) using **Download raw file** and open the saved copy in a browser. JavaScript must be enabled. No install, account or network connection is needed. The examples use synthetic records.
+Save the [single HTML file](../demo/interactive/index.html) using **Download raw file** and open the saved copy in a browser. JavaScript must be enabled. No install, account or network connection is needed. Customer examples use synthetic records. The engineering pages also include public workflow snapshots.
 
-The file opens on **All cases**. Use Tab to move, Enter to follow a link and Enter or Space to activate a button. Use the theme button to change the appearance. The incident is a historical v8.4 scenario inside the v15.0 tour.
+The file opens on **All cases**. Use Tab to move, Enter to follow a link and Enter or Space to activate a button. Use the theme button to change the appearance. The v15.0.0 tour also includes a historical incident exercise.
+
+## Explore in one minute
+
+Choose **60-second tour** (`#one-minute`). Pause to inspect the proposed test and move between steps with the controls. From All cases, choose **Explore the engineering evidence** (`#engineering`) for historical pull requests or **Evaluate the AI reviewer** (`#ai-evaluation`) for recorded replies. Follow the WebKit investigation (`#regression-story`) to compare two revisions. Links to GitHub open online. All review exercises work offline.
+
+## Investigate a lost payment edit
+
+Choose **Engineering portfolio** (`#portfolio`) and switch between the original tests, the assertion and the repair. Choose **Reproduce the focus bug** (`#payment-focus`) for the recorded WebKit experiment. Step through all four requests. Compare the original input, corrected input and single-debit balance. After three debits of $333.33, the faulty provider rejects the fourth attempt. The safe provider leaves $666.67. The [reproduction guide](FOCUS15.md) runs a fresh comparison locally.
 
 ## Make five decisions
 

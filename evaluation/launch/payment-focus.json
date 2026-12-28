@@ -1,0 +1,60 @@
+{
+  "engine": "webkit",
+  "source": "e84eb43a4b882f69cef204751569ec7563ec66485cd8c196b38d657380915758",
+  "model": "935fec078baba29999b6eac153267a12b554488b72c388cc17188abc3a206f74",
+  "simulator": "8f26ac3858fa82e1637a52f4ee40c32994ae5049f3a0141307720feb4733fc39",
+  "before": {
+    "focus": [
+      "payment",
+      "panel"
+    ],
+    "ready": false,
+    "input": "25.00",
+    "rows": [
+      {
+        "balance": "$975.00",
+        "status": "504"
+      },
+      {
+        "balance": "$950.00",
+        "status": "504"
+      },
+      {
+        "balance": "$925.00",
+        "status": "504"
+      },
+      {
+        "balance": "$900.00",
+        "status": "200"
+      }
+    ],
+    "settled": "$975.00"
+  },
+  "after": {
+    "focus": [
+      "panel",
+      "payment"
+    ],
+    "ready": true,
+    "input": "333.33",
+    "rows": [
+      {
+        "balance": "$666.67",
+        "status": "504"
+      },
+      {
+        "balance": "$333.34",
+        "status": "504"
+      },
+      {
+        "balance": "$0.01",
+        "status": "504"
+      },
+      {
+        "balance": "$0.01",
+        "status": "409"
+      }
+    ],
+    "settled": "$666.67"
+  }
+}

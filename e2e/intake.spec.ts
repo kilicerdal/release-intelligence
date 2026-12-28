@@ -77,8 +77,35 @@ test("map a different JUnit suite on a small screen and catch a missing check", 
       '<testsuite tests="1"><testcase classname="desk.Price" name="tax"/></testsuite>',
     ),
   });
+  // Select the first editable field as soon as the mapping becomes available.
+  // Navigation must not take focus back on a subsequent animation frame.
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      const first = document.querySelector<HTMLInputElement>(
+        'main[data-intake="mapping"] input:not([type="file"]):enabled',
+      );
+      if (!first) return;
+      observer.disconnect();
+      first.focus();
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["disabled"],
+    });
+  });
   await page.getByRole("button", { name: "Continue to mapping" }).click();
-  await page.getByLabel("Repository").fill("example/shop");
+  const repository = page.getByLabel("Repository");
+  await expect(repository).toBeEditable();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await expect(repository).toBeFocused();
+  await page.keyboard.insertText("example/shop");
+  await expect(repository).toHaveValue("example/shop");
   await page.getByLabel("Revision").fill("build-1");
   await page.getByLabel("Changed paths").fill("shop/tax.py");
   await page.getByLabel("Key", { exact: true }).fill("PAY-22");
@@ -87,7 +114,30 @@ test("map a different JUnit suite on a small screen and catch a missing check", 
   await page
     .getByLabel("Required test IDs")
     .fill("desk.Price::tax\ndesk.Price::discount");
+  const preview = page.waitForResponse(
+    (response) =>
+      response.request().method() === "POST" &&
+      new URL(response.url()).pathname === "/api/intake/preview",
+  );
   await page.getByRole("button", { name: "Check evidence" }).click();
+  const response = await preview;
+  expect(response.request().postDataJSON()).toMatchObject({
+    changed: ["shop/tax.py"],
+    revision: "build-1",
+    policy: {
+      repo: "example/shop",
+      requirements: [
+        {
+          key: "PAY-22",
+          title: "Apply tax before discount",
+          paths: ["shop/"],
+          tests: ["desk.Price::tax", "desk.Price::discount"],
+        },
+      ],
+    },
+  });
+  expect(response.status()).toBe(200);
+  expect((await response.json()).hard).toContain("PAY-22 has missing evidence");
   await expect(page.getByText("PAY-22 has missing evidence")).toBeVisible();
   await expect(page.locator("html")).toHaveJSProperty("scrollWidth", 390);
 });

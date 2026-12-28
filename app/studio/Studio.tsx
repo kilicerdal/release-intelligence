@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ArrowRight,
   Check,
@@ -82,10 +83,8 @@ function Start({
                     <button
                       key={s}
                       onClick={() => {
-                        record(s);
-                        window.requestAnimationFrame(() =>
-                          outcome.current?.focus(),
-                        );
+                        flushSync(() => record(s));
+                        outcome.current?.focus();
                       }}
                     >
                       {i ? <Search /> : <Check />}
@@ -225,11 +224,11 @@ export function Studio({ offline = false }: { offline?: boolean }) {
       if (persona) chooseRole((active) => (active ? persona.id : null));
     }
     function follow() {
-      sync();
-      window.requestAnimationFrame(() => {
-        panel.current?.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-      });
+      // Focus the committed panel before someone can start typing in it.
+      // A deferred focus can steal the first edit from the payment field.
+      flushSync(sync);
+      panel.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
     sync();
     window.addEventListener("hashchange", follow);

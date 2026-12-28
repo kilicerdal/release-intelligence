@@ -117,6 +117,8 @@ const js = buildSync({
   target: "es2020",
   jsx: "automatic",
   preserveSymlinks: true,
+  // Keep data-bearing whitespace in generated JS strings escaped on one line.
+  supported: { "template-literal": false },
   minify: true,
   legalComments: "inline",
   write: false,
@@ -166,6 +168,9 @@ ${read("app/decision/race14.css")}
 ${read("app/challenge/workshop.css")}
 ${read("app/challenge/blind144.css")}
 ${read("app/architecture/trace.css")}
+${read("app/proof/proof.css")}
+${read("app/portfolio/portfolio.css")}
+${read("app/ai-evaluation/evaluation.css")}
 </style>
 </head><body><div id="root"></div><noscript>Enable JavaScript to play this local release scenario. No network connection is required.</noscript>
 <template id="third-party-licenses">${notices.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</template>

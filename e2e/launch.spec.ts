@@ -54,6 +54,39 @@ test("a nested Pages path serves the whole tour from one HTML document", async (
     await expect(
       page.getByRole("link", { name: "Trace the architecture", exact: true }),
     ).toHaveAttribute("href", "#system-trace");
+    const story = page.getByRole("region", {
+      name: "Why I built Release Intelligence",
+    });
+    await expect(story).toContainText("Built by Erdal Kilic");
+    await expect(
+      story.getByRole("link", { name: /View on GitHub/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/kilicerdal/release-intelligence",
+    );
+    for (const id of [
+      "engineering",
+      "regression-story",
+      "ai-evaluation",
+      "payment-focus",
+    ]) {
+      await expect(story.locator('a[href="#' + id + '"]')).toBeVisible();
+    }
+    const portfolio = page.getByRole("link", {
+      name: "Engineering portfolio",
+      exact: true,
+    });
+    await expect(portfolio).toHaveAttribute("href", "#portfolio");
+    await expect(portfolio).toBeInViewport({ ratio: 1 });
+    await open("Engineering portfolio");
+    await show("portfolio");
+    await open("All cases");
+    await show("home");
+    await open("60-second tour");
+    await show("one-minute");
+    await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
+    await page.getByRole("button", { name: "Next scene" }).press("Enter");
+    await expect(page.locator("main")).toContainText("10¢ of 11¢");
     await open("Take the five-minute challenge");
     await show("case-review");
     const button = (name: string) =>
@@ -138,6 +171,28 @@ test("a nested Pages path serves the whole tour from one HTML document", async (
     await expect(
       page.getByRole("button", { name: "Download PDF" }),
     ).toBeVisible();
+    await page.clock.install();
+    await page.evaluate(() => {
+      location.hash = "one-minute";
+    });
+    await show("one-minute");
+    const scene = page.locator(".sx-reel");
+    await expect(scene).toContainText("Scene 1 of 4");
+    await button("Play tour").press("Enter");
+    await expect(button("Pause tour")).toBeVisible();
+    await page.clock.runFor(15100);
+    await expect(scene).toContainText("Scene 2 of 4");
+    await button("Pause tour").press("Enter");
+    await page.clock.runFor(16000);
+    await expect(scene).toContainText("Scene 2 of 4");
+    await button("Resume tour").press("Enter");
+    await page.clock.runFor(46000);
+    await expect(scene).toContainText("Review the repair");
+    await button("Replay tour").press("Enter");
+    await expect(scene).toContainText("Scene 1 of 4");
+    await button("3 · Repair").press("Enter");
+    await expect(scene).toContainText("10,001 amounts per build");
+    await expect(button("Resume tour")).toBeVisible();
     expect(seen).toEqual(Array(4).fill("GET " + mount));
     expect(errors).toEqual([]);
   } finally {

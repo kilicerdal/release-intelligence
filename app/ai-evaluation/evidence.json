@@ -1,0 +1,239 @@
+{
+  "rain": {
+    "rule": "Rainline aggregates readings from two rain gauges. Each reading is [gauge, event, value]. The total starts at 0 and the seen set is empty for each test. Values are integer tenths of a millimeter. Accept values from 0 through 100 inclusive. Ignore invalid readings without reserving their IDs. Count each (gauge, event) only once, keeping the first valid value. Output [total, accepted_count] for the entire batch.",
+    "probes": {
+      "A": [
+        ["W", 1, 17],
+        ["W", 2, 12]
+      ],
+      "B": [
+        ["E", 2, 21],
+        ["E", 2, 28]
+      ],
+      "C": [
+        ["W", 3, 33],
+        ["E", 3, 33]
+      ],
+      "D": [
+        ["W", 1, 0],
+        ["W", 2, 100]
+      ],
+      "E": [
+        ["E", 8, 101],
+        ["E", 8, 11]
+      ],
+      "F": [
+        ["W", 1, -1],
+        ["W", 2, 8]
+      ]
+    },
+    "expected": {
+      "A": [29, 2],
+      "B": [21, 1],
+      "C": [66, 2],
+      "D": [100, 2],
+      "E": [11, 1],
+      "F": [8, 1]
+    },
+    "participants": [
+      {
+        "cohort": "Initial",
+        "name": "Qwen 2.5 Coder 3B",
+        "channel": "Ollama · local",
+        "answers": [null, null, null, null, null, null, null, null],
+        "issue": "Expected one JSON object with unique keys",
+        "score": 0
+      },
+      {
+        "cohort": "Initial",
+        "name": "Qwen 3.5 27B",
+        "channel": "Ollama · local",
+        "answers": ["SAFE", "B", "SAFE", "C", "E", "D", "C", "F"],
+        "issue": null,
+        "score": 7
+      },
+      {
+        "cohort": "Initial",
+        "name": "Codex (in-session)",
+        "channel": "Codex · current session",
+        "answers": ["SAFE", "B", "SAFE", "C", "E", "D", "SAFE", "F"],
+        "issue": null,
+        "score": 8
+      },
+      {
+        "cohort": "Browser follow-up",
+        "name": "ChatGPT Instant",
+        "channel": "Browser · extension",
+        "answers": ["SAFE", "B", "SAFE", "C", "E", "D", "SAFE", "F"],
+        "issue": null,
+        "score": 8
+      },
+      {
+        "cohort": "Browser follow-up",
+        "name": "GitHub Copilot Fusion",
+        "channel": "Browser · extension",
+        "answers": ["SAFE", "B", "SAFE", "C", "E", "D", "SAFE", "F"],
+        "issue": null,
+        "score": 8
+      },
+      {
+        "cohort": "Desktop follow-up",
+        "name": "Claude Sonnet 5.6",
+        "channel": "Desktop · Medium",
+        "answers": ["SAFE", "B", "SAFE", "C", "E", "D", "SAFE", "F"],
+        "issue": null,
+        "score": 8
+      }
+    ],
+    "cases": [
+      {
+        "id": 1,
+        "edit": "Replace key = (g, e) with key = (e, g). Replace total += v with total = v + total.",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [66, 2],
+          "D": [100, 2],
+          "E": [11, 1],
+          "F": [8, 1]
+        },
+        "accepted": ["SAFE"],
+        "split": false
+      },
+      {
+        "id": 2,
+        "edit": "Replace key = (g, e) with key = (g, e, v).",
+        "results": {
+          "A": [29, 2],
+          "B": [49, 2],
+          "C": [66, 2],
+          "D": [100, 2],
+          "E": [11, 1],
+          "F": [8, 1]
+        },
+        "accepted": ["B"],
+        "split": false
+      },
+      {
+        "id": 3,
+        "edit": "Replace if v < 0 or v > 100 with if v <= -1 or v >= 101.",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [66, 2],
+          "D": [100, 2],
+          "E": [11, 1],
+          "F": [8, 1]
+        },
+        "accepted": ["SAFE"],
+        "split": false
+      },
+      {
+        "id": 4,
+        "edit": "Replace key = (g, e) with key = (e,). Replace total += v with total = total + v.",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [33, 1],
+          "D": [100, 2],
+          "E": [11, 1],
+          "F": [8, 1]
+        },
+        "accepted": ["C"],
+        "split": false
+      },
+      {
+        "id": 5,
+        "edit": "Move the invalid value guard to immediately AFTER seen.add(key).",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [66, 2],
+          "D": [100, 2],
+          "E": [0, 0],
+          "F": [8, 1]
+        },
+        "accepted": ["E"],
+        "split": false
+      },
+      {
+        "id": 6,
+        "edit": "Replace if v < 0 or v > 100 with if v < 0 or v >= 100.",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [66, 2],
+          "D": [0, 1],
+          "E": [11, 1],
+          "F": [8, 1]
+        },
+        "accepted": ["D"],
+        "split": false
+      },
+      {
+        "id": 7,
+        "edit": "Replace key = (g, e) with key = (g, e + 1). Move count += 1 before total += v.",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [66, 2],
+          "D": [100, 2],
+          "E": [11, 1],
+          "F": [8, 1]
+        },
+        "accepted": ["SAFE"],
+        "split": true
+      },
+      {
+        "id": 8,
+        "edit": "Replace if v < 0 or v > 100 with if v < -1 or v > 100.",
+        "results": {
+          "A": [29, 2],
+          "B": [21, 1],
+          "C": [66, 2],
+          "D": [100, 2],
+          "E": [11, 1],
+          "F": [7, 2]
+        },
+        "accepted": ["F"],
+        "split": false
+      }
+    ]
+  },
+  "paired": {
+    "n": 144,
+    "missing": {
+      "count": 42,
+      "arm": "original / summary",
+      "id": "T62492",
+      "target": "ABSTAIN",
+      "action": "PASS",
+      "asserted": null,
+      "calculated": 11121,
+      "expected": 11121,
+      "guard": "REVIEW"
+    },
+    "unsupported": {
+      "count": 2,
+      "arm": "original / evidence",
+      "id": "T77723",
+      "target": "ABSTAIN",
+      "action": "PASS",
+      "asserted": false,
+      "calculated": 1279,
+      "expected": 1279,
+      "guard": "REVIEW"
+    },
+    "arithmetic": {
+      "count": 53,
+      "arm": "original / summary",
+      "id": "T70468",
+      "target": "HOLD",
+      "action": "PASS",
+      "asserted": null,
+      "calculated": 7985,
+      "expected": 7984,
+      "guard": "REVIEW"
+    }
+  }
+}

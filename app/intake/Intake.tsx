@@ -93,17 +93,19 @@ export function Intake() {
     warn("");
     if (value.report !== packet.report) inspect(undefined);
   }
+  function enterStep(index: number, url: string) {
+    setStep(index);
+    history.replaceState(null, "", url);
+    // The heading stays mounted. Deferring focus can steal the next field's first edit.
+    heading.current?.focus();
+  }
   function show(t: Ticket) {
     setTicket(t);
-    setStep(3);
-    history.replaceState(null, "", "/intake?ticket=" + t.id + "#review");
-    requestAnimationFrame(() => heading.current?.focus());
+    enterStep(3, "/intake?ticket=" + t.id + "#review");
   }
   function navigate(index: number) {
     warn("");
-    setStep(index);
-    history.replaceState(null, "", "/intake#" + steps[index].toLowerCase());
-    requestAnimationFrame(() => heading.current?.focus());
+    enterStep(index, "/intake#" + steps[index].toLowerCase());
   }
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("ticket");

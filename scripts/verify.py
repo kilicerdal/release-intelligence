@@ -84,10 +84,12 @@ def stage(work):
     # The transcript is checked by distribution tests. Large media stay outside.
     (work / "showcase").mkdir(exist_ok=True)
     shutil.copy(ROOT / "showcase/Release-Intelligence-v13-intro.md", work / "showcase")
-    for suffix in ("md", "pdf"):
-        shutil.copy(
-            ROOT / f"showcase/Release-Intelligence-v14.4.{suffix}", work / "showcase"
-        )
+    for version in ("v14.4", "v15.0.0"):
+        for suffix in ("md", "pdf"):
+            shutil.copy(
+                ROOT / f"showcase/Release-Intelligence-{version}.{suffix}",
+                work / "showcase",
+            )
     if (ROOT / ".gitattributes").is_file():
         shutil.copy(ROOT / ".gitattributes", work / ".gitattributes")
     (work / ".local").mkdir()
@@ -209,7 +211,7 @@ class Verification:
                     self.capture(name)
             if hosted:
                 raise RuntimeError(
-                    f"{name} failed. See the failure diagnostics artifact."
+                    f"{name} failed. See the failure diagnostics for this job."
                 )
             print("\n".join(lines[-60:]), flush=True)
             raise RuntimeError(f"{name} failed. See {log}")
@@ -600,5 +602,5 @@ if __name__ == "__main__":
         if os.environ.get("GITHUB_ACTIONS") != "true":
             raise
         raise SystemExit(
-            "Verification failed. See the failure diagnostics artifact."
+            "Verification failed. See the failure diagnostics for this job."
         ) from None

@@ -48,6 +48,8 @@ jobs:
           npx playwright install --with-deps chromium firefox webkit --only-shell
       - name: Check Git blobs, working files, links and historical evidence
         run: .venv/bin/python scripts/package_release.py --staged --check
+      - name: Check release tools and the offline launch rehearsal
+        run: sh scripts/verify_launch.sh
       - name: Verify the checkout and require its candidate evidence
         id: checked
         env:
@@ -98,6 +100,76 @@ jobs:
           path: ${{ runner.temp }}/failure-diagnostics.json
           if-no-files-found: error
           retention-days: 3
+
+  # This is additional evidence. Never substitute a merge for the importer’s
+  # exact PR head, or upload an integration run as an exact-head artifact.
+  merged-result:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      RI_BASE: ${{ github.event.pull_request.base.sha }}
+      RI_HEAD: ${{ github.event.pull_request.head.sha }}
+      EVIDENCE_HEAD: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          package-manager-cache: false
+          node-version: 24.21.0
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install isolated test dependencies
+        run: |
+          echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+          mvn --version
+          if ! command -v redis-server >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y redis-server
+          fi
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          python -m venv .local/bridge
+          .local/bridge/bin/pip install -r requirements-mcp.txt
+          npm ci
+          npx playwright install --with-deps chromium firefox webkit --only-shell
+      - name: Check Git blobs, working files, links and historical evidence
+        run: .venv/bin/python scripts/package_release.py --staged --check
+      - name: Check release tools and the offline launch rehearsal
+        run: sh scripts/verify_launch.sh
+      - name: Test the merge result and verify the execution records
+        id: checks
+        run: |
+          export EVIDENCE_TESTED="$(git rev-parse HEAD)"
+          export EVIDENCE_AFTER="$(date -u +%s)"
+          sh verify.sh ci
+          echo "verified=true" >> "$GITHUB_OUTPUT"
+          .venv/bin/python -m scripts.ci_evidence
+      - name: Evaluate changed paths against the tested merge
+        id: assessment
+        run: .venv/bin/python -I scripts/pr_assessment.py merged
+      - name: Explain merge failures without publishing raw reports
+        if: failure()
+        env:
+          RI_MERGE_PHASE: >-
+            ${{ steps.assessment.outcome == 'failure' && 'assessment' ||
+                steps.checks.outputs.verified == 'true' && 'receipt' ||
+                steps.checks.outcome == 'failure' && 'verification' || 'setup' }}
+        run: |
+          if ! python3 -I scripts/ci_diagnostics.py --merge-summary >> "$GITHUB_STEP_SUMMARY" 2>/dev/null; then
+            printf '## Merge verification failed\n\nNo diagnostic report was available.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   recovery:
     env:

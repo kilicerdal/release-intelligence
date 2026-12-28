@@ -1,0 +1,44 @@
+name: Release Intelligence
+description: Check merged pull request changes against a base-branch test map and JUnit report.
+inputs:
+  policy:
+    description: Workspace-relative JSON policy path in the base commit
+    required: true
+  junit:
+    description: Workspace-relative UTF-8 JUnit report from this checkout
+    required: true
+outputs:
+  decision:
+    description: BLOCK, REVIEW or MAPPED CHECKS PASSED
+    value: ${{ steps.review.outputs.decision }}
+  tested:
+    description: Compared merge commit
+    value: ${{ steps.review.outputs.tested }}
+  blockers:
+    description: Number of unresolved evidence blockers
+    value: ${{ steps.review.outputs.blockers }}
+  policy_sha256:
+    description: Canonical policy digest
+    value: ${{ steps.review.outputs.policy_sha256 }}
+  report_sha256:
+    description: JUnit digest
+    value: ${{ steps.review.outputs.report_sha256 }}
+runs:
+  using: composite
+  steps:
+    - id: review
+      name: Evaluate evidence without publishing test contents
+      shell: bash
+      env:
+        RI_POLICY: ${{ inputs.policy }}
+        RI_JUNIT: ${{ inputs.junit }}
+        RI_BASE: ${{ github.event.pull_request.base.sha }}
+        RI_HEAD: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -eu
+        work="$(mktemp -d "$RUNNER_TEMP/ri-action-XXXXXXXX")"
+        trap 'rm -rf -- "$work"' EXIT
+        python3 -I -m venv "$work/venv"
+        grep -E '^(pydantic|pydantic_core|typing-inspection|typing_extensions|annotated-types)==' "$GITHUB_ACTION_PATH/requirements.txt" > "$work/requirements.txt"
+        "$work/venv/bin/python" -I -m pip --isolated install --no-deps --only-binary=:all: --disable-pip-version-check -q -r "$work/requirements.txt"
+        "$work/venv/bin/python" -I "$GITHUB_ACTION_PATH/scripts/action_review.py"

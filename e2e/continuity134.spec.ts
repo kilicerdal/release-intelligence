@@ -117,7 +117,7 @@ test("Rebate searches open the rounding case from both workspace and command sea
   await page.goto("/regression?run=17#repair");
   await page.getByRole("button", { name: "Workspaces", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Workspaces" });
-  await expect(dialog.getByRole("link")).toHaveCount(26);
+  await expect(dialog.getByRole("link")).toHaveCount(31);
   const search = dialog.getByRole("searchbox");
   for (const word of words) {
     await search.fill(word);

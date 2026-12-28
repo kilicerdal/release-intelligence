@@ -1,8 +1,8 @@
 # Release history
 
-This is a local development history. The versions describe review candidates and milestones. Published GitHub tags and hosted verification are pending.
+These versions describe development milestones and review candidates. See [GitHub Actions](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) for verification of the public branch.
 
-## 15.0.0-rc.1 · Current local review candidate
+## 15.0.0-rc.1 · Current review candidate
 
 [Start here](docs/START_HERE.md) · [Sixteen acceptance checks](docs/V150.md) · [Recount the results](docs/VERIFICATION11.md)
 

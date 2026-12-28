@@ -1,6 +1,6 @@
 # Publication review · v15.0.0-rc.1
 
-**Local candidate only.** The [publication checklist](V150.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
+[The initial public commit](https://github.com/kilicerdal/release-intelligence/commit/d3739cec2ce9e933fb928155929a952d1212399c) matches the reviewed source archive. The [publication checklist](V150.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
 
 ## What enters the repository
 
@@ -18,7 +18,7 @@ The initial v8 scan reported eight generic credential matches. All eight occur i
 
 ### Dependency inputs for v15.0
 
-The eight recorded v13.4 input digests still match. The [parcel POM](../evaluation/v14/java/pom.xml) changes only the Maven group and artifact identifiers from the [rebate POM](../evaluation/v12.11/rebate/pom.xml). Dependency declarations and plugins are identical. The following results describe the earlier lookup.
+All eight recorded v13.4 input digests matched the [first public build](https://github.com/kilicerdal/release-intelligence/commit/d3739cec2ce9e933fb928155929a952d1212399c). Later dependency updates require their own review. The [parcel POM](../evaluation/v14/java/pom.xml) changes only the Maven group and artifact identifiers from the [rebate POM](../evaluation/v12.11/rebate/pom.xml). Dependency declarations and plugins are identical. The following results describe the earlier lookup.
 
 ### v13.4 dependency review
 

@@ -4,7 +4,7 @@
 
 | What brings you here? | Start here | One question to take away |
 | --- | --- | --- |
-| **Try the challenge · 5 minutes** | [Open the workshop](PORTABLE124.md#make-five-decisions) and save your calls before watching the films. | What would change your recommendation? |
+| **Try the challenge · 5 minutes** | [Take the challenge](https://kilicerdal.github.io/release-intelligence/#case-review) or [open it offline](PORTABLE124.md#make-five-decisions). | What would change your recommendation? |
 | **First visit · 30 seconds** | [Watch the introduction](../showcase/Release-Intelligence-v13-intro.mp4) or [read the transcript](../showcase/Release-Intelligence-v13-intro.md). | Which inputs can a passing build miss? |
 | **Recruiter · 2 minutes** | [Watch the film](../showcase/Release-Intelligence-v14.4.mp4) or [read the transcript](../showcase/Release-Intelligence-v14.4.md). | What customer harm did the passing tests miss? |
 | **Engineer · 10 minutes** | [Run locally](../README.md#try-it-locally), [reverse the two transactions](DB124.md) and [check a receipt](RECEIPTS124.md). | Why did the balance go negative even though PostgreSQL blocked the second writer? |

@@ -1,16 +1,16 @@
 # Race the refunds
 
-[Open the workshop](http://127.0.0.1:3000/challenge#race) · [Compare the original twelve trials](DB124.md) · [Recorded observations](../evaluation/v14/race.json) · [PostgreSQL harness](../assurance/field/race14.py)
+[Replay the transactions](https://kilicerdal.github.io/release-intelligence/#race) · [Local dashboard](http://127.0.0.1:3000/challenge#race) · [Compare the original twelve trials](DB124.md) · [Recorded observations](../evaluation/v14/race.json) · [PostgreSQL harness](../assurance/field/race14.py)
 
 Two channels each see enough money for a refund. Wallet wants $60 and Portal wants $50 against a single $100 payment. When does PostgreSQL have enough information to protect the customer?
 
 ## Try the blocked update
 
-Open **Race the refunds** in the workshop or [offline tour](../demo/interactive/index.html). The dashboard also links to this exercise from **Database trials**. Choose **Wait and commit**, **Wallet · $60** and **At read**.
+The browser replay and [offline tour](PORTABLE124.md) use saved observations. To run the experiment against PostgreSQL, open **Race the refunds** in the local dashboard. Choose **Wait and commit**, **Wallet · $60** and **At read**.
 
 1. Advance three times with **Next step**. Wallet holds the row and sees $40 left. Portal waits for Wallet. The read-only observer still sees $100 and an empty journal.
 2. Choose **Roll back instead**. Both the pending Wallet credit and its balance change disappear. Portal can post $50. The remaining balance is $50.
-3. Select **Run in PostgreSQL** in the dashboard or **Compare recording** offline. Compare the predicted balance and journal with the independent observation. **Previous step** returns to the blocked update. Choose **Commit instead** to see how two successful writes can overpay by $10.
+3. Select **Run in PostgreSQL** in the dashboard or **Compare recording** in the replay. Compare the predicted balance and journal with the independent observation. **Previous step** returns to the blocked update. Choose **Commit instead** to see how two successful writes can overpay by $10.
 4. Select **At update**. Wallet commits $60. PostgreSQL checks the new balance and declines the second request in full. Reverse the first writer to see which channel gets paid.
 
 The step controls move through a local prediction. No transaction stays open while you explore. Live runs create fresh synthetic data. The single-file tour reads the saved observation for the exact selection and makes no database or network calls.

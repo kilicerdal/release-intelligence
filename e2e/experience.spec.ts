@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { checkInitialControl } from "./hydration";
 
 test("The first phone screen shows both balances and an evidence-first decision path", async ({
   page,
@@ -56,27 +57,37 @@ for (const width of [320, 390, 768])
 test("Queue preserves filters, review identity and return run", async ({
   page,
 }) => {
-  await page.goto("/reviews");
+  const search = page.getByRole("searchbox", { name: "Search reviews" });
+  await checkInitialControl(page, "/reviews", search);
   const list = page.locator(".queueBox");
+  await expect(list.getByRole("link", { name: /Northstar/i })).toBeVisible();
   await expect(list.getByText(/Practice · Reconcile/)).toHaveCount(0);
-  await page.getByRole("searchbox").fill("parcel");
+  await search.fill("parcel");
+  const parcel = list.getByRole("link", { name: /parcel/i });
+  await expect(parcel).toHaveAttribute(
+    "href",
+    /[?&]q=parcel&run=\d+#selected$/,
+  );
   await expect(list.getByRole("link")).toHaveCount(1);
-  await list.getByRole("link", { name: /parcel/i }).click();
-  await expect(page.getByRole("searchbox")).toHaveValue("parcel");
+  const selected = new URL((await parcel.getAttribute("href"))!, page.url());
+  await parcel.click();
+  await expect(page).toHaveURL(selected.href);
+  await expect(search).toHaveValue("parcel");
   await expect(page).toHaveTitle(/parcel.*27/i);
-  const id = new URL(page.url()).searchParams.get("run");
+  const id = selected.searchParams.get("run");
   expect(id).toBeTruthy();
   await page.getByRole("link", { name: "Assessment", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: /500 g parcels/ }),
   ).toBeVisible();
   await expect(page).toHaveTitle(new RegExp("parcel.*27.*Run " + id, "i"));
-  await page.goBack();
-  await expect(page.getByRole("searchbox")).toHaveValue("parcel");
+  await page.goBack({ waitUntil: "commit" });
+  await expect(page).toHaveURL(selected.href);
+  await expect(search).toHaveValue("parcel");
   await expect(
     page.getByRole("heading", { name: /500 g parcels/ }),
   ).toBeVisible();
-  await page.getByRole("searchbox").fill("nonexistent-test-project");
+  await search.fill("nonexistent-test-project");
   await expect(page.getByText(/No reviews match/)).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(list.getByRole("link", { name: /Northstar/i })).toBeVisible();

@@ -91,11 +91,15 @@ test("filter the review queue and inspect captured assertions", async ({
 }) => {
   await page.goto("/reviews");
   await page.getByRole("searchbox").fill("recovery");
-  await page
+  const recovery = page
     .locator(".queueBox")
     .getByRole("link", { name: /recovery/i })
-    .first()
-    .click();
+    .first();
+  await expect(recovery).toHaveAttribute(
+    "href",
+    /[?&]q=recovery&run=\d+#selected$/,
+  );
+  await recovery.click();
   await expect(page.getByText("Changes since", { exact: false })).toBeVisible();
   await page.getByText("Review and decide").click();
   await page.getByRole("button", { name: /^Test results( \d+)?$/ }).click();

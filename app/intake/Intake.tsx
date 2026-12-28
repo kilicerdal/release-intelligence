@@ -71,7 +71,8 @@ export function Intake() {
   const [tests, inspect] = useState<Inventory>();
   const [preview, setPreview] = useState<Evidence>();
   const [ticket, setTicket] = useState<Ticket>();
-  const [busy, setBusy] = useState(false);
+  // Keep the initial form inert until the URL's step or ticket is restored.
+  const [busy, setBusy] = useState(true);
   const [error, warn] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const alert = useRef<HTMLDivElement>(null);
@@ -122,6 +123,7 @@ export function Intake() {
       setStep(index < 0 ? 0 : index);
     };
     onHash();
+    setBusy(false);
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);

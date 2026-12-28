@@ -74,8 +74,22 @@ def source_reference(case, issue, browser):
     if source.is_symlink() or not source.is_file():
         return {}
     result = {"source": source.relative_to(ROOT).as_posix()}
-    if 0 < line <= len(source.read_bytes().splitlines()):
+    line_count = len(source.read_bytes().splitlines())
+    if 0 < line <= line_count:
         result["line"] = line
+    if browser:
+        # The Playwright header identifies the test. The first matching stack
+        # frame identifies the action without publishing paths or error text.
+        frame = (
+            r"(?m)^[ \t]*at (?:[^\r\n]*[/\\]e2e[/\\]|e2e[/\\])?"
+            + re.escape(source.name)
+            + r":(\d{1,6}):\d{1,6}\)?[ \t]*$"
+        )
+        for match in re.finditer(frame, issue.text or ""):
+            step = int(match[1])
+            if 0 < step <= line_count and step != line:
+                result["stack_line"] = step
+                break
     return result
 
 

@@ -156,12 +156,14 @@ export default function Queue() {
     setCriteria((old) => ({ ...old, run: 0, page: 1, ...value }));
   }
   const {
-    data: pageData,
+    data: response,
     error,
     reload,
   } = useReport<QueuePage>(
     ready ? "reviews?" + paramsFor({ ...criteria, run: 0 }) : "",
   );
+  // A result from the previous search still has the old query in its link.
+  const pageData = phrase === criteria.q ? response : undefined;
   const visible = pageData?.items;
   const id = run || visible?.[0]?.id;
   const detail = useReport<Review>(id ? "reviews/" + id : "");
@@ -213,19 +215,21 @@ export default function Queue() {
         {problem && <p role="alert">{problem}</p>}
         <div className="labGrid">
           <section className="queueBox">
-            <div className="queueControls">
+            <div className="queueControls" aria-busy={!ready}>
               <div
                 className="queueToggle"
                 role="group"
                 aria-label="Review source"
               >
                 <button
+                  disabled={!ready}
                   aria-pressed={!trainingOnly}
                   onClick={() => update({ practice: false })}
                 >
                   Releases
                 </button>
                 <button
+                  disabled={!ready}
                   aria-pressed={trainingOnly}
                   onClick={() => update({ practice: true })}
                 >
@@ -235,12 +239,14 @@ export default function Queue() {
               <input
                 maxLength={80}
                 type="search"
+                disabled={!ready}
                 aria-label="Search reviews"
                 value={phrase}
                 placeholder="PR, project, owner or date"
                 onChange={(e) => search(e.target.value)}
               />
               <select
+                disabled={!ready}
                 aria-label="Filter queue"
                 value={filter}
                 onChange={(e) => update({ filter: e.target.value })}

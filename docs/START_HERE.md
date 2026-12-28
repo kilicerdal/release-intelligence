@@ -8,7 +8,7 @@
 
 ## Follow the evidence
 
-[Trace the architecture](https://kilicerdal.github.io/release-intelligence/#system-trace) in your browser or [open the local walkthrough](http://127.0.0.1:3000/architecture). Keep **Validate** selected while switching builds.
+[Trace the architecture](https://kilicerdal.github.io/release-intelligence/#system-trace) in your browser or [open the local walkthrough](http://127.0.0.1:3000/architecture). Start on **1 · Change** to see the full calculation and the first 12 characters of the Git revision. Select **3 · Validate** and switch between the three builds. The **Change** button still shows the first eight characters.
 
 The [changed code](../evaluation/v12.11/rebate/candidate/Rebate.java) rounds ties to the nearest even cent. Both rounding rules turn 10.4¢ into 10¢ and 10.6¢ into 11¢. At **$1.05**, the 10% rebate is exactly **10.5¢**. Half-even gives 10¢. The [contract](../evaluation/v12.11/rebate/contract.json) requires 11¢.
 

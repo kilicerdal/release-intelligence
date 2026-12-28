@@ -1,6 +1,6 @@
 # The $3 difference at 500 grams
 
-[Open Parcel pricing](http://127.0.0.1:3000/challenge#parcel) · [Recorded builds](../evaluation/v14/java/parcel.json) · [Pricing rules](../evaluation/v14/java/requirements.json) · [Runner](../scripts/parcel14.py)
+[Open Parcel pricing](https://kilicerdal.github.io/release-intelligence/#parcel) · [Local dashboard](http://127.0.0.1:3000/challenge#parcel) · [Recorded builds](../evaluation/v14/java/parcel.json) · [Pricing rules](../evaluation/v14/java/requirements.json) · [Runner](../scripts/parcel14.py)
 
 **Synthetic Java project · JUnit Jupiter · 14 temporary Git commits · 14 isolated Maven builds**
 

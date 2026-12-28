@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import harbor from "../evaluation/intake/harbor.json";
+import { checkInitialControl } from "./hydration";
 
 async function action(page: Page, role: string, reviewer: string) {
   await page.getByLabel("Reviewer alias").fill(reviewer);
@@ -131,11 +132,13 @@ test("a later upstream hold blocks a linked review without rewriting its history
   };
   await attest(1, "QA", "Approve");
   await attest(2, "Engineering", "Approve");
-  await page.goto("/intake");
-  await page.getByRole("button", { name: "Continue to mapping" }).click();
+  const start = page.getByRole("button", { name: "Continue to mapping" });
+  await checkInitialControl(page, "/intake", start);
+  await start.click();
   await page.getByRole("button", { name: "Check evidence" }).click();
   await page.getByRole("button", { name: "Continue to review" }).click();
   await page.getByRole("button", { name: "Save private review" }).click();
+  await expect(page.getByText("Current review · Event 1 of 1")).toBeVisible();
   await page.getByLabel("Linked review ID").fill(id);
   await action(page, "Engineering", "morgan");
   await expect(page.getByText(/inventory@2.4 · Available/)).toBeVisible();

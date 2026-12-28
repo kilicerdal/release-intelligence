@@ -34,8 +34,13 @@ def test_browser_diagnostics_exclude_free_text_and_attachments(tmp_path, project
         suite, "testcase", name="private credentials", classname="lab.spec.ts"
     )
     ET.SubElement(case, "system-out").text = "[[ATTACHMENT|private/trace.zip]]"
-    ET.SubElement(case, "failure", message="private").text = (
-        "lab.spec.ts:42:2 private@example.org\nstrict mode violation\n"
+    failure = ET.SubElement(case, "failure", message="private")
+    failure.text = (
+        f"  [{project}] › lab.spec.ts:42:2 › private@example.org\nstrict mode violation\n"
+        "        at /private/e2e/intake.spec.ts:10:4\n"
+        "        at /private/e2e/lab.spec.ts:999999:5\n"
+        "        at /private/e2e/lab.spec.ts:0:4\n"
+        "        at /private/e2e/otherlab.spec.ts:15:2\n"
         "expected private\nactual private\n[[ATTACHMENT|private/screenshot.png]]"
     )
     (tmp_path / "playwright.xml").write_bytes(ET.tostring(suite))
@@ -56,6 +61,13 @@ def test_browser_diagnostics_exclude_free_text_and_attachments(tmp_path, project
             }
         ],
     }
+    failure.text += (
+        "\n        at action (/private/work tree/e2e/lab.spec.ts:49:12)\n"
+        "        at /private/work tree/e2e/lab.spec.ts:52:5\n"
+    )
+    (tmp_path / "playwright.xml").write_bytes(ET.tostring(suite))
+    report["cases"][0]["stack_line"] = 49
+    assert diagnostics(tmp_path) == report
 
 
 def test_python_failure_report_uses_only_verified_checkout_locations(tmp_path):

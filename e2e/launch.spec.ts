@@ -54,6 +54,40 @@ test("a nested Pages path serves the whole tour from one HTML document", async (
     await expect(
       page.getByRole("link", { name: "Trace the architecture", exact: true }),
     ).toHaveAttribute("href", "#system-trace");
+    await open("Take the five-minute challenge");
+    await show("case-review");
+    const button = (name: string) =>
+      page.getByRole("button", { name, exact: true });
+    for (const [chapter, answer] of [1, 0, 2, 1, 1].entries()) {
+      if (chapter === 2) {
+        for (let step = 0; step < 3; step++)
+          await button("Advance transaction").click();
+      }
+      await page.locator("main .rv-option").nth(answer).click();
+      await button(chapter === 4 ? "View my report" : "Next chapter").click();
+    }
+    await expect(button("Save my report")).toBeVisible();
+    await page.reload();
+    await expect(page).toHaveURL(url + "#case-review");
+    const download = page.waitForEvent("download");
+    await button("Save my report").click();
+    const saved = JSON.parse(
+      await readFile(await (await download).path(), "utf8"),
+    );
+    expect(saved).toMatchObject({ first: 5, current: 5 });
+    expect(
+      saved.rows.map(
+        (row: { evidence: { offline: string } }) => row.evidence.offline,
+      ),
+    ).toEqual([
+      "#evidence-build",
+      "#evidence-assertion",
+      "#evidence-refund",
+      "#evidence-bill",
+      "#evidence-decision",
+    ]);
+    await open("Back to cases");
+    await show("home");
     await open("Review the Java change");
     await show("java");
     // A later animation frame can steal Enter from the next link. Check
@@ -104,7 +138,7 @@ test("a nested Pages path serves the whole tour from one HTML document", async (
     await expect(
       page.getByRole("button", { name: "Download PDF" }),
     ).toBeVisible();
-    expect(seen).toEqual(Array(3).fill("GET " + mount));
+    expect(seen).toEqual(Array(4).fill("GET " + mount));
     expect(errors).toEqual([]);
   } finally {
     server.closeAllConnections();

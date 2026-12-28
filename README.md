@@ -4,9 +4,11 @@
 
 **Would you ship a green build if it skipped the one purchase that matters?**
 
-[![Release Intelligence by Erdal Kilic. Purchases at $1.04 and $1.06 passed. The $1.05 purchase was never tested.](showcase/social-v14.png)](demo/interactive/index.html)
+[![Release Intelligence by Erdal Kilic. Purchases at $1.04 and $1.06 passed. The $1.05 purchase was never tested.](showcase/social-v14.png)](https://kilicerdal.github.io/release-intelligence/)
 
-**[Take the five-minute challenge](demo/interactive/index.html)** · Choose **Download raw file**, open the saved HTML and follow the main challenge link. Make five calls, inspect the evidence and print or save your review. No account, installation or network connection needed after download.
+**[Take the five-minute challenge](https://kilicerdal.github.io/release-intelligence/#case-review)** · [Explore all cases](https://kilicerdal.github.io/release-intelligence/)
+
+Make five release decisions, inspect the evidence and save or print your review. No account or installation required. To work offline, open the [single HTML file](demo/interactive/index.html), choose **Download raw file** and open the saved copy.
 
 [Watch the 30-second answer](showcase/Release-Intelligence-v13-intro.mp4) · [Two-minute demo](showcase/Release-Intelligence-v14.4.mp4) · [Transcript](showcase/Release-Intelligence-v14.4.md) · [One-page case study](showcase/Release-Intelligence-v14.4.pdf) · [Run locally](#try-it-locally) · [Interview guide](docs/INTERVIEW129.md) · [MIT](LICENSE)
 
@@ -56,9 +58,13 @@ I gave local Qwen 3.5 27B **120 new synthetic receipts**. I kept the answers out
 | [AI review](docs/AI14.md) | Correct a model’s proposed test, then check whether its advice changes your own call. Local Qwen changed its answer on 13 of 24 receipts when the same facts were presented differently. |
 | [Evidence quality](docs/INTEGRITY144.md) | Inspect a screenshot that contains only a file header and a passing JUnit report with conflicting results. Follow a [Unicode regression](docs/INTEGRITY14.md) through the CLI. |
 
-The [offline tour](docs/WORKSHOP144.md) uses saved results. The local app adds live database experiments. Python, FastAPI and PostgreSQL serve a Next.js and TypeScript dashboard. AI advice never authorizes a release.
+The [interactive workshop](docs/WORKSHOP144.md) uses recorded results. The local app adds live database experiments. Python, FastAPI and PostgreSQL serve a Next.js and TypeScript dashboard. AI advice never authorizes a release.
 
-## Verified locally
+## Verification
+
+[GitHub verified the deployed version](https://github.com/kilicerdal/release-intelligence/actions/runs/52242377857) on Ubuntu. The [deployment](https://github.com/kilicerdal/release-intelligence/actions/runs/52311527171) serves the same HTML as the offline copy. The badge above tracks the latest run on `main`.
+
+### Local results
 
 <!-- verification:start -->
 **2,871 test executions passed** across 61 local stages. 2,156 Python, 14 Java and 701 Playwright executions. No failures, errors or skips.

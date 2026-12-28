@@ -1,5 +1,5 @@
 FROM node:24.21.0-bookworm AS node
-FROM python:3.13.18-bookworm
+FROM python:3.15.3-bookworm
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm

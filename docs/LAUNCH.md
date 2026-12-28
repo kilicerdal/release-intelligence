@@ -1,6 +1,8 @@
-# Verify the public tour before launch
+# Verify the public tour
 
-[Release evidence](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) tracks verification on GitHub. [Interactive tour](https://github.com/kilicerdal/release-intelligence/actions/workflows/pages.yml) records packaging and deployment runs. The [portable tour](../demo/interactive/index.html) contains synthetic evidence. The [Pages workflow](../.github/workflows/pages.yml) packages that single HTML file. It leaves the Next.js server, APIs, reports from local runs and reviewer data out of the site.
+[Open the live tour](https://kilicerdal.github.io/release-intelligence/) · [Try the five-minute challenge](https://kilicerdal.github.io/release-intelligence/#case-review) · [Launch verification](https://github.com/kilicerdal/release-intelligence/actions/runs/52242377857) · [First deployment](https://github.com/kilicerdal/release-intelligence/actions/runs/52311527171)
+
+[Release evidence](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) tracks verification on GitHub. [Tour deployment history](https://github.com/kilicerdal/release-intelligence/actions/workflows/pages.yml) records packaging and deployment runs. The [portable tour](../demo/interactive/index.html) contains synthetic evidence. The [Pages workflow](../.github/workflows/pages.yml) packages that single HTML file. It leaves the Next.js server, APIs, reports from local runs and reviewer data out of the site.
 
 ## Rehearse a project URL locally
 
@@ -18,9 +20,9 @@ Open [the landing page](http://127.0.0.1:4173/release-intelligence/) with no fra
 
 Open [the local simulator](http://127.0.0.1:4173/release-intelligence/#simulator). Select **Request 2** and confirm **$25.00 missing** appears. Open the report and check the **$950.00** balance. Reload with `#report` in the address and confirm that **Download PDF** is available. Stop the server with Control+C.
 
-The bundle check compares a fresh build with the committed demo file. The [staging command](../scripts/launch.py) copies only `index.html` into a new directory and prints the SHA-256 digest of its bytes. The [browser test](../e2e/launch.spec.ts) serves the same file under a project path on an ephemeral loopback port, blocks other HTTP requests and repeats the navigation in [three browsers](BROWSERS.md). Run `sh verify.sh browsers` for that suite.
+The bundle check compares a fresh build with the committed demo file. The [staging command](../scripts/launch.py) copies only `index.html` into a new directory and prints the SHA-256 digest of its bytes. The [browser test](../e2e/launch.spec.ts) serves the same file under a project path on an ephemeral loopback port, blocks other HTTP requests, completes the five decisions, reloads the report, checks the JSON download and repeats the navigation in [three browsers](BROWSERS.md). Run `sh verify.sh browsers` for that suite.
 
-## After publication approval
+## Publish an approved update
 
 1. **Review the evidence run.** Inspect the [Release evidence workflow](../.github/workflows/evidence.yml) for the reviewed **push to main**. Record its numeric run ID, final attempt and full commit. Confirm the [verification and recovery receipts](VERIFICATION11.md#hosted-workflow) match. The summary links the run and shows Markdown for the [live main-branch badge](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) after verification and recovery succeed. The badge changes with later runs. Save the run URL for a fixed reference.
 2. **Rehearse packaging.** In Actions, [run the Interactive tour workflow manually](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) on `main` with **Publish** unchecked. Leave the three approval fields blank. All jobs are restricted to public repositories and `main`. This preview skips authorization and deployment. The build runs the bundle check again. Compare the commit and HTML digest in its summary with the local review. The [artifact download](https://github.com/actions/upload-artifact#outputs) requires sign-in and has one day of retention. It contains a tar archive. Compare the digest of the extracted HTML file.

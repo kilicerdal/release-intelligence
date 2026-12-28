@@ -168,9 +168,33 @@ test("portable edition plays and exports from a local file with HTTP blocked", a
   await press(page, "Dark mode");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await press(page, "Investigate first");
+  // Move to the field as soon as it becomes available. A late route focus
+  // used to steal this edit between selection and text entry in WebKit.
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      const field =
+        document.querySelector<HTMLInputElement>(".st-inputs input");
+      if (!field) return;
+      observer.disconnect();
+      field.focus();
+      field.select();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
   await press(page, "Run the replay");
-  await page.getByLabel("Payment in USD").fill("333.33");
+  const amount = page.getByLabel("Payment in USD");
+  await expect(amount).toBeVisible();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await expect(amount).toBeFocused();
+  await page.keyboard.insertText("333.33");
+  await expect(amount).toHaveValue("333.33");
   await page.getByLabel("Lost confirmations").selectOption("3");
+  await expect(amount).toHaveValue("333.33");
   await press(page, "Request 4");
   await expect(page.locator(".st-amount").first()).toHaveText("$0.01");
   await press(page, "View report");

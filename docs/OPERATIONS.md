@@ -112,3 +112,17 @@ docker compose ps
 Open [Release decision](http://127.0.0.1:3000/decision) or [the lab](http://127.0.0.1:3000/lab) on the selected port. The dashboard health check waits for the seed and the API. A fresh assessment should show nine green tests and **Needs review**. The database stays on the internal network. The dashboard binds to the loopback interface. The optional local model service runs outside this configuration.
 
 Run `docker compose down` to stop this project while keeping the volume. A later startup seeds new runs. A clean Colima build and the application health check were exercised for [v4.1](V41_VERIFICATION.md).
+
+### Verify startup and restart in isolation
+
+From a trusted checkout after [native setup](../README.md#native-setup), use a local Docker engine with a Unix socket, Buildx and Compose supporting `up --wait --wait-timeout`. Allow network access for public images and build dependencies. This exercise makes no model calls.
+
+```sh
+.venv/bin/python -m scripts.compose_review
+```
+
+The [integration check](../scripts/compose_review.py) creates an isolated project with a random name, an ephemeral loopback port and a private database password held in memory. It builds the dashboard, runs the image's own startup command and waits for both health checks. It checks the decision and challenge pages, compares the API revision with the source and reads a valid seeded assessment from PostgreSQL.
+
+The check then takes down both containers and starts fresh ones with the same volume. It verifies that a **new** assessment is current and that the **original** assessment is still readable as an archived record. Teardown removes the test project's containers, volume, network and locally named image even after a failed probe. Existing demo projects and their password files stay separate. Docker can retain shared base images and build cache.
+
+The terminal reports only the result or failed phase. Keep Docker diagnostics private. A timeout, failed probe or incomplete teardown fails the check. The [offline contract tests](../scripts/check_compose.py) exercise failure handling and isolation without starting Docker. Only a successful real run earns runtime credit in a [merge review](WORKFLOWS15.md).

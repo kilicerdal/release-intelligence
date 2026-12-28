@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { case14, dollars } from "./evidence14";
+import { ProjectLink } from "./Attribution";
 import {
   bill,
   observations,
@@ -381,16 +382,36 @@ export function Evidence({
             </a>
           )}
         </div>
+        <section className="rv-code" aria-label="Implementation">
+          <h3>Behind this result</h3>
+          <p>
+            Open the exact lines on GitHub in a new tab. The recorded results
+            above work offline.
+          </p>
+          <ul>
+            {record.code.map((entry) => (
+              <li key={entry.url}>
+                <ProjectLink href={entry.url}>{entry.label}</ProjectLink>
+                <code>
+                  {entry.file} · {entry.lines}
+                </code>
+              </li>
+            ))}
+          </ul>
+        </section>
         <details>
           <summary>Source records</summary>
           <p>
-            Find these files in the project. Each JSON pointer selects the
-            recorded observation.
+            Follow a link to the recorded data on GitHub or use the file path
+            and JSON pointer in your local copy.
           </p>
-          {record.sources.map(({ file, pointer }) => (
-            <pre key={file + pointer}>
-              {file}#{pointer}
-            </pre>
+          {record.sources.map(({ file, pointer, label, url }) => (
+            <div key={file + pointer}>
+              <ProjectLink href={url}>{label}</ProjectLink>
+              <pre>
+                {file}#{pointer}
+              </pre>
+            </div>
           ))}
         </details>
       </div>

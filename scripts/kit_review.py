@@ -17,6 +17,9 @@ from .package_release import RELEASE, ROOT
 INVESTIGATION = "LOAN-14-investigation.zip"
 SOURCE = RELEASE + ".zip"
 INTRO = "showcase/Release-Intelligence-v13-intro.md"
+FILM = f"showcase/{RELEASE}.mp4"
+SCRIPT = f"showcase/{RELEASE}.md"
+CASE_STUDY = f"showcase/{RELEASE}.pdf"
 FILES = {
     "START-HERE.txt",
     "Introduction.txt",
@@ -121,8 +124,8 @@ def verify_folder(root):
         references((root / name).read_text(encoding="utf-8"), name, names)
     with ZipFile(root / SOURCE) as z:
         for name, original in (
-            ("Case-study.pdf", "showcase/Release-Intelligence-v14.4.pdf"),
-            ("Demonstration.mp4", "showcase/Release-Intelligence-v14.4.mp4"),
+            ("Case-study.pdf", CASE_STUDY),
+            ("Demonstration.mp4", FILM),
         ):
             require(
                 (root / name).read_bytes() == z.read(RELEASE + "/" + original),

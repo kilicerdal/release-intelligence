@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import brief144, kit_review, launch_bundle
+from scripts import brief144, brief156, kit_review, launch_bundle
 
 SHOW = Path(__file__).resolve().parents[1] / "showcase"
 
@@ -36,11 +36,23 @@ def test_wrong_timecode_is_rejected(value):
 
 
 def test_single_page_brief_is_bundled_and_referenced():
-    assert launch_bundle.FILES["Case-study.pdf"] == "showcase/" + brief144.OUT.name
+    assert launch_bundle.FILES["Case-study.pdf"] == "showcase/" + brief156.OUT.name
+    assert brief156.OUT.stem == launch_bundle.RELEASE
+    assert brief156.OUT.read_bytes() != brief144.OUT.read_bytes()
+    before, after = brief156.facts()
+    transcript = launch_bundle.transcript(
+        (SHOW / (launch_bundle.RELEASE + ".md")).read_text()
+    ).decode()
+    for row in (before, after):
+        assert row["rows"][-1]["balance"] in transcript
+    assert after["settled"] in transcript
+    assert (
+        kit_review.references(transcript, "Transcript.txt", kit_review.FILES) == set()
+    )
     assert "Case-study.pdf" in kit_review.references(
         launch_bundle.START, "START-HERE.txt", kit_review.FILES
     )
-    raw = brief144.OUT.read_bytes()
+    raw = brief156.OUT.read_bytes()
     assert raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")
     assert len(re.findall(rb"/Type\s*/Page\b", raw)) == 1
     assert b"Erdal Kilic" in raw

@@ -9,6 +9,8 @@ Run these commands from the repository root after [installing the project](../RE
 | `sh verify.sh full` | All static checks, production build, private database, application, every pytest and Playwright case, Java, mutations, accessibility, MCP, Redis, restore, theatre fault drills, latency measurements, fresh queue scale benchmark and the separate crash workload | Hosted GitHub jobs, new model inference, Docker and hands-on assistive technology testing |
 | `sh verify.sh recovery` | Crash, restart, duplicate delivery, migration, restore, retries and three load scenarios in a fresh cluster | Dashboard services and the main verification job |
 
+The full command first runs [the additional launch checks](LAUNCH15.md) with `sh scripts/verify_launch.sh`. The hosted workflow invokes them separately before its CI run. The [final review](REVIEW15.md) covers the additional browser exercises, focused tests and the separate real Compose restart. These stay outside the 61-stage execution count. A failure stops verification.
+
 ## Prerequisites
 
 Use an ordinary non-root account on macOS or Linux. Quick mode uses Git, the project Python environment and installed Node dependencies. Browser and full modes use the Chromium headless shell, Firefox, WebKit, PostgreSQL tools and curl. Full mode also requires Java 17 or newer, Maven, Redis (`redis-server`) and Git. Have `initdb`, `pg_ctl`, `pg_dump` and `pg_restore` on the PATH. The separate recovery mode uses Python and PostgreSQL. The Java example targets release 17 and the workflow selects JDK 21. Maven uses its own ignored project cache.
@@ -24,9 +26,9 @@ sh verify.sh full
 
 The [verification runner](../scripts/verify.py) stages source and test data under a private temporary directory. It reuses installed dependencies, clears inherited database and review settings, and builds outside your checkout. Full verification starts PostgreSQL on a private Unix socket, uses separate loopback ports for Next.js and FastAPI, checks the production app and API through the same proxy a user sees, then seeds the disposable database. Existing demo services and decisions stay in place. Practice writes are enabled only in the temporary environment.
 
-## Current v15.0 checks
+## Current v15.0.0 checks
 
-The [v15.0 guide](V150.md) connects all 16 changes to evidence. The local tests exercise missing and changing repository information, workflow receipts and deployment preconditions without publishing a site. The browser tests open the evidence for each decision in the workshop and return to the same draft. The [integrity dashboard](INTEGRITY144.md) runs synthetic controls through the same validation functions as intake. The [new 120-receipt study](AI144.md) uses recorded replies. Verification rebuilds the scores without sending any prompts. The [workshop](WORKSHOP144.md) covers storage failure, reset confirmation, export and print styling. The v14.4 film and case study are included in the launch kit.
+The [v15.0.0 guide](V150.md) connects the original 16 changes to evidence and links the subsequent launch checks. The local tests exercise missing and changing repository information, workflow receipts and deployment preconditions without publishing a site. The browser tests open the evidence for each decision in the workshop and return to the same draft. The [integrity dashboard](INTEGRITY144.md) runs synthetic controls through the same validation functions as intake. The [new 120-receipt study](AI144.md) uses recorded replies. Verification rebuilds the scores without sending any prompts. The [workshop](WORKSHOP144.md) covers storage failure, reset confirmation, export and print styling. The v14.4 film and case study are included in the launch kit.
 
 The [connected Java experiment](REGRESSION129.md) is part of full verification and CI. Thirty Maven builds cover three projects. Ten reproduce the loan and rebate investigations, six remove their assertions and fourteen cross-check the [parcel price](JAVA14.md). Each failure must match its specified test and values on the changed revision. See [what runs live](ENGINEERING129.md) and [how the published totals are checked](V150.md#rebuild-the-candidate). To replay the Java case separately after the Maven cache is ready, run `.venv/bin/python -m scripts.regression129 --verify --offline`.
 
@@ -132,7 +134,7 @@ Run the [packaging checks](../scripts/package_release.py) in a Git checkout on m
 
 ```sh
 .venv/bin/python scripts/package_release.py --preview-index
-archive=.local/releases/Release-Intelligence-v15.0.0-rc.1.zip
+archive=.local/releases/Release-Intelligence-v15.0.0.zip
 .venv/bin/python scripts/package_release.py --preview-index --verify "$archive"
 ```
 

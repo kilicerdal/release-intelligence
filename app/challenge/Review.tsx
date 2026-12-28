@@ -77,7 +77,7 @@ export function Review({
         </div>
       )}
       <p className="rv-end">
-        Release Intelligence · v15.0 · Synthetic cases ·{" "}
+        Release Intelligence · v15.0.0 · Synthetic cases ·{" "}
         {mode === "race" && !offline
           ? "Run a live check only on request."
           : "Local practice with recorded evidence."}

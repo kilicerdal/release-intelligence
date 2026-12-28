@@ -29,7 +29,7 @@ def archive_for(tmp_path, full, *, headline=None, card=None):
             scorecard.CASES.as_posix(): contract.execution_document(
                 {"full": tmp_path}, launch.card(full)
             ),
-            "showcase/Release-Intelligence-v14.4.md": "".join(
+            launch.kit_review.SCRIPT: "".join(
                 f"\n## {n // 60:02}:{n % 60:02} · chapter\n\ntext"
                 for n in range(0, 120, 8)
             ).encode(),

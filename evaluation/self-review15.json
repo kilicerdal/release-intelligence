@@ -1,0 +1,224 @@
+{
+  "proposals": [
+    {
+      "attempt": "1",
+      "base": "70349e67b9a913e636b167fb3073023f8eac30d5",
+      "cases_sha256": "1d292ad58afa568088ee24a78c5db122be9e34c224a034fd7971ff003526f610",
+      "changed": [
+        "Dockerfile"
+      ],
+      "head": "636735e0afba8a4a2f077a3e14e9302f39903ae4",
+      "number": 1,
+      "run_id": "52318043352",
+      "summary_sha256": "ea14edde657797c95e959e089dfbb8ae122df358faafe2bf13544a25043e43d5",
+      "tested": "636735e0afba8a4a2f077a3e14e9302f39903ae4"
+    },
+    {
+      "attempt": "1",
+      "base": "c79cb2e3847bd34afce4d8a321702ca172204c31",
+      "cases_sha256": "20cf1af8816e9a5c0c92d9b844b546699365b48c8faedd3afd767c08e7104c4e",
+      "changed": [
+        "assurance/suites/report.py",
+        "docs/PUBLICATION.md",
+        "docs/SUITES10.md",
+        "evaluation/history/v10/examples/java/pom.xml.txt",
+        "evaluation/v15.0/suites-pom.json",
+        "examples/java/pom.xml",
+        "tests/test_suites.py"
+      ],
+      "head": "ae141b214645533882b5809bdef33af0264d7ae6",
+      "number": 2,
+      "run_id": "52314313504",
+      "summary_sha256": "06b387a8eeadbcb400e53afc727eaabf32858059696f74483c5a977a8e5d6c2e",
+      "tested": "ae141b214645533882b5809bdef33af0264d7ae6"
+    },
+    {
+      "attempt": "1",
+      "base": "c79cb2e3847bd34afce4d8a321702ca172204c31",
+      "cases_sha256": "3d5eca8b0e80e3f8b125a693b34da13f8fdd67bb68be5f160e92e1faed7d6c04",
+      "changed": [
+        "Dockerfile"
+      ],
+      "head": "13ea94776c6e1ce02941a10cd3a13d75c958a27b",
+      "number": 3,
+      "run_id": "52313520211",
+      "summary_sha256": "1a5139fc875f9b41f6562174a309e805560daee12be5dae5fa7d300092d68ee4",
+      "tested": "13ea94776c6e1ce02941a10cd3a13d75c958a27b"
+    },
+    {
+      "attempt": "1",
+      "base": "c79cb2e3847bd34afce4d8a321702ca172204c31",
+      "cases_sha256": "8fdd7f0580b272d5d910062802eb10d84810fa9a962317157ede63dba630d27a",
+      "changed": [
+        "assurance/suites/report.py",
+        "docs/PUBLICATION.md",
+        "docs/SUITES10.md",
+        "evaluation/history/v10/examples/java/pom.xml.txt",
+        "evaluation/v15.0/suites-pom.json",
+        "examples/java/pom.xml",
+        "tests/test_suites.py"
+      ],
+      "head": "8ca1f70bef681f60922aab78913e82a2aab73d82",
+      "number": 4,
+      "run_id": "52314315989",
+      "summary_sha256": "84674ef01752b12c69bf06403fd21f7442ea2fe3744fc62b9c5d23cb775e52c7",
+      "tested": "8ca1f70bef681f60922aab78913e82a2aab73d82"
+    },
+    {
+      "attempt": "2",
+      "base": "9b6c6ae2e896539ef1c0581bb699937f2be328a8",
+      "cases_sha256": "294432a618df649b8e0a5d127d60873271d4716221d3aa4b14e67b2e18a452a4",
+      "changed": [
+        ".github/workflows/evidence.yml"
+      ],
+      "head": "9c40784564aeed1a196dbdbbdbcd19709297af69",
+      "number": 5,
+      "run_id": "52242659484",
+      "summary_sha256": "1995d4b51824ff1c601850c2a40669b2726ed68ca3bb0df06ff0b3e9d30a2001",
+      "tested": "9c40784564aeed1a196dbdbbdbcd19709297af69"
+    },
+    {
+      "attempt": "1",
+      "base": "c79cb2e3847bd34afce4d8a321702ca172204c31",
+      "cases_sha256": "60b60956b13b15b33fa245c123b6c2a91a5a093345972940efb5873e14ffba99",
+      "changed": [
+        "README.md",
+        "demo/interactive/index.html",
+        "docs/PUBLICATION.md",
+        "evaluation/history/v8.0/package-lock.json.txt",
+        "package-lock.json",
+        "package.json"
+      ],
+      "head": "5771f1a26bc7fe3034498b5b1e81ce84523b7364",
+      "number": 6,
+      "run_id": "52314172224",
+      "summary_sha256": "f69481a2addaca55ea8b949112e3a82e9b8e7a8cbc0d452cd118c67b2ff4b487",
+      "tested": "5771f1a26bc7fe3034498b5b1e81ce84523b7364"
+    },
+    {
+      "attempt": "1",
+      "base": "3f73483ae43191405e52d02d147801b90c01fccb",
+      "cases_sha256": "c5bf076f47b7a3e6bfa2808c29b331f4407e7abed134b4263c71768a3d9cf908",
+      "changed": [
+        ".github/workflows/evidence.yml",
+        ".github/workflows/pages.yml"
+      ],
+      "head": "f7ff34b3a8e1ee0b3c4e588d1e273d7ec3216c9f",
+      "number": 7,
+      "run_id": "52316714009",
+      "summary_sha256": "fc69bed401c9e5770c8e5e052792fb7da3a5e5150d95d30273a602a49ac29daf",
+      "tested": "f7ff34b3a8e1ee0b3c4e588d1e273d7ec3216c9f"
+    },
+    {
+      "attempt": "1",
+      "base": "c79cb2e3847bd34afce4d8a321702ca172204c31",
+      "cases_sha256": "b42a30420bd5fcac73acf046baa6a96715af429a9f77f99170363c46fd18296e",
+      "changed": [
+        "assurance/lab/bridge.py",
+        "docs/PUBLICATION.md",
+        "evaluation/history/v4.0/requirements-mcp.txt.txt",
+        "requirements-mcp.txt",
+        "scripts/check_bridge.py"
+      ],
+      "head": "c9ef9e47a4d0dd80ef9207b0f1d6ae8c67df9252",
+      "number": 8,
+      "run_id": "52314182005",
+      "summary_sha256": "3ba850c7a6c45b9e151f372563a3e49e75e8a5850884efddc9d3c2a373256176",
+      "tested": "c9ef9e47a4d0dd80ef9207b0f1d6ae8c67df9252"
+    }
+  ],
+  "repository": "kilicerdal/release-intelligence",
+  "summary": {
+    "runs": {
+      "ci": {
+        "dashboard": 508,
+        "passed": 2871,
+        "portable": 294,
+        "projects": {
+          "api": 8,
+          "chromium": 231,
+          "firefox": 231,
+          "webkit": 231
+        },
+        "stages": [
+          "accessibility",
+          "adjudication",
+          "adversarial",
+          "advice",
+          "arena",
+          "benchmarks",
+          "blind",
+          "blind-first",
+          "build",
+          "challenge",
+          "contract-study",
+          "contrast",
+          "counsel",
+          "dependencies",
+          "doctor",
+          "engineering",
+          "field",
+          "format",
+          "history",
+          "history-browser",
+          "independent",
+          "intake",
+          "intake-live",
+          "interop-live",
+          "java",
+          "java-mutations",
+          "java-regression",
+          "ledger",
+          "ledger-live",
+          "library",
+          "lint",
+          "mcp",
+          "playwright",
+          "portable",
+          "portable-contrast",
+          "postgres",
+          "prettier",
+          "production-smoke",
+          "public-review",
+          "pytest",
+          "python-mutations",
+          "redis",
+          "research",
+          "research-sweep",
+          "restore",
+          "reviewer-study",
+          "rollout",
+          "routes",
+          "scale",
+          "seed",
+          "showcase",
+          "signals",
+          "stop-postgres",
+          "studio",
+          "suites",
+          "suites-live",
+          "systems",
+          "systems-live",
+          "trials",
+          "typescript"
+        ],
+        "suites": {
+          "java": {
+            "inventory_sha256": "07ef5a21b07f24aaf7b468c39613ceae0171dd4c4ac1394c50f9f060f4bdd747",
+            "passed": 14
+          },
+          "playwright": {
+            "inventory_sha256": "4ec1c73da372256b0fa2c338eb8fe358134a06c80d9ad74dc0f09d45643d902f",
+            "passed": 701
+          },
+          "pytest": {
+            "inventory_sha256": "8925ba07acdfec5f63058c00a187c25585650b12001015c295aba59485832f29",
+            "passed": 2156
+          }
+        }
+      }
+    },
+    "schema": "ri-verification-2",
+    "scope": "CI verification job for this commit. Recovery runs in a separate job."
+  }
+}

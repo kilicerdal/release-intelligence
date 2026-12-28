@@ -41,6 +41,7 @@ INPUTS = [
     "app/assessment.ts",
     "app/release.tsx",
     "app/workspace-tools.tsx",
+    "app/workspace-commands.ts",
     "app/style.css",
     "app/workspace.css",
     "analysis_engine.py",

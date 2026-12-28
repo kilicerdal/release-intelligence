@@ -17,25 +17,31 @@ FILES = {
     "Start.html": "demo/interactive/index.html",
     "Cover.png": "showcase/social-v14.png",
     "Introduction.mp4": "showcase/Release-Intelligence-v13-intro.mp4",
-    "Demonstration.mp4": "showcase/Release-Intelligence-v14.4.mp4",
-    "Case-study.pdf": "showcase/Release-Intelligence-v14.4.pdf",
+    "Demonstration.mp4": kit_review.FILM,
+    "Case-study.pdf": kit_review.CASE_STUDY,
     "Sample-review.json": "evaluation/v12.4/review.json",
     "Verification.json": scorecard.RELATIVE.as_posix(),
     "check_executions.py": "scripts/check_executions.py",
 }
 START = f"""Release Intelligence · Erdal Kilic · {RELEASE.removeprefix("Release-Intelligence-")}
 
-Extract this folder before you start. All examples use synthetic data.
+Extract this folder before you start. Customer cases use synthetic data.
+Public workflow records describe historical runs.
 
 1. Open Start.html in a browser and take the five-part release challenge.
+   For a shorter introduction, choose the 60-second tour.
+   Choose Engineering portfolio to compare three builds and inspect the
+   architecture. Choose Replay the $900.00 payment bug to inspect WebKit.
+   Explore the engineering evidence to review our own pull requests.
+   Evaluate the AI reviewer to compare recorded replies.
    Open the evidence after any decision, then return to your review.
    Save the final report. Each answer points to its original observation.
    To revisit a printed reference, append its #evidence fragment to the
    address of Start.html in the browser.
    The offline tour uses recorded results and makes no database or model calls.
 2. Watch Introduction.mp4 for a 30-second answer or read Introduction.txt.
-   Demonstration.mp4 and Transcript.txt cover the two-minute v14.4 walkthrough.
-   Read Case-study.pdf for the one-page engineering summary.
+   Demonstration.mp4 and Transcript.txt cover the two-minute v15.0.0 tour.
+   Read Case-study.pdf for the one-page WebKit investigation.
 3. Open LOAN-14-investigation.zip to inspect all three Java projects.
    Its guide explains how to reproduce all 30 builds locally.
 4. Read Verification.md for the results. Verification.json records the full
@@ -141,9 +147,7 @@ def collect(archive, full, documents):
         inputs["Introduction.txt"] = kit_review.introduction(
             read(kit_review.INTRO).decode("utf-8")
         )
-        inputs["Transcript.txt"] = transcript(
-            read("showcase/Release-Intelligence-v14.4.md").decode()
-        )
+        inputs["Transcript.txt"] = transcript(read(kit_review.SCRIPT).decode())
     inputs.update(
         {
             archive.name: source,

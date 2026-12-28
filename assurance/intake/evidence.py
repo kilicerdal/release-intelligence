@@ -1,11 +1,10 @@
 """Validate a trusted requirements map separately from untrusted JUnit data."""
 
+import hashlib
 import json
 from typing import Annotated, ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-
-from artifacts import sha
 
 from .junit import MAX_CASES, MAX_XML, parse
 
@@ -17,7 +16,8 @@ Identity = Annotated[str, Field(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9._-]{1,39}$")]
 
 
 def canonical(obj) -> str:
-    return sha(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode())
+    data = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(data).hexdigest()
 
 
 def decode(raw):
@@ -164,7 +164,7 @@ def assess(packet: Packet, *, github=None, max_cases: int = MAX_CASES) -> dict:
         "mapDigest": canonical(policy.model_dump()),
         "changed": packet.changed,
         "revision": packet.revision,
-        "reportDigest": sha(packet.report.encode()),
+        "reportDigest": hashlib.sha256(packet.report.encode()).hexdigest(),
         "tests": tests,
         "rows": rows,
         "hard": hard,

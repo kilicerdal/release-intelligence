@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="568" viewBox="0 0 1160 568" role="img" aria-labelledby="title description">
+  <title id="title">Release Intelligence · How a green Java build gets blocked</title>
+  <desc id="description">For a synthetic rebate, the Git change and policy map require a test at $1.05. Maven reports two passing JUnit tests but neither covers that price. The Python CLI finds the missing test and blocks the change. A human reviewer requests the assertion. It exposes a one-cent error. After repair the mapped checks pass, pending human release review.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0.4">
+      <stop stop-color="#0a2335"/><stop offset="1" stop-color="#103b4c"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#226476" stop-opacity=".5"/><stop offset="1" stop-color="#226476" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="canvas"><rect width="1160" height="568" rx="24"/></clipPath>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:19px;fill:#d0e3ed}
+      .eyebrow{font-size:15px;letter-spacing:2px;font-weight:700;fill:#91ebd4}
+      .title{font-size:38px;font-weight:700;letter-spacing:-1.1px;fill:#fff}
+      .label{font-size:18px;font-weight:600;fill:#9cefd9}
+      .h{font-size:23px;font-weight:700;letter-spacing:-.4px;fill:#fff}
+      .box{fill:#081f30;stroke:#476777;stroke-width:1.5}
+      .gate{fill:#0c2d3c;stroke:#7edfc6;stroke-width:2}
+      .review{fill:#154d60;stroke:#6d9cae;stroke-width:1.5}
+      .connector{fill:none;stroke:#85dbc8;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .icon{fill:none;stroke:#9cefd9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .sub{font-size:17px;fill:#c1dbe5}
+      .status{font-size:30px;font-weight:750;letter-spacing:.6px;fill:#ffda8f}
+    </style>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <rect width="1160" height="568" fill="url(#paper)"/>
+    <circle cx="1074" cy="32" r="392" fill="url(#glow)"/>
+    <g fill="none" stroke="#66cbb8" opacity=".1">
+      <circle cx="1112" cy="52" r="164"/><circle cx="1112" cy="52" r="215"/><circle cx="1112" cy="52" r="270"/>
+    </g>
+  </g>
+  <text x="44" y="47" class="eyebrow">RELEASE INTELLIGENCE  /  ARCHITECTURE</text>
+  <text x="1116" y="47" class="eyebrow" text-anchor="end">SYNTHETIC CASE  ·  REBATE-7</text>
+  <text x="44" y="99" class="title">Two tests passed. Why did the release stop?</text>
+
+  <g class="connector">
+    <path d="M372 197h28q12 0 12 12v116q0 12-12 12h-28M412 267h35M731 267h65"/>
+    <path d="m439 259 9 8-9 8m349-16 9 8-9 8"/>
+    <circle cx="412" cy="267" r="4" fill="#85dbc8"/>
+  </g>
+  <rect class="box" x="44" y="136" width="328" height="122" rx="15"/>
+  <g class="icon" transform="translate(68 154)">
+    <circle cx="5" cy="4" r="3"/><circle cx="5" cy="20" r="3"/><circle cx="20" cy="20" r="3"/>
+    <path d="M5 7v10M20 17v-7q0-6-6-6h-1m3-3-3 3 3 3"/>
+  </g>
+  <text class="label" x="104" y="173">Git + policy</text>
+  <text class="h" x="68" y="208">Round half a cent up</text>
+  <text x="68" y="237">A $1.05 purchase earns 11¢.</text>
+
+  <rect class="box" x="44" y="276" width="328" height="122" rx="15"/>
+  <g class="icon" transform="translate(68 294)">
+    <path d="M4 1h11l6 6v16H4ZM15 1v7h6M8 15l3 3 6-7"/>
+  </g>
+  <text class="label" x="104" y="313">Maven + JUnit</text>
+  <text class="h" x="68" y="348">2 passed · 0 failed</text>
+  <text x="68" y="377">Only $1.04 and $1.06 ran.</text>
+
+  <rect class="gate" x="456" y="172" width="275" height="190" rx="16"/>
+  <g class="icon" transform="translate(482 199)">
+    <path d="m2 2 9 9-9 9M13 20h11"/>
+  </g>
+  <text class="label" x="519" y="217">Python CLI</text>
+  <text x="482" y="258">Match required tests</text>
+  <text x="482" y="284">to the XML report.</text>
+  <text class="status" x="481" y="334">BLOCK</text>
+  <text class="sub" x="687" y="333" text-anchor="end">exit 1</text>
+
+  <rect class="review" x="806" y="172" width="310" height="190" rx="16"/>
+  <g class="icon" transform="translate(832 197)">
+    <circle cx="12" cy="6" r="5"/><path d="M2 23v-2q0-6 10-6t10 6v2"/>
+  </g>
+  <text class="label" x="870" y="217">Human review</text>
+  <text class="h" x="832" y="258">Hold the change</text>
+  <text x="832" y="297">The tie case is missing.</text>
+  <text x="832" y="325">Ask for an 11¢ assertion.</text>
+
+  <path d="M44 432h1072M576 457v79" stroke="#568093"/>
+  <text class="eyebrow" x="44" y="471">ADD THE ASSERTION</text>
+  <text class="h" x="44" y="507">10¢ paid · 11¢ required</text>
+  <text class="sub" x="44" y="537">The same Java revision now fails the test.</text>
+  <text class="eyebrow" x="610" y="471">REPAIR THE CALCULATION</text>
+  <text class="h" x="610" y="507">11¢ paid · 3 tests passed</text>
+  <text class="sub" x="610" y="537">The reviewer still needs to verify who ran the tests.</text>
+</svg>

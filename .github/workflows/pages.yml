@@ -100,6 +100,8 @@ jobs:
     if: success() && inputs.publish && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       pages: write
       id-token: write
@@ -117,3 +119,27 @@ jobs:
           test -n "$PAGE_URL"
           printf '## Interactive tour\n\n[Open the deployed site](%s)\n\n```md\n[Open the interactive tour](%s)\n```\n' "$PAGE_URL" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
 
+  verify-live:
+    needs: [build, deploy]
+    if: success() && inputs.publish && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.21.0
+          package-manager-cache: false
+      - name: Prepare the read-only browser
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium --only-shell
+      - name: Match served HTML and exercise the public project path
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          HTML_SHA256: ${{ needs.build.outputs.html_sha256 }}
+        run: node scripts/pages_smoke.cjs

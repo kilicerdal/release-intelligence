@@ -572,3 +572,250 @@ main.sx .sx-alternatives .rv-invite span span {
     margin-top: 13px;
   }
 }
+
+.sx .sx-start,
+.sx .sx-follow {
+  gap: 6px 17px;
+}
+.sx .sx-start a:not(.ir-primary),
+.sx .sx-follow a,
+.sx .sx-intro > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+}
+.sx .sx-start a:not(.ir-primary) {
+  color: var(--brand);
+}
+.sx .sx-start {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sx .sx-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+@media (max-width: 520px) {
+  .sx .sx-start .ir-primary {
+    width: 100%;
+  }
+  .sx .sx-shortcuts {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0 12px;
+  }
+  .sx .sx-shortcuts a {
+    font-size: 13px;
+  }
+}
+.sx .sx-story {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 50px);
+  padding: 30px 0 22px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.sx .sx-story p {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.sx .sx-notes {
+  padding: 6px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.sx .sx-notes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  gap: 12px;
+  padding-block: 10px;
+}
+.sx .sx-notes a + a {
+  border-top: 1px solid var(--line);
+}
+
+/* Four scenes can be read without starting the clock. */
+main.sx-executive {
+  max-width: 1020px;
+  padding-top: 12px;
+}
+.sx .sx-intro {
+  margin-bottom: 20px;
+  gap: 0 12px;
+}
+.sx .sx-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-block: 18px 12px;
+}
+.sx .sx-timeline button {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 12px;
+  gap: 9px;
+}
+.sx .sx-timeline button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--pale);
+  color: var(--brand);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.sx .sx-timeline progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+  appearance: none;
+  overflow: hidden;
+}
+.sx .sx-timeline progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.sx .sx-timeline progress::-webkit-progress-value {
+  background: var(--brand);
+}
+.sx .sx-timeline progress::-moz-progress-bar {
+  background: var(--brand);
+}
+.sx .sx-reel {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  padding: clamp(20px, 4vw, 46px);
+  min-height: 370px;
+  border-radius: 22px;
+}
+.sx .sx-reel h2 {
+  font-size: clamp(28px, 3vw, 39px);
+  text-wrap: balance;
+  margin: 12px 0;
+}
+.sx .sx-reel p {
+  margin: 0;
+}
+.sx-ticket {
+  background: #071e2d;
+  border: 1px solid #365264;
+  border-radius: 14px;
+  padding: 22px;
+}
+.sx .sx-ticket h3 {
+  margin: 0 0 12px;
+  color: var(--label);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.sx-ticket dl {
+  margin: 0;
+}
+.sx-ticket dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.sx-ticket dd {
+  color: #ffdb8b;
+  font-weight: 690;
+  margin: 0;
+}
+.sx-ticket b {
+  display: block;
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+  color: var(--brand);
+}
+.sx-controls {
+  margin-block: 16px;
+}
+.sx-controls span {
+  font-size: 14px;
+  color: var(--label);
+}
+.sx-follow {
+  padding-top: 14px;
+}
+@media (max-width: 740px) {
+  .sx .sx-story,
+  .sx .sx-reel {
+    grid-template-columns: 1fr;
+  }
+  .sx .sx-intro {
+    margin-bottom: 8px;
+  }
+  .sx .sx-reel {
+    gap: 12px;
+    padding: 16px;
+  }
+  .sx .sx-reel h2 {
+    margin-block: 7px;
+    font-size: 24px;
+  }
+  .sx .sx-reel p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .sx .sx-ticket {
+    padding: 12px;
+  }
+  .sx .sx-ticket dl div {
+    padding-block: 6px;
+  }
+  .sx .sx-ticket h3 {
+    margin-bottom: 8px;
+  }
+  .sx .sx-ticket b {
+    padding-top: 8px;
+  }
+  .sx .sx-timeline button {
+    padding-inline: 3px;
+    font-size: 13px;
+  }
+  .sx .sx-timeline {
+    gap: 5px;
+  }
+  .sx .rv-byline {
+    justify-content: space-between;
+    gap: 4px 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 500px) {
+  .sx .sx-intro .rv-byline {
+    width: 100%;
+  }
+  .sx .sx-controls {
+    gap: 10px;
+    margin-block: 10px;
+  }
+  .sx .sx-controls .sx-actions {
+    gap: 9px;
+  }
+  .sx .sx-controls button {
+    padding-inline: 10px;
+  }
+  .sx .sx-controls button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .sx .sx-controls span {
+    font-size: 12px;
+  }
+  .sx .sx-timeline button {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,420 @@
+.pc {
+  --p-ink: #122f43;
+  --p-muted: #446078;
+  --p-paper: #fff;
+  --p-bg: #edf5f7;
+  --p-line: #c7d8e3;
+  --p-mark: #006859;
+  --p-active: #075e57;
+  --p-info: #e7f7f1;
+  --p-risk: #893c0b;
+  --p-wash: #fff3dc;
+  width: min(100% - 32px, 1040px);
+  margin: 0 auto;
+  padding: 24px 0 64px;
+  color: var(--p-ink);
+  font:
+    16px/1.55 "Inter Variable",
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .pc {
+  --p-ink: #ebf6ff;
+  --p-muted: #bfd1dd;
+  --p-paper: #102d3f;
+  --p-bg: #203f50;
+  --p-line: #406072;
+  --p-mark: #7cecd5;
+  --p-active: #08665c;
+  --p-info: #113f40;
+  --p-risk: #ffcf8e;
+  --p-wash: #442f20;
+}
+.pc * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.pc :is(h1, h2, p) {
+  margin: 0;
+}
+/* A programmatic route change focuses the landmark. Mark the new section
+   without drawing a screen-height frame around the entire document. */
+.pc[tabindex="-1"]:focus {
+  outline: none;
+}
+.pc[tabindex="-1"]:focus-visible .pc-hero {
+  box-shadow: inset 4px 0 0 #68d5bf;
+}
+.pc :is(h1, h2) {
+  text-wrap: balance;
+}
+.pc h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.044em;
+  font-weight: 730;
+  color: white;
+  max-width: 22ch;
+  margin: 14px 0;
+}
+.pc h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  line-height: 1.23;
+  letter-spacing: -0.028em;
+  font-weight: 710;
+  color: var(--p-ink);
+  margin: 12px 0;
+}
+.pc p {
+  color: var(--p-muted);
+  max-width: 78ch;
+}
+.pc p + p {
+  margin-top: 12px;
+}
+.pc .pc-top,
+.pc .pc-links,
+.pc .pc-group,
+.pc .pc-status,
+.pc .pc-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.pc .pc-top {
+  justify-content: space-between;
+  margin: 0 0 14px;
+}
+.pc a,
+.pc button,
+.pc .pc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--p-mark);
+  font-size: 0.91rem;
+  font-weight: 660;
+}
+.pc a {
+  text-underline-offset: 4px;
+  min-height: 38px;
+  max-width: 100%;
+}
+.pc a:hover {
+  text-decoration: underline;
+}
+.pc svg {
+  flex: none;
+}
+.pc .pc-hero {
+  position: relative;
+  background: linear-gradient(115deg, #092538 25%, #103b4e);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 46px);
+}
+.pc .pc-hero:after {
+  content: "";
+  position: absolute;
+  right: -5%;
+  bottom: -145px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px solid #71dfc740;
+  box-shadow:
+    0 0 0 28px #58ddbf09,
+    0 0 0 56px #58ddbf09,
+    0 0 0 84px #58ddbf09;
+  pointer-events: none;
+}
+.pc .pc-hero span,
+.pc .pc-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 740;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  color: #95ecd7;
+}
+.pc .pc-hero p {
+  color: #dbecf5;
+  max-width: 68ch;
+}
+.pc .pc-sheet {
+  margin: 16px 0;
+  padding: clamp(17px, 3vw, 32px);
+  background: var(--p-paper);
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+}
+.pc .pc-group {
+  gap: 6px;
+  margin: 18px 0;
+}
+.pc button,
+.pc select {
+  appearance: auto;
+  cursor: pointer;
+  line-height: 1.4;
+  border-radius: 9px;
+  border: 1px solid var(--p-line);
+  background: var(--p-paper);
+  color: var(--p-ink);
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+  justify-content: center;
+}
+.pc button:hover,
+.pc select:hover {
+  border-color: var(--p-mark);
+}
+.pc :is(button, a, select, summary):focus-visible {
+  outline: 3px solid var(--p-mark);
+  outline-offset: 3px;
+}
+.pc button[aria-pressed="true"],
+.pc .pc-next {
+  background: var(--p-active);
+  border-color: var(--p-active);
+  color: white;
+}
+.pc :is(.pc-matrix, .pc-pair, .pc-select) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.pc .pc-matrix {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.pc .pc-matrix button {
+  flex-direction: column;
+  gap: 0;
+  align-items: start;
+  padding: 15px 20px;
+  background: var(--p-bg);
+  color: var(--p-ink);
+}
+.pc .pc-matrix button[aria-pressed="true"] {
+  background: var(--p-info);
+  border-color: var(--p-mark);
+  color: var(--p-mark);
+  box-shadow: inset 0 -3px var(--p-mark);
+}
+.pc .pc-matrix strong {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.pc label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: block;
+  color: var(--p-muted);
+}
+.pc select {
+  font-size: 1rem;
+  font-weight: 550;
+  display: block;
+  padding-inline: 10px;
+  width: min(100%, 440px);
+  margin-top: 6px;
+}
+.pc :is(.pc-signal, article) {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--p-info);
+  color: var(--p-mark);
+}
+.pc .pc-eyebrow {
+  color: var(--p-mark);
+}
+.pc :is(.pc-signal, .pc-risk) {
+  background: var(--p-wash);
+  color: var(--p-risk);
+}
+.pc .pc-risk .pc-eyebrow,
+.pc .pc-signal p {
+  color: var(--p-risk);
+}
+.pc .pc-signal,
+.pc details {
+  margin: 16px 0;
+}
+.pc summary {
+  cursor: pointer;
+  color: var(--p-mark);
+  font-weight: 660;
+}
+.pc article a {
+  margin-top: 12px;
+}
+.pc .pc-hash {
+  display: block;
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--p-bg);
+  border-radius: 8px;
+  font-size: 0.87rem;
+}
+.pc .pc-links {
+  margin-top: 16px;
+  gap: 8px 24px;
+}
+.pc .pc-jump {
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.pc .pc-foot {
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 0.86rem;
+}
+.pc ul {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 620px) {
+  .pc {
+    width: calc(100% - 24px);
+    padding: 14px 0 42px;
+  }
+  .pc .pc-top {
+    gap: 4px 12px;
+  }
+  .pc .pc-top a {
+    font-size: 0.79rem;
+  }
+  .pc .pc-pair,
+  .pc .pc-select {
+    grid-template-columns: 1fr;
+  }
+  .pc .pc-group button {
+    font-size: 0.81rem;
+    flex: 1 0 40%;
+    padding: 8px;
+  }
+  .pc .pc-matrix button {
+    font-size: 0.76rem;
+    align-items: center;
+    padding: 12px 3px;
+  }
+  .pc .pc-matrix {
+    gap: 5px;
+  }
+  .pc .pc-matrix strong {
+    font-size: 1.25rem;
+  }
+  .pc .pc-links {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pc .pc-next {
+    width: 100%;
+  }
+  .pc .pc-foot {
+    align-items: start;
+  }
+}
+
+/* Preserve the side-by-side payment comparison even on a narrow phone. */
+.pc.pfocus .pc-hero {
+  padding: clamp(20px, 3vw, 32px);
+}
+.pfocus h1 {
+  max-width: 30ch;
+}
+.pfocus .pfocus-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 16px);
+  margin-block: 16px;
+}
+.pc.pfocus article {
+  padding: clamp(12px, 2vw, 22px);
+}
+.pfocus .pc-eyebrow {
+  margin: 0;
+}
+.pfocus .pfocus-value {
+  font-size: clamp(1.5rem, 4.3vw, 2.9rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 740;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 7px 0;
+}
+.pfocus .pfocus-count {
+  display: block;
+  font-weight: 675;
+  margin-bottom: 6px;
+}
+.pfocus .pfocus-status {
+  line-height: 1.4;
+}
+.pfocus dl {
+  margin: 16px 0 0;
+  border-top: 1px solid currentColor;
+}
+.pfocus dt {
+  font-size: 0.8rem;
+  margin-top: 12px;
+}
+.pfocus dd {
+  margin: 2px 0 0;
+  font-weight: 675;
+}
+.pfocus .pc-next,
+.pfocus p + h2 {
+  margin-top: 22px;
+}
+@media (max-width: 620px) {
+  .pfocus .pc-sheet {
+    padding: 16px 12px;
+  }
+  .pc.pfocus article {
+    padding: 13px clamp(6px, 2.1vw, 12px);
+  }
+  .pfocus article .pc-eyebrow {
+    font-size: clamp(0.66rem, 2.8vw, 0.76rem);
+    letter-spacing: 0.035em;
+  }
+  .pfocus .pfocus-value {
+    font-size: clamp(1.09rem, 5.5vw, 1.6rem);
+  }
+  .pfocus article {
+    font-size: clamp(0.775rem, 3.45vw, 0.88rem);
+  }
+  .pfocus .pfocus-status,
+  .pfocus dt {
+    font-size: clamp(0.74rem, 3.2vw, 0.82rem);
+  }
+  .pfocus .pfocus-status b {
+    display: block;
+  }
+  .pc.pfocus .pc-group button {
+    flex: 1 0 20%;
+    padding: 7px 3px;
+  }
+}
+@media (max-width: 374px) {
+  .pc.pfocus .pc-group button {
+    flex-basis: 40%;
+  }
+}
+
+.pc .pc-gaps {
+  margin: 0 0 20px;
+  padding-left: 15px;
+  border-left: 3px solid var(--p-mark);
+  color: var(--p-ink);
+  font-weight: 640;
+}

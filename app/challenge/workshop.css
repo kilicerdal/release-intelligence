@@ -455,7 +455,8 @@ main.sx a.rv-invite {
   font-size: 14px;
   font-weight: 480;
 }
-.rv14 .rv-body .rv-hidden {
+.rv14 .rv-body .rv-hidden,
+.sx .rv-project .rv-hidden {
   position: absolute;
   height: 1px;
   width: 1px;
@@ -882,5 +883,152 @@ main.sx a.rv-invite:hover {
   }
   .rv14 .rv-body .rv-finish .rv-bar small {
     width: 100%;
+  }
+}
+
+/* Attribution is separate from the visitor's own release recommendation. */
+:is(.rv14, .sx) .rv-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: center;
+  color: var(--muted, var(--label));
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rv14 .rv-byline {
+  margin: -12px 0 8px;
+}
+.rv14 .rv-ink .rv-byline {
+  color: #c8dce6;
+  margin: 3px 0 0;
+}
+:is(.rv14, .sx) a.rv-project {
+  display: inline-flex;
+  color: var(--teal, var(--brand));
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: inherit;
+  font-weight: 650;
+  line-height: 1.4;
+  min-height: 36px;
+}
+.rv14 .rv-ink a.rv-project {
+  color: #99f2d8;
+}
+.rv14 .rv-code {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.rv14 .rv-body .rv-code p {
+  margin: 0 0 8px;
+}
+.rv14 .rv-code ul {
+  list-style: none;
+}
+.rv14 .rv-code li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  padding: 6px 0;
+}
+.rv14 .rv-code li + li {
+  border-top: 1px solid var(--edge);
+}
+.rv14 .rv-code li code {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 680px) {
+  main.rv14[data-exercise="case-review"] {
+    margin-top: 10px;
+  }
+  .rv14[data-exercise="case-review"] .rv-mobile {
+    margin: 7px 0 0;
+  }
+  .rv14[data-exercise="case-review"] .rv-mobile summary {
+    padding-block: 10px;
+  }
+  .rv14 .rv-byline {
+    font-size: 13px;
+    margin: 3px 0;
+    justify-content: space-between;
+    column-gap: 5px;
+  }
+  .rv14 .rv-path {
+    margin-bottom: 10px;
+  }
+  .rv14 .rv-path > span {
+    padding-top: 4px;
+  }
+  .rv14 .rv-chapter[data-chapter="0"] {
+    gap: 10px;
+  }
+  .rv14 .rv-chapter[data-chapter="0"] :is(.rv-ink, .rv-sheet) {
+    padding: 15px;
+  }
+  .rv14 .rv-body [data-chapter="0"] h2 {
+    margin-block: 8px;
+    font-size: clamp(22px, 6.4vw, 27px);
+  }
+  .rv14 .rv-body [data-chapter="0"] .rv-ink p {
+    line-height: 1.45;
+    margin: 6px 0 10px;
+  }
+  .rv14 [data-chapter="0"] .rv-stamp {
+    margin-top: 10px;
+  }
+  .rv14 .rv-body [data-chapter="0"] pre {
+    padding: 9px;
+    margin: 6px 0 10px;
+    font:
+      12px/1.5 ui-monospace,
+      monospace;
+  }
+  .rv14 [data-chapter="0"] .rv-costs > div {
+    padding: 6px;
+    line-height: 1.4;
+  }
+  .rv14 [data-chapter="0"] .rv-context {
+    margin-top: 10px;
+    padding-top: 9px;
+    font-size: 11px;
+  }
+  .rv14 .rv-body [data-chapter="0"] h3 {
+    margin: 5px 0 10px;
+  }
+  .rv14 .rv-body [data-chapter="0"] .rv-option {
+    margin: 8px 0;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 375px) {
+  .rv14 .rv-body [data-chapter="0"] h3 {
+    font-size: 18px;
+  }
+  .rv14 .rv-chapter[data-chapter="0"] :is(.rv-ink, .rv-sheet) {
+    padding: 11px;
+  }
+  .rv14 .rv-body [data-chapter="0"] pre {
+    margin-inline: -6px;
+    padding: 7px 6px;
+  }
+  .rv14 [data-chapter="0"] .rv-context {
+    margin-top: 7px;
+    padding-top: 6px;
+  }
+}
+@media print {
+  .rv14 .rv-body .rv-ink .rv-byline {
+    font-size: 9pt;
+    color: #233e50;
+  }
+  .rv14 .rv-byline a.rv-project {
+    display: none;
   }
 }

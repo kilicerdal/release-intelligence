@@ -4,6 +4,8 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
 const file = pathToFileURL(resolve("demo/interactive/index.html")).href;
+const repository = "https://github.com/kilicerdal/release-intelligence";
+const sources = repository + "/blob/70349e67b9a913e636b167fb3073023f8eac30d5/";
 const links = [
   ["build", "Trace the two passing tests", "The required test is missing."],
   ["assertion", "Compare the two JUnit methods", "Observed 10¢."],
@@ -69,6 +71,19 @@ for (const [edition, base] of [
       await expect(status).toContainText("The required test is missing.");
       await page.getByText("Source records").click();
       await expect(view.locator("details pre")).toHaveCount(3);
+      const implementation = view.getByRole("region", {
+        name: "Implementation",
+      });
+      for (const [language, path] of [
+        ["Java · Assert", "evaluation/v15.0/rebate/RebateTest.java#L15-L19"],
+        ["Python · Check", "scripts/regression129.py#L50-L111"],
+        ["TypeScript · Compare", "app/architecture/Trace.tsx#L39-L69"],
+      ]) {
+        const source = implementation.getByRole("link", { name: language });
+        await expect(source).toHaveAttribute("href", sources + path);
+        await expect(source).toHaveAttribute("target", "_blank");
+        await expect(source).toHaveAttribute("rel", "noopener noreferrer");
+      }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
@@ -91,10 +106,20 @@ for (const [edition, base] of [
           },
         });
       });
-      await page.setViewportSize({ width: 390, height: 820 });
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(base + "#case-review");
       const note = "Check both writers together.";
       const main = page.getByRole("main");
+      await expect(main.locator(".rv-byline")).toContainText(
+        "Built by Erdal Kilic",
+      );
+      if (edition === "Offline") {
+        const choices = main.locator(".rv-option");
+        await expect(choices).toHaveCount(2);
+        await expect(choices.first()).toBeInViewport({ ratio: 1 });
+        await expect(choices.last()).toBeInViewport({ ratio: 1 });
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      }
       async function inspect(i: number, report: boolean) {
         const [slug, label, expected] = links[i];
         const link = main.getByRole("link", { name: label, exact: true });
@@ -137,17 +162,45 @@ for (const [edition, base] of [
       await byButton(page, "View my report").press("Enter");
       for (let i = 0; i < links.length; i++) await inspect(i, true);
       await expect(main).toContainText("First call · Ship the change");
+      await expect(main.locator(".rv-byline")).toContainText(
+        "Built by Erdal Kilic",
+      );
       const download = page.waitForEvent("download");
       await byButton(page, "Save my report").click();
       const saved = JSON.parse(
         await readFile(await (await download).path(), "utf8"),
       );
-      expect(saved).toMatchObject({ first: 4, current: 5, note });
+      expect(saved).toMatchObject({
+        first: 4,
+        current: 5,
+        note,
+        tool: {
+          name: "Release Intelligence",
+          author: "Erdal Kilic",
+          repository,
+        },
+      });
       for (const [i, [slug]] of links.entries()) {
         const record = saved.rows[i].evidence;
         expect(record.offline).toBe("#evidence-" + slug);
         expect(record.dashboard).toBe("/challenge#evidence-" + slug);
         expect(record.sources.length).toBeGreaterThan(0);
+        expect(record.code.length).toBeGreaterThan(0);
+        for (const { file, lines, url } of [
+          ...record.code,
+          ...record.sources,
+        ]) {
+          expect(file).toMatch(
+            /^(scripts|evaluation|app|assurance)\/[\w./-]+$/,
+          );
+          expect(file).not.toContain("..");
+          expect(url).toBe(sources + file + "#" + lines);
+          expect(lines).toMatch(/^L[1-9]\d*(-L[1-9]\d*)?$/);
+          const [start, end = start] = lines.slice(1).split("-L").map(Number);
+          const content = await readFile(file, "utf8");
+          expect(start).toBeLessThanOrEqual(end);
+          expect(end).toBeLessThanOrEqual(content.trimEnd().split("\n").length);
+        }
         for (const { file, pointer } of record.sources) {
           expect(file).toMatch(/^evaluation\/[\w./-]+\.json$/);
           expect(file).not.toContain("..");
@@ -158,6 +211,8 @@ for (const [edition, base] of [
         }
       }
       await page.emulateMedia({ media: "print" });
+      await expect(main.locator(".rv-byline")).toBeVisible();
+      await expect(main.locator(".rv-byline a")).toBeHidden();
       await expect(main.locator(".rv-trace-link:visible")).toHaveCount(0);
       await expect(main.locator(".rv-paper-id:visible")).toHaveText(
         links.map(([slug]) => "#evidence-" + slug),

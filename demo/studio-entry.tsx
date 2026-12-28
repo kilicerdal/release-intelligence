@@ -1,3 +1,9 @@
+import { Portfolio } from "../app/portfolio/Portfolio";
+import { PaymentStory } from "../app/proof/PaymentStory";
+import { Executive } from "./Executive";
+import { Center } from "../app/proof/Center";
+import { WebKitStory } from "../app/proof/WebKitStory";
+import Evaluation from "../app/ai-evaluation/Evaluation";
 import { Trace } from "../app/architecture/Trace";
 import { observationFor } from "../app/challenge/record15";
 import { Review, paths14 } from "../app/challenge/Review";
@@ -19,10 +25,24 @@ const destinations = [
   ["counsel", "AI audit"],
 ] as const;
 
+const highlights = new Map([
+  ["portfolio", <Portfolio key="portfolio" offline />],
+  ["payment-focus", <PaymentStory key="payment-focus" offline />],
+  ["one-minute", <Executive key="brief" />],
+  ["engineering", <Center key="center" offline />],
+  ["regression-story", <WebKitStory key="incident" offline />],
+  ["ai-evaluation", <Evaluation key="models" />],
+]);
+
 function current() {
   const route = location.hash.slice(1);
   if (!route) return "home";
-  if (route === "system-trace" || observationFor(route)) return route;
+  if (
+    highlights.has(route) ||
+    route === "system-trace" ||
+    observationFor(route)
+  )
+    return route;
   if (paths14.some(([id]) => id === route)) return route;
   if (signatureViews.includes(route)) return route;
   if (route === "compare" || route === "counsel") return route;
@@ -86,6 +106,7 @@ function Portable() {
           Release Intelligence
         </span>
         {!workshop &&
+          !highlights.has(view) &&
           view !== "system-trace" &&
           view !== "studio" &&
           view !== "home" && (
@@ -114,7 +135,9 @@ function Portable() {
               <Incident offline />
             </div>
           )}
-          {view === "system-trace" ? (
+          {highlights.has(view) ? (
+            highlights.get(view)
+          ) : view === "system-trace" ? (
             <Trace offline />
           ) : workshop ? (
             <Review view={view} offline />

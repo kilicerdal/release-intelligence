@@ -4,7 +4,7 @@ You can recount the test executions with Python 3.11 or newer, even on a machine
 
 ## Recount the published executions
 
-From the repository root, run this command against the v15.0 release record.
+From the repository root, run this command against the v15.0.0 release record.
 
 ```sh
 python3 -I -S scripts/check_executions.py evaluation/v15.0/executions.json evaluation/v15.0/verification.json
@@ -13,7 +13,7 @@ python3 -I -S scripts/check_executions.py evaluation/v15.0/executions.json evalu
 From the extracted launch folder, use the copy of the script next to the film. This command also reads the original source ZIP and compares its SHA-256 digest with the archive report.
 
 ```sh
-python3 -I -S check_executions.py Cases.json Archive-results.json --archive Release-Intelligence-v15.0.0-rc.1.zip
+python3 -I -S check_executions.py Cases.json Archive-results.json --archive Release-Intelligence-v15.0.0.zip
 ```
 
 Exit code 0 means the anonymous execution records, recounted totals and inventory fingerprints agree. The checker reports full and quick separately. Every quick test must also appear in full. Add `--json` for machine-readable counts. A missing, changed or malformed record exits with code 1. An invalid command line exits with code 2.

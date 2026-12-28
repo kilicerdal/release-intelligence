@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import os
 import re
+import stat
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -11,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
 from assurance.intake.junit import validated_root
-from scripts.verification_contract import STAGES
+from scripts.verification_contract import STAGES, decode_json
 
 PROJECTS = {"chromium", "firefox", "webkit", "api"}
 MAX_CASES = 50
@@ -31,9 +33,34 @@ REPLAY_ERRORS = {
 
 
 def bounded_bytes(path):
-    if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BYTES:
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_BYTES:
         raise ValueError("Report unavailable")
-    return path.read_bytes()
+    with path.open("rb") as stream:
+        if not os.path.samestat(info, os.fstat(stream.fileno())):
+            raise ValueError("Report changed")
+        body = stream.read(MAX_BYTES + 1)
+    if len(body) > MAX_BYTES:
+        raise ValueError("Report too large")
+    return body
+
+
+def fresh_run(root, previous=()):
+    """Reject ambiguous, stale or redirected reports in a disposable checkout."""
+    runs = root / ".local/verification"
+    if runs.parent.is_symlink() or runs.is_symlink():
+        return None
+    candidates = set(runs.glob("*")) - set(previous)
+    if len(candidates) != 1:
+        return None
+    folder = candidates.pop()
+    if (
+        folder.is_symlink()
+        or not folder.is_dir()
+        or not re.fullmatch(r"[0-9]{8}T[0-9]{12}Z", folder.name)
+    ):
+        return None
+    return folder
 
 
 def category(node):
@@ -71,10 +98,15 @@ def source_reference(case, issue, browser):
             return {}
         raw = case.get("line", "")
         line = int(raw) + 1 if re.fullmatch(r"\d{1,6}", raw) else 0
-    if source.is_symlink() or not source.is_file():
+    if source.parent.is_symlink() or not re.fullmatch(
+        r"[A-Za-z0-9_.-]{1,160}", source.name
+    ):
+        return {}
+    try:
+        line_count = len(bounded_bytes(source).splitlines())
+    except (ValueError, OSError):
         return {}
     result = {"source": source.relative_to(ROOT).as_posix()}
-    line_count = len(source.read_bytes().splitlines())
     if 0 < line <= line_count:
         result["line"] = line
     if browser:
@@ -121,12 +153,16 @@ def failed_cases(path, browser):
     return {"cases": findings, "truncated": False}
 
 
-def diagnostics(folder):
+def diagnostics(folder, *, expected_mode=None):
     """A failed setup may not have started the verification runner."""
     fallback = {"stage": "unavailable", "report": "missing or invalid"}
     try:
-        data = json.loads(bounded_bytes(folder / "summary.json"))
+        if folder is None or folder.is_symlink():
+            return fallback
+        data = decode_json(bounded_bytes(folder / "summary.json"))
         if not isinstance(data, dict) or data.get("passed") is not False:
+            return fallback
+        if expected_mode and data.get("mode") != expected_mode:
             return fallback
         checks = data.get("checks")
         if not isinstance(checks, dict):
@@ -173,17 +209,64 @@ def diagnostics(folder):
     return report
 
 
+def merge_summary(root, env):
+    """Summarize this job only. Raw XML, runner paths and messages stay private."""
+    revision = env.get("GITHUB_SHA", "")
+    phase = env.get("RI_MERGE_PHASE")
+    labels = {
+        "setup": "Setup or launch checks",
+        "verification": "Test execution",
+        "receipt": "Evidence validation",
+        "assessment": "Merge policy assessment",
+    }
+    lines = ["## Merge verification failed", ""]
+    if re.fullmatch("[0-9a-f]{40}", revision):
+        lines.append(f"Merge commit · `{revision}`")
+    lines.extend(["", labels.get(phase, "Stage unavailable")])
+    if phase != "verification":
+        return "\n".join(lines)
+
+    report = diagnostics(fresh_run(root), expected_mode="ci")
+    lines[-1] += f" · `{report['stage']}`"
+    if "exit" in report:
+        lines[-1] += f" · exit {report['exit']}"
+    if "category" in report:
+        lines[-1] += " · " + report["category"]
+    if "counts" in report:
+        lines += ["", " · ".join(f"{n} {k}" for k, n in report["counts"].items())]
+    if "report" in report:
+        lines += ["", "No unique, valid failure report was available."]
+    cases = report.get("cases", [])
+    if cases:
+        lines.append("")
+        for row in cases:
+            entry = f"- {row.get('project', report['stage'])} · {row['outcome']} · {row['category']}"
+            if "source" in row:
+                line = row.get("stack_line", row.get("line"))
+                location = row["source"] + (f":{line}" if line else "")
+                entry += f" · `{location}`"
+            lines.append(entry)
+        if report["truncated"]:
+            lines += ["", f"Showing the first {MAX_CASES} cases."]
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "run", type=Path, nargs="?", help="One local verification output folder"
     )
-    folder = parser.parse_args().run
+    parser.add_argument("--merge-summary", action="store_true")
+    args = parser.parse_args()
+    if args.merge_summary:
+        if args.run is not None:
+            parser.error("The merge summary uses this checkout only.")
+        print(merge_summary(ROOT, os.environ))
+        return
+    folder = args.run
     if folder is None:
         # A hosted job has a fresh checkout and runs a single verification.
-        runs = list((ROOT / ".local/verification").glob("*/summary.json"))
-        if len(runs) == 1:
-            folder = runs[0].parent
+        folder = fresh_run(ROOT)
     result = (
         diagnostics(folder)
         if folder

@@ -1,0 +1,244 @@
+{
+  "repository": "kilicerdal/healthcare-quality-lab",
+  "visibility": "public",
+  "observed": "2026-12-28T15:10:30+00:00",
+  "pull": {
+    "title": "Improve focused AI expectations and explicit request deadlines",
+    "number": 27,
+    "state": "closed",
+    "merged_at": "2026-12-26T09:28:14Z",
+    "changed_files": 16,
+    "additions": 769,
+    "deletions": 24,
+    "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+    "branch": "codex/ai-expected-values",
+    "base": "3ab38a1ebd95fae7e7d8067e92dd24d32911263e"
+  },
+  "run": {
+    "id": 51927097865,
+    "name": "V9.3 quality and release checks",
+    "path": ".github/workflows/ci.yml",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-26T09:17:37Z",
+    "updated_at": "2026-12-26T09:20:56Z",
+    "attempt": 1,
+    "branch": "codex/ai-expected-values",
+    "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+    "repository": "kilicerdal/healthcare-quality-lab",
+    "head_repository": "kilicerdal/healthcare-quality-lab",
+    "links": [],
+    "job_count": 5
+  },
+  "files": [
+    {
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/artifact-index.json",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/final-comparison.json",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/focused-results.xml",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/local-output.txt",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/local-results.xml.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/local-verification.json",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/model-evidence.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/study-summary.json",
+      "status": "added",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "filename": "artifacts/expected-values/validation-history.json",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/phases/EXPECTED_VALUES_REPORT.md",
+      "status": "added",
+      "additions": 131,
+      "deletions": 0
+    },
+    {
+      "filename": "healthcare_quality/ai_experiments.py",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 9
+    },
+    {
+      "filename": "healthcare_quality/focused_expectations.py",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "healthcare_quality/ollama_provider.py",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 1
+    },
+    {
+      "filename": "tests/unit/test_focused_expectations.py",
+      "status": "added",
+      "additions": 179,
+      "deletions": 0
+    },
+    {
+      "filename": "tools/ai_experiments.py",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 14
+    }
+  ],
+  "jobs": [
+    {
+      "id": 160547469814,
+      "run_id": 51927097865,
+      "name": "fast",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T09:17:39Z",
+      "completed_at": "2026-12-26T09:20:55Z",
+      "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -r requirements-dev.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fast unit and API gate",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160548614768,
+      "run_id": 51927097865,
+      "name": "browsers",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-26T09:20:56Z",
+      "completed_at": "2026-12-26T09:20:55Z",
+      "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+      "attempt": 1,
+      "steps": []
+    },
+    {
+      "id": 160548614848,
+      "run_id": 51927097865,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-26T09:20:56Z",
+      "completed_at": "2026-12-26T09:20:55Z",
+      "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+      "attempt": 1,
+      "steps": []
+    },
+    {
+      "id": 160548615257,
+      "run_id": 51927097865,
+      "name": "scheduled_browsers",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-26T09:20:56Z",
+      "completed_at": "2026-12-26T09:20:55Z",
+      "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+      "attempt": 1,
+      "steps": []
+    },
+    {
+      "id": 160548616229,
+      "run_id": 51927097865,
+      "name": "attest_release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-26T09:20:56Z",
+      "completed_at": "2026-12-26T09:20:55Z",
+      "head": "f6b5cda0275859852c882a2e531cdb473a63797f",
+      "attempt": 1,
+      "steps": []
+    }
+  ],
+  "assessment": {
+    "successful_jobs": 1,
+    "test_paths": [
+      "tests/unit/test_focused_expectations.py"
+    ],
+    "association": "Matching branch and head",
+    "verdict": "Insufficient evidence",
+    "reason": "Workflow status and changed test paths do not identify the assertions executed against the tested tree."
+  }
+}

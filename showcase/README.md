@@ -1,6 +1,12 @@
 # Demonstration files
 
-## Featured in v15.0 · Recorded for v14.4
+## Featured in v15.0.0
+
+[Two-minute film](Release-Intelligence-v15.0.0.mp4) · [Transcript](Release-Intelligence-v15.0.0.md) · [WebKit brief](Release-Intelligence-v15.0.0.pdf) · [Architecture](release-architecture.svg) · [Rebuild the media](../docs/DELIVERY15.md#rebuild-the-media-locally)
+
+The film follows a one-cent rebate from a missing check to a controlled repair. It shows the WebKit payment replay, archived proposal reviews and two AI studies. The brief traces the payment edit through four attempts.
+
+## Earlier walkthrough · v14.4
 
 [Two-minute demonstration](Release-Intelligence-v14.4.mp4) · [Transcript](Release-Intelligence-v14.4.md) · [One-page executive case study](Release-Intelligence-v14.4.pdf) · [Rebuild the media](../docs/V144.md#reproduce-the-presentation)
 

@@ -4,10 +4,12 @@ import argparse
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
 
+from . import ci_diagnostics
 from . import package_release as package
 from . import verification_contract as contract
 
@@ -48,17 +50,47 @@ def identity():
     }
 
 
-def run(work, mode):
+def retain_failure(work, mode, archive_sha256, previous, error):
+    """Keep a private, bounded explanation before the disposable ZIP is removed."""
+    report = {
+        "archive_sha256": archive_sha256,
+        "mode": mode,
+        "passed": False,
+        "diagnostics": ci_diagnostics.diagnostics(
+            ci_diagnostics.fresh_run(work, previous), expected_mode=mode
+        ),
+    }
+    if isinstance(error, subprocess.CalledProcessError):
+        report["process_exit"] = error.returncode
+    directory = package.ROOT / ".local/review-failures"
+    if directory.parent.is_symlink() or directory.is_symlink():
+        raise ValueError("Invalid failure directory")
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        dir=directory, prefix=mode + "-", suffix=".json", delete=False
+    ) as stream:
+        stream.write(contract.encoded(report))
+    return Path(stream.name)
+
+
+def run(work, mode, archive_sha256):
     before = set((work / ".local/verification").glob("*"))
-    subprocess.run(["sh", "verify.sh", mode], check=True, cwd=work)
-    created = set((work / ".local/verification").glob("*")) - before
-    if len(created) != 1:
-        raise ValueError("Expected exactly one fresh run")
-    folder = created.pop()
-    # Keep private logs available for local review. Only counts and digests enter the receipt.
-    saved = package.ROOT / ".local/verification" / folder.name
-    shutil.copytree(folder, saved)
-    return saved.name, inspect_results(saved, mode)
+    try:
+        subprocess.run(["sh", "verify.sh", mode], check=True, cwd=work)
+        folder = ci_diagnostics.fresh_run(work, before)
+        if not folder:
+            raise ValueError("Expected exactly one fresh run")
+        # Only successful runs can contribute to the release receipt.
+        saved = retained_folder(folder.name)
+        shutil.copytree(folder, saved)
+        return saved.name, inspect_results(saved, mode)
+    except (subprocess.CalledProcessError, OSError, ValueError) as error:
+        try:
+            path = retain_failure(work, mode, archive_sha256, before, error)
+            print(f"Private ZIP failure report · {path}", file=sys.stderr)
+        except (ValueError, OSError):
+            print("Could not save the ZIP failure report.", file=sys.stderr)
+        raise
 
 
 def rehearse(snapshot):
@@ -83,7 +115,7 @@ def rehearse(snapshot):
             "retained": {},
         }
         for mode in ("full", "quick"):
-            data["retained"][mode], data[mode] = run(work, mode)
+            data["retained"][mode], data[mode] = run(work, mode, snapshot["sha256"])
         if identity() != snapshot:
             raise ValueError("Working tree changed during verification")
         write_reports(data, include_receipt=True)

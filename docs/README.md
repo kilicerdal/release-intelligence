@@ -2,11 +2,13 @@
 
 [Release Intelligence](../README.md) · [Start here](START_HERE.md) · [Offline exercise](PORTABLE124.md) · [Verification results](../evaluation/v15.0/verification.json) · [Release checklist](V150.md)
 
+[Engineering portfolio](PORTFOLIO15.md) · [WebKit payment case](FOCUS15.md) · [Launch](LAUNCH15.md) · [Reproduction](DELIVERY15.md) · [Final review](REVIEW15.md) · [Self-review and CI](WORKFLOWS15.md) · [AI experiments](AI153.md) · [Download guide](RELEASE15.md)
+
 | What brings you here? | Start here | One question to take away |
 | --- | --- | --- |
 | **Try the challenge · 5 minutes** | [Take the challenge](https://kilicerdal.github.io/release-intelligence/#case-review) or [open it offline](PORTABLE124.md#make-five-decisions). | What would change your recommendation? |
 | **First visit · 30 seconds** | [Watch the introduction](../showcase/Release-Intelligence-v13-intro.mp4) or [read the transcript](../showcase/Release-Intelligence-v13-intro.md). | Which inputs can a passing build miss? |
-| **Recruiter · 2 minutes** | [Watch the film](../showcase/Release-Intelligence-v14.4.mp4) or [read the transcript](../showcase/Release-Intelligence-v14.4.md). | What customer harm did the passing tests miss? |
+| **Recruiter · 2 minutes** | [Watch the film](../showcase/Release-Intelligence-v15.0.0.mp4) or [read the transcript](../showcase/Release-Intelligence-v15.0.0.md). | What customer harm did the passing tests miss? |
 | **Engineer · 10 minutes** | [Run locally](../README.md#try-it-locally), [reverse the two transactions](DB124.md) and [check a receipt](RECEIPTS124.md). | Why did the balance go negative even though PostgreSQL blocked the second writer? |
 | **Technical interviewer · 5 minutes** | [Follow the five-minute walkthrough](INTERVIEW129.md), then [compare AI with rules](AI144.md). | What happens when a program and its test share the same mistake? |
 

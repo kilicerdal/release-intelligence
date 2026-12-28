@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   ArrowRight,
+  BriefcaseBusiness,
   Check,
   CircleCheck,
   CircleX,
@@ -8,8 +9,10 @@ import {
   RotateCcw,
   Scale,
   TestTubeDiagonal,
+  Timer,
   Wallet,
 } from "lucide-react";
+import { Attribution } from "../app/challenge/Attribution";
 import { usd } from "../app/incident/model";
 import { Strength } from "../app/regression/Strength";
 import type study from "../evaluation/v12/challenge/report.json";
@@ -122,9 +125,20 @@ function Home() {
             Start with a green Java build. Check a rebate, replay two refunds
             and challenge an AI test. Export your engineering report.
           </p>
-          <a className="ir-primary" href="#case-review">
-            Take the five-minute challenge <ArrowRight size={18} />
-          </a>
+          <div className="sx-actions sx-start">
+            <a className="ir-primary" href="#case-review">
+              Take the five-minute challenge <ArrowRight size={18} />
+            </a>
+            <div className="sx-shortcuts">
+              <a href="#one-minute">
+                <Timer aria-hidden="true" size={17} /> 60-second tour
+              </a>
+              <a href="#portfolio">
+                <BriefcaseBusiness aria-hidden="true" size={17} /> Engineering
+                portfolio
+              </a>
+            </div>
+          </div>
         </div>
         <div className="sx-sample">
           <div className="sx-bar">
@@ -217,9 +231,44 @@ function Home() {
           <a href="#effectiveness">Test effectiveness explorer →</a>
         </div>
       </div>
+      <section className="sx-story" aria-labelledby="personal-title">
+        <div>
+          <div className="ir-tag">Engineering notes</div>
+          <h2 id="personal-title">Why I built Release Intelligence</h2>
+          <p>
+            As an SDET, I ask which customer promise a passing build actually
+            protects. A test can run without checking its answer. Two services
+            can approve the same refund. An AI reviewer can repeat a mistake in
+            a test.
+          </p>
+          <p>
+            I built this independent project so you can change one assumption,
+            see what breaks and decide what evidence you would trust.
+          </p>
+          <Attribution />
+        </div>
+        <div className="sx-notes">
+          <a href="#payment-focus">
+            Replay the $900.00 payment bug{" "}
+            <ArrowRight aria-hidden="true" size={17} />
+          </a>
+          <a href="#engineering">
+            Explore the engineering evidence{" "}
+            <ArrowRight aria-hidden="true" size={17} />
+          </a>
+          <a href="#ai-evaluation">
+            Evaluate the AI reviewer <ArrowRight aria-hidden="true" size={17} />
+          </a>
+          <a href="#regression-story">
+            Investigate a WebKit regression{" "}
+            <ArrowRight aria-hidden="true" size={17} />
+          </a>
+        </div>
+      </section>
       <p className="px-source">
-        Release Intelligence · v15.0 · Erdal Kilic · Synthetic cases. All
-        exercises work offline. No model, database or build runs here.
+        Release Intelligence · v15.0.0 · Synthetic customer cases and recorded
+        public workflows. All exercises work offline. No model, database or
+        build runs here.
       </p>
     </>
   );

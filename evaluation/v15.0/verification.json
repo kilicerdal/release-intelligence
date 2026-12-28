@@ -82,11 +82,11 @@
         "passed": 701
       },
       "pytest": {
-        "inventory_sha256": "8925ba07acdfec5f63058c00a187c25585650b12001015c295aba59485832f29",
+        "inventory_sha256": "a60493a3e0d7f1a9e6895e7bef6f1a5fc40021c4608face91188ca9bb9d6dd0e",
         "passed": 2156
       }
     }
   },
   "scope": "Local full verification. Separate ZIP summaries bind these results to the final archive.",
-  "version": "Release-Intelligence-v15.0.0-rc.1"
+  "version": "Release-Intelligence-v15.0.0"
 }

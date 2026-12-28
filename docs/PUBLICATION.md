@@ -1,4 +1,4 @@
-# Publication review · v15.0.0-rc.1
+# Publication review · v15.0.0
 
 [The initial public commit](https://github.com/kilicerdal/release-intelligence/commit/d3739cec2ce9e933fb928155929a952d1212399c) matches the reviewed source archive. The [publication checklist](V150.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
 
@@ -16,7 +16,7 @@ Use the [review commands](VERIFICATION11.md) for the current candidate. [Histori
 
 The initial v8 scan reported eight generic credential matches. All eight occur in file fingerprint fields for Python sources. Seven match available source bytes, including both new API modules. The earlier baseline entry for the bank API lacks its historical source, as detailed below. Repeat the scan on the exact release archive. A pattern scan cannot certify that a project contains no sensitive data.
 
-### Dependency inputs for v15.0
+### Dependency inputs for v15.0.0
 
 The eight recorded v13.4 input digests still match. The [parcel POM](../evaluation/v14/java/pom.xml) changes only the Maven group and artifact identifiers from the [rebate POM](../evaluation/v12.11/rebate/pom.xml). Dependency declarations and plugins are identical. The following results describe the earlier lookup.
 
@@ -53,11 +53,11 @@ From a checkout with the [prerequisites](VERIFY.md), run the following commands.
 
 ```sh
 .venv/bin/python scripts/package_release.py --preview-index
-archive=.local/releases/Release-Intelligence-v15.0.0-rc.1.zip
+archive=.local/releases/Release-Intelligence-v15.0.0.zip
 .venv/bin/python scripts/package_release.py --preview-index --verify "$archive"
 review=$(mktemp -d)
 unzip -q "$archive" -d "$review"
-gitleaks dir --redact=100 --report-format json --report-path "$review/findings.json" "$review/Release-Intelligence-v15.0.0-rc.1"
+gitleaks dir --redact=100 --report-format json --report-path "$review/findings.json" "$review/Release-Intelligence-v15.0.0"
 ```
 
 For a dependency refresh, run `npm audit --json` and submit the current public package coordinates from the [v13.4 inventory](../evaluation/v13.4/dependencies.json) to the [OSV batch endpoint](https://api.osv.dev/v1/querybatch). Regenerate the input list when a lock file or Java classpath changes. The verification suite itself runs offline after dependency installation.

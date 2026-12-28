@@ -1,0 +1,824 @@
+{
+  "repository": "kilicerdal/settlementlab",
+  "visibility": "public",
+  "observed": "2026-12-28T15:10:26+00:00",
+  "pull": {
+    "title": "V4.6.0: state-machine campaigns, combined recovery and mutation qualification",
+    "number": 37,
+    "state": "closed",
+    "merged_at": "2026-12-26T08:38:00Z",
+    "changed_files": 15,
+    "additions": 964,
+    "deletions": 16,
+    "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+    "branch": "codex/v46-assurance-campaigns",
+    "base": "6f414eadbfaba62889073d963b644cbfcee4a383"
+  },
+  "run": {
+    "id": 51922401574,
+    "name": "Settlement assurance",
+    "path": ".github/workflows/assurance.yml",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-26T08:33:35Z",
+    "updated_at": "2026-12-26T08:37:08Z",
+    "attempt": 1,
+    "branch": "codex/v46-assurance-campaigns",
+    "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+    "repository": "kilicerdal/settlementlab",
+    "head_repository": "kilicerdal/settlementlab",
+    "links": [],
+    "job_count": 10
+  },
+  "files": [
+    {
+      "filename": ".github/workflows/assurance.yml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "filename": "CHANGELOG.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 6
+    },
+    {
+      "filename": "docs/EXTERNAL_SCENARIOS.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/STANDALONE_ASSURANCE.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/V4_6.md",
+      "status": "added",
+      "additions": 107,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/runbooks/RELEASE_COMPATIBILITY.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/build_assurance.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/mutation_campaign.py",
+      "status": "modified",
+      "additions": 73,
+      "deletions": 2
+    },
+    {
+      "filename": "scripts/v46_stateful.py",
+      "status": "added",
+      "additions": 440,
+      "deletions": 0
+    },
+    {
+      "filename": "scripts/verify_workbench_package.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/settlementlab/__init__.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "tests/integration/test_v46_combined_failures.py",
+      "status": "added",
+      "additions": 165,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/integration/test_v46_stateful.py",
+      "status": "added",
+      "additions": 151,
+      "deletions": 0
+    }
+  ],
+  "jobs": [
+    {
+      "id": 160532634613,
+      "run_id": 51922401574,
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:33:58Z",
+      "completed_at": "2026-12-26T08:35:04Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install 'playwright>=1.48,<2'",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run PYTHONPATH=src python -m settlementlab.server --business-date 2026-11-09 > /tmp/settlementlab.log 2>&1 &",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run PYTHONPATH=src python tests/browser/lifecycle_smoke.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run PYTHONPATH=src python tests/browser/investigation_smoke.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run PYTHONPATH=src python tests/browser/consistency_smoke.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.rehearse_fresh_checkout --output artifacts/fresh-checkout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record full walkthrough for releases or explicit request",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532634814,
+      "run_id": 51922401574,
+      "name": "showcase",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:33:59Z",
+      "completed_at": "2026-12-26T08:34:11Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.showcase",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.showcase --verify",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532634908,
+      "run_id": 51922401574,
+      "name": "controls (3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:34:00Z",
+      "completed_at": "2026-12-26T08:35:34Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install '.[test]' -r requirements-quality.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff check src tests scripts examples",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff format --check src tests scripts examples",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mypy",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -c \"from importlib.resources import files; assert files('settlementlab').joinpath('static/index.html').is_file()\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab --help",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-evaluate-ai --report-dir artifacts/ai-evaluation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage run -m settlementlab.assurance.runner --suite all --root . --report-dir artifacts/reports",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage xml",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage html",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532634922,
+      "run_id": 51922401574,
+      "name": "reuse",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:34:00Z",
+      "completed_at": "2026-12-26T08:34:11Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m examples.collateral_service.server --port 8090 --db /tmp/collateral-control.db > /tmp/collateral-control.log 2>&1 &",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532634955,
+      "run_id": 51922401574,
+      "name": "investigation-v43",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:34:02Z",
+      "completed_at": "2026-12-26T08:34:19Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-incident --exercise --output artifacts/v43-incident",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-incident --verify artifacts/v43-incident/resolved.zip",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-evaluate-investigator --output artifacts/v43-ai",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.v42_compatibility --source-release v4.2.0 --output artifacts/v43-compatibility",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/incident_quickstart.py --no-serve --output artifacts/v43-fresh-checkout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532634982,
+      "run_id": 51922401574,
+      "name": "controls (3.9)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:34:00Z",
+      "completed_at": "2026-12-26T08:35:34Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install '.[test]' -r requirements-quality.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff check src tests scripts examples",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff format --check src tests scripts examples",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mypy",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -c \"from importlib.resources import files; assert files('settlementlab').joinpath('static/index.html').is_file()\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab --help",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-evaluate-ai --report-dir artifacts/ai-evaluation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage run -m settlementlab.assurance.runner --suite all --root . --report-dir artifacts/reports",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage xml",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run coverage html",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532635007,
+      "run_id": 51922401574,
+      "name": "reviewer-ready",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:34:00Z",
+      "completed_at": "2026-12-26T08:35:55Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install '.[test]' -r requirements-quality.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.reviewer_ready --quality",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532635014,
+      "run_id": 51922401574,
+      "name": "durable",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:34:00Z",
+      "completed_at": "2026-12-26T08:34:15Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-worker --help",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.durable_showcase",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532635042,
+      "run_id": 51922401574,
+      "name": "lifecycle-v42",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:33:59Z",
+      "completed_at": "2026-12-26T08:37:07Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install . 'setuptools>=68' wheel",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.mutation_campaign",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.v46_stateful",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m unittest tests.integration.test_v46_combined_failures -v > artifacts/v46/combined-failures.log 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.v42_compatibility",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.v42_workload --trades 1000",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.verify_workbench_package --wheel dist/settlementlab-4.6.0-py3-none-any.whl",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.build_assurance",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.verify_assurance_package",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160532635067,
+      "run_id": 51922401574,
+      "name": "consistency-v44",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-26T08:33:59Z",
+      "completed_at": "2026-12-26T08:34:15Z",
+      "head": "c6e2ed0293f010ca811d5065621095adba171bc5",
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-incident --output artifacts/v44-incident",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-incident --verify artifacts/v44-incident/resolved.zip --expectations artifacts/v44-incident/accepted-plan.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-position-worker --help",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.investigation_benchmark --statements 1000 --output artifacts/v44-investigation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run settlementlab-evaluate-investigator --output artifacts/v44-ai",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.v42_compatibility --source-release v4.3.0 --output artifacts/v44-compatibility",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m scripts.v42_compatibility --source-release v4.4.2 --output artifacts/schema9-compatibility",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "successful_jobs": 10,
+    "test_paths": [
+      "tests/integration/test_v46_combined_failures.py",
+      "tests/integration/test_v46_stateful.py"
+    ],
+    "association": "Matching branch and head",
+    "verdict": "Insufficient evidence",
+    "reason": "Workflow status and changed test paths do not identify the assertions executed against the tested tree."
+  }
+}

@@ -11,29 +11,31 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       EVIDENCE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           # Compare both commits locally before permitting the optional demo export.
           fetch-depth: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.RI_DEMO_EVIDENCE_HEAD == github.event.pull_request.head.sha && '0' || '1' }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
+          package-manager-cache: false
           node-version: 24.21.0
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Install isolated test dependencies
         run: |
           echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+          mvn --version
           if ! command -v redis-server >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y redis-server
@@ -55,7 +57,7 @@ jobs:
           export EVIDENCE_AFTER="$(date -u +%s)"
           sh verify.sh ci
           .venv/bin/python -m scripts.ci_evidence
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: >-
           success() && steps.checked.outputs.demo == 'true' &&
           github.event_name == 'pull_request' &&
@@ -71,7 +73,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: success()
         with:
           name: verification-${{ github.run_attempt }}
@@ -89,7 +91,7 @@ jobs:
       - name: Summarize failure without copying private runner data
         if: failure()
         run: python3 scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: verification-failure-${{ github.run_attempt }}
@@ -103,11 +105,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Install recovery dependencies
@@ -120,7 +122,7 @@ jobs:
           export EVIDENCE_TESTED="$(git rev-parse HEAD)"
           sh verify.sh recovery
           .venv/bin/python -m scripts.ci_evidence --recovery
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: success()
         with:
           name: recovery-${{ github.run_attempt }}
@@ -131,7 +133,7 @@ jobs:
       - name: Summarize recovery failure without copying private runner data
         if: failure()
         run: python3 scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: recovery-failure-${{ github.run_attempt }}
@@ -152,11 +154,11 @@ jobs:
             scripts/launch.py
             scripts/check_executions.py
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: verification-${{ github.run_attempt }}
           path: ${{ runner.temp }}/primary
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: recovery-${{ github.run_attempt }}
           path: ${{ runner.temp }}/recovery

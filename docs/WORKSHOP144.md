@@ -1,6 +1,6 @@
 # Run a five-minute release review
 
-Open the [offline tour](../demo/interactive/index.html) from a saved copy and choose **Take the five-minute challenge**. The [local dashboard](http://127.0.0.1:3000/challenge#case-review) offers the same five decisions. The examples use recorded synthetic evidence. Your answers have no effect on a release.
+[Take the five-minute challenge](https://kilicerdal.github.io/release-intelligence/#case-review) in your browser or choose it from a saved copy of the [offline tour](../demo/interactive/index.html). The [local dashboard](http://127.0.0.1:3000/challenge#case-review) offers the same five decisions. The examples use recorded synthetic evidence. Your answers have no effect on a release.
 
 Start with the green Java build. Decide what the rebate tests establish, choose an assertion, advance the two refund transactions and check the model’s arithmetic. In the last chapter, write an optional reason for the release owner and decide whether the remaining evidence supports release. Use synthetic details only. The note can contain up to 400 characters.
 

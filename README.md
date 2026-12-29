@@ -108,7 +108,7 @@ To inspect the records without a GitHub account, [recount the published run](doc
 ### Local results for v16.0.0
 
 <!-- verification:start -->
-**2,871 test executions passed** across 61 local stages. 2,156 Python, 14 Java and 701 Playwright executions. No failures, errors or skips.
+**2,886 test executions passed** across 61 local stages. 2,168 Python, 14 Java and 704 Playwright executions. No failures, errors or skips.
 <!-- verification:end -->
 
 The total counts each browser execution in Chromium, Firefox and WebKit. API cases run separately. The 30 experimental Maven builds, input sweeps, model replies and overlapping quick suite stay outside that total.

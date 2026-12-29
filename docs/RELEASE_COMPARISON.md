@@ -7,7 +7,7 @@ python3 -I -S scripts/release_comparison.py
 python3 -I -S scripts/release_comparison.py --json
 ```
 
-The default report compares the published v15.0.0 build with the v16.0.0 candidate recorded during preparation. Both full runs passed 2,871 executions. Seven Python IDs entered the inventory and seven left. All fourteen correspond to version-specific arguments in the [release instruction tests](../tests/test_instructions150.py). Changing the expected guide, command or version changes a parameterized test’s ID. The total alone hides that distinction.
+The default report compares the published v15.0.0 build (2,871 executions) with the current v16.0.0 candidate (2,886 executions). The current inventory has 19 added and 7 retired Python IDs. Seven additions and seven retirements correspond to version-specific arguments in the [release instruction tests](../tests/test_instructions150.py); the other 12 additions cover engineering failure records and privacy-safe diagnostics. Each browser engine adds one delayed-hydration input-readiness case. Changing the expected guide, command or version changes a parameterized test’s ID, so the total alone cannot explain the inventory changes.
 
 ## Compare two downloaded releases
 

@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    ignore:
+      # A bundler line change also requires fresh measured offline-demo evidence.
+      - dependency-name: "esbuild"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
       next-and-react:
         patterns: ["next", "react", "react-dom", "@types/react", "@types/react-dom"]

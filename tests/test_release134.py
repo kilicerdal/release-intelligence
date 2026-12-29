@@ -48,6 +48,11 @@ def test_actual_start_instructions_reference_packaged_files():
         RELEASE + ".zip",
         "Start.html",
         "Introduction.mp4",
+        "Release-review.pdf",
+        "Portfolio.pdf",
+        "Performance.json",
+        "Coverage.json",
+        "Release-comparison.md",
         "check_executions.py",
         "Archive-results.json",
     } <= found
@@ -93,10 +98,12 @@ def test_kit_fails_unresolvable_reference(bad):
 
 def test_review_instructions_match_the_active_scorecard():
     text = (ROOT / "docs/VERIFY.md").read_text()
-    assert "(V150.md#rebuild-the-candidate)" in text
+    assert "(V160.md#rebuild-the-candidate)" in text
     assert RELEASE + ".zip" in text
     assert str(scorecard.RELATIVE) in (ROOT / "README.md").read_text()
-    assert "Select all" in (ROOT / "docs/V150.md").read_text()
+    guide = (ROOT / "docs/V160.md").read_text()
+    assert "Select all 18 files" in guide
+    assert "24 files" in guide
 
 
 def test_unrecognized_binary_prevents_publication(tmp_path):

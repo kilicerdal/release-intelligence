@@ -1,3 +1,4 @@
+import { Publication } from "../app/publication/Publication";
 import { Portfolio } from "../app/portfolio/Portfolio";
 import { PaymentStory } from "../app/proof/PaymentStory";
 import { Executive } from "./Executive";
@@ -25,8 +26,14 @@ const destinations = [
   ["counsel", "AI audit"],
 ] as const;
 
+declare const PUBLICATION_PDF: string;
+declare const PORTFOLIO_PDF: string;
 const highlights = new Map([
-  ["portfolio", <Portfolio key="portfolio" offline />],
+  [
+    "release-review",
+    <Publication key="publication" offline pdf={PUBLICATION_PDF} />,
+  ],
+  ["portfolio", <Portfolio key="portfolio" offline pdf={PORTFOLIO_PDF} />],
   ["payment-focus", <PaymentStory key="payment-focus" offline />],
   ["one-minute", <Executive key="brief" />],
   ["engineering", <Center key="center" offline />],

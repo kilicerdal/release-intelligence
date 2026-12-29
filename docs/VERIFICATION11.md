@@ -4,16 +4,18 @@ You can recount the test executions with Python 3.11 or newer, even on a machine
 
 ## Recount the published executions
 
-From the repository root, run this command against the v15.0.0 release record.
+For the v15.0.0 GitHub runs, use the [archived receipts](RELEASE_REVIEW.md#recount-the-hosted-results). The following commands cover the locally verified v16.0.0 package.
+
+From the repository root, run this command against the v16.0.0 verification record.
 
 ```sh
-python3 -I -S scripts/check_executions.py evaluation/v15.0/executions.json evaluation/v15.0/verification.json
+python3 -I -S scripts/check_executions.py evaluation/v16.0/executions.json evaluation/v16.0/verification.json
 ```
 
 From the extracted launch folder, use the copy of the script next to the film. This command also reads the original source ZIP and compares its SHA-256 digest with the archive report.
 
 ```sh
-python3 -I -S check_executions.py Cases.json Archive-results.json --archive Release-Intelligence-v15.0.0.zip
+python3 -I -S check_executions.py Cases.json Archive-results.json --archive Release-Intelligence-v16.0.0.zip
 ```
 
 Exit code 0 means the anonymous execution records, recounted totals and inventory fingerprints agree. The checker reports full and quick separately. Every quick test must also appear in full. Add `--json` for machine-readable counts. A missing, changed or malformed record exits with code 1. An invalid command line exits with code 2.
@@ -54,7 +56,7 @@ The review extracts the ZIP, runs full and quick verification with the installed
 
 Keep the two matching directories in `.local/verification/`. The check reopens the evidence and compares it with both the receipt and the public files. To restore missing or altered public files from intact evidence, run `.venv/bin/python -m scripts.review --public`. This command still checks the ZIP, receipt and underlying reports. If those checks fail, investigate the mismatch before repeating the run.
 
-The [launch package](V150.md#before-publication) adds the offline experience, media, checker and independently checkable records to the source ZIP and public results. Building it checks the tracked test inventory and the totals printed in the README against the archived full run.
+The [launch package](V160.md#before-publication) adds the offline experience, media, checker and independently checkable records to the source ZIP and public results. Building it checks the tracked test inventory and the totals printed in the README against the archived full run.
 
 ## How the README stays current
 
@@ -66,7 +68,7 @@ After intentionally changing the suite, run `sh verify.sh full`. Substitute the 
 .venv/bin/python -m scripts.launch_bundle --scorecard PATH_TO_FULL_RUN
 ```
 
-This refreshes both tracked files under `evaluation/v15.0/`. Review the changes and copy the printed line between the verification markers in the README. [Rebuild the candidate](V150.md#rebuild-the-candidate) before another archive rehearsal.
+This refreshes both tracked files under `evaluation/v16.0/`. Review the changes and copy the printed line between the verification markers in the README. [Rebuild the candidate](V160.md#rebuild-the-candidate) before another archive rehearsal.
 
 ## What counts as a pass
 

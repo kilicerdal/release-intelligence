@@ -1,6 +1,12 @@
-# Publication review · v15.0.0
+# Publication review · v16.0.0
 
-[The initial public commit](https://github.com/kilicerdal/release-intelligence/commit/d3739cec2ce9e933fb928155929a952d1212399c) matches the reviewed source archive. The [publication checklist](V150.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
+The [release checklist](V160.md) covers local work. The links and audit below describe v15.0.0.
+
+[Official release](https://github.com/kilicerdal/release-intelligence/releases/tag/v15.0.0) · [Final verification](https://github.com/kilicerdal/release-intelligence/actions/runs/52363411306) · [Live deployment](https://github.com/kilicerdal/release-intelligence/actions/runs/52366404248) · [Publication case study](RELEASE_REVIEW.md)
+
+The published tag and main commit on release day were `6c38f97a14da7ba77254427e521d0b742e02783b`. The original review and its earlier snapshots follow.
+
+[The initial public commit](https://github.com/kilicerdal/release-intelligence/commit/d3739cec2ce9e933fb928155929a952d1212399c) matches the reviewed source archive. The [publication checklist](V160.md#before-publication) describes the exact-archive rehearsal. The [launch guide](LAUNCH.md) keeps a GitHub push, hosted verification and Pages deployment separate.
 
 ## What enters the repository
 
@@ -53,11 +59,11 @@ From a checkout with the [prerequisites](VERIFY.md), run the following commands.
 
 ```sh
 .venv/bin/python scripts/package_release.py --preview-index
-archive=.local/releases/Release-Intelligence-v15.0.0.zip
+archive=.local/releases/Release-Intelligence-v16.0.0.zip
 .venv/bin/python scripts/package_release.py --preview-index --verify "$archive"
 review=$(mktemp -d)
 unzip -q "$archive" -d "$review"
-gitleaks dir --redact=100 --report-format json --report-path "$review/findings.json" "$review/Release-Intelligence-v15.0.0"
+gitleaks dir --redact=100 --report-format json --report-path "$review/findings.json" "$review/Release-Intelligence-v16.0.0"
 ```
 
 For a dependency refresh, run `npm audit --json` and submit the current public package coordinates from the [v13.4 inventory](../evaluation/v13.4/dependencies.json) to the [OSV batch endpoint](https://api.osv.dev/v1/querybatch). Regenerate the input list when a lock file or Java classpath changes. The verification suite itself runs offline after dependency installation.

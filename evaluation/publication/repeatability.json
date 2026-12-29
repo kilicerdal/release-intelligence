@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "engine": "webkit",
+  "browserVersion": "27.2",
+  "trialsPerArm": 6,
+  "sourceSha256": {
+    "deferredIntake": "f1e9cfa7cbf40414714f90333edf5678946f7c25f60fd67acb353f2df236cc11",
+    "app/intake/Intake.tsx": "94490da4f5b142ecacb505a85c6d76ad5bff624b332de9f16d25a954e1769367",
+    "app/reviews/page.tsx": "9cd8b78ea6010ca920d91add010dd5cc42a5595cdfd1dedb73cbaeeebd0d04c9",
+    "app/release.tsx": "4a7496774b9d54f4ed473a8372c6669ce5591bc26c2e1e11410c39cc062d693e",
+    "assurance/review_index.py": "1d00042889a957d6dc4ce0b6e372ee5370f156ef8def2619e85a3d84210e8622",
+    "scripts/repeatability.cjs": "e6d888bcd6705de776a8c46e5b3ce28a914f7926bdbfa5d129b1004351184bf6",
+    "scripts/repeatability.py": "b45975cc81438030c7d73556ea9cd9b2163b9573a5fc44f08d3bd9184b3787bb"
+  },
+  "intake": [
+    {
+      "arm": "deferred",
+      "trial": 1,
+      "focus": "heading",
+      "retained": false,
+      "warning": null
+    },
+    {
+      "arm": "deferred",
+      "trial": 2,
+      "focus": "heading",
+      "retained": false,
+      "warning": null
+    },
+    {
+      "arm": "deferred",
+      "trial": 3,
+      "focus": "heading",
+      "retained": false,
+      "warning": null
+    },
+    {
+      "arm": "deferred",
+      "trial": 4,
+      "focus": "heading",
+      "retained": false,
+      "warning": null
+    },
+    {
+      "arm": "deferred",
+      "trial": 5,
+      "focus": "heading",
+      "retained": false,
+      "warning": null
+    },
+    {
+      "arm": "deferred",
+      "trial": 6,
+      "focus": "heading",
+      "retained": false,
+      "warning": null
+    },
+    {
+      "arm": "current",
+      "trial": 1,
+      "focus": "repository",
+      "retained": true,
+      "warning": true
+    },
+    {
+      "arm": "current",
+      "trial": 2,
+      "focus": "repository",
+      "retained": true,
+      "warning": true
+    },
+    {
+      "arm": "current",
+      "trial": 3,
+      "focus": "repository",
+      "retained": true,
+      "warning": true
+    },
+    {
+      "arm": "current",
+      "trial": 4,
+      "focus": "repository",
+      "retained": true,
+      "warning": true
+    },
+    {
+      "arm": "current",
+      "trial": 5,
+      "focus": "repository",
+      "retained": true,
+      "warning": true
+    },
+    {
+      "arm": "current",
+      "trial": 6,
+      "focus": "repository",
+      "retained": true,
+      "warning": true
+    }
+  ],
+  "queue": [
+    {
+      "arm": "baseline",
+      "trial": 1,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "baseline",
+      "trial": 2,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "baseline",
+      "trial": 3,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "baseline",
+      "trial": 4,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "baseline",
+      "trial": 5,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "baseline",
+      "trial": 6,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "parallel",
+      "trial": 1,
+      "clients": 3,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "parallel",
+      "trial": 2,
+      "clients": 3,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "parallel",
+      "trial": 3,
+      "clients": 3,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "parallel",
+      "trial": 4,
+      "clients": 3,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "parallel",
+      "trial": 5,
+      "clients": 3,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "parallel",
+      "trial": 6,
+      "clients": 3,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": false
+    },
+    {
+      "arm": "reordered",
+      "trial": 1,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": true
+    },
+    {
+      "arm": "reordered",
+      "trial": 2,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": true
+    },
+    {
+      "arm": "reordered",
+      "trial": 3,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": true
+    },
+    {
+      "arm": "reordered",
+      "trial": 4,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": true
+    },
+    {
+      "arm": "reordered",
+      "trial": 5,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": true
+    },
+    {
+      "arm": "reordered",
+      "trial": 6,
+      "clients": 1,
+      "status": 200,
+      "matched": true,
+      "restored": true,
+      "lateResponse": true
+    }
+  ]
+}

@@ -33,33 +33,35 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install isolated test dependencies
+        id: dependencies
+        timeout-minutes: 16
         run: |
           echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
-          mvn --version
-          if ! command -v redis-server >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y redis-server
-          fi
-          python -m venv .venv
-          .venv/bin/pip install -r requirements.txt
-          python -m venv .local/bridge
-          .local/bridge/bin/pip install -r requirements-mcp.txt
-          npm ci
-          npx playwright install --with-deps chromium firefox webkit --only-shell
+          python -I -S scripts/release_stages.py install
       - name: Check Git blobs, working files, links and historical evidence
+        id: package
         run: .venv/bin/python scripts/package_release.py --staged --check
       - name: Check release tools and the offline launch rehearsal
+        id: launch
+        timeout-minutes: 16
         run: sh scripts/verify_launch.sh
-      - name: Verify the checkout and require its candidate evidence
-        id: checked
-        env:
-          RI_DEMO_EVIDENCE_HEAD: ${{ vars.RI_DEMO_EVIDENCE_HEAD }}
+      - name: Run the verification suite
+        id: tests
         run: |
           export EVIDENCE_TESTED="$(git rev-parse HEAD)"
           export EVIDENCE_AFTER="$(date -u +%s)"
+          echo "after=$EVIDENCE_AFTER" >> "$GITHUB_OUTPUT"
           sh verify.sh ci
+      - name: Validate the run and prepare its evidence
+        id: checked
+        env:
+          EVIDENCE_AFTER: ${{ steps.tests.outputs.after }}
+          RI_DEMO_EVIDENCE_HEAD: ${{ vars.RI_DEMO_EVIDENCE_HEAD }}
+        run: |
+          export EVIDENCE_TESTED="$(git rev-parse HEAD)"
           .venv/bin/python -m scripts.ci_evidence
       - uses: actions/upload-artifact@v6
+        id: demo_upload
         if: >-
           success() && steps.checked.outputs.demo == 'true' &&
           github.event_name == 'pull_request' &&
@@ -76,6 +78,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - uses: actions/upload-artifact@v6
+        id: upload
         if: success()
         with:
           name: verification-${{ github.run_attempt }}
@@ -88,11 +91,22 @@ jobs:
           include-hidden-files: true
           retention-days: 3
       - name: Show verified test totals
+        id: summary
         if: success()
         run: cat .local/public-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Summarize failure without copying private runner data
         if: failure()
-        run: python3 scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
+        env:
+          RI_FAILURE_PHASE: >-
+            ${{ steps.dependencies.outcome == 'failure' && 'install' ||
+                steps.package.outcome == 'failure' && 'package' ||
+                steps.launch.outcome == 'failure' && 'launch' ||
+                steps.tests.outcome == 'failure' && 'verification' ||
+                steps.checked.outcome == 'failure' && 'receipt' ||
+                steps.demo_upload.outcome == 'failure' && 'demo-upload' ||
+                steps.upload.outcome == 'failure' && 'upload' ||
+                steps.summary.outcome == 'failure' && 'summary' || 'setup' }}
+        run: python3 -I -S scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
@@ -131,22 +145,17 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install isolated test dependencies
+        id: dependencies
+        timeout-minutes: 16
         run: |
           echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
-          mvn --version
-          if ! command -v redis-server >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y redis-server
-          fi
-          python -m venv .venv
-          .venv/bin/pip install -r requirements.txt
-          python -m venv .local/bridge
-          .local/bridge/bin/pip install -r requirements-mcp.txt
-          npm ci
-          npx playwright install --with-deps chromium firefox webkit --only-shell
+          python -I -S scripts/release_stages.py install
       - name: Check Git blobs, working files, links and historical evidence
+        id: package
         run: .venv/bin/python scripts/package_release.py --staged --check
       - name: Check release tools and the offline launch rehearsal
+        id: launch
+        timeout-minutes: 16
         run: sh scripts/verify_launch.sh
       - name: Test the merge result and verify the execution records
         id: checks
@@ -165,7 +174,10 @@ jobs:
           RI_MERGE_PHASE: >-
             ${{ steps.assessment.outcome == 'failure' && 'assessment' ||
                 steps.checks.outputs.verified == 'true' && 'receipt' ||
-                steps.checks.outcome == 'failure' && 'verification' || 'setup' }}
+                steps.checks.outcome == 'failure' && 'verification' ||
+                steps.launch.outcome == 'failure' && 'launch' ||
+                steps.package.outcome == 'failure' && 'package' ||
+                steps.dependencies.outcome == 'failure' && 'install' || 'setup' }}
         run: |
           if ! python3 -I scripts/ci_diagnostics.py --merge-summary >> "$GITHUB_STEP_SUMMARY" 2>/dev/null; then
             printf '## Merge verification failed\n\nNo diagnostic report was available.\n' >> "$GITHUB_STEP_SUMMARY"
@@ -185,16 +197,23 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install recovery dependencies
+        id: dependencies
+        timeout-minutes: 5
         run: |
           echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
-          python -m venv .venv
-          .venv/bin/pip install -r requirements.txt
+          python -I -S scripts/release_stages.py recovery-install
       - name: Rehearse a crash and restore in a new private cluster
+        id: tests
         run: |
           export EVIDENCE_TESTED="$(git rev-parse HEAD)"
           sh verify.sh recovery
+      - name: Validate recovery and prepare its receipt
+        id: checked
+        run: |
+          export EVIDENCE_TESTED="$(git rev-parse HEAD)"
           .venv/bin/python -m scripts.ci_evidence --recovery
       - uses: actions/upload-artifact@v6
+        id: upload
         if: success()
         with:
           name: recovery-${{ github.run_attempt }}
@@ -204,7 +223,13 @@ jobs:
           retention-days: 3
       - name: Summarize recovery failure without copying private runner data
         if: failure()
-        run: python3 scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
+        env:
+          RI_FAILURE_PHASE: >-
+            ${{ steps.dependencies.outcome == 'failure' && 'recovery-install' ||
+                steps.tests.outcome == 'failure' && 'verification' ||
+                steps.checked.outcome == 'failure' && 'receipt' ||
+                steps.upload.outcome == 'failure' && 'upload' || 'setup' }}
+        run: python3 -I -S scripts/ci_diagnostics.py > "$RUNNER_TEMP/failure-diagnostics.json"
       - uses: actions/upload-artifact@v6
         if: failure()
         with:

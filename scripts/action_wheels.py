@@ -8,6 +8,9 @@ the duration of the test and never enter a release archive.
 import csv
 import hashlib
 import io
+import os
+import subprocess
+import sys
 from base64 import urlsafe_b64encode
 from email import message_from_string
 from importlib.metadata import distribution
@@ -74,3 +77,28 @@ def build_wheels(folder):
             output.writestr(record, table.getvalue())
         wheels.add(wheel.as_uri())
     return wheels
+
+
+def invoke(step, root, workspace, runner, context, report):
+    """Run the composite Bash step with an isolated checkout and local wheels."""
+    config = root / "pip.conf"
+    config.write_text(
+        "[install]\nno-index = true\nno-cache-dir = true\n"
+        f"find-links = {(root / 'wheels').as_uri()}\nreport = {report}\n"
+    )
+    return subprocess.run(
+        ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", step["run"]],
+        cwd=workspace,
+        check=False,
+        env={
+            **context,
+            "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
+            "GITHUB_ACTION_PATH": str(Path(__file__).resolve().parents[1]),
+            "RUNNER_TEMP": str(runner),
+            "HOME": str(root),
+            "PIP_CONFIG_FILE": str(config),
+        },
+        text=True,
+        capture_output=True,
+        timeout=60,
+    )

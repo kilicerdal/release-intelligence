@@ -1,0 +1,22 @@
+{
+  "stage": "playwright",
+  "exit": 1,
+  "counts": {
+    "tests": 701,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "case_in_suite": 2,
+      "outcome": "failure",
+      "category": "timeout",
+      "source": "e2e/intake.spec.ts",
+      "line": 67,
+      "stack_line": 91,
+      "project": "webkit"
+    }
+  ],
+  "truncated": false
+}

@@ -9,8 +9,8 @@ const { chromium } = require("playwright");
 const { expect } = require("@playwright/test");
 
 const limits = {
-  bytes: 1500000,
-  gzipBytes: 480000,
+  bytes: 1_200_000,
+  gzipBytes: 430_000,
   readyP75Ms: 2000,
   interactionP95Ms: 250,
   retainedHeapBytes: 32 * 1024 * 1024,

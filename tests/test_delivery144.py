@@ -37,11 +37,14 @@ def test_wrong_timecode_is_rejected(value):
 
 def test_single_page_brief_is_bundled_and_referenced():
     assert launch_bundle.FILES["Case-study.pdf"] == "showcase/" + brief156.OUT.name
-    assert brief156.OUT.stem == launch_bundle.RELEASE
+    assert brief156.OUT.stem == kit_review.MEDIA
+    assert launch_bundle.FILES["Release-review.pdf"] == kit_review.PUBLICATION
+    assert launch_bundle.FILES["Portfolio.pdf"] == kit_review.PORTFOLIO
+    assert kit_review.PORTFOLIO == "app/portfolio/Portfolio.pdf"
     assert brief156.OUT.read_bytes() != brief144.OUT.read_bytes()
     before, after = brief156.facts()
     transcript = launch_bundle.transcript(
-        (SHOW / (launch_bundle.RELEASE + ".md")).read_text()
+        (SHOW / (kit_review.MEDIA + ".md")).read_text()
     ).decode()
     for row in (before, after):
         assert row["rows"][-1]["balance"] in transcript
@@ -49,9 +52,11 @@ def test_single_page_brief_is_bundled_and_referenced():
     assert (
         kit_review.references(transcript, "Transcript.txt", kit_review.FILES) == set()
     )
-    assert "Case-study.pdf" in kit_review.references(
-        launch_bundle.START, "START-HERE.txt", kit_review.FILES
-    )
+    assert {
+        "Case-study.pdf",
+        "Portfolio.pdf",
+        "Release-review.pdf",
+    } <= kit_review.references(launch_bundle.START, "START-HERE.txt", kit_review.FILES)
     raw = brief156.OUT.read_bytes()
     assert raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")
     assert len(re.findall(rb"/Type\s*/Page\b", raw)) == 1

@@ -2,9 +2,11 @@
 
 **Would you release a change that passed both tests?** A retailer promised to round a half-cent rebate up. Try the decision before reading the result.
 
-The [engineering portfolio](PORTFOLIO15.md) connects the Java change, the [WebKit payment replay](FOCUS15.md) and the AI study.
+**Review a real release** · [Follow PR #9 from failure to publication](RELEASE_REVIEW.md) or [download the illustrated brief](../app/publication/Release-review.pdf). To try the interactive replay in this checkout, open the [single HTML file](../demo/interactive/index.html) locally and select **Review PR #9**.
 
-Start with the [60-second tour](https://kilicerdal.github.io/release-intelligence/#one-minute) or use the [offline copy](PORTABLE124.md) if Pages is serving an earlier build. For a deeper review, follow [what happened when the project checked itself](WORKFLOWS15.md) or [where AI reviewers disagreed](AI153.md).
+The [one-page PDF](../app/portfolio/Portfolio.pdf) summarizes the project for interviews. The [engineering portfolio](PORTFOLIO15.md) connects the Java change, the [WebKit payment replay](FOCUS15.md) and the AI study.
+
+Start with the [60-second tour](https://kilicerdal.github.io/release-intelligence/#one-minute) or [download the released HTML](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0.html) for offline use. For a deeper review, follow [what happened when the project checked itself](WORKFLOWS15.md) or [where AI reviewers disagreed](AI153.md).
 
 - **In your browser**, [take the five-minute challenge](https://kilicerdal.github.io/release-intelligence/#case-review) or [explore all cases](https://kilicerdal.github.io/release-intelligence/). The examples use recorded synthetic evidence.
 - **Offline**, open the [HTML file](../demo/interactive/index.html) on GitHub, choose **Download raw file** and open the saved copy.

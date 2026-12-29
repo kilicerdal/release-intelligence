@@ -9,15 +9,18 @@ import {
   ExternalLink,
 } from "lucide-react";
 import portfolio from "../../evaluation/launch/portfolio.json";
-import hosted from "../../evaluation/launch/hosted.json";
-import { proposals } from "../../evaluation/self-review15.json";
+import hosted from "../../evaluation/publication/main-summary.json";
+import selfReview from "../../evaluation/self-review15.json";
+import comparison from "../../evaluation/policy-comparison.json";
+import version from "../release.json";
 
+const { proposals } = selfReview;
 const reports = portfolio.public;
 const github = "https://github.com/";
 const repo = github + "kilicerdal/release-intelligence";
 const suites = hosted.runs.ci;
 const titles = ["Verification", "Public pull requests", "Our own changes"];
-const packages = [
+export const packages = [
   "Node.js",
   "Maven Compiler",
   "Python",
@@ -99,13 +102,43 @@ function Projects() {
   );
 }
 
+export function PolicyReason({
+  row,
+}: {
+  row: (typeof comparison.proposals)[number];
+}) {
+  const inputs = row.changed.filter((file) =>
+    comparison.imageInputs.includes(file),
+  );
+  return (
+    <p>
+      {inputs.length ? (
+        <>
+          Docker reads <b>{inputs.join(" and ")}</b> when building the image.
+          The {version.tag} policy requires a hosted startup and restart check
+          for these files. The branch checks passed, but the archive lacks that
+          evidence. The image’s behavior remains unknown.
+        </>
+      ) : row.before.missing.includes("runtime::image") ? (
+        "Both policies require a hosted startup and restart check for this image. The archive lacks that check."
+      ) : (
+        "These files trigger no additional image check. Both policies still require a tested merge."
+      )}
+    </p>
+  );
+}
+
 function OurChanges() {
   const [index, select] = useState(0);
   const pr = proposals[index];
   const record = portfolio.reviews.find((row) => row.number === pr.number)!;
+  const replay = comparison.proposals.find((row) => row.head === pr.head)!;
   return (
     <section className="pc-sheet">
-      <p className="pc-gaps">{portfolio.summary}</p>
+      <p className="pc-summary">
+        {comparison.baseline} policy ·{" "}
+        <span className="pc-gaps">{portfolio.summary}</span>
+      </p>
       <label>
         Review a captured dependency change
         <select value={index} onChange={(e) => select(Number(e.target.value))}>
@@ -123,23 +156,35 @@ function OurChanges() {
           {pr.attempt}. The proposed head was <code>{pr.head.slice(0, 8)}</code>{" "}
           against base <code>{pr.base.slice(0, 8)}</code>.
         </p>
-        <div className="pc-signal">
-          <strong>
-            {record.decision} ·{" "}
-            {record.missing.length
-              ? "Merge run and hosted image check needed"
-              : "Merge run needed"}
-          </strong>
-          <p>Mapped rules · {record.policy.join(" · ")}</p>
-          <p>
-            {pr.changed.includes("Dockerfile")
-              ? "The hosted job did not start the proposed image. Separate local startup and restart tests passed. The CI record still lacks those observations. "
-              : pr.changed.includes("examples/java/pom.xml")
-                ? "Both Java proposals change the suite fingerprint. Test the resolved file with both upgrades. "
-                : "Review the relevant checks alongside the combined tree. "}
-            A passing result for the branch covers only that revision.
-          </p>
+        <div className="pc-pair pc-policies" aria-atomic="true">
+          <article className="pc-signal" data-decision={record.decision}>
+            <h3>{comparison.baseline} · Recorded policy</h3>
+            <strong>
+              {record.decision} ·{" "}
+              {record.missing.length
+                ? "Merge run and hosted image check needed"
+                : "Merge run needed"}
+            </strong>
+            <p>Mapped rules · {record.policy.join(" · ")}</p>
+          </article>
+          <article className="pc-risk" data-decision={replay.after.decision}>
+            <h3>{version.tag} · Policy replay</h3>
+            <strong>
+              {replay.after.decision} ·{" "}
+              {replay.before.decision === replay.after.decision
+                ? "Same decision"
+                : "Decision changed"}
+            </strong>
+            <PolicyReason row={replay} />
+          </article>
         </div>
+        <p>
+          {pr.changed.includes("Dockerfile")
+            ? "Separate local startup and restart tests passed. The CI record still lacks those observations."
+            : pr.changed.includes("examples/java/pom.xml")
+              ? "Both Java proposals change the suite fingerprint. Test the resolved file with both upgrades."
+              : "A passing result for the branch covers only that revision. Test the combined tree before merging."}
+        </p>
         <details key={pr.head}>
           <summary>
             {pr.changed.length} changed{" "}
@@ -234,9 +279,9 @@ export function Center({ offline = false }: { offline?: boolean }) {
           </div>
           <h2>{suites.passed.toLocaleString("en-US")} passing executions</h2>
           <p>
-            Selected GitHub run on the previous public revision. Verification
-            and crash recovery share a commit, run and attempt. Choose a suite
-            to see its inventory fingerprint.
+            Published v15.0.0 on GitHub. Verification and crash recovery share a
+            commit, run and attempt. Choose a suite to see its inventory
+            fingerprint.
           </p>
           <div className="pc-matrix" role="group" aria-label="Test suites">
             {records.map(([name, row], i) => (
@@ -283,6 +328,7 @@ export function Center({ offline = false }: { offline?: boolean }) {
       )}
       <section className="pc-links pc-jump" aria-label="Explore the evidence">
         {[
+          ["Review PR #9", "release-review", "/publication"],
           ["Trace the architecture", "system-trace", "/architecture"],
           ["Review two timeouts", "regression-story", "/regression-story"],
           [

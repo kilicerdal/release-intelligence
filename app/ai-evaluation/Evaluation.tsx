@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { rain, paired } from "./evidence.json";
+import evaluation from "./evidence.json";
 import studyData from "../../evaluation/v14.3/report.json";
 import prompts from "../../evaluation/v14.3/prompts.json";
 import BlindChallenge from "./BlindChallenge";
 
+const { rain, paired } = evaluation;
 type Probe = keyof typeof rain.probes;
 const probes = Object.keys(rain.probes) as Probe[];
 const split = rain.cases.findIndex((edit) => edit.split);

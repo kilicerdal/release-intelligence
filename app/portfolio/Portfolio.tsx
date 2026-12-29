@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  Download,
   FileCheck2,
   GitPullRequest,
   Scale,
@@ -24,7 +25,13 @@ const sharedErrors = study.rows.filter((row) => row.arm === "shared");
 const approvals = sharedErrors.filter((row) => row.qwen === "PASS").length;
 const caught = sharedErrors.filter((row) => row.control === "HOLD").length;
 
-export function Portfolio({ offline = false }: { offline?: boolean }) {
+export function Portfolio({
+  offline = false,
+  pdf,
+}: {
+  offline?: boolean;
+  pdf: string;
+}) {
   const [index, choose] = useState(0);
   const [, sample, verdict] = samples[index];
   const assertion = sample.assertion;
@@ -53,6 +60,14 @@ export function Portfolio({ offline = false }: { offline?: boolean }) {
           trace a change to a customer promise and check whether an assertion
           could catch a one-cent error.
         </p>
+        <a
+          className="pf-handout"
+          href={"data:application/pdf;base64," + pdf}
+          download="Erdal-Kilic-Engineering-Portfolio.pdf"
+        >
+          <Download size={17} aria-hidden="true" />
+          Download portfolio PDF
+        </a>
       </div>
       <section className="pf-board" aria-labelledby="pf-diagram">
         <div className="pf-label">
@@ -184,6 +199,9 @@ export function Portfolio({ offline = false }: { offline?: boolean }) {
           These examples replay saved results. A reviewer owns the release
           decision. No exercise deploys code.
         </p>
+        <a href={offline ? "#release-review" : "/publication"}>
+          Review PR #9 <ArrowRight size={16} aria-hidden="true" />
+        </a>
         <a href={offline ? "#engineering" : "/proof"}>
           Explore engineering evidence{" "}
           <ArrowRight size={16} aria-hidden="true" />

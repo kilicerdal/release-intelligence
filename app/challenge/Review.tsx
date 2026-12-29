@@ -1,5 +1,6 @@
 "use client";
 
+import release from "../release.json";
 import { ArrowLeft } from "lucide-react";
 import { Challenge } from "./Challenge";
 import { ProofLab } from "./ProofLab";
@@ -77,7 +78,7 @@ export function Review({
         </div>
       )}
       <p className="rv-end">
-        Release Intelligence · v15.0.0 · Synthetic cases ·{" "}
+        Release Intelligence · {release.tag} · Synthetic cases ·{" "}
         {mode === "race" && !offline
           ? "Run a live check only on request."
           : "Local practice with recorded evidence."}

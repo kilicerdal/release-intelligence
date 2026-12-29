@@ -14,11 +14,9 @@ CARD = ROOT / scorecard.RELATIVE
 BUNDLE = review.OUTPUT / (RELEASE + "-launch.zip")
 FILES = {
     "LICENSE": "LICENSE",
-    "Start.html": "demo/interactive/index.html",
+    **kit_review.MIRRORS,
     "Cover.png": "showcase/social-v14.png",
     "Introduction.mp4": "showcase/Release-Intelligence-v13-intro.mp4",
-    "Demonstration.mp4": kit_review.FILM,
-    "Case-study.pdf": kit_review.CASE_STUDY,
     "Sample-review.json": "evaluation/v12.4/review.json",
     "Verification.json": scorecard.RELATIVE.as_posix(),
     "check_executions.py": "scripts/check_executions.py",
@@ -29,9 +27,12 @@ Extract this folder before you start. Customer cases use synthetic data.
 Public workflow records describe historical runs.
 
 1. Open Start.html in a browser and take the five-part release challenge.
+   Choose Review PR #9 to follow a failed check through the published release.
+   Read Release-review.pdf for the two-page case study and the policy comparison.
    For a shorter introduction, choose the 60-second tour.
-   Choose Engineering portfolio to compare three builds and inspect the
-   architecture. Choose Replay the $900.00 payment bug to inspect WebKit.
+   Open Portfolio.pdf for the one-page engineering overview. Choose
+   Engineering portfolio in the demo to compare three builds.
+   Choose Replay the $900.00 payment bug to inspect WebKit.
    Explore the engineering evidence to review our own pull requests.
    Evaluate the AI reviewer to compare recorded replies.
    Open the evidence after any decision, then return to your review.
@@ -44,7 +45,10 @@ Public workflow records describe historical runs.
    Read Case-study.pdf for the one-page WebKit investigation.
 3. Open LOAN-14-investigation.zip to inspect all three Java projects.
    Its guide explains how to reproduce all 30 builds locally.
-4. Read Verification.md for the results. Verification.json records the full
+4. Open Release-comparison.md to compare the releases. Performance.json
+   records local measurements for the offline demo. Read Coverage.json
+   for the scope and results of the coverage measurement.
+   Read Verification.md for the results. Verification.json records the full
    inventory totals. Archive-results.json covers both full and quick runs.
    Inspect check_executions.py, then recount the anonymous records from this
    folder with Python 3.11 or newer. Leave the source ZIP intact.

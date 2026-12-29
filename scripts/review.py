@@ -1,6 +1,7 @@
 """Rehearse the proposed Git tree from its exact local ZIP and audit a run receipt."""
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -9,7 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from . import ci_diagnostics
+from . import ci_diagnostics, release_stages
 from . import package_release as package
 from . import verification_contract as contract
 
@@ -47,18 +48,27 @@ def identity():
         "notices": package.licenses(files),
         "detached_inventory": len(films),
         "tour_sha256": package.checksum(files["demo/interactive/index.html"]),
+        "launch_contract": release_stages.SCHEMA,
     }
 
 
 def retain_failure(work, mode, archive_sha256, previous, error):
     """Keep a private, bounded explanation before the disposable ZIP is removed."""
+    folder = ci_diagnostics.fresh_run(work, previous)
+    details = ci_diagnostics.verification_failure(folder, mode)
+    if (
+        mode == "full"
+        and folder is None
+        and isinstance(error, subprocess.CalledProcessError)
+    ):
+        details = ci_diagnostics.stage_failure(
+            work, "launch", {"RI_ARCHIVE_SHA256": archive_sha256}
+        )
     report = {
         "archive_sha256": archive_sha256,
         "mode": mode,
         "passed": False,
-        "diagnostics": ci_diagnostics.diagnostics(
-            ci_diagnostics.fresh_run(work, previous), expected_mode=mode
-        ),
+        "diagnostics": details,
     }
     if isinstance(error, subprocess.CalledProcessError):
         report["process_exit"] = error.returncode
@@ -75,14 +85,26 @@ def retain_failure(work, mode, archive_sha256, previous, error):
 
 def run(work, mode, archive_sha256):
     before = set((work / ".local/verification").glob("*"))
+    launch = release_stages.path(work, "launch")
+    if mode == "full" and (launch.exists() or launch.is_symlink()):
+        raise ValueError("Expected a fresh launch workspace")
     try:
-        subprocess.run(["sh", "verify.sh", mode], check=True, cwd=work)
+        subprocess.run(
+            ["sh", "verify.sh", mode],
+            check=True,
+            cwd=work,
+            env=os.environ | {"RI_ARCHIVE_SHA256": archive_sha256},
+        )
         folder = ci_diagnostics.fresh_run(work, before)
         if not folder:
             raise ValueError("Expected exactly one fresh run")
         # Only successful runs can contribute to the release receipt.
         saved = retained_folder(folder.name)
         shutil.copytree(folder, saved)
+        if mode == "full":
+            (saved / "launch-stages.json").write_bytes(
+                checked_launch(launch, archive_sha256)
+            )
         return saved.name, inspect_results(saved, mode)
     except (subprocess.CalledProcessError, OSError, ValueError) as error:
         try:
@@ -91,6 +113,16 @@ def run(work, mode, archive_sha256):
         except (ValueError, OSError):
             print("Could not save the ZIP failure report.", file=sys.stderr)
         raise
+
+
+def checked_launch(path, archive_sha256):
+    raw = ci_diagnostics.bounded_bytes(path)
+    receipt = release_stages.validate(
+        contract.decode_json(raw), "launch", {"archive_sha256": archive_sha256}
+    )
+    if not receipt["passed"]:
+        raise ValueError("Launch checks failed")
+    return contract.encoded(receipt)
 
 
 def rehearse(snapshot):
@@ -116,6 +148,12 @@ def rehearse(snapshot):
         }
         for mode in ("full", "quick"):
             data["retained"][mode], data[mode] = run(work, mode, snapshot["sha256"])
+        data["launch_sha256"] = package.checksum(
+            checked_launch(
+                retained_folder(data["retained"]["full"]) / "launch-stages.json",
+                snapshot["sha256"],
+            )
+        )
         if identity() != snapshot:
             raise ValueError("Working tree changed during verification")
         write_reports(data, include_receipt=True)
@@ -159,6 +197,12 @@ def check_receipt(snapshot):
     data = contract.read_json(RECEIPT)
     if data["candidate"] != snapshot:
         raise ValueError("Receipt belongs to a different candidate")
+    if "launch_contract" in snapshot:
+        launch = retained_folder(data["retained"]["full"]) / "launch-stages.json"
+        if package.checksum(checked_launch(launch, snapshot["sha256"])) != data.get(
+            "launch_sha256"
+        ):
+            raise ValueError("Retained launch stages differ from the ZIP receipt")
     for mode in ("full", "quick"):
         folder = retained_folder(data["retained"][mode])
         if contract.encoded(inspect_results(folder, mode)) != contract.encoded(

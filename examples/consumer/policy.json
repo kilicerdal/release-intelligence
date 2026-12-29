@@ -1,0 +1,20 @@
+{
+  "repo": "example/basket",
+  "workflow": ".github/workflows/tests.yml",
+  "dependencies": [],
+  "requirements": [
+    {
+      "key": "TAX-1",
+      "title": "Round half-cent tax ties up",
+      "severity": "Critical",
+      "paths": [
+        "basket.py",
+        "checks.py",
+        "suite.json",
+        "policy.json",
+        ".github/workflows/tests.yml"
+      ],
+      "tests": ["basket.Price::ordinary", "basket.Price::tie"]
+    }
+  ]
+}

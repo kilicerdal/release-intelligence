@@ -240,12 +240,20 @@ def test_workflow_requires_validated_archive_and_upload():
     fetch = steps[0]["with"]["fetch-depth"]
     assert "vars.RI_DEMO_EVIDENCE_HEAD == github.event.pull_request.head.sha" in fetch
     assert "&& '0' || '1'" in fetch
-    gate = steps[steps.index(upload) - 1]
-    assert (
-        gate["run"]
-        .strip()
-        .endswith("sh verify.sh ci\n.venv/bin/python -m scripts.ci_evidence")
-    )
+    tests, gate = steps[steps.index(upload) - 2 : steps.index(upload)]
+    assert tests["id"] == "tests"
+    assert tests["run"].splitlines() == [
+        'export EVIDENCE_TESTED="$(git rev-parse HEAD)"',
+        'export EVIDENCE_AFTER="$(date -u +%s)"',
+        'echo "after=$EVIDENCE_AFTER" >> "$GITHUB_OUTPUT"',
+        "sh verify.sh ci",
+    ]
+    assert not tests.get("continue-on-error") and "if" not in tests
+    assert gate["run"].splitlines() == [
+        'export EVIDENCE_TESTED="$(git rev-parse HEAD)"',
+        ".venv/bin/python -m scripts.ci_evidence",
+    ]
+    assert gate["env"]["EVIDENCE_AFTER"] == "${{ steps.tests.outputs.after }}"
     assert not gate.get("continue-on-error") and "if" not in gate
     assert gate["env"]["RI_DEMO_EVIDENCE_HEAD"] == "${{ vars.RI_DEMO_EVIDENCE_HEAD }}"
     assert gate["id"] == "checked"
@@ -300,10 +308,16 @@ def test_workflow_rechecks_recovery_before_upload():
         for step in steps
         if step.get("with", {}).get("name") == "recovery-${{ github.run_attempt }}"
     )
-    gate = steps[steps.index(upload) - 1]
-    assert gate["run"].splitlines() == [
+    tests, gate = steps[steps.index(upload) - 2 : steps.index(upload)]
+    assert tests["id"] == "tests"
+    assert tests["run"].splitlines() == [
         'export EVIDENCE_TESTED="$(git rev-parse HEAD)"',
         "sh verify.sh recovery",
+    ]
+    assert not tests.get("continue-on-error") and "if" not in tests
+    assert gate["id"] == "checked"
+    assert gate["run"].splitlines() == [
+        'export EVIDENCE_TESTED="$(git rev-parse HEAD)"',
         ".venv/bin/python -m scripts.ci_evidence --recovery",
     ]
     assert not gate.get("continue-on-error") and "if" not in gate

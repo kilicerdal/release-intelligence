@@ -1,0 +1,293 @@
+{
+  "files": {
+    "assurance/intake/__init__.py": {
+      "branches": {
+        "covered": 0,
+        "executable": 0,
+        "percent": null
+      },
+      "lines": {
+        "covered": 0,
+        "executable": 0,
+        "percent": null
+      }
+    },
+    "assurance/intake/__main__.py": {
+      "branches": {
+        "covered": 0,
+        "executable": 16,
+        "percent": 0.0
+      },
+      "lines": {
+        "covered": 0,
+        "executable": 44,
+        "percent": 0.0
+      }
+    },
+    "assurance/intake/api.py": {
+      "branches": {
+        "covered": 9,
+        "executable": 12,
+        "percent": 75.0
+      },
+      "lines": {
+        "covered": 64,
+        "executable": 80,
+        "percent": 80.0
+      }
+    },
+    "assurance/intake/evidence.py": {
+      "branches": {
+        "covered": 23,
+        "executable": 28,
+        "percent": 82.14
+      },
+      "lines": {
+        "covered": 94,
+        "executable": 100,
+        "percent": 94.0
+      }
+    },
+    "assurance/intake/github.py": {
+      "branches": {
+        "covered": 18,
+        "executable": 22,
+        "percent": 81.82
+      },
+      "lines": {
+        "covered": 59,
+        "executable": 64,
+        "percent": 92.19
+      }
+    },
+    "assurance/intake/integrity.py": {
+      "branches": {
+        "covered": 0,
+        "executable": 6,
+        "percent": 0.0
+      },
+      "lines": {
+        "covered": 10,
+        "executable": 52,
+        "percent": 19.23
+      }
+    },
+    "assurance/intake/journal.py": {
+      "branches": {
+        "covered": 53,
+        "executable": 90,
+        "percent": 58.89
+      },
+      "lines": {
+        "covered": 113,
+        "executable": 191,
+        "percent": 59.16
+      }
+    },
+    "assurance/intake/junit.py": {
+      "branches": {
+        "covered": 49,
+        "executable": 58,
+        "percent": 84.48
+      },
+      "lines": {
+        "covered": 88,
+        "executable": 99,
+        "percent": 88.89
+      }
+    },
+    "assurance/intake/upstream.py": {
+      "branches": {
+        "covered": 7,
+        "executable": 8,
+        "percent": 87.5
+      },
+      "lines": {
+        "covered": 25,
+        "executable": 26,
+        "percent": 96.15
+      }
+    },
+    "assurance/intake/verify.py": {
+      "branches": {
+        "covered": 2,
+        "executable": 18,
+        "percent": 11.11
+      },
+      "lines": {
+        "covered": 26,
+        "executable": 87,
+        "percent": 29.89
+      }
+    },
+    "assurance/rollout/__init__.py": {
+      "branches": {
+        "covered": 49,
+        "executable": 52,
+        "percent": 94.23
+      },
+      "lines": {
+        "covered": 135,
+        "executable": 138,
+        "percent": 97.83
+      }
+    },
+    "assurance/rollout/__main__.py": {
+      "branches": {
+        "covered": 0,
+        "executable": 12,
+        "percent": 0.0
+      },
+      "lines": {
+        "covered": 0,
+        "executable": 24,
+        "percent": 0.0
+      }
+    },
+    "assurance/rollout/api.py": {
+      "branches": {
+        "covered": 1,
+        "executable": 2,
+        "percent": 50.0
+      },
+      "lines": {
+        "covered": 18,
+        "executable": 19,
+        "percent": 94.74
+      }
+    },
+    "assurance/rollout/cli.py": {
+      "branches": {
+        "covered": 59,
+        "executable": 74,
+        "percent": 79.73
+      },
+      "lines": {
+        "covered": 150,
+        "executable": 170,
+        "percent": 88.24
+      }
+    },
+    "assurance/rollout/mutations.py": {
+      "branches": {
+        "covered": 22,
+        "executable": 24,
+        "percent": 91.67
+      },
+      "lines": {
+        "covered": 40,
+        "executable": 41,
+        "percent": 97.56
+      }
+    },
+    "assurance/rollout/oracle.py": {
+      "branches": {
+        "covered": 8,
+        "executable": 8,
+        "percent": 100.0
+      },
+      "lines": {
+        "covered": 23,
+        "executable": 23,
+        "percent": 100.0
+      }
+    },
+    "assurance/rollout/packages.py": {
+      "branches": {
+        "covered": 0,
+        "executable": 4,
+        "percent": 0.0
+      },
+      "lines": {
+        "covered": 9,
+        "executable": 23,
+        "percent": 39.13
+      }
+    },
+    "assurance/rollout/policy.py": {
+      "branches": {
+        "covered": 14,
+        "executable": 14,
+        "percent": 100.0
+      },
+      "lines": {
+        "covered": 22,
+        "executable": 22,
+        "percent": 100.0
+      }
+    },
+    "assurance/rollout/qualification.py": {
+      "branches": {
+        "covered": 15,
+        "executable": 18,
+        "percent": 83.33
+      },
+      "lines": {
+        "covered": 74,
+        "executable": 77,
+        "percent": 96.1
+      }
+    },
+    "assurance/rollout/selection.py": {
+      "branches": {
+        "covered": 29,
+        "executable": 32,
+        "percent": 90.62
+      },
+      "lines": {
+        "covered": 54,
+        "executable": 61,
+        "percent": 88.52
+      }
+    }
+  },
+  "instrument": "coverage.py",
+  "schema": "ri-coverage-1",
+  "scopeSha256": "d817a0d07307e78aedaaa39aca1f281a17a950e3cefc38bb6f88f160acc4a53e",
+  "sourceFiles": {
+    "assurance/intake/__init__.py": "ea908941ba0a82a79baf7b42148d5ab6c2d288cc54ae2984cf068e48fcb44cd4",
+    "assurance/intake/__main__.py": "4f27a40c39048074522df8e7a4a3c504230190003b6c35fc71266abc246ad1c1",
+    "assurance/intake/api.py": "fa24ab3355a01a39cb7b2e9f6cb966879927dbd0091ab3122330f3358a45b2a0",
+    "assurance/intake/evidence.py": "d3e9abf6a01cf20c8058bc1c4687d2a3227e66e2073e63597aa80caba9f0e2f8",
+    "assurance/intake/github.py": "42cd27839a5ebbe2d01c3d85acee7e277b738c120e1b53b0fc18c7aeaacb5727",
+    "assurance/intake/integrity.py": "c5e1969220da85fb53d91ad160f95c9280febb1059183a1f9d2a5f9267b6fdc4",
+    "assurance/intake/journal.py": "a4d7dc43bd7e1d6ad4bf6e758435f2c4d9a829223e1cebe09cd31b7dae70beab",
+    "assurance/intake/junit.py": "ae751f699aa221e61349eddbe61dbbb5f44c6f79fba69c3ad9088826940490b9",
+    "assurance/intake/upstream.py": "8d2c93a43638c1f630f0eb754fd43769059ecae21cbd1a940871fa1821c72e25",
+    "assurance/intake/verify.py": "aeee21cfd3dc9ec7934f24f8b1fdd036ed7bc05aa9b2efba5bbb765dbb8e4c18",
+    "assurance/rollout/__init__.py": "d1d63763223d520bfd15f693ea78b4e8a38d416f982e48d2ac4f5d1f324b0735",
+    "assurance/rollout/__main__.py": "e517cb91d4525a6f1718b15d0d863fb4fbd657d82a5bbd6d0274844271543cdc",
+    "assurance/rollout/api.py": "2319d718e7d56b641ec5acf8777a29e6520b18220a87ebbec67dd000b48ef303",
+    "assurance/rollout/cli.py": "f51e7b10148cc678a9aa73c631d16416220504962edbe57840c83a0e757e674b",
+    "assurance/rollout/mutations.py": "25b0ac7311415f40e0a4dc70aecd92a9b8582b405bd909b938ef3159f55f5cfc",
+    "assurance/rollout/oracle.py": "30a3c5a47090a8016b98a16b5757bb8e0c20fee4934adb019ff50b39a1f27cf5",
+    "assurance/rollout/packages.py": "52edec17dab0bc6a7c9cb0284bb8457dba341b1eeb7f813692ce9c2aad117097",
+    "assurance/rollout/policy.py": "3caa490f61523a9a64d15cb9f1a0a4b39b66f921ce30511876506314e56ba8ca",
+    "assurance/rollout/qualification.py": "79e6062fc2449bc8bc63fd8408c2128045ec5295fa7cb92436e97ccb4305308d",
+    "assurance/rollout/selection.py": "74fb25c72fe6347a4a51a613b32eb6447cc9b239fd7fc443684010b3aaeb8252"
+  },
+  "sourceZipSha256": null,
+  "tag": "v16.0.0",
+  "testFiles": {
+    "tests/test_intake.py": "4278784743a3ad2f87dae4a02639af65cfa1ec288ece629a613cbab0e7c9eb7f",
+    "tests/test_rollout.py": "8556b34ea9b7346d10fdca8bfa7856739412032797a04e34f4f8b4b54ab1c7d5",
+    "tests/test_rollout_oracle.py": "bd264d16dc2bff2fece781d23d0fd8d74b23c1003af442675668ddd6ac47aeb5",
+    "tests/test_rollout_qualification.py": "c2e52e2455d9592e9795f0a4ce5fe08af124d011c6a2ce42403da3d6f6414dce",
+    "tests/test_rollout_review.py": "9cf514e7b0e95f6eee216a6d8fb5c3055603726346bc9c2f9c1ef9cdd34618cb"
+  },
+  "testsPassed": 148,
+  "testsSha256": "ef09d9103a833e6bb517f44da939386df9cb33142b504b3ce1b9d01c0733c2cb",
+  "totals": {
+    "branches": {
+      "covered": 358,
+      "executable": 498,
+      "percent": 71.89
+    },
+    "lines": {
+      "covered": 1004,
+      "executable": 1341,
+      "percent": 74.87
+    }
+  },
+  "version": "7.12.0"
+}

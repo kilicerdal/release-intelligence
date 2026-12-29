@@ -1,0 +1,72 @@
+{
+  "html_sha256": "a6a7fca67f3f1abf5b723009dbbef0652913916acdebe4fdbe1fc518ab0f4ade",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "platform": "darwin",
+  "browser": "161.0.8219.4",
+  "limits": {
+    "bytes": 1200000,
+    "gzipBytes": 430000,
+    "readyP75Ms": 2000,
+    "interactionP95Ms": 250,
+    "retainedHeapBytes": 33554432,
+    "heapGrowthBytes": 6291456
+  },
+  "measurements": {
+    "bytes": 1127288,
+    "gzipBytes": 404925,
+    "readyP75Ms": 108,
+    "interactionP95Ms": 34,
+    "retainedHeapBytes": 3854136,
+    "heapGrowthBytes": 194436
+  },
+  "ready": [
+    108,
+    106,
+    107,
+    108,
+    108
+  ],
+  "interaction": [
+    22,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    33,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    33,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    33,
+    34,
+    34,
+    33,
+    34,
+    34,
+    34,
+    34,
+    33,
+    34,
+    34,
+    34,
+    33
+  ],
+  "before": 3659700,
+  "after": 3854136
+}

@@ -47,6 +47,8 @@ Rehearse the controls locally after setup. These [tests](../tests/test_release15
 
 ## Add real README links
 
+For the v16.0.0 case study, the [activation command](V160.md#after-a-pages-deployment) opens the project directly at `#release-review` from a blank page, then reloads it. Both responses and the three preceding requests must match the reviewed HTML. A stale response, missing title or missing PDF control leaves the README pointing to the case notes. The command edits only the local README. Keep the candidate label until the [release confirmation](V160.md#confirm-the-public-release) verifies the published tag and all attachments. Review the documentation diff separately.
+
 Copy the snippets from the successful [job summaries](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary) or set `GITHUB_REPOSITORY` to the actual owner/repository pair and `PAGE_URL` to the exact HTTPS deployment URL. Use the first command for the badge alone or the second for both links.
 
 ```sh

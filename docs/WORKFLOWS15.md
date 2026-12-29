@@ -8,9 +8,11 @@ After [native setup](../README.md#native-setup), run the review locally. It work
 
 ```sh
 .venv/bin/python -I scripts/pr_assessment.py replay
+.venv/bin/python -I scripts/pr_assessment.py strict
+.venv/bin/python -I scripts/pr_assessment.py compare
 ```
 
-Each linked run recorded 2,871 passing executions on its proposal head. This table applies today's evidence requirements to the saved reports. The labels describe the scope of the archived evidence. They do not describe current PR state or authorize a merge.
+Each linked run recorded 2,871 passing executions on its proposal head. The table shows the **published v15.0.0 policy** from `replay`. The labels describe the scope of the archived evidence. They do not describe current PR state or authorize a merge.
 
 | Proposal and historical run | What changed | Result from hosted evidence |
 | --- | --- | --- |
@@ -29,6 +31,19 @@ The [retained comparison](../evaluation/self-review15.json) records the observed
 
 All eight anonymous case inventories matched. The [replay](../scripts/pr_assessment.py) reconstructs each pair of JSON files using the shared [original candidate inventory](../evaluation/launch/candidate-executions.json), checks the two original SHA-256 values and recounts the cases. The [original summary](../evaluation/launch/candidate-verification.json) stays paired with those identities. Two parametrized Python test names include the package version. Moving from the release candidate to the stable package changed those names while preserving the totals. The [current inventory](../evaluation/v15.0/executions.json) comes from its own full verification. Never refresh an old digest to make new results fit. Recounting retained bytes cannot establish authorship or reproduce a missing job.
 
+## Why one decision changes
+
+The [Dockerfile](../Dockerfile#L8-L9) copies three inputs before installing the runtime dependencies. A change to `package.json`, `package-lock.json` or `requirements.txt` can change the image even if the Dockerfile stays identical. The current policy requires the same build, startup and persistence checks for each of those paths. A documentation-only change still skips Compose.
+
+Run `strict` to apply the new rules to the same records. Only **#6** changes. Its two Node manifests now require image evidence alongside browser checks. Without a hosted startup and restart record, the result moves from REVIEW to BLOCK. This tells us what the evidence cannot establish. It does not establish that the image would fail.
+
+| Policy | Block | Review | Tested merges in the archive |
+| --- | ---: | ---: | ---: |
+| Published v15.0.0 | 2 | 6 | 0 |
+| Include image dependency inputs | 3 | 5 | 0 |
+
+The `compare` command prints the [paired decisions](../evaluation/policy-comparison.json). The [regression checks](../scripts/check_release_infra.py) reproduce the file, test each dependency path and require exactly one changed decision. No proposal is rebuilt during this replay.
+
 ## Check the proposed merge
 
 The [evidence workflow](../.github/workflows/evidence.yml) keeps the original [exact-head evidence and recovery](VERIFICATION11.md#hosted-workflow) for imports. On pull requests, the additional **merged-result** job runs the CI suite on the event's merge commit with read-only repository access. It checks that the base and proposal head are the two ordered parents, compares the base with the tested merge, and treats a rename as both removal and addition. It accepts 1–200 changed paths.
@@ -39,32 +54,29 @@ The adapter presents observed signals to the [existing intake engine](../assuran
 
 ### Diagnose a failed review
 
+The [stage runner](../scripts/release_stages.py) separates dependency installation from application checks. The setup job installs the browser system libraries and browser binaries in separate steps. A stalled system package download gets four minutes per attempt. A download that times out or reports a recognized transport error can retry once after five seconds, within the total setup budget of 15 minutes. Recovery setup has four minutes. Launch checks have 15 minutes overall and three minutes per stage. Tests and policy checks never automatically retry.
+
+The installation and launch summaries list each stage, attempt, outcome and elapsed time for the checked commit and workflow attempt. On failure, `verify` and `recovery` retain a structured diagnostic for three days. Check its `class` and `stage` first. For example, a timeout installing `browser-libraries` points to infrastructure. A Playwright assertion points to a test failure that still needs investigation. A failed dependency installation cannot count as a test execution.
+
+In the verification and recovery jobs, a receipt failure means the tests passed but preparing their evidence failed. Delivery diagnostics distinguish demo uploads, result uploads and summary writes. If the artifact service itself is unavailable, the job log still carries a short diagnostic without private test output.
+
 On GitHub, open the **merged-result** job summary. It identifies the proposed merge commit and the failing phase, covering setup, test execution, evidence validation or policy assessment. For a failed test run, the [diagnostic reader](../scripts/ci_diagnostics.py) reports the stage, available counts and up to 50 case outcomes. A browser failure can include the engine, a category and a verified source location. Test names, messages, screenshots, traces and runner paths stay private. This job uploads no artifacts. A policy rejection can follow a passing test run, so check the affected rules and missing checks in the assessment summary.
 
 During a [local ZIP rehearsal](../scripts/review.py), a failed verification writes a separate private JSON file under `.local/review-failures/` before the temporary checkout disappears. The terminal prints its path. Match the source ZIP digest and run mode, then inspect the failure details. If the run stopped early or its reports were ambiguous, the record marks details unavailable. A failed run cannot issue a passing receipt. Rerun verification after fixing the cause. Keep the diagnostic directory outside the release.
 
+On a successful ZIP rehearsal the full run retains `launch-stages.json` beside its suite records. The review command checks the ZIP digest, stage order and outcomes again before packaging. Run `sh scripts/verify_launch.sh` for a standalone local check. Its latest private summary appears in `.local/launch-stages.json`. Launch controls stay separate from the historical case totals.
+
 ## Use the reusable action
 
-The [composite action](../action.yml) is for another project's `pull_request` workflow on a Linux runner. The caller generates the JUnit file. The action reads its JSON mapping directly from the base commit. Commit a reviewed map to the base branch first. Replace the example repository, workflow path and exact test IDs with yours.
+**Breaking change in v16.0.0.** The [migration guide](../examples/consumer/README.md#adapt-the-workflow) shows how to replace the single Action call with a fresh JUnit destination, the runner’s original outcome and a complete base-branch inventory. Callers pinned to v15.0.0 keep the interface below.
 
-```json
-{
-  "repo": "example/basket",
-  "workflow": ".github/workflows/tests.yml",
-  "dependencies": [],
-  "requirements": [
-    {
-      "key": "TAX-1",
-      "title": "Apply local tax",
-      "severity": "Critical",
-      "paths": ["tax.py"],
-      "tests": ["basket.Price::tax"]
-    }
-  ]
-}
-```
+[Run the basket example](../examples/consumer/README.md) to inspect a failed tax calculation and its repair. Eight local test merges exercise the [composite Action](../action.yml), including [adding, renaming and retiring a test](../examples/consumer/README.md#change-the-suite-safely) with a separate plan already accepted on the base. A proposal cannot approve its own test IDs.
 
-Save that map as `policy.json`. In this example the project's test command produces `reports/result.xml`. Choose a reviewed full commit SHA containing the action when it is available on GitHub. Substitute that SHA for `REVIEWED_ACTION_COMMIT`. Use a read-only job without secrets.
+### Published v15.0.0 Action
+
+The [published Action](https://github.com/kilicerdal/release-intelligence/blob/6c38f97a14da7ba77254427e521d0b742e02783b/action.yml) accepts a base policy and a workspace-relative report. It does not receive the runner outcome or enforce a separate inventory. This example makes a new directory and runs the reviewer only after a successful test step.
+
+Copy [basket.py](../examples/consumer/basket.py), [checks.py](../examples/consumer/checks.py) and [policy.json](../examples/consumer/policy.json) to the root of a disposable consumer repository. Set the policy’s `repo` to the consumer’s exact owner and name. Commit the policy on the base branch with this workflow in `.github/workflows/tests.yml` before opening a pull request that changes `basket.py`.
 
 ```yaml
 name: Check the basket
@@ -82,29 +94,28 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - name: Generate JUnit with the project test runner
-        run: sh scripts/test.sh
-      - uses: kilicerdal/release-intelligence@REVIEWED_ACTION_COMMIT
-        id: evidence
-        if: success() || failure()
+      - name: Generate fresh JUnit
+        id: tests
+        shell: bash
+        run: |
+          set -eu
+          report="$(mktemp -d ri-tests-XXXXXXXX)/result.xml"
+          python3 -B checks.py "$report"
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+      - uses: kilicerdal/release-intelligence@6c38f97a14da7ba77254427e521d0b742e02783b
+        if: success() && steps.tests.outcome == 'success'
         with:
           policy: policy.json
-          junit: reports/result.xml
+          junit: ${{ steps.tests.outputs.report }}
 ```
 
-Keep the test step's own failure status. The comparison requires the default PR merge checkout and both parents. A changed working copy of the policy cannot replace the base policy. Supply a regular workspace-relative UTF-8 report of at most 256,000 bytes with 1–500 unique `classname::name` identities and accurate suite counters. Include an exact path or a directory ending in `/` for every affected file.
+Keep the default PR merge checkout and both parents. A changed working copy of the policy cannot replace the base policy. Include an exact path or a directory ending in `/` for every affected file. Both interfaces accept UTF-8 JUnit reports up to 256,000 bytes with 1–500 unique `classname::name` identities and accurate suite counters.
 
-The action installs five pinned packages in a disposable environment. It emits counts and digests without printing XML, filenames, test names or failure messages. `decision`, `tested`, `blockers`, `policy_sha256` and `report_sha256` are available as step outputs for valid reports.
-
-- **BLOCK** fails for missing mappings, missing required tests, failures, errors or non-passing checks outside the active map.
-- **REVIEW** fails for a skipped advisory check or unresolved upstream dependency.
-- **MAPPED CHECKS PASSED** means the supplied report satisfied the map. Imported XML cannot prove who ran the tests. Deployment requires a separate decision.
-
-Invalid inputs fail before a decision is emitted. Review the workflow and report-generation step in the consuming repository. A contributor who controls those steps could supply fabricated XML. The action makes no model calls and has no publishing capability.
+The [two-phase workflow](../examples/consumer/workflow.yml) retains `decision`, `tested`, `blockers`, `policy_sha256` and, for valid XML, `report_sha256`. It adds `junit` on preparation and `runner`, `report`, `suite_sha256`, `transition` and `plan_sha256` on review. Keep a failed test step red. A passing report cannot prove who ran the tests or authorize deployment.
 
 ## Check the deployed site
 
-After the [manual publication checks](LAUNCH.md#publication-inputs), a separate read-only [Pages job](../.github/workflows/pages.yml) runs only after deployment. It accepts the exact HTTPS GitHub Pages project address. Custom domains require a separately reviewed address policy. The [browser check](../scripts/pages_smoke.cjs) refuses redirects and unexpected requests. It verifies the decoded HTML digest on all three document loads. Chromium completes five decisions, corrects one and reloads the challenge. It checks the saved JSON for the original and corrected answers, the synthetic note, all five evidence links and both scores. It then reproduces the missing $25, checks the $950 simulator report and verifies the PDF control after a separate reload. Finally, it follows the tour, engineering portfolio, payment replay and AI comparison links from the home screen.
+After the [manual publication checks](LAUNCH.md#publication-inputs), a separate read-only [Pages job](../.github/workflows/pages.yml) runs only after deployment. It accepts the exact HTTPS GitHub Pages project address. Custom domains require a separately reviewed address policy. The [browser check](../scripts/pages_smoke.cjs) refuses redirects and unexpected requests. It verifies the decoded HTML digest on all five document loads. Chromium completes five decisions, corrects one and reloads the challenge. It checks the saved JSON for the original and corrected answers, the synthetic note, all five evidence links and both scores. It then reproduces the missing $25, checks the $950 simulator report and verifies the PDF control after a separate reload. Finally, it follows the tour, engineering portfolio, payment replay, AI comparison and PR #9 review links from the home screen. It opens the PR #9 address from a blank page and reloads it. The [separate local command](V160.md#after-a-pages-deployment) repeats this check before changing the README shortcut.
 
 The initial check has up to three retries after 5, 15 and 30 seconds. Persistent mismatches fail the workflow. The deployment has already occurred at this point. Investigate before announcing the release. No automatic rollback runs.
 

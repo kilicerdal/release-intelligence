@@ -17,6 +17,7 @@ const {
 const { before, after } = require("../evaluation/launch/payment-focus.json");
 const { rows } = require("../evaluation/v14.3/report.json");
 const { rain } = require("../app/ai-evaluation/evidence.json");
+const candidate = require("../app/release.json");
 const { version } = require("../evaluation/v15.0/verification.json");
 const tag = version.replace("Release-Intelligence-", "");
 const root = "https://kilicerdal.github.io/release-intelligence/#";
@@ -65,13 +66,16 @@ function figures(text, values) {
 
 function review({ overview, notes, transcript }) {
   for (const text of [overview, notes]) {
-    const publicTags = new Set(
-      // Ignore the internal evaluation/v15.0/ directory in Markdown targets.
-      text
-        .replaceAll(/\]\([^)]+\)/g, "]")
-        .match(/\bv15\.\d+(?:\.\d+)?(?:-rc\.\d+)?/g),
+    // Ignore edition directories in link targets. The active recipes and
+    // evidence paths are verified separately by documentation.py.
+    const visible = text.replaceAll(/\]\([^)]+\)/g, "]");
+    const versions = [
+      ...new Set(visible.match(/\bv(?:15|16)\.\d+(?:\.\d+)?(?:-rc\.\d+)?/g)),
+    ];
+    assert.deepEqual(
+      versions.sort(),
+      text === overview ? [tag, candidate.tag] : [tag],
     );
-    assert.deepEqual([...publicTags], [tag]);
     const links = new Set(
       [...text.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1]),
     );
@@ -166,7 +170,7 @@ test("Current verification guides link the same film, transcript and case study"
       version + ".pdf",
     ]);
   };
-  const guide = read("docs/V150.md");
+  const guide = read("docs/V160.md");
   check(documents.overview);
   check(guide);
   assert.throws(
@@ -174,16 +178,22 @@ test("Current verification guides link the same film, transcript and case study"
       check(guide.replace(version + ".pdf", "Release-Intelligence-v14.4.pdf")),
     assert.AssertionError,
   );
-  for (const name of ["V150", "VERIFY", "VERIFICATION11", "PUBLICATION"]) {
-    const current = read("docs/" + name + ".md").replaceAll(
-      "evaluation/v15.0/",
-      "",
-    );
+  for (const name of ["V160", "VERIFY", "VERIFICATION11", "PUBLICATION"]) {
+    const current = read("docs/" + name + ".md");
+    const archives = current.match(/Release-Intelligence-v[\d.]+[-\w.]*\.zip/g);
+    assert.ok(archives?.length);
     assert.deepEqual(
-      [...new Set(current.match(/\bv15\.\d+(?:\.\d+)?(?:-rc\.\d+)?/g))],
-      [tag],
+      [...new Set(archives)],
+      ["Release-Intelligence-v16.0.0.zip"],
     );
+    assert.doesNotMatch(
+      current,
+      /evaluation\/v15\.0\/(verification|executions)\.json/,
+    );
+    assert.doesNotMatch(current, /\bv15\.(?!0\.0\b)\d+/);
   }
+  assert.match(guide, /^# Release Intelligence · v16\.0\.0\n/);
+  require("./release_readme.cjs").status(documents.overview);
 });
 
 test("Recount the whole-cent sweep, safe payment, model votes and confidence", () => {
@@ -233,6 +243,7 @@ test("Reject stale counts, swapped balances, missing links and conflicting relea
     ["transcript", "$900.00", "$0.01"],
     ["overview", "#portfolio", "#portfolio-old"],
     ["overview", tag, "v15.8"],
+    ["overview", candidate.tag, "v16.1.0"],
     ["notes", tag, tag + "-rc.1"],
   ]) {
     const changed = documents[key].replace(from, to);
@@ -261,7 +272,10 @@ test("Open the README destinations from a fresh document and inspect visible evi
       await page.goto(file + "#" + id);
       const main = page.locator('main[data-exercise="' + id + '"]');
       await expect(main).toBeVisible();
-      if (id === "case-review") await expect(main).toContainText(price);
+      if (id === "case-review") {
+        await expect(main).toContainText(price);
+        await expect(main.locator(".rv-end")).toContainText(candidate.tag);
+      }
       if (id === "one-minute") {
         await main.getByRole("button", { name: "3 · Repair" }).click();
         await expect(main.locator(".sx-reel")).toContainText(

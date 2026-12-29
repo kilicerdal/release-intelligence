@@ -107,6 +107,21 @@ html[data-theme="dark"] .pf {
 .pf-intro {
   margin: clamp(22px, 3vw, 46px) 0 28px;
 }
+.pf .pf-handout {
+  margin-top: 14px;
+  padding: 10px 17px;
+  border: 1px solid var(--pf-link);
+  border-radius: 9px;
+  background: var(--pf-link);
+  color: #fff;
+  text-decoration: none;
+}
+html[data-theme="dark"] .pf .pf-handout {
+  color: #102f43;
+}
+.pf .pf-handout:hover {
+  text-decoration: underline;
+}
 .pf-intro p {
   font-size: clamp(1rem, 1.55vw, 1.12rem);
 }

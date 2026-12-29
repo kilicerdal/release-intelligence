@@ -28,7 +28,7 @@ The eight recorded v13.4 input digests still match. The [parcel POM](../evaluati
 
 ### Current dependency maintenance
 
-The active Java harness uses Maven Compiler 3.16.0 and Surefire 3.7.0. Its [reviewed build fingerprint](../evaluation/v15.0/suites-pom.json) is checked separately from the [original v10 POM](../evaluation/history/v10/examples/java/pom.xml.txt). The active MCP transport pins `mcp` and `mcp-types` together at 2.4.1; the [original transport lock](../evaluation/history/v4.0/requirements-mcp.txt.txt) remains the input for the historical v4 study. Dependency maintenance does not rerun or rewrite the original model observations. The real transport check exercises the current scoped reads and denials independently.
+The active Java harness uses Maven Compiler 3.16.0 and Surefire 3.7.0. Its [reviewed build fingerprint](../evaluation/v16.0/suites-pom.json) is checked separately from the [original v10 POM](../evaluation/history/v10/examples/java/pom.xml.txt). The active MCP transport pins `mcp` and `mcp-types` together at 2.4.1; the [original transport lock](../evaluation/history/v4.0/requirements-mcp.txt.txt) remains the input for the historical v4 study. Dependency maintenance does not rerun or rewrite the original model observations. The real transport check exercises the current scoped reads and denials independently.
 
 The [dependency policy](DEPENDENCIES.md) explains the supported runtime lines and the test gates for updates.
 

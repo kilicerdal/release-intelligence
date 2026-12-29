@@ -13,7 +13,7 @@ After [native setup](../README.md#native-setup), run these commands from the che
 .venv/bin/python -m pytest -q tests/test_suites.py
 ```
 
-The [original Maven configuration](../evaluation/history/v10/examples/java/pom.xml.txt) preserves the exact input to the v10 study. Verification checks its SHA-256 against the original observation and a separate pinned digest. It also verifies the [live POM](../examples/java/pom.xml) against the [reviewed versions and digest](../evaluation/v15.0/suites-pom.json). Only compiler and Surefire version changes are permitted. Native runs use the live POM and must reproduce every recorded outcome.
+The [original Maven configuration](../evaluation/history/v10/examples/java/pom.xml.txt) preserves the exact input to the v10 study. Verification checks its SHA-256 against the original observation and a separate pinned digest. It also verifies the [live POM](../examples/java/pom.xml) against the [reviewed versions and digest](../evaluation/v16.0/suites-pom.json). Only compiler and Surefire version changes are permitted. Native runs use the live POM and must reproduce every recorded outcome.
 
 Offline verification independently recomputes payment expectations and fault signatures, compares template and source fingerprints, checks the saved native result inventory, reruns the shard examples and validates all timing rows. Replaying a receipt cannot independently establish that its test process ran. To launch the actual tools, use [full verification](VERIFY.md). It populates the local Maven repository before running the workshop. With the toolchain and cache ready, repeat the components independently.
 

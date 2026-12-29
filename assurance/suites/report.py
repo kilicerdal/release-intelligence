@@ -26,7 +26,7 @@ def summary(receipts, intervals):
 
 POM = "examples/java/pom.xml"
 ARCHIVED_POM = f"evaluation/history/v10/{POM}.txt"
-ACTIVE_BUILD = "evaluation/v15.0/suites-pom.json"
+ACTIVE_BUILD = "evaluation/v16.0/suites-pom.json"
 ORIGINAL_SHA256 = "0fcba2b0f90d6534685327e7b9312e8c986ed1c2c22cedbf56cd677de0e9404d"
 
 

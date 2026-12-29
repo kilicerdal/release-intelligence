@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
+from assurance.engineering.failures import CATEGORIES as ENGINEERING_FAILURES
 from assurance.intake.junit import validated_root
 from scripts.verification_contract import STAGES, decode_json
 
@@ -209,6 +210,19 @@ def diagnostics(folder, *, expected_mode=None):
             if marker in log:
                 report["category"] = category_name
                 break
+    if stage == "engineering":
+        # Retained observations stay private. Export only a known failed label.
+        try:
+            data = decode_json(bounded_bytes(folder / "engineering.json"))
+            failure = data.get("validation") if isinstance(data, dict) else None
+            if (
+                isinstance(failure, dict)
+                and failure.get("status") == "failed"
+                and failure.get("category") in ENGINEERING_FAILURES
+            ):
+                report["category"] = failure["category"]
+        except (ValueError, OSError, TypeError, RecursionError):
+            pass
     if stage in {"playwright", "pytest", "java"}:
         try:
             report.update(failed_cases(folder / f"{stage}.xml", stage == "playwright"))

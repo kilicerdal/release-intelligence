@@ -130,6 +130,41 @@ def test_cleanup_after_failure_does_not_hide_stage_or_publish_log(
     assert run.active == "restore"
 
 
+@pytest.mark.parametrize(
+    "status,category,want",
+    [
+        ("failed", "injected slowdown not detected", "injected slowdown not detected"),
+        ("failed", "strict timing alert", "strict timing alert"),
+        ("failed", "private input", None),
+        ("pending", "injected slowdown not detected", None),
+        ("passed", "injected slowdown not detected", None),
+        ("failed", ["private input"], None),
+    ],
+)
+def test_engineering_diagnostics_export_only_known_failed_labels(
+    tmp_path, status, category, want
+):
+    summary(tmp_path, "engineering")
+    (tmp_path / "engineering.json").write_text(
+        json.dumps(
+            {
+                "validation": {"status": status, "category": category},
+                "performance": [{"samples_us": [12345], "private": "private input"}],
+                "drills": [{"trace": "private input"}],
+                "error": "private input",
+            }
+        )
+    )
+    (tmp_path / "engineering.log").write_text("private input\nTraceback private input")
+    result = diagnostics(tmp_path)
+    assert result.get("category") == want
+    assert set(result) == {"stage", "exit", "counts"} | (
+        {"category"} if want else set()
+    )
+    assert "private" not in json.dumps(result)
+    assert "12345" not in json.dumps(result)
+
+
 def test_failure_uploads_only_the_structured_diagnostic():
     workflow = Path(__file__).resolve().parents[1] / ".github/workflows/evidence.yml"
     jobs = yaml.safe_load(workflow.read_text())["jobs"]

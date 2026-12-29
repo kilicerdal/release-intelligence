@@ -16,14 +16,14 @@ I’m Erdal Kilic. I built this independent SDET project to connect a Git change
 
 [Download my one-page engineering portfolio](app/portfolio/Portfolio.pdf) · [Compare releases](evaluation/v16.0/comparison.md)
 
-**[How I reviewed my own release · PR #9 →](docs/RELEASE_REVIEW.md)** · [Two-page PDF](app/publication/Release-review.pdf)
+**[How I reviewed my own release · PR #9 →](https://kilicerdal.github.io/release-intelligence/#release-review)** · [Two-page PDF](app/publication/Release-review.pdf)
 
 WebKit timed out waiting for a warning about a missing test. I held the release. Follow the investigation, compare the two focus timings and see why a green build still needed review.
 
 **Live demo** · [Engineering portfolio](https://kilicerdal.github.io/release-intelligence/#portfolio) · [WebKit payment replay](https://kilicerdal.github.io/release-intelligence/#payment-focus) · [Guided walkthrough](docs/START_HERE.md)
 
 <!-- release:start -->
-**[v16.0.0 candidate](docs/V160.md)** · To try the PR #9 replay offline, open the [HTML file](demo/interactive/index.html) on GitHub, choose **Download raw file**, open the saved copy and select **Review PR #9**.
+**[v16.0.0 release](https://github.com/kilicerdal/release-intelligence/releases/tag/v16.0.0)** · [Offline HTML](https://github.com/kilicerdal/release-intelligence/releases/download/v16.0.0/Release-Intelligence-v16.0.0.html) · [Portfolio PDF](https://github.com/kilicerdal/release-intelligence/releases/download/v16.0.0/Release-Intelligence-v16.0.0-portfolio.pdf) · [Offline kit](https://github.com/kilicerdal/release-intelligence/releases/download/v16.0.0/Release-Intelligence-v16.0.0-launch.zip) · [Checksums](https://github.com/kilicerdal/release-intelligence/releases/download/v16.0.0/SHA256SUMS) · [Release guide](docs/V160.md)
 <!-- release:end -->
 
 **Upgrading the GitHub Action?** [Migrate to two steps](examples/consumer/README.md#adapt-the-workflow) or [try eight local merges](examples/consumer/README.md#run-the-example-offline). Keep your previous revision pinned until the migration is complete.

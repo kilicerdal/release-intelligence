@@ -266,3 +266,32 @@ def test_successful_run_contract_and_failed_run_exception_keep_observations(
         "category": "engineering validation failure",
     }
     assert str(failed.value) == "engineering validation failure"
+
+
+@pytest.mark.parametrize("status", ["failed", "pending"])
+@pytest.mark.parametrize("existing_output", [False, True])
+def test_marked_comparison_reference_is_refused_before_any_run_or_write(
+    report, tmp_path, monkeypatch, status, existing_output
+):
+    validate_workloads(report["performance"])
+    report["validation"] = {"status": status, "category": "strict timing alert"}
+    reference = tmp_path / "reference.json"
+    original = json.dumps(report).encode()
+    reference.write_bytes(original)
+    output = tmp_path / "output.json"
+    if existing_output:
+        output.write_bytes(b"existing output")
+    monkeypatch.setattr(cli, "run", lambda: pytest.fail("Unexpected fresh run"))
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["engineering", "--verify", str(output), "--compare", str(reference)],
+    )
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 2
+    assert reference.read_bytes() == original
+    if existing_output:
+        assert output.read_bytes() == b"existing output"
+    else:
+        assert not output.exists()

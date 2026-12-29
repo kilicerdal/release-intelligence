@@ -65,6 +65,8 @@ def main():
         if args.compare.resolve() == args.verify.resolve():
             cli.error("Reference and output must be different files")
         reference = json.loads(args.compare.read_text())
+        if "validation" in reference:
+            cli.error("A failed, pending or unverified report cannot be a reference")
         verify(reference["protocol"] == PROTOCOL, "Incompatible timing protocol")
         validate_workloads(reference["performance"])
     try:

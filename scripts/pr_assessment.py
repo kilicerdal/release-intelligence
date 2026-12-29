@@ -1,6 +1,7 @@
 """Evaluate our own changes against retained checks, including the eight launch PRs."""
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -21,7 +22,7 @@ from scripts.verification_contract import CI
 # Use the regular intake policy. A trailing slash denotes a directory. Several
 # obligations can apply to one file. The check labels refer to observed jobs or
 # to individual cases whose anonymous IDs we can derive independently.
-RULES = [
+BASELINE_RULES = [
     (
         "IMAGE-1",
         "Start the Compose stack and verify the seed survives a restart",
@@ -169,6 +170,13 @@ PYTHON_CASES = {
     "links": ("package", "test_check_links_and_content"),
     "unmapped": ("intake", "test_unknown_file_blocks_and_prefix_match_is_bounded"),
 }
+# The published comparison predates this rule. Preserve it when replaying the
+# original observations, even as the checks required of a new merge evolve.
+IMAGE_INPUTS = ["package.json", "package-lock.json", "requirements.txt"]
+RULES = [
+    (key, title, paths + IMAGE_INPUTS if key == "IMAGE-1" else paths, checks)
+    for key, title, paths, checks in BASELINE_RULES
+]
 IMAGE_PATHS = next(set(paths) for key, _, paths, _ in RULES if key == "IMAGE-1")
 
 
@@ -201,7 +209,7 @@ def observed(cases, stages, image):
     return checks
 
 
-def evaluate(change, summary, cases, *, run_id, attempt, image=False):
+def evaluate(change, summary, cases, *, run_id, attempt, image=False, rules=RULES):
     result = records.verify(
         cases, summary, commit=change.tested, run_id=run_id, attempt=attempt
     )
@@ -231,7 +239,7 @@ def evaluate(change, summary, cases, *, run_id, attempt, image=False):
                     "paths": paths,
                     "tests": tests,
                 }
-                for key, title, paths, tests in RULES
+                for key, title, paths, tests in rules
             ],
         },
     )
@@ -256,7 +264,7 @@ def evaluate(change, summary, cases, *, run_id, attempt, image=False):
     }
 
 
-def replay():
+def archived():
     """Restore the original CI files from shared bytes, then verify each pair."""
     saved = records.parse((ROOT / "evaluation/self-review15.json").read_bytes())
     if saved["repository"] != "kilicerdal/release-intelligence" or [
@@ -266,7 +274,6 @@ def replay():
     inventory = records.parse(
         (ROOT / "evaluation/launch/candidate-executions.json").read_bytes()
     )["runs"]["full"]
-    results = {}
     for row in saved["proposals"]:
         change = Comparison(row["base"], row["head"], row["tested"], row["changed"])
         if change.head != change.tested or change.base == change.head:
@@ -285,10 +292,52 @@ def replay():
             or records.digest(cases) != row["cases_sha256"]
         ):
             raise ValueError("Retained GitHub files differ")
-        results[row["number"]] = evaluate(
-            change, summary, cases, run_id=row["run_id"], attempt=row["attempt"]
+        yield row, change, summary, cases
+
+
+def replay(*, strict=False):
+    """Replay the v15.0.0 policy by default for the original evidence center."""
+    return {
+        row["number"]: evaluate(
+            change,
+            summary,
+            cases,
+            run_id=row["run_id"],
+            attempt=row["attempt"],
+            rules=RULES if strict else BASELINE_RULES,
         )
-    return results
+        for row, change, summary, cases in archived()
+    }
+
+
+def comparison():
+    """Apply both policies to identical evidence. Never infer an image failure."""
+    proposals = []
+    for row, change, summary, cases in archived():
+        proposal = {
+            "number": row["number"],
+            "runId": row["run_id"],
+            "head": change.head,
+            "changed": change.changed,
+        }
+        for label, rules in (("before", BASELINE_RULES), ("after", RULES)):
+            result = evaluate(
+                change,
+                summary,
+                cases,
+                run_id=row["run_id"],
+                attempt=row["attempt"],
+                rules=rules,
+            )
+            proposal[label] = {key: result[key] for key in ("decision", "missing")}
+        proposals.append(proposal)
+    return {
+        "repository": "kilicerdal/release-intelligence",
+        "baseline": "v15.0.0",
+        "candidate": "dependency-aware",
+        "imageInputs": IMAGE_INPUTS,
+        "proposals": proposals,
+    }
 
 
 def merged(env):
@@ -340,9 +389,12 @@ def merged(env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("merged", "replay"))
-    if parser.parse_args().mode == "replay":
-        for number, row in replay().items():
+    parser.add_argument("mode", choices=("merged", "replay", "strict", "compare"))
+    mode = parser.parse_args().mode
+    if mode == "compare":
+        print(json.dumps(comparison(), indent=2))
+    elif mode in ("replay", "strict"):
+        for number, row in replay(strict=mode == "strict").items():
             print(
                 f"#{number} · {row['decision']} · {row['passed']:,} head checks · {', '.join(row['rules'])} · missing {', '.join(row['missing']) or 'merge run'}"
             )

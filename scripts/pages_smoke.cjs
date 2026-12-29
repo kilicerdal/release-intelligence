@@ -2,7 +2,8 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
-const { appendFileSync, readFileSync } = require("node:fs");
+const { appendFileSync, readFileSync, writeFileSync } = require("node:fs");
+const { resolve } = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
 
 function deployment({
@@ -110,6 +111,7 @@ async function highlights(page, url) {
     "portfolio",
     "payment-focus",
     "ai-evaluation",
+    "release-review",
   ]) {
     await page.evaluate(() => {
       location.hash = "home";
@@ -182,7 +184,25 @@ async function check(browser, { url, digest }, fetchPage = load) {
     assert.equal(page.url(), url + "#report");
     await page.getByRole("button", { name: "Download PDF" }).waitFor();
     await highlights(page, url);
-    assert.equal(documents, 3);
+    // A link from GitHub must work without visiting home or restoring a draft.
+    await page.goto("about:blank");
+    const direct = url + "#release-review";
+    await page.goto(direct, { timeout: 16000 });
+    const review = page.locator('main[data-exercise="release-review"]');
+    for (const reload of [false, true]) {
+      if (reload) await page.reload({ timeout: 16000 });
+      await review
+        .getByRole("heading", {
+          name: "Would I ship my own build?",
+          exact: true,
+        })
+        .waitFor();
+      await review
+        .getByRole("link", { name: "Case study PDF", exact: true })
+        .waitFor();
+      assert.equal(page.url(), direct);
+    }
+    assert.equal(documents, 5);
     assert.equal(invalid, false);
   } finally {
     await page.close();
@@ -204,27 +224,108 @@ async function retry(run, pause = delay, report = console.warn) {
   );
 }
 
+const {
+  project,
+  site,
+  sha256,
+  status,
+  manifest,
+  confirm,
+  attachmentCount,
+} = require("./release_readme.cjs");
+
+// This command only updates the local copy after verifying the live digest.
+// The Pages job remains read-only and never writes to the repository.
+async function activateLink(
+  browser,
+  folder,
+  fetchPage = load,
+  publication = null,
+) {
+  const demo = resolve(folder, "demo/interactive/index.html");
+  const file = resolve(folder, "README.md");
+  const target = deployment({
+    GITHUB_REPOSITORY: project,
+    PAGE_URL: site,
+    HTML_SHA256: sha256(readFileSync(demo)),
+  });
+  const original = readFileSync(file, "utf8");
+  status(original);
+  const label = "**[How I reviewed my own release · PR #9 →](";
+  const pending = label + "docs/RELEASE_REVIEW.md)**";
+  const active = label + site + "#release-review)**";
+  assert.equal(
+    original.split(label).length,
+    2,
+    "Expected one release review link",
+  );
+  assert(
+    original.includes(pending) || original.includes(active),
+    "Unrecognized review link",
+  );
+  const files =
+    publication && manifest(folder, publication.digest, target.digest);
+  await check(browser, target, fetchPage);
+  const linked = original.replace(pending, active);
+  const updated = publication
+    ? await confirm(linked, files, publication.request)
+    : linked;
+  status(updated);
+  assert.equal(
+    sha256(readFileSync(demo)),
+    target.digest,
+    "Demo changed during verification",
+  );
+  assert.equal(
+    readFileSync(file, "utf8"),
+    original,
+    "README changed during verification",
+  );
+  if (original !== updated) writeFileSync(file, updated);
+  return site + "#release-review";
+}
+
 async function main() {
-  const target = deployment(process.env);
+  const verifyRelease = process.argv[2] === "--confirm-release";
+  const activate = verifyRelease || process.argv[2] === "--activate-link";
+  assert.equal(process.argv.length, verifyRelease ? 4 : activate ? 3 : 2);
+  const target = activate ? null : deployment(process.env);
   const browser = await chromium.launch();
   try {
+    if (activate) {
+      const url = await activateLink(
+        browser,
+        resolve(__dirname, ".."),
+        load,
+        verifyRelease ? { digest: process.argv[3] } : null,
+      );
+      if (verifyRelease)
+        console.log(
+          `Verified the public release and all ${attachmentCount} attachments. Review the local README diff.`,
+        );
+      console.log(
+        "Verified direct entry and reload. Local README points to",
+        url,
+      );
+      return;
+    }
     const count = await retry(() => check(browser, target));
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      "## Public tour verified\n\nThree HTTPS responses matched `" +
+      "## Public tour verified\n\nFive HTTPS responses matched `" +
         target.digest +
         "` on attempt " +
         count +
-        ". Chromium verified all five decisions, the correction and the note in the exported report after a reload. It also reproduced the missing $25, reloaded the simulator report and followed four home links.\n",
+        ". Chromium verified all five decisions, the correction and the note in the exported report after a reload. It also reproduced the missing $25, reloaded the simulator report, followed five home links and opened PR #9 directly before reloading.\n",
     );
   } finally {
     await browser.close();
   }
 }
 
-module.exports = { deployment, check, retry };
+module.exports = { deployment, check, retry, activateLink };
 if (require.main === module)
-  main().catch(() => {
-    console.error("Public tour verification failed.");
+  main().catch((error) => {
+    console.error("Public verification failed.", error.message.split("\n")[0]);
     process.exitCode = 1;
   });

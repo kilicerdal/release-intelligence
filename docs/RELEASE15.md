@@ -11,12 +11,19 @@ At $1.05, a half-cent rounding error costs a customer one cent. Across whole-cen
 Download `Release-Intelligence-v15.0.0.html` and open it in a browser with JavaScript enabled. Choose **60-second tour** or **Take the five-minute challenge**. The exercise runs locally without a sign-in, database or model account. The GitHub links need a connection.
 
 - **Engineering portfolio** connects the Java test, Python decision and human review. Compare the original tests, the added assertion and the repair.
-- **Engineering evidence** applies the current policy to eight archived dependency proposals. All 8 proposals lacked a tested merge. Two also lacked hosted image checks.
+- **Engineering evidence** applies the v15.0.0 policy to eight archived dependency proposals. All 8 proposals lacked a tested merge. Two also lacked hosted image checks.
 - **Payment replay** compares one initial request and three retries. The faulty provider leaves $900.00 with the original input and $0.01 after the focus fix. It rejects the fourth $333.33 attempt. One safe debit leaves $666.67.
 - **WebKit investigation** follows two hosted timeouts to a controlled replay of two revisions in three browser engines. It separates the observed failures from the timing hypothesis.
 - **[AI evaluation](https://kilicerdal.github.io/release-intelligence/#ai-evaluation)** compares recorded first replies to eight edits. In a separate study of 120 synthetic receipts, Qwen approved 18 of the 20 shared errors. Inspect the calculations and try a concealed bill. The studies use different tasks and cannot establish a general model ranking.
 
 ## Choose a download
+
+The [official release](https://github.com/kilicerdal/release-intelligence/releases/tag/v15.0.0) contains 13 verified attachments. All links below download from that release. For the local follow-up, see [How PR #9 shipped](RELEASE_REVIEW.md) and the [current candidate checklist](V160.md).
+
+- **Try it** · [`Release-Intelligence-v15.0.0.html`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0.html) · [`launch.zip`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0-launch.zip) · [`Release-Intelligence-v15.0.0.zip`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0.zip)
+- **Present** · [`case-study.pdf`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0-case-study.pdf) · [`demo.mp4`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0-demo.mp4) · [`transcript.txt`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0-transcript.txt) · [`introduction.mp4`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-Intelligence-v15.0.0-introduction.mp4)
+- **Recount** · [`Archive-results.json`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Archive-results.json) · [`Cases.json`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Cases.json) · [`check_executions.py`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/check_executions.py)
+- **Review** · [`Release-notes.md`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Release-notes.md) · [`Verification.md`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/Verification.md) · [`SHA256SUMS`](https://github.com/kilicerdal/release-intelligence/releases/download/v15.0.0/SHA256SUMS)
 
 | Goal | File |
 | --- | --- |

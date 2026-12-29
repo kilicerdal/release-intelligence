@@ -38,7 +38,10 @@ else:
     )
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "Release-Intelligence-v15.0.0"
+TAG = json.loads((ROOT / "app/release.json").read_bytes())["tag"]
+if not re.fullmatch(r"v\d+\.\d+\.\d+(?:-rc\.\d+)?", TAG):
+    raise ValueError("Invalid release tag")
+RELEASE = "Release-Intelligence-" + TAG
 BLOCKED = {
     ".local",
     ".git",

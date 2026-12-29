@@ -411,10 +411,25 @@ html[data-theme="dark"] .pc {
   }
 }
 
-.pc .pc-gaps {
+.pc .pc-summary {
   margin: 0 0 20px;
   padding-left: 15px;
   border-left: 3px solid var(--p-mark);
   color: var(--p-ink);
   font-weight: 640;
+}
+.pc .pc-policies article {
+  margin: 0;
+}
+.pc .pc-policies h3 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+.pc .pc-policies p {
+  margin-top: 8px;
+  color: inherit;
+}
+.pc .pc-policies [data-decision="REVIEW"] {
+  background: var(--p-bg);
+  color: var(--p-ink);
 }

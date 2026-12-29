@@ -6,12 +6,14 @@ import {
   CircleCheck,
   CircleX,
   GitCommitHorizontal,
+  GitPullRequest,
   RotateCcw,
   Scale,
   TestTubeDiagonal,
   Timer,
   Wallet,
 } from "lucide-react";
+import release from "../app/release.json";
 import { Attribution } from "../app/challenge/Attribution";
 import { usd } from "../app/incident/model";
 import { Strength } from "../app/regression/Strength";
@@ -136,6 +138,9 @@ function Home() {
               <a href="#portfolio">
                 <BriefcaseBusiness aria-hidden="true" size={17} /> Engineering
                 portfolio
+              </a>
+              <a href="#release-review">
+                <GitPullRequest aria-hidden="true" size={17} /> Review PR #9
               </a>
             </div>
           </div>
@@ -266,9 +271,9 @@ function Home() {
         </div>
       </section>
       <p className="px-source">
-        Release Intelligence · v15.0.0 · Synthetic customer cases and recorded
-        public workflows. All exercises work offline. No model, database or
-        build runs here.
+        Release Intelligence · {release.tag} · Synthetic customer cases and
+        recorded public workflows. All exercises work offline. No model,
+        database or build runs here.
       </p>
     </>
   );

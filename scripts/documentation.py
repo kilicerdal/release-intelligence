@@ -150,7 +150,11 @@ def release_instructions(entries, release):
     rebuild = guide + "#rebuild-the-candidate"
     publish = guide + "#before-publication"
     clone = guide + "#rehearse-a-new-clone"
-    anchors = {link.partition("#")[2] for link in (rebuild, publish, clone)}
+    release_sections = {link.partition("#")[2] for link in (rebuild, publish, clone)}
+    guide_path = "docs/" + guide
+    if guide_path not in entries:
+        raise ValueError(f"Missing release instructions: {guide_path}")
+    guide_sections = anchors(prose(entries[guide_path].decode()))
     # A link inside a fenced example cannot replace a real navigation link.
     required = {
         "README.md": ("docs/" + guide, card, cases, "docs/START_HERE.md"),
@@ -171,8 +175,16 @@ def release_instructions(entries, release):
                 raise ValueError(f"Missing current release link in {name}: {target}")
         for target in links:
             path, _, anchor = unquote(target.strip("<>")).partition("#")
-            if anchor in anchors and path and posixpath.basename(path) != guide:
+            # Validate each link even if a second copy has the right fragment.
+            destination = (
+                posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+                if path
+                else name
+            )
+            if anchor in release_sections and path and destination != guide_path:
                 raise ValueError(f"Outdated release instructions in {name}: {target}")
+            if destination == guide_path and anchor and anchor not in guide_sections:
+                raise ValueError(f"Missing release section in {name}: {target}")
         # Include the code fences here. A second, stale recipe is also an error.
         # The publication log intentionally cites older audits in its narrative.
         recipes = re.findall(r"^```sh\n(.*?)^```$", text, re.MULTILINE | re.DOTALL)

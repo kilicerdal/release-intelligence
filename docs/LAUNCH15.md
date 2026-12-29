@@ -1,8 +1,8 @@
 # Launch review for v15.0.0
 
-These 24 checks cover the tour, integration, AI studies and packaging. Continue with the [reproduction checks](DELIVERY15.md) and [final review](REVIEW15.md). Publishing a tag, uploading the files and updating Pages require separate approval.
+These 24 checks cover the tour, integration, AI studies and packaging. Continue with the [reproduction checks](DELIVERY15.md) and [final review](REVIEW15.md). [The official release](https://github.com/kilicerdal/release-intelligence/releases/tag/v15.0.0) and the [Pages deployment](https://github.com/kilicerdal/release-intelligence/actions/runs/52366404248) both use commit `6c38f97`.
 
-**Start with the [offline copy](../demo/interactive/index.html).** Download the raw file, open it in a browser and choose **60-second tour**. Then open **Engineering portfolio** to see the architecture, or reproduce the [payment focus bug](FOCUS15.md). The public site can still be serving an earlier build.
+**Start with the [offline copy](../demo/interactive/index.html).** Download the raw file, open it in a browser and choose **60-second tour**. Then open **Engineering portfolio** to see the architecture, or reproduce the [payment focus bug](FOCUS15.md). The [published tour](https://kilicerdal.github.io/release-intelligence/) matched the downloadable HTML at publication.
 
 When recounting the archived dependency reviews, distinguish the missing evidence from the eight final verdicts. All 8 proposals lacked a tested merge. Two also lacked hosted image checks.
 
@@ -55,20 +55,24 @@ Open `#ai-evaluation` and use the [study guide](AI153.md) for the prompt, partic
 
 | # | What to inspect | Acceptance check |
 | --- | --- | --- |
-| 19 | [Stable release draft](RELEASE15.md) | Prepare v15.0.0 locally. Reserve the GitHub release and tag for the reviewed commit after hosted checks. |
+| 19 | [Published release](RELEASE15.md) | Confirm the v15.0.0 tag, release downloads and hosted verification all identify the reviewed commit. |
 | 20 | [Download set](../scripts/release_assets.py) | Rehearse the offline kit and verify the source, HTML, case study, media, results and checksum manifest. Reject extra or changed files. |
-| 21 | [Post-deployment test](../scripts/pages_smoke.cjs) | On an approved deployment, verify the HTTPS address, all three document responses, saved challenge decisions after reload, report export and the four featured links. Local fixtures test stale and invalid responses. |
+| 21 | [Post-deployment test](../scripts/pages_smoke.cjs) | On an approved deployment, verify the HTTPS address, all three original document responses, saved challenge decisions after reload, report export and the four featured links. Local fixtures test stale and invalid responses. |
 | 22 | [Performance](../scripts/performance.cjs) | Fail on an exceeded size, readiness, interaction or heap limit. Keep the observations alongside the HTML digest. |
 | 23 | [Component tests](../scripts/components.test.cjs) | Check workspace commands, report calculations, test selection and input validation separately from page layout. |
 | 24 | [Engineering evidence](../app/proof/Center.tsx) · `#engineering` | Move from the historical verification to public PRs, our own proposals, the regression and the AI studies. |
 
-The [hosted verification](https://github.com/kilicerdal/release-intelligence/actions/runs/52317109823) in the evidence center belongs to commit `70349e6`. The local archive has its own verification receipt. New workflow jobs require a future GitHub run.
+The [published verification](https://github.com/kilicerdal/release-intelligence/actions/runs/52363411306) covers `6c38f97`. The [older run](https://github.com/kilicerdal/release-intelligence/actions/runs/52317109823) remains available as historical evidence for `70349e6`. [Compare the release records](RELEASE_REVIEW.md).
 
 ### Performance limits
+
+The figures here describe the published v15.0.0 build. See [v16.0.0](V160.md) for the smaller size budgets and current packaging procedure.
 
 The Chromium check opens the local file at 390 × 844. Limits are 1,500,000 bytes raw, 480,000 bytes compressed, 2 seconds for the 75th percentile of five starts and 250 ms for the 95th percentile of 36 tab switches. After collection, JavaScript heap must stay within 32 MiB and grow by at most 6 MiB. See `.local/portable-performance.json` after a local run. This measures one controlled browser environment. It excludes network latency and real-device performance.
 
 ### Verify before publication
+
+These instructions apply to a checkout of the original v15.0.0 tag. Use the [current checklist](V160.md#before-publication) for new builds.
 
 Run `sh scripts/verify_launch.sh` for the additional checks. They run during [full verification](VERIFY.md) and in the hosted workflow. Keep their counts separate from the historical execution inventory.
 

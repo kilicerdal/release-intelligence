@@ -1,0 +1,96 @@
+{
+  "attempt": "1",
+  "commit": "6c38f97a14da7ba77254427e521d0b742e02783b",
+  "run_id": "52363411306",
+  "runs": {
+    "ci": {
+      "dashboard": 508,
+      "passed": 2871,
+      "portable": 294,
+      "projects": {
+        "api": 8,
+        "chromium": 231,
+        "firefox": 231,
+        "webkit": 231
+      },
+      "stages": [
+        "accessibility",
+        "adjudication",
+        "adversarial",
+        "advice",
+        "arena",
+        "benchmarks",
+        "blind",
+        "blind-first",
+        "build",
+        "challenge",
+        "contract-study",
+        "contrast",
+        "counsel",
+        "dependencies",
+        "doctor",
+        "engineering",
+        "field",
+        "format",
+        "history",
+        "history-browser",
+        "independent",
+        "intake",
+        "intake-live",
+        "interop-live",
+        "java",
+        "java-mutations",
+        "java-regression",
+        "ledger",
+        "ledger-live",
+        "library",
+        "lint",
+        "mcp",
+        "playwright",
+        "portable",
+        "portable-contrast",
+        "postgres",
+        "prettier",
+        "production-smoke",
+        "public-review",
+        "pytest",
+        "python-mutations",
+        "redis",
+        "research",
+        "research-sweep",
+        "restore",
+        "reviewer-study",
+        "rollout",
+        "routes",
+        "scale",
+        "seed",
+        "showcase",
+        "signals",
+        "stop-postgres",
+        "studio",
+        "suites",
+        "suites-live",
+        "systems",
+        "systems-live",
+        "trials",
+        "typescript"
+      ],
+      "suites": {
+        "java": {
+          "inventory_sha256": "07ef5a21b07f24aaf7b468c39613ceae0171dd4c4ac1394c50f9f060f4bdd747",
+          "passed": 14
+        },
+        "playwright": {
+          "inventory_sha256": "4ec1c73da372256b0fa2c338eb8fe358134a06c80d9ad74dc0f09d45643d902f",
+          "passed": 701
+        },
+        "pytest": {
+          "inventory_sha256": "a60493a3e0d7f1a9e6895e7bef6f1a5fc40021c4608face91188ca9bb9d6dd0e",
+          "passed": 2156
+        }
+      }
+    }
+  },
+  "schema": "ri-verification-2",
+  "scope": "CI verification job for this commit. Recovery runs in a separate job."
+}

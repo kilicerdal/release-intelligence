@@ -281,6 +281,8 @@ const scenarios = [
   } finally {
     await browser.close();
   }
+  // Keep native keyboard navigation in CI without altering archived view counts.
+  await require("./native_review.cjs").checkNativeReview();
 })().catch((e) => {
   console.error(e);
   process.exitCode = 1;

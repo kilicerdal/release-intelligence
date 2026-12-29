@@ -1,6 +1,8 @@
 # Choose your path
 
-[Release Intelligence](../README.md) · [Start here](START_HERE.md) · [Offline exercise](PORTABLE124.md) · [Verification results](../evaluation/v15.0/verification.json) · [Release checklist](V150.md)
+[v16.0.0 release guide](V160.md) · [Published v15.0.0 downloads](https://github.com/kilicerdal/release-intelligence/releases/tag/v15.0.0) · [How PR #9 shipped](RELEASE_REVIEW.md) · [Consumer example](../examples/consumer/README.md) · [Browser repeatability](REPEATABILITY.md)
+
+[Interview PDF](../app/portfolio/Portfolio.pdf) · [Release comparison](RELEASE_COMPARISON.md) · [Release Intelligence](../README.md) · [Start here](START_HERE.md) · [Offline exercise](PORTABLE124.md) · [Verification results](../evaluation/v16.0/verification.json) · [Release checklist](V160.md)
 
 [Engineering portfolio](PORTFOLIO15.md) · [WebKit payment case](FOCUS15.md) · [Launch](LAUNCH15.md) · [Reproduction](DELIVERY15.md) · [Final review](REVIEW15.md) · [Self-review and CI](WORKFLOWS15.md) · [AI experiments](AI153.md) · [Download guide](RELEASE15.md)
 
@@ -14,7 +16,7 @@
 
 ### Current engineering review
 
-[Report integrity](INTEGRITY144.md) · [Workshop](WORKSHOP144.md) · [Parcel pricing](JAVA14.md) · [Refund races](RACE14.md) · [Confidence study](AI144.md) · [16 acceptance checks](V150.md)
+[Report integrity](INTEGRITY144.md) · [Workshop](WORKSHOP144.md) · [Parcel pricing](JAVA14.md) · [Refund races](RACE14.md) · [Confidence study](AI144.md) · [v15 acceptance checks](V150.md)
 
 [Java investigation](REGRESSION129.md) · [Interview demonstration](INTERVIEW129.md) · [Design decisions](ENGINEERING129.md) · [Draft recovery](UX129.md) · [Evidence comparison](EVIDENCE129.md) · [Previous release](V144.md)
 

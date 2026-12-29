@@ -3,6 +3,7 @@
 import copy
 import json
 import struct
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -90,16 +91,25 @@ class Checks(unittest.TestCase):
 
     def test_featured_media_matches_the_download_guide_and_release(self):
         root = portfolio.ROOT.parent
-        name = launch_bundle.RELEASE
+        name = kit_review.MEDIA
         film = root / kit_review.FILM
-        guide = (root / "docs/RELEASE15.md").read_text()
+        guide = release_assets.notes().decode()
         notes = (root / kit_review.SCRIPT).read_text()
         self.assertEqual(brief156.OUT, root / kit_review.CASE_STUDY)
         self.assertEqual(brief156.OUT.stem, name)
         self.assertEqual(film.stem, name)
         self.assertIn(film.name, notes)
         self.assertIn(brief156.OUT.name, notes)
-        for attachment in ("Case-study.pdf", "Demonstration.mp4", "Transcript.txt"):
+        for attachment in (
+            "Case-study.pdf",
+            "Release-review.pdf",
+            "Portfolio.pdf",
+            "Performance.json",
+            "Coverage.json",
+            "Release-comparison.md",
+            "Demonstration.mp4",
+            "Transcript.txt",
+        ):
             self.assertIn(release_assets.COPIES[attachment], guide)
         self.assertIn(portfolio.validate()["summary"], notes)
         self.assertIn(b"02:00", launch_bundle.transcript(notes))
@@ -141,6 +151,94 @@ class Checks(unittest.TestCase):
             html.symlink_to(folder / "notes.md")
             with self.assertRaises(ValueError):
                 release_assets.verify_set(folder, assets)
+
+    def test_published_pdf_destinations_and_replaced_link(self):
+        check = ["node", "scripts/kit_pdfs.cjs"]
+        root = portfolio.ROOT.parent
+        subprocess.run(check, cwd=root, check=True, timeout=20)
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp)
+            (copy / "Case-study.pdf").write_bytes(
+                (root / kit_review.CASE_STUDY).read_bytes()
+            )
+            briefs = {
+                "Release-review.pdf": (root / kit_review.PUBLICATION).read_bytes(),
+                "Portfolio.pdf": (root / kit_review.PORTFOLIO).read_bytes(),
+            }
+            for name, body in briefs.items():
+                (copy / name).write_bytes(body)
+            for name, body in briefs.items():
+                with self.subTest(name=name):
+                    changed = body.replace(b"/pull/9", b"/pull/0")
+                    self.assertNotEqual(body, changed)
+                    (copy / name).write_bytes(changed)
+                    run = subprocess.run(
+                        [*check, tmp],
+                        cwd=root,
+                        check=False,
+                        capture_output=True,
+                        timeout=20,
+                    )
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn(b"Unexpected PDF destination", run.stderr)
+                    (copy / name).write_bytes(body)
+
+    def test_candidate_notes_resolve_only_against_exported_files(self):
+        bundle = launch_bundle
+        names = {
+            *release_assets.COPIES.values(),
+            bundle.BUNDLE.name,
+            bundle.review.ARCHIVE.name,
+            "SHA256SUMS",
+        }
+        items = {name: b"example" for name in names}
+        items["Release-notes.md"] = release_assets.notes()
+        self.assertEqual(len(items), 18)
+        self.assertTrue(
+            {
+                bundle.RELEASE + "-portfolio.pdf",
+                "Performance.json",
+                "Coverage.json",
+                "Release-comparison.md",
+            }
+            <= names
+        )
+        self.assertNotEqual(kit_review.MEDIA, bundle.RELEASE)
+        release_assets.validate_links(items)
+        for name in names:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                release_assets.validate_links(
+                    {k: v for k, v in items.items() if k != name}
+                )
+        raw = items["Release-notes.md"]
+        for bad in (
+            b"RELEASE_REVIEW.md",
+            b"../docs/RELEASE_REVIEW.md",
+            b"Cases.json",
+            b"../Verification.md",
+            b"Verification.md#unknown",
+            b"https://example.invalid",
+        ):
+            with self.subTest(target=bad), self.assertRaises(ValueError):
+                release_assets.validate_links(
+                    {
+                        **items,
+                        "Release-notes.md": raw.replace(
+                            b"(Verification.md)", b"(" + bad + b")"
+                        ),
+                    }
+                )
+        with self.assertRaisesRegex(ValueError, "version"):
+            release_assets.validate_links(
+                {
+                    **items,
+                    "Release-notes.md": raw.replace(
+                        bundle.RELEASE.removeprefix("Release-Intelligence-").encode(),
+                        b"v0.1.0",
+                        1,
+                    ),
+                }
+            )
 
     def test_attachment_paths_stay_in_export(self):
         with tempfile.TemporaryDirectory() as tmp:

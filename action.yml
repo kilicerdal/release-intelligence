@@ -1,13 +1,31 @@
 name: Release Intelligence
-description: Check merged pull request changes against a base-branch test map and JUnit report.
+description: Prepare a one-use JUnit destination and check the runner outcome against the base branch's map and suite.
 inputs:
+  phase:
+    description: Use prepare before the test step and review after it
+    required: true
   policy:
     description: Workspace-relative JSON policy path in the base commit
     required: true
-  junit:
-    description: Workspace-relative UTF-8 JUnit report from this checkout
+  suite:
+    description: Base-branch JSON test IDs or a reviewed single-change plan
     required: true
+  junit:
+    description: For review, use the prepare step's junit output unchanged
+    required: false
+  runner-outcome:
+    description: For review, use the test step's outcome, including on failure
+    required: false
 outputs:
+  junit:
+    description: Fresh absolute path for the current test step only
+    value: ${{ steps.review.outputs.junit }}
+  runner:
+    description: Original test step outcome
+    value: ${{ steps.review.outputs.runner }}
+  report:
+    description: complete, incomplete or unavailable
+    value: ${{ steps.review.outputs.report }}
   decision:
     description: BLOCK, REVIEW or MAPPED CHECKS PASSED
     value: ${{ steps.review.outputs.decision }}
@@ -18,8 +36,17 @@ outputs:
     description: Number of unresolved evidence blockers
     value: ${{ steps.review.outputs.blockers }}
   policy_sha256:
-    description: Canonical policy digest
+    description: Canonical digest of the effective policy
     value: ${{ steps.review.outputs.policy_sha256 }}
+  suite_sha256:
+    description: Canonical digest of the sorted expected test IDs
+    value: ${{ steps.review.outputs.suite_sha256 }}
+  transition:
+    description: Stable suite or the planned, applied or cancelled inventory operation
+    value: ${{ steps.review.outputs.transition }}
+  plan_sha256:
+    description: Digest of the suite and plan for this transition, empty otherwise
+    value: ${{ steps.review.outputs.plan_sha256 }}
   report_sha256:
     description: JUnit digest
     value: ${{ steps.review.outputs.report_sha256 }}
@@ -30,12 +57,20 @@ runs:
       name: Evaluate evidence without publishing test contents
       shell: bash
       env:
+        RI_PHASE: ${{ inputs.phase }}
         RI_POLICY: ${{ inputs.policy }}
+        RI_SUITE: ${{ inputs.suite }}
         RI_JUNIT: ${{ inputs.junit }}
+        RI_RUNNER_OUTCOME: ${{ inputs.runner-outcome }}
         RI_BASE: ${{ github.event.pull_request.base.sha }}
         RI_HEAD: ${{ github.event.pull_request.head.sha }}
       run: |
         set -eu
+        if [ "$RI_PHASE" = prepare ]; then
+          python3 -I "$GITHUB_ACTION_PATH/scripts/action_session.py"
+          exit 0
+        fi
+        test "$RI_PHASE" = review
         work="$(mktemp -d "$RUNNER_TEMP/ri-action-XXXXXXXX")"
         trap 'rm -rf -- "$work"' EXIT
         python3 -I -m venv "$work/venv"

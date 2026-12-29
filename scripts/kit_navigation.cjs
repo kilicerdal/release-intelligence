@@ -1,7 +1,10 @@
 const { expect } = require("@playwright/test");
 const { chromium, firefox, webkit } = require("playwright");
-const { resolve } = require("node:path");
+const { resolve, dirname, join } = require("node:path");
+const { readFileSync } = require("node:fs");
 const { pathToFileURL } = require("node:url");
+const policy = require("../evaluation/policy-comparison.json");
+const version = require("../app/release.json");
 // This path is the checked, freshly extracted Start.html, never a remote URL.
 const file = pathToFileURL(resolve(process.argv[2])).href;
 async function run(engine, width) {
@@ -26,6 +29,7 @@ async function run(engine, width) {
     });
     await page.route(/^https?:/, (r) => r.abort());
     await page.goto(file);
+    await expect(page.locator(".px-source")).toContainText(version.tag);
     const fit = async () =>
       expect(
         await page.evaluate(
@@ -46,6 +50,73 @@ async function run(engine, width) {
       ).toBeVisible();
       await fit();
     };
+    await show("home");
+    await page.locator('main a[href="#portfolio"]').first().press("Enter");
+    await show("portfolio");
+    const [handout] = await Promise.all([
+      page.waitForEvent("download"),
+      open("Download portfolio PDF"),
+    ]);
+    expect(handout.suggestedFilename()).toBe(
+      "Erdal-Kilic-Engineering-Portfolio.pdf",
+    );
+    expect(
+      readFileSync(await handout.path()).equals(
+        readFileSync(join(dirname(resolve(process.argv[2])), "Portfolio.pdf")),
+      ),
+    ).toBe(true);
+    await page
+      .getByRole("main")
+      .getByRole("link", { name: "All cases", exact: true })
+      .press("Enter");
+    await show("home");
+    await page.locator('main a[href="#release-review"]').first().press("Enter");
+    await show("release-review");
+    await expect(page.getByLabel("Compare a proposal")).toHaveValue("6");
+    await expect(page.locator(".pub-verdict span")).toHaveText([
+      policy.baseline,
+      version.tag,
+    ]);
+    await expect(page.locator(".pub-verdict strong")).toHaveText([
+      "REVIEW",
+      "BLOCK",
+    ]);
+    const reason = await page.locator(".pub-verdict + p").innerText();
+    expect(reason).toContain("hosted startup and restart check");
+    const [brief] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name: "Case study PDF", exact: true }).click(),
+    ]);
+    expect(
+      readFileSync(await brief.path()).equals(
+        readFileSync(
+          join(dirname(resolve(process.argv[2])), "Release-review.pdf"),
+        ),
+      ),
+    ).toBe(true);
+    await page.reload();
+    await show("release-review");
+    await page.locator('main a[href="#home"]').first().press("Enter");
+    await show("home");
+    await open("Explore the engineering evidence");
+    await show("engineering");
+    await page.getByRole("button", { name: "Our own changes" }).press("Enter");
+    const index =
+      require("../evaluation/self-review15.json").proposals.findIndex(
+        (p) => p.number === 6,
+      );
+    await page.getByLabel("Review a captured").selectOption(String(index));
+    const verdicts = page.locator(".pc-policies article");
+    await expect(verdicts.first()).toContainText(
+      policy.baseline + " · Recorded policy",
+    );
+    await expect(verdicts.last()).toContainText(
+      version.tag + " · Policy replay",
+    );
+    await expect(verdicts.locator("strong")).toContainText(["REVIEW", "BLOCK"]);
+    await expect(verdicts.last().locator("p")).toHaveText(reason);
+    await fit();
+    await page.locator('main a[href="#home"]').press("Enter");
     await show("home");
     await page
       .getByRole("link", { name: /Take the five-minute challenge/ })

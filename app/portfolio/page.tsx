@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { Top } from "../release";
 import { Portfolio } from "./Portfolio";
 import "./portfolio.css";
@@ -9,10 +11,14 @@ export const metadata = {
 };
 
 export default function Page() {
+  const pdf = readFileSync(
+    join(process.cwd(), "app/portfolio/Portfolio.pdf"),
+    "base64",
+  );
   return (
     <>
       <Top queue />
-      <Portfolio />
+      <Portfolio pdf={pdf} />
     </>
   );
 }

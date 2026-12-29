@@ -1,0 +1,33 @@
+{
+  "tag": "v15.0.0",
+  "published": "2026-12-28T19:17:51Z",
+  "commit": "6c38f97a14da7ba77254427e521d0b742e02783b",
+  "pull": 9,
+  "firstRun": "52349970192",
+  "firstCommit": "ea22799009729cde941db331a19606b2c14cac43",
+  "fixCommit": "8ff9edc26960392ba44fd0403b6802712ba17e72",
+  "mergeTree": "2024e5f2faa6328df4d46ad865257002a52559b6",
+  "preview": "52363493199",
+  "pages": "52366404248",
+  "downloads": 13,
+  "runs": {
+    "proposal": {
+      "commit": "158d49e4d873296d56629329c81bc438916fa127",
+      "attempt": "2",
+      "id": "52354695633",
+      "summary": "501bd23401e83426ae346038e2d598f7035a1642f26d0f31194280b8439c2af3",
+      "cases": "528813308fd6d8fe3a5db73378cc9e85395331b094236e2807fe3a5d6883ac1a",
+      "recovery": "c697fd87f7f84188ca1cb5ac9ad61312625f21e3313a24b6781a6bece7579908"
+    },
+    "main": {
+      "commit": "6c38f97a14da7ba77254427e521d0b742e02783b",
+      "attempt": "1",
+      "id": "52363411306",
+      "summary": "8f55b298387070ef575355c9b37d2635b5687df00c6d5d4612182ecac7cd6bb1",
+      "cases": "bbdf54698202755211206bed8753c78290568faa57326d43f3a3b1886945eba6",
+      "recovery": "ad1b7d1ddab3438bd2d1e1272e26a67364cf2dd78e850cc3359656a19a0328da"
+    }
+  },
+  "manifest": "a5e1337c7b8f928a4e412908d2d4a299d19aba65efe7db5dc8744429c88ab43e",
+  "html": "6516c36323c60f5ee6fcfbe1c9dedb954663b0122e5fd6805f9e79c06394241f"
+}

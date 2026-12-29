@@ -1,12 +1,29 @@
 # Release history
 
-These versions describe development milestones and review candidates. See [GitHub Actions](https://github.com/kilicerdal/release-intelligence/actions/workflows/evidence.yml) for verification of the public branch.
+## 16.0.0 · Two-step GitHub Action
 
-## 15.0.0 · Prepared for review
+[Release status and downloads](README.md) · [Verification guide](docs/V160.md)
+
+**Breaking change for GitHub Action consumers.** The single fixed JUnit path has been replaced by two calls. Run `prepare` before the test command, then pass its one-use destination and the command’s real outcome to `review`. Both use the base policy and expected suite. Keep the v15.0.0 commit pinned until you have followed the [migration guide](examples/consumer/README.md).
+
+- Download the [one-page engineering portfolio](app/portfolio/Portfolio.pdf) from the dashboard or offline demo.
+- [Compare release evidence](docs/RELEASE_COMPARISON.md) offline using verified execution IDs, browser measurements and targeted Python coverage.
+- Record WebKit driver exit codes, signals, elapsed time and incomplete output in [private failure reports](docs/REPEATABILITY.md).
+- Exercise adding, renaming and retiring tests against a plan reviewed on the base branch. Missing and substituted cases still block.
+- Distinguish failed tests from failures while generating or uploading their records. Keep unsuccessful WebKit observations separate from completed comparisons.
+- Check the native publication page and the offline exercise across browser engines. The [download kit](docs/V160.md) contains separate payment and publication briefs alongside the v16.0.0 evidence.
+
+[Review the publication case study](docs/RELEASE_REVIEW.md) and [run a sample consumer](examples/consumer/README.md). This follow-up covers the published release record, fresh JUnit reports, container dependencies, failure diagnostics and controlled browser replays. These changes are separate from the tagged downloads.
+
+## 15.0.0 · Published 28 December 2026
+
+[Official release](https://github.com/kilicerdal/release-intelligence/releases/tag/v15.0.0) · [Merged PR #9](https://github.com/kilicerdal/release-intelligence/pull/9) · [Verified commit 6c38f97](https://github.com/kilicerdal/release-intelligence/actions/runs/52363411306) · [Pages verification](https://github.com/kilicerdal/release-intelligence/actions/runs/52366404248)
+
+Fixed a timing issue that could take focus from the first mapping field. Added checks for the submitted JUnit mapping, the visible warning and the identity of a filtered review.
 
 [Download guide](docs/RELEASE15.md) · [Launch](docs/LAUNCH15.md) · [Reproduction](docs/DELIVERY15.md) · [Final review](docs/REVIEW15.md)
 
-The eight labels below track internal development milestones. All downloads share the public version v15.0.0.
+The eight internal milestones below predate publication. All downloads share the public version v15.0.0.
 
 | Work package | What changed |
 | --- | --- |

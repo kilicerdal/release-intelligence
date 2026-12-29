@@ -4,7 +4,9 @@
 
 A green build answered one question. The two tests it ran passed. I wanted to know whether either test could catch the change that mattered. I built a release review tool that connects the customer rule, the changed code and the checks that actually ran.
 
-[Open the v15.0.0 portfolio](https://kilicerdal.github.io/release-intelligence/#portfolio), [try the portfolio locally](http://127.0.0.1:3000/portfolio) after [setup](../README.md#try-it-locally), or open the [offline file](PORTABLE124.md) and choose **Engineering portfolio**. Switch from **Original tests** to **Add assertion** and then **Repair code**.
+[Download the one-page interview portfolio](../app/portfolio/Portfolio.pdf). It covers the missing rebate assertion, the PR #9 investigation and the limits of the AI reviewer. In the local dashboard or offline HTML, choose **Engineering portfolio** and then **Download portfolio PDF**. The PDF works offline. Its five links open public examples when connected.
+
+[Open the live portfolio](https://kilicerdal.github.io/release-intelligence/#portfolio), [try the portfolio locally](http://127.0.0.1:3000/portfolio) after [setup](../README.md#try-it-locally), or open the [offline file](PORTABLE124.md) and choose **Engineering portfolio**. Switch from **Original tests** to **Add assertion** and then **Repair code**.
 
 ## How a missing test becomes a decision
 
@@ -30,3 +32,7 @@ A green build answered one question. The two tests it ran passed. I wanted to kn
 The [two-minute film](../showcase/Release-Intelligence-v15.0.0.mp4) shows the working offline demo. The [transcript](../showcase/Release-Intelligence-v15.0.0.md) describes each screen. The [one-page case study](../showcase/Release-Intelligence-v15.0.0.pdf) follows the input bug through the fourth payment attempt.
 
 Run the [verification suite](VERIFY.md) to exercise the database, browser and Java paths. The [portable tour](PORTABLE124.md) uses recorded observations. Customer scenarios are synthetic and the public workflow evidence is historical. A passing report cannot authorize deployment.
+
+## Rebuild the interview portfolio
+
+Run `python3 -I -S scripts/portfolio_pdf.py` to check the handout against the retained evidence and approved file digest. The check uses the standard library. To regenerate a draft, run `python3 scripts/portfolio_pdf.py --write` in a separate environment with ReportLab 4.4.10. The generator refuses to print stale figures. Review the rendered page and its five destinations with `node scripts/kit_pdfs.cjs` before updating the approved digest. Rebuild the offline HTML and refresh the [performance record](RELEASE_COMPARISON.md) whenever the embedded file changes.

@@ -26,11 +26,11 @@ sh verify.sh full
 
 The [verification runner](../scripts/verify.py) stages source and test data under a private temporary directory. It reuses installed dependencies, clears inherited database and review settings, and builds outside your checkout. Full verification starts PostgreSQL on a private Unix socket, uses separate loopback ports for Next.js and FastAPI, checks the production app and API through the same proxy a user sees, then seeds the disposable database. Existing demo services and decisions stay in place. Practice writes are enabled only in the temporary environment.
 
-## Current v15.0.0 checks
+## Current v16.0.0 checks
 
-The [v15.0.0 guide](V150.md) connects the original 16 changes to evidence and links the subsequent launch checks. The local tests exercise missing and changing repository information, workflow receipts and deployment preconditions without publishing a site. The browser tests open the evidence for each decision in the workshop and return to the same draft. The [integrity dashboard](INTEGRITY144.md) runs synthetic controls through the same validation functions as intake. The [new 120-receipt study](AI144.md) uses recorded replies. Verification rebuilds the scores without sending any prompts. The [workshop](WORKSHOP144.md) covers storage failure, reset confirmation, export and print styling. The v14.4 film and case study are included in the launch kit.
+The [v16.0.0 guide](V160.md) covers the release checks, the two-phase Action and the PR #9 case study. The local tests exercise missing and changing repository information, workflow receipts and deployment preconditions without publishing a site. The browser tests open the evidence for each decision in the workshop and return to the same draft. The [integrity dashboard](INTEGRITY144.md) runs synthetic controls through the same validation functions as intake. The [new 120-receipt study](AI144.md) uses recorded replies. Verification rebuilds the scores without sending any prompts. The [workshop](WORKSHOP144.md) covers storage failure, reset confirmation, export and print styling. The kit includes the original v15.0.0 film and payment brief alongside the new publication case study.
 
-The [connected Java experiment](REGRESSION129.md) is part of full verification and CI. Thirty Maven builds cover three projects. Ten reproduce the loan and rebate investigations, six remove their assertions and fourteen cross-check the [parcel price](JAVA14.md). Each failure must match its specified test and values on the changed revision. See [what runs live](ENGINEERING129.md) and [how the published totals are checked](V150.md#rebuild-the-candidate). To replay the Java case separately after the Maven cache is ready, run `.venv/bin/python -m scripts.regression129 --verify --offline`.
+The [connected Java experiment](REGRESSION129.md) is part of full verification and CI. Thirty Maven builds cover three projects. Ten reproduce the loan and rebate investigations, six remove their assertions and fourteen cross-check the [parcel price](JAVA14.md). Each failure must match its specified test and values on the changed revision. See [what runs live](ENGINEERING129.md) and [how the published totals are checked](V160.md#rebuild-the-candidate). To replay the Java case separately after the Maven cache is ready, run `.venv/bin/python -m scripts.regression129 --verify --offline`.
 
 Verify the [sample review](RECEIPTS124.md) with Python alone. Use the project environment to replay the [blind AI study](AI124.md). Both commands work offline.
 
@@ -47,9 +47,9 @@ Use `python3 scripts/doctor.py` to see missing quick prerequisites even before c
 
 Quick and full verification compare each of the 400 synthetic benchmark records, replay the [independent amount study](AI11.md) and [shared-error study](AI12.md) offline and exercise the [revision-bound import](PROJECT10.md). Full mode adds all 15 decision states, deep-path restart coverage, three live controls, export failures, filtered project selections, Java outcome inventories and accessibility scans.
 
-The [fresh installation check](V150.md#before-publication) uses a disposable checkout and home directory, a new virtual environment, disabled pip caching and an empty npm cache. It requires public package access. It starts with all execute bits removed, restores the owner permission on `ri`, runs `./ri doctor --check --isolated`, quick verification and the production build. It reuses neither node_modules nor the project Python environment. The separate [release rehearsal](VERIFICATION11.md) reuses installed tools for the full and quick suites and binds both to the exact ZIP.
+The [fresh installation check](V160.md#before-publication) uses a disposable checkout and home directory, a new virtual environment, disabled pip caching and an empty npm cache. It requires public package access. It starts with all execute bits removed, restores the owner permission on `ri`, runs `./ri doctor --check --isolated`, quick verification and the production build. It reuses neither node_modules nor the project Python environment. The separate [release rehearsal](VERIFICATION11.md) reuses installed tools for the full and quick suites and binds both to the exact ZIP.
 
-The [clone rehearsal](V150.md#rehearse-a-new-clone) creates a temporary local repository and a separate clone. It verifies the staged bytes and modes in that clone before running the application checks. It leaves the current branch, index and remotes alone.
+The [clone rehearsal](V160.md#rehearse-a-new-clone) creates a temporary local repository and a separate clone. It verifies the staged bytes and modes in that clone before running the application checks. It leaves the current branch, index and remotes alone.
 
 ## Additional v10 checks
 
@@ -134,9 +134,11 @@ Run the [packaging checks](../scripts/package_release.py) in a Git checkout on m
 
 ```sh
 .venv/bin/python scripts/package_release.py --preview-index
-archive=.local/releases/Release-Intelligence-v15.0.0.zip
+archive=.local/releases/Release-Intelligence-v16.0.0.zip
 .venv/bin/python scripts/package_release.py --preview-index --verify "$archive"
 ```
+
+Run `.venv/bin/python -m scripts.release_assets --check` after [assembling the download set](V160.md#before-publication). It checks the notes against the files a visitor receives, opens the extracted demo and compares its downloadable brief byte for byte. The PDF checks compare each link with recorded destinations. External site availability requires a separate live check.
 
 The [publication audit](PUBLICATION.md) explains the additional checks on private files, embedded notices, credentials and historical evidence.
 

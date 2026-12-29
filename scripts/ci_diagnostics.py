@@ -18,6 +18,14 @@ from scripts.verification_contract import STAGES, decode_json
 PROJECTS = {"chromium", "firefox", "webkit", "api"}
 MAX_CASES = 50
 MAX_BYTES = 16 * 1024**2
+# These messages survive even if the artifact service cannot accept the failure
+# report. No runner output, artifact names or URLs are interpolated.
+AFTER_TESTS = {
+    "receipt": ("evidence", "Receipt validation or generation failed."),
+    "demo-upload": ("delivery", "The optional demo upload failed."),
+    "upload": ("delivery", "The evidence upload failed."),
+    "summary": ("delivery", "The job summary could not be written."),
+}
 REPLAY_ERRORS = {
     b"ERROR: file or directory not found": "test files missing",
     b"ImportError while importing test module": "test import",
@@ -209,12 +217,89 @@ def diagnostics(folder, *, expected_mode=None):
     return report
 
 
+def stage_failure(root, phase, env):
+    """Accept only the stage plan and identity from this attempt or source ZIP."""
+    from scripts import release_stages
+
+    failure_class = "launch-check" if phase == "launch" else "infrastructure"
+    try:
+        receipt = release_stages.validate(
+            decode_json(bounded_bytes(release_stages.path(root, phase))),
+            phase,
+            release_stages.subject(env),
+        )
+        if receipt["passed"]:
+            raise ValueError("A successful receipt cannot explain this failure")
+        last = receipt["steps"][-1]
+        return {
+            "class": "infrastructure"
+            if last["status"] == "unavailable"
+            else failure_class,
+            "phase": phase,
+            "stage": last["stage"],
+            "category": last["status"],
+            "exit": last["exit"],
+            "receipt": receipt,
+        }
+    except (KeyError, TypeError, ValueError, OSError, RecursionError):
+        return {
+            "class": failure_class,
+            "phase": phase,
+            "stage": "unavailable",
+            "report": "missing or invalid",
+        }
+
+
+def verification_failure(folder, mode=None):
+    report = diagnostics(folder, expected_mode=mode)
+    stage = report["stage"]
+    if stage == "unavailable":
+        failure_class = "unknown"
+    elif stage in {
+        "setup",
+        "doctor",
+        "dependencies",
+        "postgres",
+        "stop-postgres",
+        "cleanup",
+    }:
+        failure_class = "infrastructure"
+    elif stage in {"pytest", "playwright", "java"}:
+        categories = {case["category"] for case in report.get("cases", [])}
+        failure_class = "infrastructure" if categories == {"browser launch"} else "test"
+    else:
+        failure_class = "verification"
+    return {"class": failure_class, "phase": "verification", **report}
+
+
+def workflow_failure(root, phase, env):
+    if phase in ("install", "recovery-install", "launch"):
+        return stage_failure(root, phase, env)
+    if phase == "verification":
+        return verification_failure(
+            fresh_run(root), "ci" if env.get("GITHUB_JOB") != "recovery" else "recovery"
+        )
+    if phase in AFTER_TESTS:
+        return {"class": AFTER_TESTS[phase][0], "stage": phase}
+    other = {
+        "setup": "infrastructure",
+        "package": "evidence",
+        "assessment": "policy",
+    }
+    if phase in other:
+        return {"class": other[phase], "stage": phase}
+    return {"class": "unknown", "stage": "unavailable"}
+
+
 def merge_summary(root, env):
     """Summarize this job only. Raw XML, runner paths and messages stay private."""
     revision = env.get("GITHUB_SHA", "")
     phase = env.get("RI_MERGE_PHASE")
     labels = {
-        "setup": "Setup or launch checks",
+        "setup": "Runner setup",
+        "install": "Dependency installation",
+        "package": "Package validation",
+        "launch": "Launch checks",
         "verification": "Test execution",
         "receipt": "Evidence validation",
         "assessment": "Merge policy assessment",
@@ -223,15 +308,19 @@ def merge_summary(root, env):
     if re.fullmatch("[0-9a-f]{40}", revision):
         lines.append(f"Merge commit · `{revision}`")
     lines.extend(["", labels.get(phase, "Stage unavailable")])
-    if phase != "verification":
+    if phase not in ("verification", "install", "launch"):
         return "\n".join(lines)
 
-    report = diagnostics(fresh_run(root), expected_mode="ci")
+    report = workflow_failure(root, phase, env)
+    lines[-1] += f" · {report['class']}"
     lines[-1] += f" · `{report['stage']}`"
     if "exit" in report:
         lines[-1] += f" · exit {report['exit']}"
     if "category" in report:
         lines[-1] += " · " + report["category"]
+    if "receipt" in report:
+        stage = report["receipt"]["steps"][-1]
+        lines[-1] += f" · attempt {stage['attempt']} · {stage['elapsed_ms']} ms"
     if "counts" in report:
         lines += ["", " · ".join(f"{n} {k}" for k, n in report["counts"].items())]
     if "report" in report:
@@ -262,6 +351,12 @@ def main():
         if args.run is not None:
             parser.error("The merge summary uses this checkout only.")
         print(merge_summary(ROOT, os.environ))
+        return
+    if not args.run and "RI_FAILURE_PHASE" in os.environ:
+        phase = os.environ["RI_FAILURE_PHASE"]
+        print(json.dumps(workflow_failure(ROOT, phase, os.environ), indent=2))
+        if phase in AFTER_TESTS:
+            print(AFTER_TESTS[phase][1], file=sys.stderr)
         return
     folder = args.run
     if folder is None:

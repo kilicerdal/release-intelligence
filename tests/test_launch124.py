@@ -37,6 +37,13 @@ def archive_for(tmp_path, full, *, headline=None, card=None):
                 f"\n## 00:{s:02} · Test\n\nIllustration\n" for s in range(0, 30, 5)
             ).encode(),
             "private-log.txt": b"should never appear as an outer asset",
+            "docs/START_HERE.md": b"Guide",
+            "scripts/check_review.py": b"# checker",
+            "ri": b"#!/bin/sh",
+            "app/portfolio/Portfolio.pdf": b"%PDF-portfolio",
+            "evaluation/v16.0/performance.json": b'{"bytes":123}',
+            "evaluation/v16.0/coverage.json": b'{"covered":12}',
+            "evaluation/v16.0/comparison.md": b"# Local comparison",
         }
     )
     with ZipFile(archive, "w") as z:
@@ -62,6 +69,11 @@ def test_explicit_asset_set_and_every_checksum(tmp_path, full):
         "Start.html",
         "Cover.png",
         "Case-study.pdf",
+        "Release-review.pdf",
+        "Portfolio.pdf",
+        "Performance.json",
+        "Coverage.json",
+        "Release-comparison.md",
         "Introduction.mp4",
         "Introduction.txt",
         "Demonstration.mp4",
@@ -85,15 +97,39 @@ def test_explicit_asset_set_and_every_checksum(tmp_path, full):
         in assets["START-HERE.txt"]
     )
     assert assets["Transcript.txt"].count(b"chapter") == 15
+    assert assets["Portfolio.pdf"] == b"%PDF-portfolio"
+    assert assets["Performance.json"] == b'{"bytes":123}'
+    assert assets["Coverage.json"] == b'{"covered":12}'
+    assert assets["Release-comparison.md"] == b"# Local comparison"
+    investigation = BytesIO()
+    with ZipFile(investigation, "w") as z:
+        for name in ("regression.json", "rebate.json", "replay.py", "SHA256SUMS"):
+            z.writestr(name, b"sample")
+    assets[launch.kit_review.INVESTIGATION] = investigation.getvalue()
     raw = launch.package(assets)
     assert raw == launch.package(dict(reversed(list(assets.items()))))
     with ZipFile(BytesIO(raw)) as z:
         assert z.testzip() is None and len(z.infolist()) == len(assets) + 1
+        assert len(z.infolist()) == 24
         manifest = z.read(launch.RELEASE + "/SHA256SUMS").decode().splitlines()
         assert len(manifest) == len(assets)
         for line in manifest:
             checksum, name = line.split("  ", 1)
             assert checksum == sha256(z.read(launch.RELEASE + "/" + name)).hexdigest()
+        z.extractall(tmp_path)
+    launch.kit_review.verify_folder(tmp_path / launch.RELEASE)
+    for name in (
+        "Portfolio.pdf",
+        "Performance.json",
+        "Coverage.json",
+        "Release-comparison.md",
+    ):
+        # Even a valid replacement manifest must not mask a different source.
+        replaced = launch.package({**assets, name: b"substitute"})
+        with ZipFile(BytesIO(replaced)) as z:
+            z.extractall(tmp_path)
+        with pytest.raises(ValueError, match="Review asset mismatch: " + name):
+            launch.kit_review.verify_folder(tmp_path / launch.RELEASE)
 
 
 @pytest.mark.parametrize("problem", ["headline", "card", "identity", "cases"])

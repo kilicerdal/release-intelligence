@@ -9,7 +9,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
-from . import check_executions
+from . import check_executions, documentation, scorecard
 from .archive_privacy import scan_archive
 from .browser_profile import firefox_environment
 from .package_release import RELEASE, ROOT
@@ -17,18 +17,32 @@ from .package_release import RELEASE, ROOT
 INVESTIGATION = "LOAN-14-investigation.zip"
 SOURCE = RELEASE + ".zip"
 INTRO = "showcase/Release-Intelligence-v13-intro.md"
-FILM = f"showcase/{RELEASE}.mp4"
-SCRIPT = f"showcase/{RELEASE}.md"
-CASE_STUDY = f"showcase/{RELEASE}.pdf"
+# Historical media keep their original byline, version and timestamps.
+MEDIA = "Release-Intelligence-v15.0.0"
+FILM = f"showcase/{MEDIA}.mp4"
+SCRIPT = f"showcase/{MEDIA}.md"
+CASE_STUDY = f"showcase/{MEDIA}.pdf"
+PUBLICATION = "app/publication/Release-review.pdf"
+PORTFOLIO = "app/portfolio/Portfolio.pdf"
+# These downloads must match the nested source even if someone has rebuilt
+# the outer manifest after replacing a file.
+MIRRORS = {
+    "Case-study.pdf": CASE_STUDY,
+    "Release-review.pdf": PUBLICATION,
+    "Portfolio.pdf": PORTFOLIO,
+    "Performance.json": scorecard.RELATIVE.with_name("performance.json").as_posix(),
+    "Coverage.json": scorecard.RELATIVE.with_name("coverage.json").as_posix(),
+    "Release-comparison.md": scorecard.RELATIVE.with_name("comparison.md").as_posix(),
+    "Start.html": "demo/interactive/index.html",
+    "Demonstration.mp4": FILM,
+}
 FILES = {
     "START-HERE.txt",
     "Introduction.txt",
     "Introduction.mp4",
-    "Demonstration.mp4",
+    *MIRRORS,
     "Transcript.txt",
-    "Start.html",
     "Cover.png",
-    "Case-study.pdf",
     "LICENSE",
     "Verification.md",
     "Verification.json",
@@ -122,14 +136,26 @@ def verify_folder(root):
         "Verification.md",
     ):
         references((root / name).read_text(encoding="utf-8"), name, names)
+    documentation.validate_links(
+        {
+            name: (root / name).read_bytes() if name.endswith(".md") else b""
+            for name in names
+        }
+    )
     with ZipFile(root / SOURCE) as z:
-        for name, original in (
-            ("Case-study.pdf", CASE_STUDY),
-            ("Demonstration.mp4", FILM),
-        ):
+        prefix = RELEASE + "/"
+        extracted = {
+            entry.filename[len(prefix) :]: z.read(entry)
+            if entry.filename.endswith(".md")
+            else b""
+            for entry in z.infolist()
+            if entry.filename.startswith(prefix)
+        }
+        documentation.validate_links(extracted)
+        for name, original in MIRRORS.items():
             require(
                 (root / name).read_bytes() == z.read(RELEASE + "/" + original),
-                "Review asset mismatch",
+                f"Review asset mismatch: {name}",
             )
         for name in (
             "README.md",
@@ -174,7 +200,19 @@ def verify(body, *, browsers=False):
         z.extractall(temp)
         root = Path(temp) / RELEASE
         verify_folder(root)
+        subprocess.run(
+            ["node", "scripts/kit_pdfs.cjs", str(root)],
+            check=True,
+            cwd=ROOT,
+            timeout=30,
+        )
         if browsers:
+            subprocess.run(
+                ["node", "scripts/kit_links.cjs", str(root / "Start.html")],
+                check=True,
+                cwd=ROOT,
+                timeout=90,
+            )
             subprocess.run(
                 ["node", "scripts/kit_navigation.cjs", str(root / "Start.html")],
                 check=True,

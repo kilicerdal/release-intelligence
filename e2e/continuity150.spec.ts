@@ -24,6 +24,53 @@ const links = [
 const byButton = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true });
 
+test("Dashboard keeps review controls inert until client listeners are ready", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const scripts = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let held = 0;
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    held++;
+    await scripts;
+    await route.continue();
+  });
+  try {
+    await page.goto("/challenge?run=17#case-review", {
+      waitUntil: "domcontentloaded",
+    });
+    const shell = page.locator("[data-review-ready]");
+    await expect(shell.locator(".rv-byline")).toContainText(
+      "Built by Erdal Kilic",
+    );
+    expect(held).toBeGreaterThan(0);
+    await expect(shell).toHaveAttribute("aria-busy", "true");
+    await expect(shell).toHaveJSProperty("inert", true);
+    const choice = shell.locator(".rv-option").first();
+    await choice.focus();
+    await expect(choice).not.toBeFocused();
+    release();
+    await expect(shell).toHaveAttribute("data-review-ready", "true");
+    await expect(shell).toHaveAttribute("aria-busy", "false");
+    await expect(shell).toHaveJSProperty("inert", false);
+    await expect(page.getByRole("main")).toBeFocused();
+    await expect(
+      page.getByRole("link", { name: "Release decision", exact: true }),
+    ).toHaveAttribute("href", "/decision?run=17");
+    await byButton(page, "Ship the change").press("Enter");
+    await expect(
+      page.getByRole("link", {
+        name: "Trace the two passing tests",
+        exact: true,
+      }),
+    ).toHaveAttribute("href", "#evidence-build");
+  } finally {
+    release();
+  }
+});
+
 for (const [edition, base] of [
   ["Dashboard", "/challenge?run=17"],
   ["Offline", file],

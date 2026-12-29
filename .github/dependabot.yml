@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    ignore:
+      # A bundler line change also requires fresh measured offline-demo evidence.
+      - dependency-name: "esbuild"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
       next-and-react:
         patterns: ["next", "react", "react-dom", "@types/react", "@types/react-dom"]
@@ -16,6 +20,8 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 3
     groups:
+      mcp-transport:
+        patterns: ["mcp", "mcp-types"]
       telemetry:
         patterns: ["opentelemetry-*"]
       graph:
@@ -30,6 +36,13 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 2
+    # Runtime line migrations need their own installation and recovery rehearsal.
+    # Continue patch updates within the Node 24 / Python 3.13 contract.
+    ignore:
+      - dependency-name: "node"
+        versions: [">=25"]
+      - dependency-name: "python"
+        versions: [">=3.14"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

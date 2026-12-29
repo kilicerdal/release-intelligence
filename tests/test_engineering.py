@@ -2,12 +2,16 @@
 
 import json
 import sys
+from contextlib import nullcontext
+from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from assurance.engineering import __main__ as cli
 from assurance.engineering.drills import _restart_private
+from assurance.engineering.failures import EngineeringFailure
 from assurance.engineering.timing import (
     PROTOCOL,
     comparison,
@@ -16,6 +20,7 @@ from assurance.engineering.timing import (
 )
 from examples.theatre.cases import CASES, catalogue, execute
 from examples.theatre.reservations import Build, Command, Seat, transition
+from scripts.retained_reports import engineering
 
 REFERENCE = Path("evaluation/engineering/report.json")
 
@@ -192,5 +197,101 @@ def test_external_comparison_and_strict_mode(report, tmp_path, monkeypatch):
         cli.main()
     assert error.value.code == 1
     observed = json.loads(target.read_text())
+    assert observed["validation"] == {
+        "status": "failed",
+        "category": "strict timing alert",
+    }
+    with pytest.raises(ValueError):
+        engineering(observed)
     assert observed["compared_to"] == report["recorded"]
     assert observed["performance"][0]["previous_delta"]["regression"]
+
+
+def isolated_observations(monkeypatch, report):
+    monkeypatch.setattr(cli, "cluster", lambda: nullcontext({}))
+    db = SimpleNamespace(info=SimpleNamespace(server_version=report["postgres"]))
+    monkeypatch.setattr(cli.psycopg, "connect", lambda **_: nullcontext(db))
+    monkeypatch.setattr(cli, "run_drills", lambda _: deepcopy(report["drills"]))
+    monkeypatch.setattr(cli, "measure", lambda _: deepcopy(report["performance"]))
+
+
+def test_failed_fresh_measurements_are_saved_and_cannot_pass(
+    report, tmp_path, monkeypatch, capsys
+):
+    original = REFERENCE.read_bytes()
+    row = report["performance"][0]
+    row["delayed"] = deepcopy(row["baseline"])
+    row["delayed_delta"] = comparison(row["baseline"], row["delayed"])
+    isolated_observations(monkeypatch, report)
+    target = tmp_path / "fresh" / "failed.json"
+    monkeypatch.setattr(sys, "argv", ["engineering", "--verify", str(target)])
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 1
+    saved = json.loads(target.read_text())
+    assert saved["validation"] == {
+        "status": "failed",
+        "category": "injected slowdown not detected",
+    }
+    assert saved["performance"] == report["performance"]
+    assert saved["drills"] == report["drills"]
+    assert saved["protocol"] == PROTOCOL
+    assert REFERENCE.read_bytes() == original
+    assert capsys.readouterr().out == (
+        "Engineering failed · injected slowdown not detected\n"
+    )
+    for status in ("failed", "pending"):
+        saved["validation"]["status"] = status
+        with pytest.raises(ValueError):
+            engineering(saved)
+
+
+def test_successful_run_contract_and_failed_run_exception_keep_observations(
+    report, monkeypatch
+):
+    isolated_observations(monkeypatch, report)
+    result = cli.run()
+    assert set(result) == set(report)
+    assert result["performance"] == report["performance"]
+
+    def invalid(_):
+        raise ValueError("private input")
+
+    monkeypatch.setattr(cli, "validate_workloads", invalid)
+    with pytest.raises(EngineeringFailure) as failed:
+        cli.run()
+    assert failed.value.report["performance"] == report["performance"]
+    assert failed.value.report["validation"] == {
+        "status": "failed",
+        "category": "engineering validation failure",
+    }
+    assert str(failed.value) == "engineering validation failure"
+
+
+@pytest.mark.parametrize("status", ["failed", "pending"])
+@pytest.mark.parametrize("existing_output", [False, True])
+def test_marked_comparison_reference_is_refused_before_any_run_or_write(
+    report, tmp_path, monkeypatch, status, existing_output
+):
+    validate_workloads(report["performance"])
+    report["validation"] = {"status": status, "category": "strict timing alert"}
+    reference = tmp_path / "reference.json"
+    original = json.dumps(report).encode()
+    reference.write_bytes(original)
+    output = tmp_path / "output.json"
+    if existing_output:
+        output.write_bytes(b"existing output")
+    monkeypatch.setattr(cli, "run", lambda: pytest.fail("Unexpected fresh run"))
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["engineering", "--verify", str(output), "--compare", str(reference)],
+    )
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 2
+    assert reference.read_bytes() == original
+    if existing_output:
+        assert output.read_bytes() == b"existing output"
+    else:
+        assert not output.exists()

@@ -26,6 +26,12 @@ The initial v8 scan reported eight generic credential matches. All eight occur i
 
 The eight recorded v13.4 input digests still match. The [parcel POM](../evaluation/v14/java/pom.xml) changes only the Maven group and artifact identifiers from the [rebate POM](../evaluation/v12.11/rebate/pom.xml). Dependency declarations and plugins are identical. The following results describe the earlier lookup.
 
+### Current dependency maintenance
+
+The active Java harness uses Maven Compiler 3.16.0 and Surefire 3.7.0. Its [reviewed build fingerprint](../evaluation/v16.0/suites-pom.json) is checked separately from the [original v10 POM](../evaluation/history/v10/examples/java/pom.xml.txt). The active MCP transport pins `mcp` and `mcp-types` together at 2.4.1; the [original transport lock](../evaluation/history/v4.0/requirements-mcp.txt.txt) remains the input for the historical v4 study. Dependency maintenance does not rerun or rewrite the original model observations. The real transport check exercises the current scoped reads and denials independently.
+
+The [dependency policy](DEPENDENCIES.md) explains the supported runtime lines and the test gates for updates.
+
 ### v13.4 dependency review
 
 The [input list and counts](../evaluation/v13.4/dependencies.json) record a point-in-time check of the lockfile with `npm audit --package-lock-only --ignore-scripts --json`. OSV batch queries used only package identifiers and versions. The 72 Python pins came from the two requirements files. Maven resolved 31 distinct test dependencies across the settlement, interoperability, loan and rebate POMs. The output records the classpath of each. Both lookups returned zero advisory matches at check time. Build plugins, system libraries and container layers were outside this review. A lookup does not establish runtime safety.

@@ -1,6 +1,7 @@
 """Split deterministic replay from fresh, intentionally variable measurements."""
 
 import json
+import re
 from hashlib import sha256
 
 from assurance.intake.evidence import decode
@@ -23,6 +24,43 @@ def summary(receipts, intervals):
     }
 
 
+POM = "examples/java/pom.xml"
+ARCHIVED_POM = f"evaluation/history/v10/{POM}.txt"
+ACTIVE_BUILD = "evaluation/v16.0/suites-pom.json"
+ORIGINAL_SHA256 = "0fcba2b0f90d6534685327e7b9312e8c986ed1c2c22cedbf56cd677de0e9404d"
+
+
+def pom_input(root):
+    """Verify the original study and allow only the reviewed plugin upgrades today."""
+    original = (root / ARCHIVED_POM).read_bytes()
+    if sha256(original).hexdigest() != ORIGINAL_SHA256:
+        raise ValueError("Original v10 Maven input changed")
+    active = decode((root / ACTIVE_BUILD).read_bytes())
+    current = (root / POM).read_bytes()
+    if (
+        not isinstance(active, dict)
+        or set(active) != {"compiler", "surefire", "sha256"}
+        or sha256(current).hexdigest() != active["sha256"]
+    ):
+        raise ValueError("Current Maven input differs from its reviewed fingerprint")
+    expected = original
+    for plugin, version in (("compiler", "3.14.1"), ("surefire", "3.5.4")):
+        selected = active[plugin]
+        if not isinstance(selected, str) or not re.fullmatch(
+            r"[0-9]+(?:[.][0-9]+){2}", selected
+        ):
+            raise ValueError("Expected an exact Maven plugin version")
+        tag = f"maven-{plugin}-plugin</artifactId><version>"
+        expected = expected.replace(
+            f"{tag}{version}</version>".encode(), f"{tag}{selected}</version>".encode()
+        )
+    if current != expected:
+        raise ValueError(
+            "Only reviewed compiler and Surefire version changes are supported"
+        )
+    return ORIGINAL_SHA256
+
+
 def inputs():
     names = [
         "assurance/lab/drafts.py",
@@ -35,12 +73,14 @@ def inputs():
         "bank/repaired.py",
         "bank/settlement.py",
         "bank/previous.py",
-        "examples/java/pom.xml",
         "assurance/suites/cases.py",
         "assurance/suites/native.py",
         "assurance/suites/timing.py",
     ]
-    return {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
+    return {
+        **{name: sha256((ROOT / name).read_bytes()).hexdigest() for name in names},
+        POM: pom_input(ROOT),
+    }
 
 
 def encode(data):

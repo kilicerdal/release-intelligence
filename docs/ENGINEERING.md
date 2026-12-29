@@ -78,4 +78,6 @@ A slowdown requires all three conditions together.
 
 Every injected slowdown must register for verification to pass. An ordinary slowdown produces an alert. Add `--strict` to fail after saving the report if an ordinary slowdown appears. With `--compare`, the CLI also checks the earlier protocol and timing arithmetic, then compares each current repeat to the corresponding previous repeat.
 
+If a fresh run fails, the requested output retains the observations available before failure and a `validation` marker with `status: failed` and a fixed failure category. Incomplete runs may have only partial observations. These diagnostic files are rejected by the passing-report validator. The CLI still exits unsuccessfully; a missed injected control or strict timing alert is not converted to a pass. Raw timings, drill observations and exception details stay local. Hosted failure diagnostics expose only an allowlisted category. The published reference report remains unchanged.
+
 Compare runs on the same machine with similar background load and database settings. A single pair of short trials cannot determine production capacity or statistical significance. A noisy run warrants another measurement and investigation.

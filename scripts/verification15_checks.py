@@ -1014,6 +1014,7 @@ class FailureChecks(unittest.TestCase):
                 "scripts/verification_contract.py",
                 "scripts/check_executions.py",
                 "scripts/retained_reports.py",
+                "assurance/engineering/failures.py",
                 "assurance/intake/junit.py",
                 "e2e/studio.spec.ts",
             ):
@@ -1050,6 +1051,41 @@ class FailureChecks(unittest.TestCase):
                 self.assertIn(value, body)
             self.assertNotIn("confidential", body)
             self.assertNotIn(tmp, body)
+
+            # The new engineering category must also work from this cold tree.
+            run = root / ".local/verification" / STAMP
+            summary = json.loads((run / "summary.json").read_bytes())
+            summary.update(
+                failed_stage="engineering", checks={"engineering": {"exit": 1}}
+            )
+            (run / "summary.json").write_text(json.dumps(summary))
+            (run / "engineering.json").write_text(
+                json.dumps(
+                    {
+                        "validation": {
+                            "status": "failed",
+                            "category": "injected slowdown not detected",
+                        },
+                        "performance": [{"samples_us": [123456], "confidential": tmp}],
+                        "drills": [{"confidential": "private drill observations"}],
+                    }
+                )
+            )
+            target.unlink()
+            result = subprocess.run(
+                ["bash", "-e", "-c", step["run"]],
+                cwd=root,
+                env=env,
+                check=True,
+                capture_output=True,
+                timeout=10,
+            )
+            self.assertFalse(result.stdout or result.stderr)
+            body = target.read_text()
+            for value in (commit, "engineering", "injected slowdown not detected"):
+                self.assertIn(value, body)
+            for value in ("confidential", "private drill", "123456", tmp, "webkit"):
+                self.assertNotIn(value, body)
             for phase in ("setup", "receipt", "assessment", "confidential"):
                 body = ci_diagnostics.merge_summary(
                     root, {"GITHUB_SHA": "confidential", "RI_MERGE_PHASE": phase}

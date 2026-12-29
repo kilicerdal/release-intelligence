@@ -6,11 +6,12 @@ import os
 from datetime import UTC, datetime
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "evaluation/v4.1"
-server = FastMCP("Release Intelligence")
+server = MCPServer("Release Intelligence")
 # The trusted launcher sets one fixed principal and scope per process.
 PROJECT = os.getenv("RI_MCP_PROJECT", "")
 PRINCIPAL = os.getenv("RI_MCP_PRINCIPAL", "")
@@ -20,7 +21,7 @@ def read(tool, project, ids):
     granted = False
     try:
         if not PRINCIPAL or project != "northstar" or PROJECT != project:
-            raise PermissionError("Outside scope")
+            raise ToolError("Outside scope")
         raw = (DATA / "bridge.json").read_bytes()
         manifest = json.loads((DATA / "manifest.json").read_bytes())
         source = (ROOT / "evaluation/v4/manifest.json").read_bytes()
@@ -35,7 +36,7 @@ def read(tool, project, ids):
             raise ValueError("Snapshot changed")
         project_data = json.loads(raw)[project]
         if not all(str(i) in project_data for i in ids):
-            raise LookupError("Unknown snapshot")
+            raise ToolError("Unknown snapshot")
         granted = True
         return [project_data[str(i)] for i in ids]
     finally:

@@ -12,6 +12,7 @@ from assurance.lab.durable import cluster
 from examples.theatre.cases import catalogue
 
 from .drills import run_drills, verify
+from .failures import EngineeringFailure
 from .timing import PROTOCOL, comparison, measure, validate_workloads
 
 
@@ -20,25 +21,31 @@ def run():
         if key.startswith("PG") or key in ("DATABASE_URL", "RI_DATABASE_URL"):
             del os.environ[key]
     os.environ["TMPDIR"] = "/tmp"
-    with cluster() as params:
-        with psycopg.connect(**params) as db:
-            postgres = db.info.server_version
-        drills = run_drills(params)
-        results = measure(params)
-    validate_workloads(results)
-    theatre = catalogue()
-    verify(
-        [b["passed"] for b in theatre["builds"]] == [6, 7, 9],
-        "Reservation controls drifted",
-    )
-    return {
+    data = {
         "recorded": datetime.now(UTC).isoformat(timespec="seconds"),
-        "postgres": postgres,
-        "theatre": theatre,
-        "drills": drills,
         "protocol": PROTOCOL,
-        "performance": results,
     }
+    try:
+        with cluster() as params:
+            with psycopg.connect(**params) as db:
+                data["postgres"] = db.info.server_version
+            data["drills"] = run_drills(params)
+            data["performance"] = measure(params)
+        validate_workloads(data["performance"])
+        data["theatre"] = catalogue()
+        verify(
+            [b["passed"] for b in data["theatre"]["builds"]] == [6, 7, 9],
+            "Reservation controls drifted",
+        )
+    except Exception as error:
+        raise EngineeringFailure(data, error) from error
+    data["recorded"] = datetime.now(UTC).isoformat(timespec="seconds")
+    return data
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
 def main():
@@ -58,9 +65,16 @@ def main():
         if args.compare.resolve() == args.verify.resolve():
             cli.error("Reference and output must be different files")
         reference = json.loads(args.compare.read_text())
+        if "validation" in reference:
+            cli.error("A failed, pending or unverified report cannot be a reference")
         verify(reference["protocol"] == PROTOCOL, "Incompatible timing protocol")
         validate_workloads(reference["performance"])
-    data = run()
+    try:
+        data = run()
+    except EngineeringFailure as error:
+        save(args.verify, error.report)
+        print("Engineering failed · " + error.report["validation"]["category"])
+        raise SystemExit(1) from None
     alerts = []
     for index, row in enumerate(data["performance"]):
         if reference:
@@ -72,8 +86,9 @@ def main():
                 alerts.append(f"{row['name']} ({field})")
     if reference:
         data["compared_to"] = reference["recorded"]
-    args.verify.parent.mkdir(parents=True, exist_ok=True)
-    args.verify.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    if alerts and args.strict:
+        data["validation"] = {"status": "failed", "category": "strict timing alert"}
+    save(args.verify, data)
     if alerts:
         print("Investigate performance changes · " + ", ".join(alerts))
         if args.strict:

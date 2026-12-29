@@ -111,6 +111,29 @@ test("The smallest phone retains both controls and a usable menu without storage
 test("Drafting through the palette opens the regular confirmation flow without saving", async ({
   page,
 }) => {
+  // Send the first shortcut at the earliest post-commit enabled control.
+  // A passive listener effect can miss this event even though the page is visible.
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const button =
+        document.querySelector<HTMLButtonElement>(".reviewDecision");
+      if (!button || button.disabled) return;
+      observer.disconnect();
+      window.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "k",
+          ctrlKey: true,
+          bubbles: true,
+        }),
+      );
+    });
+    observer.observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["disabled"],
+    });
+  });
   await page.goto("/");
   await expect(
     page.getByRole("button", { name: "Record decision" }),
@@ -120,8 +143,10 @@ test("Drafting through the palette opens the regular confirmation flow without s
     if (r.method() === "POST" && r.url().endsWith("/api/decisions"))
       writes.push(r.url());
   });
-  await page.keyboard.press("Control+k");
   const search = page.getByRole("combobox", { name: "Search commands" });
+  await expect(search).toBeVisible();
+  await search.press("Escape");
+  await page.keyboard.press("Control+k");
   await search.fill("draft decision");
   await search.press("Enter");
   const draft = page.getByRole("dialog", { name: "Record decision" });

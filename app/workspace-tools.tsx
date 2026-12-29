@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   ArrowDown,
@@ -21,7 +21,7 @@ export function WorkspaceTools({
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [mac, setMac] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     setDark(document.documentElement.dataset.theme === "dark");
     setMac(/Mac|iPhone|iPad/.test(navigator.platform));
     function onStorage(event: StorageEvent) {
